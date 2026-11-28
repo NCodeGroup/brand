@@ -42,6 +42,9 @@ release's archive, once the GitHub CLI has verified its build provenance, and ch
 Every file in `tokens/`, `css/`, `fonts/`, `brace/`, `icons/`, `logo/`, `mui/`, `syntax/`, `email/`, `slides/` and `guide/`, and `manifest.json`
 and `index.html`, is generated: change its source in `src/` or `guidelines/` and run `npm run build`.
 
+This repository is public for transparency and doesn't take outside contributions, as
+[CONTRIBUTING.md](CONTRIBUTING.md) says.
+
 ## Development
 
 Run from the repository root in PowerShell 7. The scripts need only the Node.js release `.node-version` names.
@@ -87,6 +90,7 @@ The workflow files come from a Copier template, which owns them: never edit `.te
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md) and [ROADMAP.md](ROADMAP.md): how we work together, who decides, and where the project is going.
 - [docs/architecture.md](docs/architecture.md) and [docs/assurance-case.md](docs/assurance-case.md): how the project is built, and why it meets its security requirements.
 - [docs/decisions/](docs/decisions/README.md): the decisions behind the design, the project's and the template's.
+- [docs/replies.md](docs/replies.md): the replies the maintainers post to people outside the project.
 - [CHANGELOG.md](CHANGELOG.md): in the Keep a Changelog format, what the product does until its first stable release, while `AGENTS.md`'s Landing section says `pre-release: untracked`, and what changed in each release from then on.
 - [TRADEMARKS.md](TRADEMARKS.md): how to use NCode's names and marks.
 - [LICENSE.txt](LICENSE.txt): the license.
