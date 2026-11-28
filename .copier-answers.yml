@@ -1,13 +1,13 @@
 # Written by Copier; never edit by hand. Change an answer with .template\Update-Project.ps1 -Data.
-_commit: v0.113.1
+_commit: v0.141.0
 _src_path: https://github.com/NCodeGroup/project-template.git
 author_name: NCode Group
 build_command: npm run build
 code_review: true
 conduct_contact: ''
+contributions: maintainers
 coverage_gate: false
 file_headers: false
-git_host: github
 license: Apache-2.0
 node_lint: false
 package_manager: npm
