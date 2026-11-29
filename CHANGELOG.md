@@ -68,13 +68,13 @@ stands. Until the first stable release, the [Unreleased] section describes the p
   ([#6](https://github.com/NCodeGroup/brand/issues/6), [#35](https://github.com/NCodeGroup/brand/issues/35)).
 - The brace, drawn from the mark's construction: `brace/brace-mark.svg`, the stretching `brace-sm.svg`, `brace-md.svg`
   and `brace-lg.svg`, and `brace/brace.json`, the same pieces as path data.
-- The icon set in `icons/`: NCode's own 41 drawings and 24 icons of Lucide 1.72.0, restyled onto the same 16-unit
+- The icon set in `icons/`: NCode's own 41 drawings and 24 icons of Lucide 1.81.0, restyled onto the same 16-unit
   grid with a stroke of 1.5, square caps and miter joins. Each icon is `icons/<name>.svg`, a symbol `i-<name>` in
   `icons/sprite.svg` and its shapes in `icons/icons.json`, with a line that stays 1.5 pixels at every size.
   `build.mjs` draws them from `src/icons/`, where `src/icons/lucide.lock.json` pins each Lucide file by SHA-256, and
   each specimen page takes its icons from the set, and `specimens/foundations.html` shows every icon at 16 and
   20 pixels. `icons/LICENSE-Lucide.txt` holds Lucide's ISC and MIT notices
-  ([#3](https://github.com/NCodeGroup/brand/issues/3),
+  ([#3](https://github.com/NCodeGroup/brand/issues/3), [#40](https://github.com/NCodeGroup/brand/issues/40),
   [ADR-1008](docs/decisions/1008-the-icon-set-is-ncodes-own-drawings-and-a-pinned-lucide-subset-restyled-to-one-grid.md)).
 - The `{N}` logo kit in `logo/ncode/`: the mark, the lockup and the tiles as SVG and PNG, the favicon set, and the files
   NuGet, GitHub, GitLab, My Apps, profile pictures, badges, link previews, banners and Windows ask for, in NCode Blue,
@@ -160,4 +160,7 @@ stands. Until the first stable release, the [Unreleased] section describes the p
 - `.github/workflows/codeql.yml` analyzes the workflows and the JavaScript with CodeQL's `security-extended` queries
   on each push to `main`, every pull request, a fork's included, each merge queue entry and every week
   ([ADR-0044](docs/decisions/project-template/0044-a-fork-pull-request-merges-without-a-bypass.md)).
+- `docs/assurance-case.md` states the security requirements, the threat model and its trust boundary, the secure
+  design principles and the weaknesses the design counters, each with its evidence, and `docs/architecture.md` the
+  components and the rules the design keeps ([#24](https://github.com/NCodeGroup/brand/issues/24)).
 
