@@ -24,10 +24,12 @@ user-facing summary.
   or names a commit `main` doesn't hold, and refuses a stale generated file. The release is published only once its
   archive and attestation are attached, so it is immutable, and the `Protect release tags` ruleset refuses moving or
   deleting a `v*` tag.
-- **R5.** A job that runs the repository's code or the build holds no write permission: CI, the `pack` job of
-  `publish.yml` and the `build` job of `pages.yml` read only, and their checkouts keep no credentials. The jobs that
-  write hold only what they need: `attach` attests and publishes and runs no repository code, `deploy` writes only to
-  Pages from `main`, and `pin-watch` writes only issues and runs only on its schedule or a maintainer's start.
+- **R5.** The jobs that run the build and the tests hold `contents: read` alone, and their checkouts keep no
+  credentials: CI, the `pack` job of `publish.yml` and the `build` job of `pages.yml`. A job that writes holds only what
+  it needs and never runs a pull request's code: `attach` attests and publishes the release and runs no repository
+  code, `deploy` writes only to Pages from `main`, the tagging job of `tag-release.yml` writes the tag from the merged
+  commit on `main`, and `pin-watch` and `template-update` write only issues, from their schedule or a maintainer's
+  start.
 - **R6.** Every published page, the guide's and the specimens', states the `Content-Security-Policy`
   `default-src 'self'; base-uri 'none'; form-action 'self'` in a `<meta>` element, has no inline style, and loads
   nothing from another origin.
