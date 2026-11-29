@@ -89,7 +89,7 @@
     },
     "icons/activity.svg": {
       "bytes": 577,
-      "sha256": "0560eb259d770b966041dd48fee811b0c9db49a29afeb8ce3d53eb20c5d85eaf"
+      "sha256": "a17cf84160ca7412a869fd71a4d4626b78121dfc140d9f50c659f7f9e5be9638"
     },
     "icons/arrow-left.svg": {
       "bytes": 264,
@@ -105,7 +105,7 @@
     },
     "icons/bell.svg": {
       "bytes": 651,
-      "sha256": "70565b106e9b95a0e99039b167010932a913cf4db4a69d7e2ed08eae6ee8938c"
+      "sha256": "e8ca9ea7a9140fa794d378e0b88da6c7456dc2fe7376d43cb73ba2e90a09e0da"
     },
     "icons/building.svg": {
       "bytes": 320,
@@ -113,7 +113,7 @@
     },
     "icons/calendar.svg": {
       "bytes": 627,
-      "sha256": "bd6a31d5531ef2960e0547a8f7b866a214788f76a1c722595fddcf4775c0856f"
+      "sha256": "2a2427c65ab0ffc396e3cdf618cbd78325f4c41e0f8a76339e2f88f69ad4db6e"
     },
     "icons/caution.svg": {
       "bytes": 383,
@@ -141,7 +141,7 @@
     },
     "icons/circle-question-mark.svg": {
       "bytes": 607,
-      "sha256": "f144461ed314b6e0bea2252612d720f2c4570b76248c9056fb4d838f1118f267"
+      "sha256": "1d7a7919daef8536332967906c61ae39a2d7a03a111027d190bdca19b9b36d21"
     },
     "icons/clients.svg": {
       "bytes": 364,
@@ -149,7 +149,7 @@
     },
     "icons/clock.svg": {
       "bytes": 492,
-      "sha256": "548901a543af66d40547d42fcae0eac3dcee3aae7f03b1b872a4627fcaf3375a"
+      "sha256": "b4a3fdabd8a6ae2d74a9fe3bb175636bd503fcfa0981f4fb2336e30c5cc12796"
     },
     "icons/close.svg": {
       "bytes": 254,
@@ -161,7 +161,7 @@
     },
     "icons/code.svg": {
       "bytes": 490,
-      "sha256": "ffabaa20b4c1cd984ea8f59cd37d8e448eafa6e99f2f6116aac98c795a9a6bc9"
+      "sha256": "2372c46187bd1da1d05c951a3adc1bbb16ee6e405046d3304b9757b1d0dab326"
     },
     "icons/copy.svg": {
       "bytes": 395,
@@ -169,7 +169,7 @@
     },
     "icons/database.svg": {
       "bytes": 593,
-      "sha256": "cdd557c059849053e2d51fc078daf6094c89be1c987ccb420c3fea4be139ac74"
+      "sha256": "46bceef5a68a68323c0a45d40a15d9090a4ede0acb07fe65290160f4146ff7ec"
     },
     "icons/device.svg": {
       "bytes": 342,
@@ -177,7 +177,7 @@
     },
     "icons/download.svg": {
       "bytes": 635,
-      "sha256": "fd2553db7c5e87e405d1825d2a2003329cc3e9872462b98f7c9bb637ce37da5a"
+      "sha256": "02f3b79660dfa09feac28077216998c9d7fcc5f7fdc2159cf4ade0ff87201255"
     },
     "icons/edit.svg": {
       "bytes": 335,
@@ -185,11 +185,11 @@
     },
     "icons/ellipsis-vertical.svg": {
       "bytes": 584,
-      "sha256": "e334e3c69ddf3c84c7ebcac018eab31161800ad69fd987564aef275b761b2352"
+      "sha256": "4a37bfcd25cf8faf4f24dd79da880eafa8f6debebf575c2ba894beb80df22946"
     },
     "icons/ellipsis.svg": {
       "bytes": 575,
-      "sha256": "6f412043ec8c510a229c5f0781d8048ea374efdc5f82376d97dd03015d585931"
+      "sha256": "61685cc7fc89243530cee68eb33cb2ae1a50d826b38f4fe0fa6f4bdc3adec098"
     },
     "icons/error.svg": {
       "bytes": 420,
@@ -205,15 +205,15 @@
     },
     "icons/fingerprint-pattern.svg": {
       "bytes": 1182,
-      "sha256": "ccdd0759590b7e6519f96bd71fd3e5935ed08c8ef464cd4f982d4f703d4fb959"
+      "sha256": "880ed5a55195acbc9689e3c430ee35cc65d28391ddfbe06449ad74c650ff950a"
     },
     "icons/funnel.svg": {
       "bytes": 639,
-      "sha256": "d4f8c22d43fcb0f24480c7c948a5bc530e37008f0196db79a24fb40e5e56218f"
+      "sha256": "00071876334f9f3878af810256a4f3e591b4993bf9cdb09b24c86f53af572c79"
     },
     "icons/git-branch.svg": {
       "bytes": 563,
-      "sha256": "c441de9384b822f00fad6934d79ce22773e8d7849cda9cb946a2f905a97fcd9e"
+      "sha256": "c3b4a9245469a442ddd40cb075b9891f3b7fa1d325866b484033779ba7c9198d"
     },
     "icons/globe.svg": {
       "bytes": 394,
@@ -221,7 +221,7 @@
     },
     "icons/icons.json": {
       "bytes": 24704,
-      "sha256": "37e77d6208e672590225514bdbe081c6c7c4dafdbf1e9629c274b71919c870bd"
+      "sha256": "7d617b58cf65f5fa33475c8d25ca4ff7fa7608b98601ab3ed60be80798be9ad9"
     },
     "icons/info.svg": {
       "bytes": 379,
@@ -237,7 +237,7 @@
     },
     "icons/link.svg": {
       "bytes": 631,
-      "sha256": "deae3e8a4723d33aa7e6e04b32811c08cf94e7d49c288cdab8c1547446a7b8ad"
+      "sha256": "6f4c5b913a1c92adcb31049fabbdc507ebfca1e66906cb03b78f47d48a0dd02e"
     },
     "icons/lock.svg": {
       "bytes": 374,
@@ -245,11 +245,11 @@
     },
     "icons/log-in.svg": {
       "bytes": 633,
-      "sha256": "06932186fc7f9c191c7b8371b92b01fac4e3cda0b08728396a5d8e1bf29160df"
+      "sha256": "91c11232ae7accd0d15df1fa77d69eb777b2076a2018b228b6ebcb5f8e5b0dec"
     },
     "icons/mail.svg": {
       "bytes": 574,
-      "sha256": "a4d1b86d25b9d11d6c7f735bdaa69e31e2e98f68b988d74da14fbb957459e713"
+      "sha256": "8ac0a1e21edd3bad2665771644997e88f791171ea2dda1a441ca5d131e6c02aa"
     },
     "icons/menu.svg": {
       "bytes": 270,
@@ -257,7 +257,7 @@
     },
     "icons/minus.svg": {
       "bytes": 420,
-      "sha256": "74ca6e0efcfacbb6e72b1a3d06fbb1874c15da95dba7a786dbb76f3421024099"
+      "sha256": "8373216a51b9407aec0cf1ba9275dabaf2785e30ab4602b91ff4835f71ee012f"
     },
     "icons/moon.svg": {
       "bytes": 298,
@@ -265,7 +265,7 @@
     },
     "icons/package.svg": {
       "bytes": 848,
-      "sha256": "db00237cee35a446cabf42228bdb39ebcc7bd4cbc36bedeb77989cf447cc1764"
+      "sha256": "bd7edca7573ce09b4c29384961e984a23f90d5d0ea3f6a52eed4de48c5cc62b6"
     },
     "icons/people.svg": {
       "bytes": 414,
@@ -281,7 +281,7 @@
     },
     "icons/qr-code.svg": {
       "bytes": 1254,
-      "sha256": "9734d9bf5a857896df5fe1c05e3ab1dadced6d55680b5b43ba6e2fa51d0183da"
+      "sha256": "b5b88c408121cc58b6f4b1bf455e64db2a152580ff3c3b0482db57132551498a"
     },
     "icons/recycle.svg": {
       "bytes": 338,
@@ -289,11 +289,11 @@
     },
     "icons/refresh-cw.svg": {
       "bytes": 702,
-      "sha256": "6f9db9e0a3038295cf7107f7f03429f597556fcd81880b706aa6217721c6c544"
+      "sha256": "6166e4164a33282c8b6422f4086eca3f1e5d08628df4d0a93072a1c90c901c89"
     },
     "icons/rotate-ccw-clock.svg": {
       "bytes": 607,
-      "sha256": "4a78fda1e1c5dd55c202e8df32ee05312e6c07c337604f4f83b57f62addd4f74"
+      "sha256": "4e9eec5737ec8287459d7f9c90f40a9c6560b7120a1c20a3160914a7174ee795"
     },
     "icons/scope.svg": {
       "bytes": 348,
@@ -309,7 +309,7 @@
     },
     "icons/settings.svg": {
       "bytes": 814,
-      "sha256": "fd6a1dea7d67431c6aa72e09ecd458f2ac8a803e72abf13bffd0a16d701ea086"
+      "sha256": "c4326f9409aee0c40ec61a558bac91331dab34380817c7714b4aedaa15f1923a"
     },
     "icons/shield.svg": {
       "bytes": 393,
@@ -325,7 +325,7 @@
     },
     "icons/sprite.svg": {
       "bytes": 17649,
-      "sha256": "4f21d88150d07289e735afbfc4aac8b641d38f1784705cb8258aa2e557b957b3"
+      "sha256": "039b24b6fe98a744f8da2a6c45772dd1747441ab1f7ef6d55f058aa1614f15c2"
     },
     "icons/success.svg": {
       "bytes": 328,
@@ -337,7 +337,7 @@
     },
     "icons/terminal.svg": {
       "bytes": 495,
-      "sha256": "26495ec4d1ba1783a124702e1d0f7d81800a394c3fabcb2a80825eed94f51dd2"
+      "sha256": "e66ca46bcf9e5493d91c14f9f0d71825da212c3cf321d09405939a62299aa6cc"
     },
     "icons/trash.svg": {
       "bytes": 312,
@@ -345,7 +345,7 @@
     },
     "icons/upload.svg": {
       "bytes": 635,
-      "sha256": "e5ea2338143111c1e6c2f3058ca37c7cd90022814568d77f10719487a7e53727"
+      "sha256": "92abff8bbf92abace2ff7dae2fe258cd12aaf4a78e17088e6f27e930a9a75381"
     },
     "icons/user.svg": {
       "bytes": 363,

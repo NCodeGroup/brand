@@ -24,7 +24,7 @@ from Lucide's 24-unit grid to 16, and draws it to the rules above.
 | Drawn by | Line ends | Icons |
 |---|---|---|
 | NCode, in `src/icons/ncode.svg` | Butt caps | `arrow-left`, `arrow-right`, `arrow-up-right`, `building`, `caution`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chip`, `clients`, `close`, `cloud`, `copy`, `device`, `edit`, `error`, `eye`, `file`, `globe`, `info`, `key`, `layers`, `lock`, `menu`, `moon`, `people`, `pin`, `plus`, `recycle`, `scope`, `search`, `server`, `shield`, `sign-out`, `sliders`, `success`, `sun`, `trash`, `user`, `zero` |
-| Lucide 1.72.0, restyled | Square caps | `activity`, `bell`, `calendar`, `circle-question-mark`, `clock`, `code`, `database`, `download`, `ellipsis`, `ellipsis-vertical`, `fingerprint-pattern`, `funnel`, `git-branch`, `link`, `log-in`, `mail`, `minus`, `package`, `qr-code`, `refresh-cw`, `rotate-ccw-clock`, `settings`, `terminal`, `upload` |
+| Lucide 1.81.0, restyled | Square caps | `activity`, `bell`, `calendar`, `circle-question-mark`, `clock`, `code`, `database`, `download`, `ellipsis`, `ellipsis-vertical`, `fingerprint-pattern`, `funnel`, `git-branch`, `link`, `log-in`, `mail`, `minus`, `package`, `qr-code`, `refresh-cw`, `rotate-ccw-clock`, `settings`, `terminal`, `upload` |
 <!-- /generated:icon-list -->
 
 One source draws each name: Lucide supplies only icons NCode does not draw, and the build stops on a name both draw.

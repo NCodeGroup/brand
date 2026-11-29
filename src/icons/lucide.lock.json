@@ -1,12 +1,12 @@
 {
   "$description": "Where each file in src/icons/lucide came from, and the SHA-256 it must have. Each file is byte for byte the file of its name in the icons/ folder of the Lucide repository at the tag \"version\", and LICENSE-Lucide.txt is that tag's LICENSE file. build.mjs refuses to write icons/ when a file in src/icons/lucide is missing, is not named here or hashes to anything else, so a Lucide icon changes only with this lock, in a pull request that says why.",
-  "version": "1.72.0",
-  "source": "https://github.com/lucide-icons/lucide/tree/1.72.0/icons",
-  "download": "https://raw.githubusercontent.com/lucide-icons/lucide/1.72.0/icons/<name>.svg",
+  "version": "1.81.0",
+  "source": "https://github.com/lucide-icons/lucide/tree/1.81.0/icons",
+  "download": "https://raw.githubusercontent.com/lucide-icons/lucide/1.81.0/icons/<name>.svg",
   "license": {
     "name": "ISC, and MIT for the icons Lucide derives from Feather",
     "file": "LICENSE-Lucide.txt",
-    "from": "https://raw.githubusercontent.com/lucide-icons/lucide/1.72.0/LICENSE",
+    "from": "https://raw.githubusercontent.com/lucide-icons/lucide/1.81.0/LICENSE",
     "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
   },
   "icons": {
