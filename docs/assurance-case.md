@@ -19,11 +19,15 @@ user-facing summary.
   holds exactly the files its manifest lists, at their size and SHA-256. It checks every destination before it writes
   any, writes nothing outside the lock's folder, by a path or through a symbolic link, and once the lock pins a version
   refuses a file of it with another hash. `--check` compares the vendored files with the lock offline.
-- **R4.** A release is built only from reviewed code: `tag-release.yml` runs CI again on the merged commit before it
-  tags it, signs the tag with gitsign, and `publish.yml`'s `pack` job refuses a tag that isn't `v<major>.<minor>.<patch>`
-  or names a commit `main` doesn't hold, and refuses a stale generated file. The release is published only once its
-  archive and attestation are attached, so it is immutable, and the `Protect release tags` ruleset refuses moving or
-  deleting a `v*` tag.
+- **R4.** A release is built only from reviewed code and published only once a maintainer approves it:
+  `tag-release.yml` runs CI again on the merged commit before it tags it, signs the tag with gitsign, and
+  `publish.yml`'s `pack` job refuses a tag that isn't `v<major>.<minor>.<patch>` or names a commit `main` doesn't
+  hold, and refuses a stale generated file. Its `attach` job runs in the `release` environment, which admits only
+  `v*` tags and waits for a maintainer's approval before it attests the archive and publishes the release. The
+  release is published only once its archive and attestation are attached, so it is immutable, and the
+  `Protect release tags` ruleset refuses moving or deleting a `v*` tag
+  ([ADR-1009](decisions/1009-a-release-carries-an-attested-archive-and-vendor-brand-verifies-it-before-writing.md),
+  [ADR-1014](decisions/1014-a-release-is-drafted-with-its-archive-and-published-immutable.md)).
 - **R5.** The jobs that run the build and the tests hold `contents: read` alone, and their checkouts keep no
   credentials: CI, the `pack` job of `publish.yml` and the `build` job of `pages.yml`. A job that writes holds only what
   it needs and never runs a pull request's code: `attach` attests and publishes the release and runs no repository
@@ -40,10 +44,10 @@ user-facing summary.
 Users must not rely on what these requirements don't say. A file copied from the repository at a branch or a commit,
 not from a release's archive, carries no attestation. The guide's Markdown is the repository's own reviewed text: the
 renderer passes its inline HTML through as written. As of 2026-11-29, Settings > Environments > release admits only
-`v*` tags and has no required reviewer, though ADR-1009 and ADR-1014 say a maintainer approves each release, so a
-release publishes once its pull request merges and CI passes again; [#48](https://github.com/NCodeGroup/brand/issues/48)
-tracks the difference. `tokens/derive.mjs` checks the colors it is given against nothing but their form: a consumer
-that takes a tenant's colors from untrusted input validates them first.
+`v*` tags and requires one reviewer, the sole maintainer, to approve each run, and lets a repository administrator
+bypass that approval, so the approval is that maintainer's judgment, not a second person's review.
+`tokens/derive.mjs` checks the colors it is given against nothing but their form: a consumer that takes a tenant's
+colors from untrusted input validates them first.
 
 ## Threat Model
 
@@ -121,10 +125,10 @@ access acting against the repository, and a vulnerability in Node.js, the GitHub
   the ruleset refuses force pushes and deletion
   ([ADR-0005](decisions/project-template/0005-the-default-branch-accepts-changes-only-through-pull-requests.md),
   [ADR-0014](decisions/project-template/0014-every-pull-request-discussion-is-remediated-and-replied-to-before-it-merges.md)).
-  NCode Review reviews each pull request and approves a clean one, and a maintainer merges it once CI passes. As of
-  2026-11-29 the `Protect main` ruleset requires no status check, though
-  [ADR-0005](decisions/project-template/0005-the-default-branch-accepts-changes-only-through-pull-requests.md) makes
-  CI one; [#49](https://github.com/NCodeGroup/brand/issues/49) tracks the difference.
+  NCode Review reviews each pull request and approves a clean one, and a maintainer merges it once CI passes: as of
+  2026-11-29 the `Protect main` ruleset requires CI's `build-and-test` check, reported by GitHub Actions, to pass on
+  a branch that is up to date with `main`, as
+  [ADR-0005](decisions/project-template/0005-the-default-branch-accepts-changes-only-through-pull-requests.md) says.
 - **Dependencies:** pinned, and moved by reviewed updates
   ([ADR-0008](decisions/project-template/0008-external-inputs-are-pinned-and-kept-current.md)) that wait three days for
   a new version ([ADR-0009](decisions/project-template/0009-new-dependency-versions-wait-a-cooldown.md)). Dependabot

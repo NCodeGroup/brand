@@ -98,7 +98,7 @@ stands. Until the first stable release, the [Unreleased] section describes the p
   that it publishes once a maintainer approves its `release` environment, so each release is immutable and
   `gh release verify <tag>` checks it. `.github/workflows/publish-dispatch.yml` starts that workflow for each release
   tag ([#5](https://github.com/NCodeGroup/brand/issues/5), [#16](https://github.com/NCodeGroup/brand/issues/16),
-  [#25](https://github.com/NCodeGroup/brand/issues/25),
+  [#25](https://github.com/NCodeGroup/brand/issues/25), [#48](https://github.com/NCodeGroup/brand/issues/48),
   [ADR-1009](docs/decisions/1009-a-release-carries-an-attested-archive-and-vendor-brand-verifies-it-before-writing.md),
   [ADR-1014](docs/decisions/1014-a-release-is-drafted-with-its-archive-and-published-immutable.md)).
 - The guide in `guidelines/`: marks, color, typography, shape and the brace, layout, components, icons, motion, voice,
@@ -162,5 +162,6 @@ stands. Until the first stable release, the [Unreleased] section describes the p
   ([ADR-0044](docs/decisions/project-template/0044-a-fork-pull-request-merges-without-a-bypass.md)).
 - `docs/assurance-case.md` states the security requirements, the threat model and its trust boundary, the secure
   design principles and the weaknesses the design counters, each with its evidence, and `docs/architecture.md` the
-  components and the rules the design keeps ([#24](https://github.com/NCodeGroup/brand/issues/24)).
+  components and the rules the design keeps ([#24](https://github.com/NCodeGroup/brand/issues/24),
+  [#48](https://github.com/NCodeGroup/brand/issues/48), [#49](https://github.com/NCodeGroup/brand/issues/49)).
 
