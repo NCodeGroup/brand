@@ -138,6 +138,8 @@ access acting against the repository, and a vulnerability in Node.js, the GitHub
 
 ## Security Reviews
 
-[//]: # "Maintainers: record each security review, newest first: its date, who did it, what it covered (the security requirements and the trust boundary above) and what it found. The OpenSSF Best Practices gold level asks for one in the last five years."
+[//]: # "Maintainers: record each security review, newest first: its date, who did it, what it covered (the security
+requirements and the trust boundary above) and what it found. The OpenSSF Best Practices gold level asks for one in
+the last five years."
 
 None recorded yet.
