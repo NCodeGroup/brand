@@ -158,8 +158,13 @@ stands. Until the first stable release, the [Unreleased] section describes the p
   [ADR-0026](docs/decisions/project-template/0026-tests-gate-coverage-at-the-gold-thresholds-and-a-release-waits-for-them.md),
   [ADR-0028](docs/decisions/project-template/0028-github-releases-are-immutable-and-their-tags-signed.md)).
 - `.github/workflows/codeql.yml` analyzes the workflows and the JavaScript with CodeQL's `security-extended` queries
-  on each push to `main`, every pull request, a fork's included, each merge queue entry and every week
-  ([ADR-0044](docs/decisions/project-template/0044-a-fork-pull-request-merges-without-a-bypass.md)).
+  on each push to `main`, every pull request, a fork's included, each merge queue entry and every week, while the
+  repository is public, the only place GitHub Free offers code scanning
+  ([ADR-0044](docs/decisions/project-template/0044-a-fork-pull-request-merges-without-a-bypass.md),
+  [ADR-0056](docs/decisions/project-template/0056-ncodegroup-is-on-github-free-and-a-private-repository-is-protected-by-the-hook.md)).
+- `.github/workflows/dependency-review.yml` fails a pull request that adds a dependency with a known vulnerability
+  of moderate severity or above, through GitHub's dependency graph with a read-only token
+  ([ADR-0064](docs/decisions/project-template/0064-the-merge-gate-keeps-defects-off-the-default-branch-and-is-held-to-that-all-the-time.md)).
 - `docs/assurance-case.md` states the security requirements, the threat model and its trust boundary, the secure
   design principles and the weaknesses the design counters, each with its evidence, and `docs/architecture.md` the
   components and the rules the design keeps ([#24](https://github.com/NCodeGroup/brand/issues/24),

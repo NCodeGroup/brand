@@ -132,12 +132,17 @@ access acting against the repository, and a vulnerability in Node.js, the GitHub
 - **Dependencies:** pinned, and moved by reviewed updates
   ([ADR-0008](decisions/project-template/0008-external-inputs-are-pinned-and-kept-current.md)) that wait three days for
   a new version ([ADR-0009](decisions/project-template/0009-new-dependency-versions-wait-a-cooldown.md)). Dependabot
-  proposes the actions' updates, and `pin-watch` names the Lucide and Fontsource releases.
+  proposes the updates of the actions and of the dev container's image and Features, and `pin-watch` names the Lucide
+  and Fontsource releases. `.github/workflows/dependency-review.yml` fails a pull request that adds a dependency with
+  a known vulnerability of moderate severity or above
+  ([ADR-0064](decisions/project-template/0064-the-merge-gate-keeps-defects-off-the-default-branch-and-is-held-to-that-all-the-time.md)).
 - **Response:** [SECURITY.md](../SECURITY.md) defines private reporting, coordinated disclosure and credit, and how to
   verify a release.
 
 ## Security Reviews
 
-[//]: # "Maintainers: record each security review, newest first: its date, who did it, what it covered (the security requirements and the trust boundary above) and what it found. The OpenSSF Best Practices gold level asks for one in the last five years."
+[//]: # "Maintainers: record each security review, newest first: its date, who did it, what it covered (the security
+requirements and the trust boundary above) and what it found. The OpenSSF Best Practices gold level asks for one in
+the last five years."
 
 None recorded yet.
