@@ -23,7 +23,7 @@ Once in each clone, run `git config core.hooksPath .githooks`. It turns on `.git
 | Check | `npm run check` |
 | Test | `npm run test` |
 
-CI runs the same commands on every pull request, the check first, and fails when the build or the tests change a file. The tests also parse every PowerShell step of `.github/workflows/` with `pwsh`, because a step of `publish.yml` runs only when a release is published. CI's `Markdown checks` job runs `node .template/check-markdown.mjs`, which fails when a relative link or heading anchor in a tracked Markdown file points nowhere. `.github/workflows/dependency-review.yml` fails a pull request that adds a dependency with a known vulnerability of moderate severity or above.
+CI runs the same commands on every pull request, the check first, and fails when the build or the tests change a file. The tests also parse every PowerShell step of `.github/workflows/` with `pwsh`, because a step of `publish.yml` runs only when a release is published. CI's `Markdown checks` job runs `node .template/check-markdown.mjs`, which fails when a relative link or heading anchor in a tracked Markdown file outside a `vendor/` folder points nowhere. `.github/workflows/dependency-review.yml` fails a pull request that adds a dependency with a known vulnerability of moderate severity or above.
 
 The sources are `src/`, `lib/`, `build.mjs`, `guidelines/` and `specimens/`. Every file in `tokens/`, `css/`, `fonts/`,
 `brace/`, `icons/`, `logo/`, `mui/`, `syntax/`, `email/`, `slides/` and `guide/`, `manifest.json`, `index.html`, and each block between
