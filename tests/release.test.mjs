@@ -519,6 +519,13 @@ describe('.github/workflows/publish-dispatch.yml', () => {
     assert.match(dispatch, /^ {2}group:.*head_sha/m);
     assert.ok(dispatch.includes('gh workflow run publish.yml --ref'));
   });
+
+  test('follows a run that no push started only when its Tag and publish job ran', () => {
+    const job = read('.github/workflows/tag-release.yml').match(/^ {2}release:\r?\n {4}name:\s*(.+?)\s*$/m)[1];
+    const dispatch = read('.github/workflows/publish-dispatch.yml');
+    assert.ok(dispatch.includes(`contains(fromJSON('["push", "schedule", "workflow_dispatch"]'), github.event.workflow_run.event)`));
+    assert.ok(dispatch.includes(`select(.name == "${job}" and .conclusion == "success")`), job);
+  });
 });
 
 describe('tools/release-notes.mjs', () => {
