@@ -42,7 +42,7 @@ jobs:
           RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           if ($env:EVENT -ne 'push') {
-            $ran = @(gh api "repos/$env:GH_REPO/actions/runs/$env:RUN_ID/jobs?per_page=100" --jq '.jobs[] | select(.name == "Tag and publish" and .conclusion == "success") | .id')
+            $ran = @(gh api --paginate "repos/$env:GH_REPO/actions/runs/$env:RUN_ID/jobs?per_page=100" --jq '.jobs[] | select(.name == "Tag and publish" and .conclusion == "success") | .id')
             if ($LASTEXITCODE) { throw "gh api failed with exit code $LASTEXITCODE." }
             if ($ran.Count -eq 0) {
               'The tagging run tagged nothing: nothing to publish.'
