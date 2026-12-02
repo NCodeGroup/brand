@@ -97,7 +97,9 @@ stands. Until the first stable release, the [Unreleased] section describes the p
   attestation's bundle, `v<version>.intoto.jsonl`, and attached by `.github/workflows/publish.yml` to a draft release
   that it publishes once a maintainer approves its `release` environment, so each release is immutable and
   `gh release verify <tag>` checks it. `.github/workflows/publish-dispatch.yml` starts that workflow for each release
-  tag ([#5](https://github.com/NCodeGroup/brand/issues/5), [#16](https://github.com/NCodeGroup/brand/issues/16),
+  tag that `.github/workflows/tag-release.yml` makes, also one its hourly run makes when GitHub dropped the merge's
+  push event ([#5](https://github.com/NCodeGroup/brand/issues/5),
+  [#16](https://github.com/NCodeGroup/brand/issues/16),
   [#25](https://github.com/NCodeGroup/brand/issues/25), [#48](https://github.com/NCodeGroup/brand/issues/48),
   [ADR-1009](docs/decisions/1009-a-release-carries-an-attested-archive-and-vendor-brand-verifies-it-before-writing.md),
   [ADR-1014](docs/decisions/1014-a-release-is-drafted-with-its-archive-and-published-immutable.md)).
