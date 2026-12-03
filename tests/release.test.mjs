@@ -13,7 +13,7 @@ import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { tarGz } from '../lib/archive.mjs';
 import { LIMITS } from '../lib/logo.mjs';
-import { releaseNotes } from '../tools/release-notes.mjs';
+import { readEntryFiles, releaseNotes } from '../tools/release-notes.mjs';
 import { ROOT, read, readJson, runNode } from './helpers.mjs';
 
 const manifest = readJson('manifest.json');
@@ -553,6 +553,41 @@ describe('tools/release-notes.mjs', () => {
     assert.throws(() => releaseNotes('# Changelog\n\n## [0.1.0]\n\n- x\n', '2.0.0'), /no section/);
   });
 
+  test('merges [Unreleased] with entry files under one heading per group', () => {
+    const files = [
+      '### Added\n\n- First file thing,\n  wrapped.\n\n### Security\n\n- First file guard.\n',
+      '### Added\n\n- Second file thing.\n',
+    ];
+    assert.equal(
+      releaseNotes(changelog, '1.0.0', files),
+      '### Added\n\n- Unreleased thing.\n- First file thing,\n  wrapped.\n- Second file thing.\n\n### Security\n\n- First file guard.',
+    );
+  });
+
+  test('ignores entry files when the version has a section', () => {
+    assert.equal(releaseNotes(changelog, '0.9.0', ['### Added\n\n- File thing.\n']), '- Nine thing.');
+  });
+
+  test('reads notes from entry files alone when [Unreleased] is empty', () => {
+    const empty = '# Changelog\n\n## [Unreleased]\n\n## [0.1.0]\n\n- x\n';
+    assert.equal(releaseNotes(empty, '2.0.0', ['### Fixed\n\n- File fix.\n']), '### Fixed\n\n- File fix.');
+  });
+
+  test('reads every entry file but README.md, by file name', () => {
+    const root = mkdtempSync(join(tmpdir(), 'ncode-brand-entries-'));
+    try {
+      assert.deepEqual(readEntryFiles(root), []);
+      mkdirSync(join(root, 'changelog.d'));
+      writeFileSync(join(root, 'changelog.d', 'README.md'), '# Changelog Entries\n');
+      writeFileSync(join(root, 'changelog.d', '20261203-b.md'), 'b');
+      writeFileSync(join(root, 'changelog.d', '20261202-a.md'), 'a');
+      writeFileSync(join(root, 'changelog.d', 'notes.txt'), 'c');
+      assert.deepEqual(readEntryFiles(root), ['a', 'b']);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   test('run as a script, fails without an output path and writes the notes with one', () => {
     const script = join(ROOT, 'tools', 'release-notes.mjs');
     const version = readJson('package.json').version;
@@ -564,7 +599,7 @@ describe('tools/release-notes.mjs', () => {
       const out = join(folder, 'notes.md');
       const ran = spawnSync(process.execPath, [script, version, out], { encoding: 'utf8' });
       assert.equal(ran.status, 0, ran.stderr);
-      assert.equal(readFileSync(out, 'utf8'), `${releaseNotes(read('CHANGELOG.md'), version)}\n`);
+      assert.equal(readFileSync(out, 'utf8'), `${releaseNotes(read('CHANGELOG.md'), version, readEntryFiles(ROOT))}\n`);
     } finally {
       rmSync(folder, { recursive: true, force: true });
     }
