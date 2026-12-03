@@ -1,7 +1,7 @@
 // Writes a release's notes from CHANGELOG.md: the lines of the `## [<version>]` section, else those of
 // `## [Unreleased]` with the entry files in `changelog.d/`, each `*.md` there but README.md, by file name, merged under
-// one heading per group in Keep a Changelog order (the template's ADR-0081). A section ends at the next `## ` heading or
-// the link reference definitions. Empty or missing notes fail.
+// one heading per group in Keep a Changelog order (the template's ADR-0081). A section ends at the next `## ` heading
+// or the link reference definitions. Empty or missing notes fail.
 // .github/workflows/publish.yml runs it in the pack job, and the release carries the notes.
 //   node tools/release-notes.mjs <version> <output file>      for example: node tools/release-notes.mjs 0.9.0 dist/release-notes.md
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
