@@ -197,6 +197,65 @@ test('every PowerShell step of the workflows parses', () => {
   assert.deepEqual(errors, [], errors.join('\n'));
 });
 
+// A stand-in for gh: it prints each call as `gh: <arguments>`, answers the jobs read with the ids in JOBS, or fails
+// it when JOBS is `fail`, and answers the tags read with one release tag and one other tag.
+const GH_STAND_IN = `
+function gh {
+  $line = $args -join ' '
+  [Console]::Out.WriteLine("gh: $line")
+  $global:LASTEXITCODE = 0
+  if ($line -like '*/jobs*' -and $env:JOBS -eq 'fail') { $global:LASTEXITCODE = 1; return }
+  if ($line -like '*/jobs*') { return @($env:JOBS -split ',' | Where-Object { $_ }) }
+  if ($line -like '*/tags*') { return @('v0.5.0', 'not-a-release') }
+}
+`;
+
+/**
+ * Runs the dispatch step of publish-dispatch.yml with the gh stand-in, after a tagging run started by `event` whose
+ * jobs read answers `jobs`, and returns its exit status and the gh calls it made, each without its `gh: ` prefix.
+ */
+function dispatchRun(event, jobs) {
+  const step = runSteps(read('.github/workflows/publish-dispatch.yml')).find((entry) =>
+    entry.script.includes('gh workflow run publish.yml'),
+  );
+  assert.ok(step, 'publish-dispatch.yml must have a step that runs gh workflow run publish.yml');
+  const script = Buffer.from(GH_STAND_IN + step.script, 'utf16le').toString('base64');
+  const result = spawnSync(
+    'pwsh',
+    ['-NoProfile', '-NonInteractive', '-EncodedCommand', script],
+    {
+      encoding: 'utf8',
+      env: { ...process.env, EVENT: event, RUN_ID: '7', GH_REPO: 'o/r', HEAD_SHA: 'abc', JOBS: jobs },
+    },
+  );
+  assert.ifError(result.error, 'pwsh (PowerShell 7) must be installed to run the dispatch step');
+  const calls = result.stdout.split(/\r?\n/).filter((row) => row.startsWith('gh: ')).map((row) => row.slice(4));
+  return { status: result.status, calls };
+}
+
+test('publish-dispatch.yml follows a run no push started only when its Tag and publish job ran', () => {
+  const start = 'workflow run publish.yml --ref v0.5.0 --field tag=v0.5.0';
+
+  const tagged = dispatchRun('schedule', '42');
+  assert.equal(tagged.status, 0, tagged.calls.join('\n'));
+  const jobs = 'api --paginate repos/o/r/actions/runs/7/jobs';
+  assert.ok(tagged.calls.some((call) => call.startsWith(jobs)), tagged.calls.join('\n'));
+  assert.ok(tagged.calls.includes(start), tagged.calls.join('\n'));
+
+  const untagged = dispatchRun('schedule', '');
+  assert.equal(untagged.status, 0, untagged.calls.join('\n'));
+  assert.ok(!untagged.calls.some((call) => call.startsWith('workflow run')), untagged.calls.join('\n'));
+
+  const failed = dispatchRun('workflow_dispatch', 'fail');
+  assert.notEqual(failed.status, 0, failed.calls.join('\n'));
+  assert.ok(!failed.calls.some((call) => call.startsWith('workflow run')), failed.calls.join('\n'));
+
+  const pushed = dispatchRun('push', 'fail');
+  assert.equal(pushed.status, 0, pushed.calls.join('\n'));
+  assert.ok(!pushed.calls.some((call) => call.includes('/jobs')), pushed.calls.join('\n'));
+  assert.ok(pushed.calls.includes(start), pushed.calls.join('\n'));
+});
+
 test('pages.yml pins every action, writes only from its deploy job, and copies the folders the site serves', () => {
   const text = read('.github/workflows/pages.yml');
   const uses = [...text.matchAll(/\buses:\s*(\S+)/g)].map((match) => match[1]);
