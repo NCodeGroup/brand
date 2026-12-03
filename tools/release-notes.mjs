@@ -19,12 +19,29 @@ function trimBlank(lines) {
   return lines.slice(start, end);
 }
 
-/** The lines of `text` before its first `### ` heading, and each heading's lines, in the order they appear. */
+/**
+ * The lines of `text` before its first `### ` heading, and each heading's lines, in the order they appear. A line
+ * inside a fenced code block is never a heading: a run of three or more backticks or tildes opens the fence, and only a
+ * bare run of the same character, at least as long, closes it; an unclosed fence runs to the end of the text.
+ */
 function groupsOf(text) {
   const lead = [];
   const groups = new Map();
   let current = lead;
+  let fence = null;
   for (const line of text.split(/\r?\n/)) {
+    if (fence) {
+      const close = /^\s*(`{3,}|~{3,})\s*$/.exec(line);
+      if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null;
+      current.push(line);
+      continue;
+    }
+    const open = /^\s*(`{3,}|~{3,})/.exec(line);
+    if (open) {
+      fence = open[1];
+      current.push(line);
+      continue;
+    }
     const heading = /^### (.+?)\s*$/.exec(line);
     if (heading) {
       if (!groups.has(heading[1])) groups.set(heading[1], []);

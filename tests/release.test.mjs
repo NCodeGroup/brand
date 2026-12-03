@@ -564,6 +564,27 @@ describe('tools/release-notes.mjs', () => {
     );
   });
 
+  test('merges CRLF entry files with an LF changelog', () => {
+    const files = [
+      '### Added\r\n\r\n- First file thing,\r\n  wrapped.\r\n\r\n### Security\r\n\r\n- First file guard.\r\n',
+      '### Added\r\n\r\n- Second file thing.\r\n',
+    ];
+    const notes = releaseNotes(changelog, '1.0.0', files);
+    assert.doesNotMatch(notes, /\r/);
+    assert.equal(
+      notes,
+      '### Added\n\n- Unreleased thing.\n- First file thing,\n  wrapped.\n- Second file thing.\n\n### Security\n\n- First file guard.',
+    );
+  });
+
+  test('keeps a ### line inside a fenced block in its entry', () => {
+    const file = '### Added\n\n- A sample:\n\n````md\n### x\n```\n````\n\n### Fixed\n\n- A fix.\n';
+    assert.equal(
+      releaseNotes(changelog, '1.0.0', [file]),
+      '### Added\n\n- Unreleased thing.\n- A sample:\n\n````md\n### x\n```\n````\n\n### Fixed\n\n- A fix.',
+    );
+  });
+
   test('ignores entry files when the version has a section', () => {
     assert.equal(releaseNotes(changelog, '0.9.0', ['### Added\n\n- File thing.\n']), '- Nine thing.');
   });
