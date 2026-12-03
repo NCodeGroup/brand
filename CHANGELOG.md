@@ -1,8 +1,9 @@
 # Changelog
 
 What NCode Brand gives its consumers, in the [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) format. A
-release's notes are its `## [<version>]` section, or, until the first stable release, the Unreleased section as it
-stands. Until the first stable release, the [Unreleased] section describes the product as it is, not its changes.
+release's notes are its `## [<version>]` section, or, until the first stable release, the Unreleased section and the
+entry files in `changelog.d/` as they stand. Until the first stable release, the [Unreleased] section describes the
+product as it is, not its changes.
 
 ## [Unreleased]
 
@@ -160,10 +161,12 @@ stands. Until the first stable release, the [Unreleased] section describes the p
   [ADR-0026](docs/decisions/project-template/0026-tests-gate-coverage-at-the-gold-thresholds-and-a-release-waits-for-them.md),
   [ADR-0028](docs/decisions/project-template/0028-github-releases-are-immutable-and-their-tags-signed.md)).
 - `.github/workflows/codeql.yml` analyzes the workflows and the JavaScript with CodeQL's `security-extended` queries
-  on each push to `main`, every pull request, a fork's included, each merge queue entry and every week, while the
-  repository is public, the only place GitHub Free offers code scanning
+  on each push to `main`, every pull request, a fork's included, and every week, while the repository is public, the
+  only place GitHub Free offers code scanning. In a merge queue it skips its jobs, since the push run analyzes the
+  same merge commit
   ([ADR-0044](docs/decisions/project-template/0044-a-fork-pull-request-merges-without-a-bypass.md),
-  [ADR-0056](docs/decisions/project-template/0056-ncodegroup-is-on-github-free-and-a-private-repository-is-protected-by-the-hook.md)).
+  [ADR-0056](docs/decisions/project-template/0056-ncodegroup-is-on-github-free-and-a-private-repository-is-protected-by-the-hook.md),
+  [ADR-0084](docs/decisions/project-template/0084-a-merge-queues-codeql-run-analyzes-nothing.md)).
 - `.github/workflows/dependency-review.yml` fails a pull request that adds a dependency with a known vulnerability
   of moderate severity or above, through GitHub's dependency graph with a read-only token
   ([ADR-0064](docs/decisions/project-template/0064-the-merge-gate-keeps-defects-off-the-default-branch-and-is-held-to-that-all-the-time.md)).
