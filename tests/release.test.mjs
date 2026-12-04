@@ -13,7 +13,6 @@ import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { tarGz } from '../lib/archive.mjs';
 import { LIMITS } from '../lib/logo.mjs';
-import { readEntryFiles, releaseNotes } from '../tools/release-notes.mjs';
 import { ROOT, read, readJson, runNode } from './helpers.mjs';
 
 const manifest = readJson('manifest.json');
@@ -498,8 +497,10 @@ describe('.github/workflows/publish.yml', () => {
     assert.ok(draft >= 0 && draft < upload && upload < publishAt, `${draft} ${upload} ${publishAt}`);
   });
 
-  test('writes the release notes with tools/release-notes.mjs', () => {
-    assert.match(read('.github/workflows/publish.yml'), /tools\/release-notes\.mjs/);
+  test('writes the release notes with .template/Publish-Release.ps1 -Notes', () => {
+    const publish = read('.github/workflows/publish.yml');
+    assert.ok(publish.includes('./.template/Publish-Release.ps1 -Notes $env:VERSION -OutFile dist/release-notes.md'));
+    assert.doesNotMatch(publish, /tools\/release-notes\.mjs/);
   });
 });
 
@@ -525,104 +526,5 @@ describe('.github/workflows/publish-dispatch.yml', () => {
     const dispatch = read('.github/workflows/publish-dispatch.yml');
     assert.ok(dispatch.includes(`contains(fromJSON('["push", "schedule", "workflow_dispatch"]'), github.event.workflow_run.event)`));
     assert.ok(dispatch.includes(`select(.name == "${job}" and .conclusion == "success")`), job);
-  });
-});
-
-describe('tools/release-notes.mjs', () => {
-  const changelog = [
-    '# Changelog', '', '## [Unreleased]', '', '### Added', '', '- Unreleased thing.', '',
-    '## [0.9.0] - 2026-11-16', '', '- Nine thing.', '', '## [0.8.0] - 2026-01-01', '', '- Eight thing.', '',
-    '[Unreleased]: https://example.com/unreleased', '[0.9.0]: https://example.com/0.9.0', '',
-  ].join('\n');
-
-  test('uses the version\'s section over [Unreleased] and stops at the next heading', () => {
-    assert.equal(releaseNotes(changelog, '0.9.0'), '- Nine thing.');
-  });
-
-  test('uses [Unreleased] when the version has no section, and stops before the link reference definitions', () => {
-    const only = ['# Changelog', '', '## [Unreleased]', '', '- Only thing.', '', '[Unreleased]: https://example.com/u', ''].join('\n');
-    assert.equal(releaseNotes(only, '1.0.0'), '- Only thing.');
-    assert.equal(releaseNotes(changelog, '1.0.0'), '### Added\n\n- Unreleased thing.');
-  });
-
-  test('throws on an empty section', () => {
-    assert.throws(() => releaseNotes('## [Unreleased]\n\n## [0.1.0]\n\n- x\n', '2.0.0'), /empty/);
-  });
-
-  test('throws when the changelog has neither [Unreleased] nor the version', () => {
-    assert.throws(() => releaseNotes('# Changelog\n\n## [0.1.0]\n\n- x\n', '2.0.0'), /no section/);
-  });
-
-  test('merges [Unreleased] with entry files under one heading per group', () => {
-    const files = [
-      '### Added\n\n- First file thing,\n  wrapped.\n\n### Security\n\n- First file guard.\n',
-      '### Added\n\n- Second file thing.\n',
-    ];
-    assert.equal(
-      releaseNotes(changelog, '1.0.0', files),
-      '### Added\n\n- Unreleased thing.\n- First file thing,\n  wrapped.\n- Second file thing.\n\n### Security\n\n- First file guard.',
-    );
-  });
-
-  test('merges CRLF entry files with an LF changelog', () => {
-    const files = [
-      '### Added\r\n\r\n- First file thing,\r\n  wrapped.\r\n\r\n### Security\r\n\r\n- First file guard.\r\n',
-      '### Added\r\n\r\n- Second file thing.\r\n',
-    ];
-    const notes = releaseNotes(changelog, '1.0.0', files);
-    assert.doesNotMatch(notes, /\r/);
-    assert.equal(
-      notes,
-      '### Added\n\n- Unreleased thing.\n- First file thing,\n  wrapped.\n- Second file thing.\n\n### Security\n\n- First file guard.',
-    );
-  });
-
-  test('keeps a ### line inside a fenced block in its entry', () => {
-    const file = '### Added\n\n- A sample:\n\n````md\n### x\n```\n````\n\n### Fixed\n\n- A fix.\n';
-    assert.equal(
-      releaseNotes(changelog, '1.0.0', [file]),
-      '### Added\n\n- Unreleased thing.\n- A sample:\n\n````md\n### x\n```\n````\n\n### Fixed\n\n- A fix.',
-    );
-  });
-
-  test('ignores entry files when the version has a section', () => {
-    assert.equal(releaseNotes(changelog, '0.9.0', ['### Added\n\n- File thing.\n']), '- Nine thing.');
-  });
-
-  test('reads notes from entry files alone when [Unreleased] is empty', () => {
-    const empty = '# Changelog\n\n## [Unreleased]\n\n## [0.1.0]\n\n- x\n';
-    assert.equal(releaseNotes(empty, '2.0.0', ['### Fixed\n\n- File fix.\n']), '### Fixed\n\n- File fix.');
-  });
-
-  test('reads every entry file but README.md, by file name', () => {
-    const root = mkdtempSync(join(tmpdir(), 'ncode-brand-entries-'));
-    try {
-      assert.deepEqual(readEntryFiles(root), []);
-      mkdirSync(join(root, 'changelog.d'));
-      writeFileSync(join(root, 'changelog.d', 'README.md'), '# Changelog Entries\n');
-      writeFileSync(join(root, 'changelog.d', '20261203-b.md'), 'b');
-      writeFileSync(join(root, 'changelog.d', '20261202-a.md'), 'a');
-      writeFileSync(join(root, 'changelog.d', 'notes.txt'), 'c');
-      assert.deepEqual(readEntryFiles(root), ['a', 'b']);
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
-  });
-
-  test('run as a script, fails without an output path and writes the notes with one', () => {
-    const script = join(ROOT, 'tools', 'release-notes.mjs');
-    const version = readJson('package.json').version;
-    const failed = spawnSync(process.execPath, [script, version], { encoding: 'utf8' });
-    assert.notEqual(failed.status, 0);
-    assert.notEqual(failed.stderr.trim(), '');
-    const folder = mkdtempSync(join(tmpdir(), 'ncode-brand-notes-'));
-    try {
-      const out = join(folder, 'notes.md');
-      const ran = spawnSync(process.execPath, [script, version, out], { encoding: 'utf8' });
-      assert.equal(ran.status, 0, ran.stderr);
-      assert.equal(readFileSync(out, 'utf8'), `${releaseNotes(read('CHANGELOG.md'), version, readEntryFiles(ROOT))}\n`);
-    } finally {
-      rmSync(folder, { recursive: true, force: true });
-    }
   });
 });
