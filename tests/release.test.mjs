@@ -498,8 +498,10 @@ describe('.github/workflows/publish.yml', () => {
     assert.ok(draft >= 0 && draft < upload && upload < publishAt, `${draft} ${upload} ${publishAt}`);
   });
 
-  test('writes the release notes with tools/release-notes.mjs', () => {
-    assert.match(read('.github/workflows/publish.yml'), /tools\/release-notes\.mjs/);
+  test('writes the release notes with .template/Publish-Release.ps1 -Notes', () => {
+    const publish = read('.github/workflows/publish.yml');
+    assert.ok(publish.includes('./.template/Publish-Release.ps1 -Notes $env:VERSION -OutFile dist/release-notes.md'));
+    assert.doesNotMatch(publish, /tools\/release-notes\.mjs/);
   });
 });
 

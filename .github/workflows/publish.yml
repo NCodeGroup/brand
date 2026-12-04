@@ -55,7 +55,7 @@ jobs:
         with:
           # The tagged commit, which a run started by hand names with its tag input.
           ref: refs/tags/${{ steps.version.outputs.tag }}
-          # Every branch's history, for the check below.
+          # Every branch's history and every tag, for the check below and the release notes.
           fetch-depth: 0
           persist-credentials: false
       # Only reviewed code is released: the tag must name a commit the default branch already holds.
@@ -78,13 +78,13 @@ jobs:
           node build.mjs --archive dist
           if ($LASTEXITCODE) { throw "node build.mjs --archive failed with exit code ${LASTEXITCODE}: a generated file is stale." }
           if (-not (Test-Path -LiteralPath "dist/brand-$env:VERSION.tar.gz")) { throw "package.json's version at the tag isn't $env:VERSION, the tag's." }
+      # The notes by the template's ADR-0081 and ADR-0087: the tagged commit's changelog and entry files, in the order
+      # the entry files reached the default branch. Publish-Release.ps1 throws when they are empty.
       - name: Write the release notes
         shell: pwsh
         env:
           VERSION: ${{ steps.version.outputs.version }}
-        run: |
-          node tools/release-notes.mjs $env:VERSION dist/release-notes.md
-          if ($LASTEXITCODE) { throw "tools/release-notes.mjs failed with exit code $LASTEXITCODE." }
+        run: ./.template/Publish-Release.ps1 -Notes $env:VERSION -OutFile dist/release-notes.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: archive
