@@ -1,9 +1,10 @@
 # Changelog
 
 What NCode Brand gives its consumers, in the [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) format. A
-release's notes are its `## [<version>]` section, or, until the first stable release, the Unreleased section and the
-entry files in `changelog.d/` as they stand. Until the first stable release, the [Unreleased] section describes the
-product as it is, not its changes.
+release's notes are those `.template/Publish-Release.ps1 -Notes <version>` writes: until the first stable release, the
+Unreleased section and every entry file in `changelog.d/` as they stand, and from then on, the version's section and
+the entry files the previous release's tag lacks, in the order they reached `main`. Until the first stable release, the
+[Unreleased] section describes the product as it is, not its changes.
 
 ## [Unreleased]
 
@@ -97,11 +98,13 @@ product as it is, not its changes.
   `node build.mjs --archive <folder>` from the tagged commit, with its build provenance attestation and that
   attestation's bundle, `v<version>.intoto.jsonl`, and attached by `.github/workflows/publish.yml` to a draft release
   that it publishes once a maintainer approves its `release` environment, so each release is immutable and
-  `gh release verify <tag>` checks it. `.github/workflows/publish-dispatch.yml` starts that workflow for each release
-  tag that `.github/workflows/tag-release.yml` makes, also one its hourly run makes when GitHub dropped the merge's
-  push event ([#5](https://github.com/NCodeGroup/brand/issues/5),
+  `gh release verify <tag>` checks it. The release's notes are those `.template/Publish-Release.ps1 -Notes` writes
+  from the tagged commit's changelog and entry files. `.github/workflows/publish-dispatch.yml` starts that workflow
+  for each release tag that `.github/workflows/tag-release.yml` makes, also one its hourly run makes when GitHub
+  dropped the merge's push event ([#5](https://github.com/NCodeGroup/brand/issues/5),
   [#16](https://github.com/NCodeGroup/brand/issues/16),
   [#25](https://github.com/NCodeGroup/brand/issues/25), [#48](https://github.com/NCodeGroup/brand/issues/48),
+  [#61](https://github.com/NCodeGroup/brand/issues/61),
   [ADR-1009](docs/decisions/1009-a-release-carries-an-attested-archive-and-vendor-brand-verifies-it-before-writing.md),
   [ADR-1014](docs/decisions/1014-a-release-is-drafted-with-its-archive-and-published-immutable.md)).
 - The guide in `guidelines/`: marks, color, typography, shape and the brace, layout, components, icons, motion, voice,
