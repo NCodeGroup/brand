@@ -52,7 +52,8 @@ A GitHub Codespace, or VS Code with the Dev Containers extension, opens the repo
 `.node-version` names, so the commands below run as they are. It doesn't install Playwright, which the by-hand tools
 need: [CONTRIBUTING.md](CONTRIBUTING.md) says how.
 
-Run from the repository root in PowerShell 7. The scripts need only the Node.js release `.node-version` names.
+Run from the repository root in PowerShell 7.6 or later. The scripts need only the Node.js release `.node-version`
+names.
 
 | Task | Command |
 |---|---|
