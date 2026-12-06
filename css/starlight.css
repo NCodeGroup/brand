@@ -102,24 +102,24 @@
   --sl-shadow-md: var(--nc-elevation-raised);
   --sl-shadow-lg: var(--nc-elevation-overlay);
 
-  /* The header is part of the case, not a bar; the sidebar is a plate with its gutters. The content panel is as wide
-     as a listing of 100 characters; running text keeps to the measure inside it. */
-  --sl-nav-height: 3.5rem;
-  --sl-nav-pad-x: var(--nc-space-5);
+  /* The site bar is 4rem high; the sidebar is the navigation with its gutters. The content column holds a listing
+     line of 95 characters at 14 pixels inside its padding; running text keeps to the measure inside it. */
+  --sl-nav-height: 4rem;
+  --sl-nav-pad-x: 1.5rem;
   --sl-nav-pad-y: var(--nc-space-3);
   --sl-nav-gap: var(--nc-space-5);
   --sl-sidebar-width: 17rem;
   --sl-sidebar-pad-x: var(--nc-space-3);
-  --sl-content-width: 52rem;
+  --sl-content-width: 53rem;
   --sl-content-pad-x: var(--nc-bleed);
   --sl-menu-button-size: var(--nc-control-md);
 }
 
-/* From Starlight's own 50rem breakpoint on, the sheet takes more room. */
+/* From Starlight's own 50rem breakpoint on, the content column is padded 2.5rem. */
 @media (min-width: 50rem) {
   :root,
   :root[data-theme='light'] {
-    --sl-content-pad-x: 3rem;
+    --sl-content-pad-x: 2.5rem;
   }
 }
 

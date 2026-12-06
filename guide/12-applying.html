@@ -109,45 +109,48 @@ origin, and nothing needs an inline style. The <a class="link" href="https://git
 color.</p>
 <h2 id="a-documentation-site-on-starlight">A Documentation Site on Starlight</h2>
 <p>Take <code>tokens/tokens.css</code>, <code>css/fonts.css</code> with <code>fonts/</code>, and <code>css/starlight.css</code>, and name them in Starlight's
-<code>customCss</code>, in that order. <code>css/starlight.css</code> sets Starlight's own custom properties (<code>--sl-*</code>) from the tokens: the
-colors of both themes, the two families, the type sizes, the headings of a long-form page, the shadows and the
-layout's widths. Starlight's inverted text on the accent, its primary link button and its search field's focus border
-are pairings the contrast gate measures for any tenant's color. It holds no rule for Starlight's markup. The rules that
-make the sidebar's current page a latched key, a code block a screen and a callout an alert depend on the markup of
-one Starlight version, so they live in the documentation toolchain, beside the version they were written for. Set the
-reading voice there too. Starlight sets no size on running text, which keeps the browser's 16 pixels: it reads its
-<code>--sl-text-body</code>, which <code>css/starlight.css</code> sets to the <code>reading</code> step, for a card's text alone. Its
-<code>--sl-content-width</code>, 52 rem in <code>css/starlight.css</code>, bounds the content panel, listings and tables included, not the
-measure of running text, and its <code>--sl-sidebar-width</code>, 17 rem, is the selector with the gutter on each side of it.
-In the toolchain's own rules, set running text in the <code>reading</code> role, 15 pixels, on the 42 rem <code>--nc-measure</code>, as
-<code>.prose</code> does in <code>css/base.css</code>. Keep the selector, the sheet and the page index together in the middle of a wide
-window, as <code>.docs__frame</code> does there. Give a hero with no image one column: Starlight keeps a second column for the
-image whether or not the page has one, which leaves a headline about 490 pixels beside a sidebar.</p>
+<code>customCss</code>, in that order. <code>css/starlight.css</code> sets Starlight's own custom properties (<code>--sl-*</code>) from the tokens:
+the colors of both themes, the two families, the type sizes, the headings of a page that is read, the shadows and
+the layout's widths. Starlight's inverted text on the accent, its primary link button and its search field's focus
+border are pairings the contrast gate measures for any tenant's color. It holds no rule for Starlight's markup. The
+rules that draw the sidebar as words on a hairline, a code block as a quiet listing and a callout with its bar depend
+on the markup of one Starlight version, so they live in the documentation toolchain, beside the version they were
+written for, and follow the documentation scene of <code>css/base.css</code>, <code>.docs__frame</code>
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md">the decision</a>).
+Starlight sets no size on running text, which keeps the browser's 16 pixels: it reads its <code>--sl-text-body</code>, which
+<code>css/starlight.css</code> sets to the <code>reading</code> step, 17 pixels, for a card's text alone. In the toolchain's own rules,
+set running text in the <code>reading</code> role, 17 pixels on a line of 1.75, on the 42 rem <code>--nc-measure</code>, as <code>.prose</code>
+does in <code>css/base.css</code>, and 16 pixels on a phone. <code>css/starlight.css</code> sets the headings to the steps of a page that
+is read, the title 36 pixels, a section 28, a group 22 and the smallest heading 18, on a line of 1.25, with the title
+at 32 and a section at 24 on a phone, and code to 14 pixels, 13 on a phone. Its <code>--sl-content-width</code>, 53 rem,
+bounds the content column, listings and tables included, not the measure of running text: it holds a listing line
+of 95 characters at 14 pixels inside the listing's padding. The column is padded 1.25 rem, and 2.5 rem from 50 rem
+up. Its <code>--sl-sidebar-width</code>, 17 rem, is the navigation with the gutter on each side of it, and its
+<code>--sl-nav-height</code>, 4 rem, is the site bar, with 1.5 rem at its sides. Starlight paints its page with
+<code>--sl-color-black</code>, which is <code>--nc-color-sheet</code>. Keep the navigation and the sheet together in the middle of a wide
+window, with the index of the page's headings inside the sheet, as <code>.docs__frame</code> does there. Give a hero with no
+image one column: Starlight keeps a second column for the image whether or not the page has one, which leaves a
+headline about 490 pixels beside a sidebar.</p>
 <p>Starlight draws inline code on <code>--sl-color-bg-inline-code</code>, which <code>css/starlight.css</code> sets to <code>--nc-color-code-tint</code>,
 and gives it no border. Keep it so in the toolchain's rules: <a class="link" href="03-typography.html#in-running-text">inline code</a> has a
 tint and no edge.</p>
-<p>Take <code>syntax/instrument-screen.json</code> for the code blocks. It is Expressive Code's syntax theme, which colors code as a
-screen does: keywords lit, literals amber and comments dimmed. Each color is the custom property of its role, so
-<code>tokens/tokens.css</code> decides it, a tenant's color included. One theme serves both page themes, because a screen is the
-same in both. Name it in the toolchain's <code>ec.config.mjs</code>:</p>
+<p>Take <code>syntax/instrument-code.json</code> for the code blocks of a page that is read. It is Expressive Code's syntax theme for a quiet listing: keywords in the brand as text, literals amber and comments in the text's muted ink, each the custom property of its <code>code-*</code> role, so <code>tokens/tokens.css</code> decides it, a tenant's color included, and one theme serves both page themes. Set the block's field to <code>--nc-color-code-surface</code> and its edge to <code>--nc-color-code-border</code> in the toolchain's <code>styleOverrides</code>. Name it in the toolchain's <code>ec.config.mjs</code>:</p>
 <div class="listing wide"><pre><code><span class="line">import { readFileSync } from 'node:fs';</span>
 <span class="line">import { defineEcConfig } from '@astrojs/starlight/expressive-code';</span>
 <span class="line"></span>
-<span class="line">const screen = JSON.parse(readFileSync(new URL('./src/brand/syntax/instrument-screen.json', import.meta.url), 'utf8'));</span>
+<span class="line">const code = JSON.parse(readFileSync(new URL('./src/brand/syntax/instrument-code.json', import.meta.url), 'utf8'));</span>
 <span class="line"></span>
 <span class="line">export default defineEcConfig({</span>
-<span class="line">  themes: [screen],</span>
+<span class="line">  themes: [code],</span>
 <span class="line">  useStarlightDarkModeSwitch: false,</span>
 <span class="line">  useStarlightUiThemeColors: false,</span>
 <span class="line">  minSyntaxHighlightingColorContrast: 0,</span>
 <span class="line">});</span></code></pre></div>
 <p>Keep <code>minSyntaxHighlightingColorContrast</code> at 0: Expressive Code's correction can't compute with a custom property, and
-the contrast gate holds each role at 4.5 to 1 on the screen. The frame around a code block, Expressive Code's
+the contrast gate holds each role at 4.5 to 1 on its field. The frame around a code block, Expressive Code's
 <code>styleOverrides</code>, stays in the toolchain with its other rules
 (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1012-the-syntax-theme-names-the-screens-tokens-rather-than-their-colors.md">the decision</a>).</p>
-<p>A quiet listing on a page that is read, as <a class="link" href="02-color.html#a-page-that-is-read">the calm style</a> draws it, takes
-<code>syntax/instrument-code.json</code> in the same place and the same way. Its colors are the <code>code-*</code> roles, so one theme serves
-both page themes and a tenant's color reaches its keywords.</p>
+<p>Code on a screen, on a page outside the calm style, takes <code>syntax/instrument-screen.json</code> the same way: keywords lit, literals amber and comments dimmed, one theme for both page themes, because a screen is the same in both (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1012-the-syntax-theme-names-the-screens-tokens-rather-than-their-colors.md">the decision</a>).</p>
 <h2 id="a-material-ui-application">A Material UI Application</h2>
 <p>Take <code>mui/instrument.json</code>, <code>tokens/tokens.mjs</code> with <code>tokens.d.mts</code>, <code>tokens/derive.mjs</code> with <code>derive.d.mts</code> and
 <code>derive.vectors.json</code>, and <code>css/fonts.css</code> with <code>fonts/</code>. The theme, its <code>createTheme</code> call and its component overrides,

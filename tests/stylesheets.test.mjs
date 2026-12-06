@@ -197,13 +197,22 @@ describe('long-form density', () => {
   test("the guide states the widths css/starlight.css gives Starlight's content panel and sidebar, and the measure", () => {
     const at = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations));
     const applying = read('guidelines/12-applying.md').replace(/\s+/g, ' ');
-    for (const [name, width] of [['--sl-content-width', '52'], ['--sl-sidebar-width', '17']]) {
+    for (const [name, width] of [['--sl-content-width', '53'], ['--sl-sidebar-width', '17'], ['--sl-nav-height', '4']]) {
       assert.equal(at[name], `${width}rem`, name);
       assert.ok(applying.includes(`\`${name}\`, ${width} rem`), `the guide states ${name} as ${width} rem`);
     }
     const measure = m.source.base.size.measure.value;
     assert.ok(applying.includes(`${measure} rem \`--nc-measure\``), `the guide states the measure as ${measure} rem`);
     assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes(`${measure} rem measure, \`--nc-measure\``));
+  });
+
+  test("a listing line of 95 characters at the code role fits Starlight's content column and base.css's, inside the listing's padding", () => {
+    const at = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations));
+    const line = 95 * size(type.code.size) * 0.6; // Martian Mono at 75% sets a character in 0.6 em
+    const padding = 2 * m.source.base.size.bleed.value * 16;
+    assert.ok(line + padding <= parseFloat(at['--sl-content-width']) * 16, `${line + padding} pixels of line and padding`);
+    const sheet = find(rules(read('css/base.css')), '.docs__sheet').filter((r) => !r.at.length && r.declarations['grid-template-columns'])[0];
+    assert.ok(sheet.declarations['grid-template-columns'].startsWith(`minmax(0, ${at['--sl-content-width']})`));
   });
 });
 
