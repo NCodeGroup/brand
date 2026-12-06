@@ -86,6 +86,13 @@ requirement; [Accessibility](10-accessibility.md) says what is measured and why.
 | Primary key against its plate: its edge or its face | 3 | 3 | 10.48 / 5.86 | 7.05 / 5.68 | 3.90 / 5.61 |
 | Text on a selected option | 1 | 4.5 | 15.69 / 12.56 | 16.09 / 12.42 | 14.92 / 12.40 |
 | Secondary text on a selected option | 1 | 4.5 | 7.67 / 7.68 | 7.86 / 7.59 | 7.29 / 7.58 |
+| Text on the sheet of a read page | 3 | 4.5 | 6.52 / 5.81 |  |  |
+| Brand as text on the sheet of a read page | 1 | 4.5 | 8.95 / 7.11 | 6.22 / 6.90 | 5.89 / 6.82 |
+| Quiet listing: code | 1 | 4.5 | 7.69 / 10.61 |  |  |
+| Quiet listing: types and members | 1 | 4.5 | 15.73 / 17.35 |  |  |
+| Quiet listing: comments | 1 | 4.5 | 5.71 / 6.40 |  |  |
+| Quiet listing: keywords | 1 | 4.5 | 7.84 / 7.85 | 5.44 / 7.61 | 5.16 / 7.52 |
+| Quiet listing: literals | 1 | 4.5 | 5.69 / 12.03 |  |  |
 | Screen: values | 1 | 4.5 | 15.40 / 15.40 | 14.79 / 14.79 | 14.52 / 14.52 |
 | Screen: code | 1 | 4.5 | 10.23 / 10.23 | 9.99 / 9.99 | 9.92 / 9.92 |
 | Screen: comments, unlit steps | 1 | 4.5 | 6.63 / 6.63 | 6.46 / 6.46 | 6.41 / 6.41 |
@@ -124,5 +131,5 @@ requirement; [Accessibility](10-accessibility.md) says what is measured and why.
 | Info: alert text | 1 | 4.5 | 16.49 / 15.83 |  |  |
 | Danger: key, hover | 1 | 4.5 | 8.12 / 9.73 |  |  |
 
-1110 measurements of 136 pairings: 0 below the requirement.
+1168 measurements of 145 pairings: 0 below the requirement.
 <!-- /generated:contrast -->

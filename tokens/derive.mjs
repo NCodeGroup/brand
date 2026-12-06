@@ -815,7 +815,21 @@ const DATA = {
           "fg": [
             "primary-text"
           ],
+          "bg": "sheet",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "primary-text"
+          ],
           "bg": "primary-subtle",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "code-keyword"
+          ],
+          "bg": "code-surface",
           "floor": 4.5
         }
       ]
@@ -866,7 +880,21 @@ const DATA = {
           "fg": [
             "primary"
           ],
+          "bg": "sheet",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "primary"
+          ],
           "bg": "primary-subtle",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "code-keyword"
+          ],
+          "bg": "code-surface",
           "floor": 4.5
         }
       ]

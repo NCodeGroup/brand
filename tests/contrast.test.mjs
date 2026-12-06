@@ -58,7 +58,7 @@ describe('a palette below its floor', () => {
   test('fails the pairings it breaks, at 4.5 to 1 for text and 3 to 1 for a part, and keeps the ones it does not', () => {
     const low = contrastReport(buildModel(lowered()));
     const rows = (fg, theme) => low.rows.filter((r) => r.brand === 'NCode Blue' && r.fg === fg && r.theme === theme);
-    assert.equal(rows('text-muted', 'light').length, 5);
+    assert.equal(rows('text-muted', 'light').length, 6);
     for (const r of rows('text-muted', 'light')) {
       assert.equal(r.need, TEXT, r.bg);
       assert.ok(r.ratio < TEXT, `${r.bg}: ${r.ratio}`);
@@ -71,7 +71,10 @@ describe('a palette below its floor', () => {
       assert.equal(r.pass, false, r.bg);
     }
     assert.ok(rows('border-strong', 'dark').every((r) => r.pass), 'stone 400 is light enough for every dark ground');
-    assert.ok(low.rows.filter((r) => r.fg !== 'text-muted' && r.fg !== 'border-strong').every((r) => r.pass));
+    // A listing's comments are the engraved labels' ink, so they fall with it.
+    assert.deepEqual(rows('code-comment', 'light').map((r) => r.pass), [false]);
+    const fallen = ['text-muted', 'border-strong', 'code-comment'];
+    assert.ok(low.rows.filter((r) => !fallen.includes(r.fg)).every((r) => r.pass));
   });
 
   describe('in a build', () => {
@@ -89,11 +92,38 @@ describe('a palette below its floor', () => {
       const built = runNode(repo.dir, ['build.mjs']);
       assert.equal(built.code, 1, built.output);
       assert.match(built.output, /^ {2}NCode Blue, light: text-muted on page is 2\.53, needs 4\.5$/m);
-      assert.match(built.output, /^Contrast: \d+ measurements of \d+ pairings, 5 below the requirement\.$/m);
+      assert.match(built.output, /^Contrast: \d+ measurements of \d+ pairings, 7 below the requirement\.$/m);
       const checked = runNode(repo.dir, ['build.mjs', '--check']);
       assert.equal(checked.code, 1, checked.output);
       assert.match(checked.output, /No file would change\./);
     });
+  });
+});
+
+describe('a quiet listing', () => {
+  const CODE = ['code-text', 'code-name', 'code-comment', 'code-keyword', 'code-literal'];
+
+  test('each of its text roles is measured on code-surface at 4.5 to 1 in both themes, and the keyword for every brand', () => {
+    for (const fg of CODE) {
+      const p = PAIRINGS.find((x) => x.fg === fg && x.bg === 'code-surface');
+      assert.ok(p, `the gate measures ${fg} on code-surface`);
+      assert.equal(p.need, TEXT, fg);
+      assert.deepEqual(p.themes, ['light', 'dark'], fg);
+    }
+    assert.equal(PAIRINGS.find((x) => x.fg === 'code-keyword' && x.bg === 'code-surface').brand, true);
+    for (const fg of ['text', 'text-secondary', 'text-muted', 'primary-text']) {
+      assert.ok(PAIRINGS.some((x) => x.fg === fg && x.bg === 'sheet' && x.need === TEXT), `the gate measures ${fg} on sheet`);
+    }
+  });
+
+  test('a field too dark for its inks fails every text role on it, in both themes, and nothing else', () => {
+    const source = readJson('src/tokens.source.json');
+    source.semantic.color.code['code-surface'].value = '{stone.500}';
+    const low = contrastReport(buildModel(source));
+    const own = low.rows.filter((r) => r.brand === 'NCode Blue' && r.bg === 'code-surface');
+    assert.deepEqual(own.map((r) => `${r.theme} ${r.fg}`).sort(), CODE.flatMap((fg) => [`dark ${fg}`, `light ${fg}`]).sort());
+    assert.ok(own.every((r) => !r.pass && r.ratio < TEXT));
+    assert.ok(low.rows.filter((r) => r.bg !== 'code-surface').every((r) => r.pass));
   });
 });
 
