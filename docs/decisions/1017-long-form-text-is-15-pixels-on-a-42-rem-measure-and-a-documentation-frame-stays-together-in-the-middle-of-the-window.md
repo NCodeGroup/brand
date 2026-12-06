@@ -1,6 +1,6 @@
 # 1017. Long-form text is 15 pixels on a 42 rem measure, and a documentation frame stays together in the middle of the window
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 1019)
 - **Date:** 2026-11-24
 - **Deciders:** NCode Group
 

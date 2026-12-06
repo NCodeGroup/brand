@@ -38,7 +38,7 @@ import { createLogo, holds, logoKit } from './lib/logo.mjs';
 import { buildModel, resolveColors } from './lib/model.mjs';
 import { tokensModule, tokensTypes } from './lib/module.mjs';
 import { muiData } from './lib/mui.mjs';
-import { syntaxTheme } from './lib/syntax.mjs';
+import { codeSyntaxTheme, syntaxTheme } from './lib/syntax.mjs';
 import { embedFonts, fillTokens } from './lib/templates.mjs';
 import { tokensCss, tokensStaticCss } from './lib/tokens-css.mjs';
 
@@ -147,6 +147,7 @@ function generate(model, version, icons) {
 
   text('mui/instrument.json', json(muiData(model, version)));
   text('syntax/instrument-screen.json', json(syntaxTheme(model, version)));
+  text('syntax/instrument-code.json', json(codeSyntaxTheme(model, version)));
   text('email/instrument.html', fillTokens(read('src/email/instrument.html'), model, { version, inline: true }));
   const woff2 = Object.fromEntries([...files].filter(([path]) => /^fonts\/[^/]+\.woff2$/.test(path)).map(([path, file]) => [path.slice('fonts/'.length), file.data]));
   text('slides/instrument.css', fillTokens(read('src/slides/instrument.css'), model, { version, fonts: embedFonts(read('src/css/fonts.css'), woff2) }));

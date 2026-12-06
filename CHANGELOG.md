@@ -38,8 +38,10 @@ the entry files the previous release's tag lacks, in the order they reached `mai
   index at 13 pixels. `css/starlight.css` sets Starlight's content panel to 52 rem, its sidebar to 17 rem and its
   body size to the `reading` step. A landing page's `headline` is 60 pixels, 48 at 1088 pixels and below and 40 on
   a phone, and its keys are `--nc-control-md` high, `--nc-control-lg` on a phone. The type scale is 11, 12, 13, 14,
-  15, 16, 18, 20, 24, 32, 40, 48 and 60 pixels ([#31](https://github.com/NCodeGroup/brand/issues/31),
-  [ADR-1017](docs/decisions/1017-long-form-text-is-15-pixels-on-a-42-rem-measure-and-a-documentation-frame-stays-together-in-the-middle-of-the-window.md)).
+  15, 16, 18, 20, 22, 24, 32, 40, 48 and 60 pixels ([#31](https://github.com/NCodeGroup/brand/issues/31),
+  [#70](https://github.com/NCodeGroup/brand/issues/70),
+  [ADR-1017](docs/decisions/1017-long-form-text-is-15-pixels-on-a-42-rem-measure-and-a-documentation-frame-stays-together-in-the-middle-of-the-window.md),
+  [ADR-1019](docs/decisions/1019-pages-that-are-read-take-the-calm-style.md)).
   Inline code, in `css/base.css`, Starlight and the slides, is Martian Mono on `--nc-color-code-tint`, the text color
   thinned to a tint, with no edge
   ([#35](https://github.com/NCodeGroup/brand/issues/35),

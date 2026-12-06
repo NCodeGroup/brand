@@ -30,7 +30,7 @@ release's archive, once the GitHub CLI has verified its build provenance, and ch
 | [icons/](icons/) | NCode's icons and a restyled Lucide subset: one SVG each, a sprite, path data and Lucide's license |
 | [logo/](logo/README.md) | The `{N}` and `{id}` logo kits, for every place a mark appears |
 | [mui/](mui/) | The values a Material UI theme takes, as data |
-| [syntax/](syntax/) | `instrument-screen.json`, the syntax theme of a code block, for Expressive Code |
+| [syntax/](syntax/) | `instrument-screen.json`, the syntax theme of a code block on a screen, and `instrument-code.json`, of a quiet listing on a page that is read, for Expressive Code |
 | [email/](email/) | `instrument.html`, an HTML email with every value written inline |
 | [slides/](slides/) | `instrument.css`, the Marp theme for slides, with the two typefaces embedded |
 | [vendoring/](vendoring/vendor-brand.mjs) | The script a consumer copies to verify, vendor and check a release's files |

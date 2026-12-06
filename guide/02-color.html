@@ -32,7 +32,7 @@
   </a>
 
   <div class="sitebar__tools">
-    <span class="readout" title="Version"><span class="vh">Version </span>v0.15.0</span>
+    <span class="readout" title="Version"><span class="vh">Version </span>v0.16.0</span>
     <a class="key sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
@@ -121,12 +121,13 @@ amber are stepped by lightness the same way. The ramps are primitives: component
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">Group</th><th scope="col">Roles</th><th scope="col">What they are</th></tr></thead>
 <tbody>
-<tr><td>Case</td><td><code>page</code>, <code>page-sunken</code>, <code>surface</code>, <code>surface-raised</code>, <code>surface-sunken</code>, <code>well</code></td><td>The case, a plate, the brightest sheet, a recess, a field</td></tr>
+<tr><td>Case</td><td><code>page</code>, <code>page-sunken</code>, <code>surface</code>, <code>surface-raised</code>, <code>surface-sunken</code>, <code>well</code>, <code>sheet</code></td><td>The case, a plate, the brightest sheet, a recess, a field, the ground of a page that is read</td></tr>
 <tr><td>Keys</td><td><code>control</code>, <code>control-hover</code>, <code>control-pressed</code>, <code>ghost-hover</code>, <code>ghost-pressed</code></td><td>The face of a neutral key in each state</td></tr>
 <tr><td>Lines</td><td><code>border</code>, <code>border-strong</code>, <code>lamp-unlit</code></td><td>A hairline, the edge of a control (3 to 1), an unlit lamp</td></tr>
 <tr><td>Type</td><td><code>text</code>, <code>text-secondary</code>, <code>text-muted</code>, <code>text-disabled</code>, <code>code-tint</code></td><td>Running text, secondary text, engraved labels, disabled text, the tint behind inline code</td></tr>
 <tr><td>Primary</td><td><code>primary</code>, <code>on-primary</code>, <code>primary-shade</code>, <code>primary-hover</code>, <code>primary-pressed</code>, <code>primary-edge</code>, <code>primary-lip</code>, <code>primary-text</code>, <code>primary-subtle</code>, <code>primary-subtle-border</code>, <code>focus</code></td><td>What you press, derived from <code>--nc-brand</code></td></tr>
 <tr><td>Screen</td><td><code>screen</code>, <code>screen-raised</code>, <code>screen-border</code>, <code>screen-lit</code>, <code>on-screen</code>, <code>on-screen-secondary</code>, <code>on-screen-muted</code>, <code>screen-hot</code></td><td>What you are shown, derived from <code>--nc-brand-secondary</code></td></tr>
+<tr><td>Quiet listing</td><td><code>code-surface</code>, <code>code-border</code>, <code>code-text</code>, <code>code-name</code>, <code>code-comment</code>, <code>code-keyword</code>, <code>code-literal</code>, <code>code-mark</code></td><td>A listing on a page that is read: its field, its hairline, its inks, keywords from <code>--nc-brand</code>, literals and a marked line</td></tr>
 <tr><td>Scope</td><td><code>scope-tenant</code>, <code>scope-team</code>, <code>scope-platform</code></td><td>The ink of a brace, one per kind of boundary</td></tr>
 <tr><td>Status</td><td><code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>, each with <code>on-</code>, <code>-mark</code>, <code>-text</code>, <code>-subtle</code>, <code>-border</code>; and <code>danger-hover</code>, <code>danger-lip</code></td><td><code>-mark</code> is a lamp, icon or line (3 to 1). <code>-text</code> is running text (4.5 to 1). A danger key has a hover and a lip of its own</td></tr>
 <tr><td>Hazard</td><td><code>hazard</code>, <code>on-hazard</code></td><td>Tape, the same in both themes</td></tr>
@@ -137,12 +138,23 @@ amber are stepped by lightness the same way. The ramps are primitives: component
 <p>Reach for the role that names what the part is, not the one whose value looks right: <code>primary-text</code> for the brand as
 text, a line or a lamp, never <code>primary</code>, which is a key's face and may be too light to read.</p>
 <h2 id="what-amber-means">What Amber Means</h2>
-<p>Amber is the one supporting hue, and it means "this is not routine": a warning, hazard tape, and on a screen a literal
-or a sensitive value. Nothing else is amber. A highlight, a badge or a new feature takes another treatment.</p>
+<p>Amber is the one supporting hue, and it means "this is not routine": a warning, hazard tape, on a screen a literal
+or a sensitive value, and in a quiet listing a literal. Nothing else is amber. A highlight, a badge or a new feature
+takes another treatment.</p>
 <h2 id="a-theme">A Theme</h2>
 <p>A theme is nothing but the root's <code>color-scheme</code>: the page follows the reader's system setting until <code>data-theme</code>
 pins it to <code>light</code> or <code>dark</code>. On paper a page takes the light theme. A screen is the same in both themes, as hazard
 tape is.</p>
+<h2 id="a-page-that-is-read">A Page That Is Read</h2>
+<p>A documentation page and a landing page take the calm style
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1019-pages-that-are-read-take-the-calm-style.md">the decision</a>). The page stands on <code>sheet</code>,
+white in the light theme and stone 925 in the dark. A listing on it is quiet: its field is <code>code-surface</code>, a little
+darker than the sheet in both themes, edged by the hairline <code>code-border</code>. Code takes the text's own inks:
+<code>code-text</code> for what no other role colors, <code>code-name</code> for types and members, and <code>code-comment</code> for comments.
+Keywords take <code>code-keyword</code>, the brand as text, which follows a tenant's color as <code>primary-text</code> does. Literals
+take <code>code-literal</code>, amber. A marked line stands on <code>code-mark</code>, the wash of a selected option.</p>
+<p><code>syntax/instrument-code.json</code> colors code with these roles for Expressive Code, as <code>syntax/instrument-screen.json</code>
+colors code on a screen. The console, the sign-in pages, email and slides keep the case, the keys and the screen.</p>
 <h2 id="computed-contrast">Computed Contrast</h2>
 <p>The lowest ratio of each use, light then dark. "Tenants" is the lowest of the four tenant combinations: teal
 <code>#0F766E</code>, orange <code>#C2410C</code>, teal with rust <code>#7C2D12</code> and orange with navy <code>#1E3A5F</code>. "Stress" is the lowest of six
@@ -167,6 +179,14 @@ requirement; <a class="link" href="10-accessibility.html">Accessibility</a> says
 <tr><td>Primary key against its plate: its edge or its face</td><td class="num">3</td><td class="num">3</td><td class="num">10.48 / 5.86</td><td class="num">7.05 / 5.68</td><td class="num">3.90 / 5.61</td></tr>
 <tr><td>Text on a selected option</td><td class="num">1</td><td class="num">4.5</td><td class="num">15.69 / 12.56</td><td class="num">16.09 / 12.42</td><td class="num">14.92 / 12.40</td></tr>
 <tr><td>Secondary text on a selected option</td><td class="num">1</td><td class="num">4.5</td><td class="num">7.67 / 7.68</td><td class="num">7.86 / 7.59</td><td class="num">7.29 / 7.58</td></tr>
+<tr><td>Text on the sheet of a read page</td><td class="num">3</td><td class="num">4.5</td><td class="num">6.52 / 5.81</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Brand as text on the sheet of a read page</td><td class="num">1</td><td class="num">4.5</td><td class="num">8.95 / 7.11</td><td class="num">6.22 / 6.90</td><td class="num">5.89 / 6.82</td></tr>
+<tr><td>Quiet listing: code</td><td class="num">1</td><td class="num">4.5</td><td class="num">7.69 / 10.61</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Quiet listing: types and members</td><td class="num">1</td><td class="num">4.5</td><td class="num">15.73 / 17.35</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Quiet listing: comments</td><td class="num">1</td><td class="num">4.5</td><td class="num">5.71 / 6.40</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Quiet listing: keywords</td><td class="num">1</td><td class="num">4.5</td><td class="num">7.84 / 7.85</td><td class="num">5.44 / 7.61</td><td class="num">5.16 / 7.52</td></tr>
+<tr><td>Quiet listing: literals</td><td class="num">1</td><td class="num">4.5</td><td class="num">5.69 / 12.03</td><td class="num"></td><td class="num"></td></tr>
+<tr><td>Quiet listing: a marked line</td><td class="num">5</td><td class="num">4.5</td><td class="num">5.67 / 4.64</td><td class="num">5.58 / 4.58</td><td class="num">5.39 / 4.58</td></tr>
 <tr><td>Screen: values</td><td class="num">1</td><td class="num">4.5</td><td class="num">15.40 / 15.40</td><td class="num">14.79 / 14.79</td><td class="num">14.52 / 14.52</td></tr>
 <tr><td>Screen: code</td><td class="num">1</td><td class="num">4.5</td><td class="num">10.23 / 10.23</td><td class="num">9.99 / 9.99</td><td class="num">9.92 / 9.92</td></tr>
 <tr><td>Screen: comments, unlit steps</td><td class="num">1</td><td class="num">4.5</td><td class="num">6.63 / 6.63</td><td class="num">6.46 / 6.46</td><td class="num">6.41 / 6.41</td></tr>
@@ -206,7 +226,7 @@ requirement; <a class="link" href="10-accessibility.html">Accessibility</a> says
 <tr><td>Danger: key, hover</td><td class="num">1</td><td class="num">4.5</td><td class="num">8.12 / 9.73</td><td class="num"></td><td class="num"></td></tr>
 </tbody>
 </table></div>
-<p>1110 measurements of 136 pairings: 0 below the requirement.</p>
+<p>1278 measurements of 150 pairings: 0 below the requirement.</p>
     </article>
     <nav class="pagenav" aria-label="Previous and next page">
       <a class="key pagenav__key pagenav__key--prev" href="01-marks.html">
@@ -227,6 +247,7 @@ requirement; <a class="link" href="10-accessibility.html">Accessibility</a> says
       <li><a class="toc__link" href="#roles"><span class="lamp lamp--off" aria-hidden="true"></span>Roles</a></li>
       <li><a class="toc__link" href="#what-amber-means"><span class="lamp lamp--off" aria-hidden="true"></span>What Amber Means</a></li>
       <li><a class="toc__link" href="#a-theme"><span class="lamp lamp--off" aria-hidden="true"></span>A Theme</a></li>
+      <li><a class="toc__link" href="#a-page-that-is-read"><span class="lamp lamp--off" aria-hidden="true"></span>A Page That Is Read</a></li>
       <li><a class="toc__link" href="#computed-contrast"><span class="lamp lamp--off" aria-hidden="true"></span>Computed Contrast</a></li>
     </ol>
   </aside>
