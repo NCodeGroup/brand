@@ -101,6 +101,7 @@
   --nc-text-base: 1rem; /* 16px */
   --nc-text-lg: 1.125rem; /* 18px: lead */
   --nc-text-xl: 1.25rem; /* 20px */
+  --nc-text-subheading-long: 1.375rem; /* 22px: the third heading level of a page that is read */
   --nc-text-2xl: 1.5rem; /* 24px */
   --nc-text-3xl: 2rem; /* 32px */
   --nc-text-4xl: 2.5rem; /* 40px */
@@ -186,6 +187,9 @@
   --nc-type-subheading: var(--nc-weight-semibold) var(--nc-text-xl)/var(--nc-leading-snug) var(--nc-font-sans); /* a group within a section, the title of a dialog */
   --nc-type-subheading-stretch: var(--nc-width-display);
   --nc-type-subheading-tracking: var(--nc-tracking-heading);
+  --nc-type-subheading-long: var(--nc-weight-bold) var(--nc-text-subheading-long)/1.3636 var(--nc-font-sans); /* the third heading level of a page that is read */
+  --nc-type-subheading-long-stretch: var(--nc-width-text);
+  --nc-type-subheading-long-tracking: -0.02em;
   --nc-type-minor: var(--nc-weight-semibold) var(--nc-text-base)/var(--nc-leading-snug) var(--nc-font-sans); /* the smallest heading */
   --nc-type-minor-stretch: var(--nc-width-text);
   --nc-type-minor-tracking: var(--nc-tracking-normal);
@@ -198,6 +202,15 @@
   --nc-type-reading: var(--nc-weight-regular) var(--nc-text-reading)/var(--nc-leading-reading) var(--nc-font-sans); /* long-form documentation, on the measure */
   --nc-type-reading-stretch: var(--nc-width-text);
   --nc-type-reading-tracking: var(--nc-tracking-normal);
+  --nc-type-nav: var(--nc-weight-regular) var(--nc-text-reading)/1.3333 var(--nc-font-sans); /* an entry of a documentation page's navigation */
+  --nc-type-nav-stretch: var(--nc-width-text);
+  --nc-type-nav-tracking: var(--nc-tracking-normal);
+  --nc-type-nav-group: var(--nc-weight-semibold) var(--nc-text-base)/1.375 var(--nc-font-sans); /* a group of a documentation page's navigation, in sentence case */
+  --nc-type-nav-group-stretch: var(--nc-width-text);
+  --nc-type-nav-group-tracking: var(--nc-tracking-normal);
+  --nc-type-index: var(--nc-weight-regular) var(--nc-text-md)/1.4286 var(--nc-font-sans); /* an entry of a page's index of its headings */
+  --nc-type-index-stretch: var(--nc-width-text);
+  --nc-type-index-tracking: var(--nc-tracking-normal);
   --nc-type-ui: var(--nc-weight-regular) var(--nc-text-md)/var(--nc-leading-normal) var(--nc-font-sans); /* the interface */
   --nc-type-ui-stretch: var(--nc-width-text);
   --nc-type-ui-tracking: var(--nc-tracking-normal);
@@ -247,6 +260,7 @@
   --nc-color-surface-raised: #FFFFFF;
   --nc-color-surface-sunken: #F0F0ED;
   --nc-color-well: #FFFFFF;
+  --nc-color-sheet: #FFFFFF;
 
   /* A neutral key. */
   --nc-color-control: #FFFFFF;
@@ -336,6 +350,16 @@
   --nc-color-on-screen-muted: #9BAACF;
   --nc-color-screen-hot: #FAC13B;
 
+  /* A quiet listing on a page that is read: a pale field, the text's own inks, and the brand for keywords. code-keyword and code-mark follow a tenant's color as primary-text and primary-subtle do. */
+  --nc-color-code-surface: #F0F0ED;
+  --nc-color-code-border: #D9D9D4;
+  --nc-color-code-text: #4B4B45;
+  --nc-color-code-name: #171714;
+  --nc-color-code-comment: #5E5E58;
+  --nc-color-code-keyword: #0033CC;
+  --nc-color-code-literal: #8F4D05;
+  --nc-color-code-mark: #E9F0FD;
+
   /* The ink of a scope brace on the case, one per kind of security boundary. */
   --nc-color-scope-tenant: #0033CC;
   --nc-color-scope-team: #171714;
@@ -351,6 +375,7 @@
     --nc-color-surface-raised: #282824;
     --nc-color-surface-sunken: #11110F;
     --nc-color-well: #0A0A08;
+    --nc-color-sheet: #171714;
 
     /* A neutral key. */
     --nc-color-control: #282824;
@@ -425,6 +450,16 @@
     --nc-color-focus: #809FFF;
 
     /* The screen, derived from --nc-brand-secondary: what you are shown. A screen is the same in both themes: a deep field of the hue with lit values on it. NCode Blue yields exactly NCode Navy and NCode Blue Light. */
+
+    /* A quiet listing on a page that is read: a pale field, the text's own inks, and the brand for keywords. code-keyword and code-mark follow a tenant's color as primary-text and primary-subtle do. */
+    --nc-color-code-surface: #0A0A08;
+    --nc-color-code-border: #343430;
+    --nc-color-code-text: #BEBEB8;
+    --nc-color-code-name: #F0F0ED;
+    --nc-color-code-comment: #93938C;
+    --nc-color-code-keyword: #809FFF;
+    --nc-color-code-literal: #FAC13B;
+    --nc-color-code-mark: #262A34;
 
     /* The ink of a scope brace on the case, one per kind of security boundary. */
     --nc-color-scope-tenant: #809FFF;
@@ -441,6 +476,7 @@
     --nc-color-surface-raised: #282824;
     --nc-color-surface-sunken: #11110F;
     --nc-color-well: #0A0A08;
+    --nc-color-sheet: #171714;
 
     /* A neutral key. */
     --nc-color-control: #282824;
@@ -515,6 +551,16 @@
     --nc-color-focus: #809FFF;
 
     /* The screen, derived from --nc-brand-secondary: what you are shown. A screen is the same in both themes: a deep field of the hue with lit values on it. NCode Blue yields exactly NCode Navy and NCode Blue Light. */
+
+    /* A quiet listing on a page that is read: a pale field, the text's own inks, and the brand for keywords. code-keyword and code-mark follow a tenant's color as primary-text and primary-subtle do. */
+    --nc-color-code-surface: #0A0A08;
+    --nc-color-code-border: #343430;
+    --nc-color-code-text: #BEBEB8;
+    --nc-color-code-name: #F0F0ED;
+    --nc-color-code-comment: #93938C;
+    --nc-color-code-keyword: #809FFF;
+    --nc-color-code-literal: #FAC13B;
+    --nc-color-code-mark: #262A34;
 
     /* The ink of a scope brace on the case, one per kind of security boundary. */
     --nc-color-scope-tenant: #809FFF;

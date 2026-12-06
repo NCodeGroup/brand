@@ -52,10 +52,14 @@ uppercase role, and it carries its case as `--nc-type-label-case`; a mono role a
 | `heading` | Instrument Sans | 24 / 28 | 600 | 86% | -0.012em | A section |
 | `heading-long` | Instrument Sans | 24 / 28 | 600 | 86% | -0.012em | A section of a long-form page |
 | `subheading` | Instrument Sans | 20 / 26 | 600 | 86% | -0.012em | A group within a section, the title of a dialog |
+| `subheading-long` | Instrument Sans | 22 / 30 | 700 | 100% | -0.02em | The third heading level of a page that is read |
 | `minor` | Instrument Sans | 16 / 21 | 600 | 100% | 0 | The smallest heading |
 | `lead` | Instrument Sans | 18 / 27 | 400 | 100% | 0 | The first paragraph of a long-form page |
 | `body` | Instrument Sans | 16 / 24 | 400 | 100% | 0 | Running text outside long-form pages |
 | `reading` | Instrument Sans | 15 / 24 | 400 | 100% | 0 | Long-form documentation, on the measure |
+| `nav` | Instrument Sans | 15 / 20 | 400 | 100% | 0 | An entry of a documentation page's navigation |
+| `nav-group` | Instrument Sans | 16 / 22 | 600 | 100% | 0 | A group of a documentation page's navigation, in sentence case |
+| `index` | Instrument Sans | 14 / 20 | 400 | 100% | 0 | An entry of a page's index of its headings |
 | `ui` | Instrument Sans | 14 / 21 | 400 | 100% | 0 | The interface |
 | `field` | Instrument Sans | 13 / 17 | 600 | 100% | 0 | The label of a field: sentence case, because a form is read, not scanned |
 | `label` | Instrument Sans | 11 / 13 | 600 | 82% | 0.08em, uppercase | Engraved: the name of a fixed part. Column heads, group heads, tags, the boundary's kind |

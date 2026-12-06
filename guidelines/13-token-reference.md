@@ -44,6 +44,7 @@ Public.
 | `--nc-color-surface-raised` | `#FFFFFF` | `#282824` | the brightest sheet: a dialog, a menu, a page of documentation |
 | `--nc-color-surface-sunken` | `#F0F0ED` | `#11110F` | a recess cut into a plate: a table head, a footer |
 | `--nc-color-well` | `#FFFFFF` | `#0A0A08` | a field |
+| `--nc-color-sheet` | `#FFFFFF` | `#171714` | the ground of a page that is read, in the calm style: documentation and landing pages |
 | `--nc-color-control` | `#FFFFFF` | `#282824` | its face |
 | `--nc-color-control-hover` | `#F0F0ED` | `#343430` |  |
 | `--nc-color-control-pressed` | `#D9D9D4` | `#11110F` |  |
@@ -111,6 +112,14 @@ Public.
 | `--nc-color-on-screen-secondary` | `#C2D2FF` | `#C2D2FF` |  |
 | `--nc-color-on-screen-muted` | `#9BAACF` | `#9BAACF` |  |
 | `--nc-color-screen-hot` | `#FAC13B` | `#FAC13B` | a literal, a sensitive value |
+| `--nc-color-code-surface` | `#F0F0ED` | `#0A0A08` | the field of a listing |
+| `--nc-color-code-border` | `#D9D9D4` | `#343430` | the hairline around a listing: decoration |
+| `--nc-color-code-text` | `#4B4B45` | `#BEBEB8` | code that no other role colors |
+| `--nc-color-code-name` | `#171714` | `#F0F0ED` | types, functions and members |
+| `--nc-color-code-comment` | `#5E5E58` | `#93938C` | comments |
+| `--nc-color-code-keyword` | `#0033CC` | `#809FFF` | keywords |
+| `--nc-color-code-literal` | `#8F4D05` | `#FAC13B` | strings, numbers and other literals |
+| `--nc-color-code-mark` | `#E9F0FD` | `#262A34` | the wash behind a marked line |
 | `--nc-color-scope-tenant` | `#0033CC` | `#809FFF` | a tenant's braces take the tenant's secondary color |
 | `--nc-color-scope-team` | `#171714` | `#F0F0ED` | a team's braces are plain ink |
 | `--nc-color-scope-platform` | `#F4AD1D` | `#F4AD1D` | the platform's braces are hazard tape: this color striped with on-hazard |
@@ -139,6 +148,9 @@ Public.
 | `--nc-type-subheading` | `600 1.25rem/1.3 Instrument Sans Variable` | a group within a section, the title of a dialog |
 | `--nc-type-subheading-stretch` | `86%` | the width of subheading |
 | `--nc-type-subheading-tracking` | `-0.012em` | the letter spacing of subheading |
+| `--nc-type-subheading-long` | `700 1.375rem/1.3636 Instrument Sans Variable` | the third heading level of a page that is read |
+| `--nc-type-subheading-long-stretch` | `100%` | the width of subheading-long |
+| `--nc-type-subheading-long-tracking` | `-0.02em` | the letter spacing of subheading-long |
 | `--nc-type-minor` | `600 1rem/1.3 Instrument Sans Variable` | the smallest heading |
 | `--nc-type-minor-stretch` | `100%` | the width of minor |
 | `--nc-type-minor-tracking` | `0` | the letter spacing of minor |
@@ -151,6 +163,15 @@ Public.
 | `--nc-type-reading` | `400 0.9375rem/1.6 Instrument Sans Variable` | long-form documentation, on the measure |
 | `--nc-type-reading-stretch` | `100%` | the width of reading |
 | `--nc-type-reading-tracking` | `0` | the letter spacing of reading |
+| `--nc-type-nav` | `400 0.9375rem/1.3333 Instrument Sans Variable` | an entry of a documentation page's navigation |
+| `--nc-type-nav-stretch` | `100%` | the width of nav |
+| `--nc-type-nav-tracking` | `0` | the letter spacing of nav |
+| `--nc-type-nav-group` | `600 1rem/1.375 Instrument Sans Variable` | a group of a documentation page's navigation, in sentence case |
+| `--nc-type-nav-group-stretch` | `100%` | the width of nav-group |
+| `--nc-type-nav-group-tracking` | `0` | the letter spacing of nav-group |
+| `--nc-type-index` | `400 0.875rem/1.4286 Instrument Sans Variable` | an entry of a page's index of its headings |
+| `--nc-type-index-stretch` | `100%` | the width of index |
+| `--nc-type-index-tracking` | `0` | the letter spacing of index |
 | `--nc-type-ui` | `400 0.875rem/1.5 Instrument Sans Variable` | the interface |
 | `--nc-type-ui-stretch` | `100%` | the width of ui |
 | `--nc-type-ui-tracking` | `0` | the letter spacing of ui |
@@ -366,6 +387,7 @@ Private: read a semantic token instead.
 | `--nc-text-base` | `1rem` | 16px |
 | `--nc-text-lg` | `1.125rem` | 18px: lead |
 | `--nc-text-xl` | `1.25rem` | 20px |
+| `--nc-text-subheading-long` | `1.375rem` | 22px: the third heading level of a page that is read |
 | `--nc-text-2xl` | `1.5rem` | 24px |
 | `--nc-text-3xl` | `2rem` | 32px |
 | `--nc-text-4xl` | `2.5rem` | 40px |

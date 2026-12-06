@@ -31,6 +31,22 @@ export interface DerivedColors {
   readonly "on-screen-muted": string;
   /** a literal, a sensitive value */
   readonly "screen-hot": string;
+  /** the field of a listing */
+  readonly "code-surface": string;
+  /** the hairline around a listing: decoration */
+  readonly "code-border": string;
+  /** code that no other role colors */
+  readonly "code-text": string;
+  /** types, functions and members */
+  readonly "code-name": string;
+  /** comments */
+  readonly "code-comment": string;
+  /** keywords */
+  readonly "code-keyword": string;
+  /** strings, numbers and other literals */
+  readonly "code-literal": string;
+  /** the wash behind a marked line */
+  readonly "code-mark": string;
   /** a tenant's braces take the tenant's secondary color */
   readonly "scope-tenant": string;
   /** a team's braces are plain ink */

@@ -289,6 +289,7 @@
 .rolesw-surface-raised { background: var(--nc-color-surface-raised); }
 .rolesw-surface-sunken { background: var(--nc-color-surface-sunken); }
 .rolesw-well { background: var(--nc-color-well); }
+.rolesw-sheet { background: var(--nc-color-sheet); }
 .rolesw-control { background: var(--nc-color-control); }
 .rolesw-control-hover { background: var(--nc-color-control-hover); }
 .rolesw-control-pressed { background: var(--nc-color-control-pressed); }
@@ -365,10 +366,14 @@
 .ty-heading { font: var(--nc-type-heading); font-stretch: var(--nc-type-heading-stretch); letter-spacing: var(--nc-type-heading-tracking); }
 .ty-heading-long { font: var(--nc-type-heading-long); font-stretch: var(--nc-type-heading-long-stretch); letter-spacing: var(--nc-type-heading-long-tracking); }
 .ty-subheading { font: var(--nc-type-subheading); font-stretch: var(--nc-type-subheading-stretch); letter-spacing: var(--nc-type-subheading-tracking); }
+.ty-subheading-long { font: var(--nc-type-subheading-long); font-stretch: var(--nc-type-subheading-long-stretch); letter-spacing: var(--nc-type-subheading-long-tracking); }
 .ty-minor { font: var(--nc-type-minor); font-stretch: var(--nc-type-minor-stretch); letter-spacing: var(--nc-type-minor-tracking); }
 .ty-lead { font: var(--nc-type-lead); font-stretch: var(--nc-type-lead-stretch); letter-spacing: var(--nc-type-lead-tracking); }
 .ty-body { font: var(--nc-type-body); font-stretch: var(--nc-type-body-stretch); letter-spacing: var(--nc-type-body-tracking); }
 .ty-reading { font: var(--nc-type-reading); font-stretch: var(--nc-type-reading-stretch); letter-spacing: var(--nc-type-reading-tracking); }
+.ty-nav { font: var(--nc-type-nav); font-stretch: var(--nc-type-nav-stretch); letter-spacing: var(--nc-type-nav-tracking); }
+.ty-nav-group { font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); }
+.ty-index { font: var(--nc-type-index); font-stretch: var(--nc-type-index-stretch); letter-spacing: var(--nc-type-index-tracking); }
 .ty-ui { font: var(--nc-type-ui); font-stretch: var(--nc-type-ui-stretch); letter-spacing: var(--nc-type-ui-tracking); }
 .ty-field { font: var(--nc-type-field); font-stretch: var(--nc-type-field-stretch); letter-spacing: var(--nc-type-field-tracking); }
 .ty-label { font: var(--nc-type-label); font-stretch: var(--nc-type-label-stretch); letter-spacing: var(--nc-type-label-tracking); text-transform: var(--nc-type-label-case); }

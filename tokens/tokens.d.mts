@@ -18,6 +18,8 @@ export declare const color: {
     readonly "surface-sunken": string;
     /** a field */
     readonly well: string;
+    /** the ground of a page that is read, in the calm style: documentation and landing pages */
+    readonly sheet: string;
     /** its face */
     readonly control: string;
     readonly "control-hover": string;
@@ -107,6 +109,22 @@ export declare const color: {
     readonly "on-screen-muted": string;
     /** a literal, a sensitive value */
     readonly "screen-hot": string;
+    /** the field of a listing */
+    readonly "code-surface": string;
+    /** the hairline around a listing: decoration */
+    readonly "code-border": string;
+    /** code that no other role colors */
+    readonly "code-text": string;
+    /** types, functions and members */
+    readonly "code-name": string;
+    /** comments */
+    readonly "code-comment": string;
+    /** keywords */
+    readonly "code-keyword": string;
+    /** strings, numbers and other literals */
+    readonly "code-literal": string;
+    /** the wash behind a marked line */
+    readonly "code-mark": string;
     /** a tenant's braces take the tenant's secondary color */
     readonly "scope-tenant": string;
     /** a team's braces are plain ink */
@@ -127,6 +145,8 @@ export declare const color: {
     readonly "surface-sunken": string;
     /** a field */
     readonly well: string;
+    /** the ground of a page that is read, in the calm style: documentation and landing pages */
+    readonly sheet: string;
     /** its face */
     readonly control: string;
     readonly "control-hover": string;
@@ -216,6 +236,22 @@ export declare const color: {
     readonly "on-screen-muted": string;
     /** a literal, a sensitive value */
     readonly "screen-hot": string;
+    /** the field of a listing */
+    readonly "code-surface": string;
+    /** the hairline around a listing: decoration */
+    readonly "code-border": string;
+    /** code that no other role colors */
+    readonly "code-text": string;
+    /** types, functions and members */
+    readonly "code-name": string;
+    /** comments */
+    readonly "code-comment": string;
+    /** keywords */
+    readonly "code-keyword": string;
+    /** strings, numbers and other literals */
+    readonly "code-literal": string;
+    /** the wash behind a marked line */
+    readonly "code-mark": string;
     /** a tenant's braces take the tenant's secondary color */
     readonly "scope-tenant": string;
     /** a team's braces are plain ink */
@@ -315,6 +351,15 @@ export declare const type: {
     readonly fontStretch: string;
     readonly letterSpacing: string;
   };
+  /** the third heading level of a page that is read */
+  readonly "subheading-long": {
+    readonly fontFamily: readonly string[];
+    readonly fontSize: string;
+    readonly fontWeight: number;
+    readonly lineHeight: number;
+    readonly fontStretch: string;
+    readonly letterSpacing: string;
+  };
   /** the smallest heading */
   readonly minor: {
     readonly fontFamily: readonly string[];
@@ -344,6 +389,33 @@ export declare const type: {
   };
   /** long-form documentation, on the measure */
   readonly reading: {
+    readonly fontFamily: readonly string[];
+    readonly fontSize: string;
+    readonly fontWeight: number;
+    readonly lineHeight: number;
+    readonly fontStretch: string;
+    readonly letterSpacing: string;
+  };
+  /** an entry of a documentation page's navigation */
+  readonly nav: {
+    readonly fontFamily: readonly string[];
+    readonly fontSize: string;
+    readonly fontWeight: number;
+    readonly lineHeight: number;
+    readonly fontStretch: string;
+    readonly letterSpacing: string;
+  };
+  /** a group of a documentation page's navigation, in sentence case */
+  readonly "nav-group": {
+    readonly fontFamily: readonly string[];
+    readonly fontSize: string;
+    readonly fontWeight: number;
+    readonly lineHeight: number;
+    readonly fontStretch: string;
+    readonly letterSpacing: string;
+  };
+  /** an entry of a page's index of its headings */
+  readonly index: {
     readonly fontFamily: readonly string[];
     readonly fontSize: string;
     readonly fontWeight: number;
@@ -584,6 +656,9 @@ export declare const property: {
   readonly "nc-type-subheading": string;
   readonly "nc-type-subheading-stretch": string;
   readonly "nc-type-subheading-tracking": string;
+  readonly "nc-type-subheading-long": string;
+  readonly "nc-type-subheading-long-stretch": string;
+  readonly "nc-type-subheading-long-tracking": string;
   readonly "nc-type-minor": string;
   readonly "nc-type-minor-stretch": string;
   readonly "nc-type-minor-tracking": string;
@@ -596,6 +671,15 @@ export declare const property: {
   readonly "nc-type-reading": string;
   readonly "nc-type-reading-stretch": string;
   readonly "nc-type-reading-tracking": string;
+  readonly "nc-type-nav": string;
+  readonly "nc-type-nav-stretch": string;
+  readonly "nc-type-nav-tracking": string;
+  readonly "nc-type-nav-group": string;
+  readonly "nc-type-nav-group-stretch": string;
+  readonly "nc-type-nav-group-tracking": string;
+  readonly "nc-type-index": string;
+  readonly "nc-type-index-stretch": string;
+  readonly "nc-type-index-tracking": string;
   readonly "nc-type-ui": string;
   readonly "nc-type-ui-stretch": string;
   readonly "nc-type-ui-tracking": string;
@@ -623,6 +707,7 @@ export declare const property: {
   readonly "nc-color-surface-raised": string;
   readonly "nc-color-surface-sunken": string;
   readonly "nc-color-well": string;
+  readonly "nc-color-sheet": string;
   readonly "nc-color-control": string;
   readonly "nc-color-control-hover": string;
   readonly "nc-color-control-pressed": string;
@@ -690,6 +775,14 @@ export declare const property: {
   readonly "nc-color-on-screen-secondary": string;
   readonly "nc-color-on-screen-muted": string;
   readonly "nc-color-screen-hot": string;
+  readonly "nc-color-code-surface": string;
+  readonly "nc-color-code-border": string;
+  readonly "nc-color-code-text": string;
+  readonly "nc-color-code-name": string;
+  readonly "nc-color-code-comment": string;
+  readonly "nc-color-code-keyword": string;
+  readonly "nc-color-code-literal": string;
+  readonly "nc-color-code-mark": string;
   readonly "nc-color-scope-tenant": string;
   readonly "nc-color-scope-team": string;
   readonly "nc-color-scope-platform": string;

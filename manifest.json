@@ -1148,8 +1148,8 @@
       "sha256": "99f914c24f711d74ec06ae5da3884f0e6ae2ebdcd8a0d071d06274cde13aee6a"
     },
     "mui/instrument.json": {
-      "bytes": 19362,
-      "sha256": "4a2aa9061e3af8492877d11b446ef2f3839c732d9e12f7df6a8b2cf26c5eef93"
+      "bytes": 19958,
+      "sha256": "a0f2a4d84932ee73a5f0d2c693f25e9a772f64c5b34cbfb7467a29af792b7182"
     },
     "slides/instrument.css": {
       "bytes": 302796,
@@ -1160,40 +1160,40 @@
       "sha256": "9d65954f89d145a75bad6836ca98740f746062df0ef27de6960d1881f7f5f37e"
     },
     "tokens/derive.d.mts": {
-      "bytes": 3881,
-      "sha256": "b238c4f7f80fd3f9b02dd50642ce9027765448f1853349cd17f6bfe913c83cdb"
+      "bytes": 4432,
+      "sha256": "25a1820e33c4cabf895b9a272a39f084f6f09233cecbf486ea7bce4ce0af0387"
     },
     "tokens/derive.mjs": {
-      "bytes": 36604,
-      "sha256": "11ce9994c3104aef5c1ac4f945829467f5806f81c0994a9216dc7632c171eba0"
+      "bytes": 37928,
+      "sha256": "1a4d221f0e64f593c9dfe61956d38841ed329ee736d6d4f4bb227dc977b04da9"
     },
     "tokens/derive.vectors.json": {
-      "bytes": 38818,
-      "sha256": "11a3a1186ff33cb0178a6f96c32e0729edef7fbe814513b43eaaa1335389a567"
+      "bytes": 49686,
+      "sha256": "56889fe2dd4dae05402e4d9adb0e1f9dfe050863cf229eb3da26a605bd56fa6a"
     },
     "tokens/tokens.css": {
-      "bytes": 34670,
-      "sha256": "eb7660c9d5610a7a67fdf3dec7c85875d92c563f0d425e46465aee1ff39275b0"
+      "bytes": 38530,
+      "sha256": "9e8faa720fa02a221dd3c4d90200b36098649a8664d3e10b7284bc6eca191410"
     },
     "tokens/tokens.d.mts": {
-      "bytes": 25955,
-      "sha256": "f7b93519cbfcf2770176d874ce6b743914b282238934a13eeabc7289ba5994db"
+      "bytes": 29481,
+      "sha256": "401a24aea0d884bbe26326addb01e3d1c539e00334cf54e931a1a037ec1d5264"
     },
     "tokens/tokens.json": {
-      "bytes": 100780,
-      "sha256": "eca80d2ab1b7ae25c54a36c4818b5e1d0a1593a93c608bb9f6ec7da459301164"
+      "bytes": 110517,
+      "sha256": "8a61aad7c35d107ff4a0dc8e2507009fa879ad8588c1d796a4c7022a6915fc02"
     },
     "tokens/tokens.mjs": {
-      "bytes": 22411,
-      "sha256": "cc16f8bc800d36a631e51d573812411fde0dbb5948ea52d04f595ddf996d1b54"
+      "bytes": 25533,
+      "sha256": "6b0a0bd1f2c4d42077783f3838391de0372ea2b6e7932ad16d73e874505474c7"
     },
     "tokens/tokens.resolver.json": {
-      "bytes": 138142,
-      "sha256": "3fa09c9dbfcb6e37ea0f9e40a4bedb20fc2519a3ba8e58d649e2d9c8fd10c05b"
+      "bytes": 150778,
+      "sha256": "850b750e1e7db9dc07c076b4fb4475ea1a6683b798121978b63ed32b1c478573"
     },
     "tokens/tokens.static.css": {
-      "bytes": 22667,
-      "sha256": "5ce3d30a6161563cab58cb8a66f131de1123aa47bc2b5b2f143514aa25d38e34"
+      "bytes": 25366,
+      "sha256": "904d6c9d0fbc1abb442f199239dbd3252e496f19aeed700e584ed541a3ac76b6"
     },
     "vendoring/vendor-brand.mjs": {
       "bytes": 12960,

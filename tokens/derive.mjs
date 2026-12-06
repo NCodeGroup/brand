@@ -402,6 +402,14 @@ const DATA = {
     "on-screen-secondary",
     "on-screen-muted",
     "screen-hot",
+    "code-surface",
+    "code-border",
+    "code-text",
+    "code-name",
+    "code-comment",
+    "code-keyword",
+    "code-literal",
+    "code-mark",
     "scope-tenant",
     "scope-team",
     "scope-platform"
@@ -409,7 +417,9 @@ const DATA = {
   "ramps": {
     "stone.0": "#FFFFFF",
     "amber.300": "#FAC13B",
-    "stone.925": "#171714"
+    "stone.100": "#F0F0ED",
+    "stone.925": "#171714",
+    "stone.975": "#0A0A08"
   },
   "themes": {
     "light": {
@@ -515,6 +525,14 @@ const DATA = {
           "h": "h + 4"
         },
         "screen-hot": "{amber.300}",
+        "code-surface": "{stone.100}",
+        "code-border": "{color.border}",
+        "code-text": "{color.text-secondary}",
+        "code-name": "{color.text}",
+        "code-comment": "{color.text-muted}",
+        "code-keyword": "{color.primary-text}",
+        "code-literal": "{color.warning-text}",
+        "code-mark": "{color.primary-subtle}",
         "scope-tenant": {
           "from": "{brand-secondary}",
           "l": "min(l, 0.48)",
@@ -531,6 +549,7 @@ const DATA = {
         "surface-raised": "#FFFFFF",
         "surface-sunken": "#F0F0ED",
         "well": "#FFFFFF",
+        "sheet": "#FFFFFF",
         "control": "#FFFFFF",
         "control-hover": "#F0F0ED",
         "control-pressed": "#D9D9D4",
@@ -678,6 +697,14 @@ const DATA = {
           "h": "h + 4"
         },
         "screen-hot": "{amber.300}",
+        "code-surface": "{stone.975}",
+        "code-border": "{color.border}",
+        "code-text": "{color.text-secondary}",
+        "code-name": "{color.text}",
+        "code-comment": "{color.text-muted}",
+        "code-keyword": "{color.primary-text}",
+        "code-literal": "{color.warning-text}",
+        "code-mark": "{color.primary-subtle}",
         "scope-tenant": "{color.screen-lit}",
         "scope-team": "{color.text}",
         "scope-platform": "{color.hazard}"
@@ -689,6 +716,7 @@ const DATA = {
         "surface-raised": "#282824",
         "surface-sunken": "#11110F",
         "well": "#0A0A08",
+        "sheet": "#171714",
         "control": "#282824",
         "control-hover": "#343430",
         "control-pressed": "#11110F",
@@ -1190,6 +1218,14 @@ const DATA = {
     "on-screen-secondary": "--nc-color-on-screen-secondary",
     "on-screen-muted": "--nc-color-on-screen-muted",
     "screen-hot": "--nc-color-screen-hot",
+    "code-surface": "--nc-color-code-surface",
+    "code-border": "--nc-color-code-border",
+    "code-text": "--nc-color-code-text",
+    "code-name": "--nc-color-code-name",
+    "code-comment": "--nc-color-code-comment",
+    "code-keyword": "--nc-color-code-keyword",
+    "code-literal": "--nc-color-code-literal",
+    "code-mark": "--nc-color-code-mark",
     "scope-tenant": "--nc-color-scope-tenant",
     "scope-team": "--nc-color-scope-team",
     "scope-platform": "--nc-color-scope-platform",
