@@ -34,12 +34,13 @@ Components read roles, never ramp steps. Each role is one custom property, `--nc
 
 | Group | Roles | What they are |
 |---|---|---|
-| Case | `page`, `page-sunken`, `surface`, `surface-raised`, `surface-sunken`, `well` | The case, a plate, the brightest sheet, a recess, a field |
+| Case | `page`, `page-sunken`, `surface`, `surface-raised`, `surface-sunken`, `well`, `sheet` | The case, a plate, the brightest sheet, a recess, a field, the ground of a page that is read |
 | Keys | `control`, `control-hover`, `control-pressed`, `ghost-hover`, `ghost-pressed` | The face of a neutral key in each state |
 | Lines | `border`, `border-strong`, `lamp-unlit` | A hairline, the edge of a control (3 to 1), an unlit lamp |
 | Type | `text`, `text-secondary`, `text-muted`, `text-disabled`, `code-tint` | Running text, secondary text, engraved labels, disabled text, the tint behind inline code |
 | Primary | `primary`, `on-primary`, `primary-shade`, `primary-hover`, `primary-pressed`, `primary-edge`, `primary-lip`, `primary-text`, `primary-subtle`, `primary-subtle-border`, `focus` | What you press, derived from `--nc-brand` |
 | Screen | `screen`, `screen-raised`, `screen-border`, `screen-lit`, `on-screen`, `on-screen-secondary`, `on-screen-muted`, `screen-hot` | What you are shown, derived from `--nc-brand-secondary` |
+| Quiet listing | `code-surface`, `code-border`, `code-text`, `code-name`, `code-comment`, `code-keyword`, `code-literal`, `code-mark` | A listing on a page that is read: its field, its hairline, its inks, keywords from `--nc-brand`, literals and a marked line |
 | Scope | `scope-tenant`, `scope-team`, `scope-platform` | The ink of a brace, one per kind of boundary |
 | Status | `success`, `warning`, `danger`, `info`, each with `on-`, `-mark`, `-text`, `-subtle`, `-border`; and `danger-hover`, `danger-lip` | `-mark` is a lamp, icon or line (3 to 1). `-text` is running text (4.5 to 1). A danger key has a hover and a lip of its own |
 | Hazard | `hazard`, `on-hazard` | Tape, the same in both themes |
@@ -51,14 +52,28 @@ text, a line or a lamp, never `primary`, which is a key's face and may be too li
 
 ## What Amber Means
 
-Amber is the one supporting hue, and it means "this is not routine": a warning, hazard tape, and on a screen a literal
-or a sensitive value. Nothing else is amber. A highlight, a badge or a new feature takes another treatment.
+Amber is the one supporting hue, and it means "this is not routine": a warning, hazard tape, on a screen a literal
+or a sensitive value, and in a quiet listing a literal. Nothing else is amber. A highlight, a badge or a new feature
+takes another treatment.
 
 ## A Theme
 
 A theme is nothing but the root's `color-scheme`: the page follows the reader's system setting until `data-theme`
 pins it to `light` or `dark`. On paper a page takes the light theme. A screen is the same in both themes, as hazard
 tape is.
+
+## A Page That Is Read
+
+A documentation page and a landing page take the calm style
+([the decision](../docs/decisions/1019-pages-that-are-read-take-the-calm-style.md)). The page stands on `sheet`,
+white in the light theme and stone 925 in the dark. A listing on it is quiet: its field is `code-surface`, a little
+darker than the sheet in both themes, edged by the hairline `code-border`. Code takes the text's own inks:
+`code-text` for what no other role colors, `code-name` for types and members, and `code-comment` for comments.
+Keywords take `code-keyword`, the brand as text, which follows a tenant's color as `primary-text` does. Literals
+take `code-literal`, amber. A marked line stands on `code-mark`, the wash of a selected option.
+
+`syntax/instrument-code.json` colors code with these roles for Expressive Code, as `syntax/instrument-screen.json`
+colors code on a screen. The console, the sign-in pages, email and slides keep the case, the keys and the screen.
 
 ## Computed Contrast
 
