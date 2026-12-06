@@ -158,15 +158,21 @@ describe('long-form density', () => {
     for (const role of [...roles, 'headline']) assert.equal(type[role].width, 'text', role);
   });
 
-  test('the documentation frame is capped at the width the guide states and centred, with its selector and page index at the dense interface size', () => {
+  test('the documentation frame is capped at the width the guide states and centred: the navigation, then the sheet with the index inside it', () => {
     const base = rules(read('css/base.css'));
     const frame = find(base, '.docs__frame').filter((r) => !r.at.length && r.declarations['margin-inline'] === 'auto');
     assert.equal(frame.length, 1);
     const cap = /^(\d+)rem$/.exec(frame[0].declarations['max-width'])?.[1];
     assert.equal(cap, '90');
     assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes(`no wider than ${cap} rem`), `the guide states ${cap} rem`);
-    for (const selector of ['.docs__nav', '.toc__link']) {
-      assert.ok(find(base, selector).some((r) => !r.at.length && r.declarations['font-size'] === 'var(--nc-text-sm)'), selector);
+    const columns = find(base, '.docs__frame').filter((r) => !r.at.length && r.declarations['grid-template-columns']);
+    assert.equal(columns[0].declarations['grid-template-columns'], '17rem minmax(0, 1fr)');
+    const sheet = find(base, '.docs__sheet').filter((r) => !r.at.length && r.declarations.background)[0];
+    assert.equal(sheet.declarations.background, 'var(--nc-color-sheet)');
+    assert.equal(sheet.declarations['border-radius'], 'var(--nc-radius-module)');
+    assert.equal(sheet.declarations['grid-template-columns'], 'minmax(0, 53rem) 11rem');
+    for (const [selector, role] of [['.navgroup__link', 'nav'], ['.navgroup__label', 'nav-group'], ['.toc__link', 'index']]) {
+      assert.ok(find(base, selector).some((r) => !r.at.length && r.declarations.font === `var(--nc-type-${role})`), selector);
     }
   });
 
