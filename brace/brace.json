@@ -25,7 +25,7 @@
     "bottom": "M10 -2H8A3 3 0 0 1 5 -5H3A5 5 0 0 0 8 0H10Z"
   },
   "md": {
-    "note": "a card, the memory panel",
+    "note": "a tenant's card on a phone, the settings cascade",
     "stroke": 3,
     "hookRadius": 6.5,
     "cuspRadius": 7.5,

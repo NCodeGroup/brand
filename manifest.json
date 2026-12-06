@@ -32,12 +32,12 @@
       "sha256": "433f1eded6c2a7ff46dba92275c63fc9aeb62e0b494e9d38639a211ebcf05764"
     },
     "brace/brace.json": {
-      "bytes": 2214,
-      "sha256": "765086e26f5ab4c19a96b626854b7cb3bfa45b2356203bbc49a296fb4018eb6e"
+      "bytes": 2238,
+      "sha256": "2c814a2732b770177639095afd00a7755c823af80afc89b2f963ca538a9d910b"
     },
     "css/base.css": {
-      "bytes": 106594,
-      "sha256": "b19b7ebe27e273e29e14d66805377841cf45318ebe0711fe209c373c6d788de9"
+      "bytes": 103739,
+      "sha256": "2a77e44767f7a574d2ab038bb5c62032a23d13641da44d14de0e21fb1c3c7802"
     },
     "css/fonts.css": {
       "bytes": 3511,
@@ -1176,28 +1176,28 @@
       "sha256": "25c4416066ab2a18e968b1246ae03e4eaac511b7a3261f2aebcdcefee14a2157"
     },
     "tokens/tokens.css": {
-      "bytes": 38924,
-      "sha256": "b30fa8adec73797046f0ec88e53868c74e006347e2ef0c2c326e9a02a88165bd"
+      "bytes": 38948,
+      "sha256": "af3518e55ce0455f8912ca79dda813bfa3b3a1921f7a379c70c528da795e29c8"
     },
     "tokens/tokens.d.mts": {
-      "bytes": 29498,
-      "sha256": "ba175e02f05f8de31b547e603ec0f4a427538a0da331cfa476f0add9759b72e7"
+      "bytes": 29522,
+      "sha256": "2dfe4ea3a9be9931247e46635c5dee648308590aa0e1a753e46ac0326ec6ad6f"
     },
     "tokens/tokens.json": {
-      "bytes": 111225,
-      "sha256": "85bbf3972a63e3b4666707a5cd3f181f8737e689f324393ce9a26c1fda72e546"
+      "bytes": 111273,
+      "sha256": "266a106031058fdd3ed72e1c8411fd9454e7267619d530597a1c9a76eb13da86"
     },
     "tokens/tokens.mjs": {
       "bytes": 25550,
       "sha256": "163c1d0c8636af78bfa1411f6b9b9fe2943bce22c2091710951ae79f0739fa56"
     },
     "tokens/tokens.resolver.json": {
-      "bytes": 151710,
-      "sha256": "e30d064ddc72c696ccc6677add1fa1ee1b5fa34fef58d38341faeb15d2e1aaf7"
+      "bytes": 151758,
+      "sha256": "4d9259dda0444571934b4ea81645f01eed7a0289ff8075341da3c7d8e92f813a"
     },
     "tokens/tokens.static.css": {
-      "bytes": 25730,
-      "sha256": "0392aa112ce5e41ad82865b7a4d069e86a112e2ffc3ef24b021c846db02d274f"
+      "bytes": 25754,
+      "sha256": "d6d1560f9160e367b2eff424e787dd654a6f244ce540eed043e5ae034ff06988"
     },
     "vendoring/vendor-brand.mjs": {
       "bytes": 12960,

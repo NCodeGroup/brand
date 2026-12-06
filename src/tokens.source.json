@@ -224,7 +224,7 @@
       "$note": "The brace is drawn the way the mark's brace is: straight stems, circular hooks at the ends and a cusp of two arcs whose tip is half the stroke high. w is the stroke, r the hook's radius and c the cusp's, both on the centerline, and e the straight end of a hook, all in pixels. 'mark' is the mark's own brace in its 64-unit grid. The others take any height: their hooks and cusp keep their size and only the stems stretch. Their radii are about twice the mark's for the same stroke, so the shape still reads as a brace when the stems are long.",
       "mark": { "w": 4, "r": 5, "c": 6, "e": 1 },
       "sm": { "w": 2, "r": 4, "c": 4, "e": 2, "note": "a lifetime in a code listing" },
-      "md": { "w": 3, "r": 6.5, "c": 7.5, "e": 3, "note": "a card, the memory panel" },
+      "md": { "w": 3, "r": 6.5, "c": 7.5, "e": 3, "note": "a tenant's card on a phone, the settings cascade" },
       "lg": { "w": 4, "r": 9, "c": 10, "e": 4, "note": "the frame of a console workspace" }
     }
   },

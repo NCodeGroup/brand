@@ -582,7 +582,7 @@ export declare const brace: {
     readonly width: string;
     readonly minHeight: string;
   };
-  /** a card, the memory panel */
+  /** a tenant's card on a phone, the settings cascade */
   readonly md: {
     readonly width: string;
     readonly minHeight: string;

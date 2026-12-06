@@ -124,13 +124,12 @@ and the platform boundary wear it. Don't use stripes for decoration, for an erro
 <h2 id="the-brace">The Brace</h2>
 <p><strong>A brace marks a scope: it is drawn around what one named boundary holds, a security boundary or the lifetime of a
 secret, and nowhere else.</strong></p>
-<p>A motif drawn everywhere stops meaning anything, so the brace has six uses and a list of places it never goes.</p>
+<p>A motif drawn everywhere stops meaning anything, so the brace has five uses and a list of places it never goes.</p>
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">Place</th><th scope="col">What it holds</th><th scope="col">Size and ink</th></tr></thead>
 <tbody>
 <tr><td>The console's workspace</td><td>Everything the active boundary governs: the selector and the page</td><td><code>brace-lg</code>, the ink of the boundary's kind</td></tr>
 <tr><td>A tenant's card: sign-in, consent, an authorization error</td><td>What the tenant shows its user</td><td><code>brace-lg</code>, <code>brace-md</code> on a phone, <code>scope-tenant</code></td></tr>
-<tr><td>The memory panel</td><td>The bytes of a key while it is in scope</td><td><code>brace-lg</code>, lit</td></tr>
 <tr><td>A listing</td><td>The lines in which a secret lives, from the line that creates it to the line where it is zeroed</td><td><code>brace-sm</code>, in the gutter: lit on a screen, <code>--nc-color-code-keyword</code> on a quiet listing</td></tr>
 <tr><td>A diagram of the settings cascade</td><td>Each boundary's settings, nested</td><td><code>brace-md</code>, left side only, one ink per kind</td></tr>
 <tr><td>The boundary plate</td><td>The kind and the name of a boundary</td><td>The mark's own brace, in the plate's ink</td></tr>
@@ -150,7 +149,7 @@ twice the mark's for the same stroke, so the shape still reads as a brace when t
 <tbody>
 <tr><td><code>brace-mark</code></td><td class="num">4 of 64 units</td><td class="num">5</td><td class="num">6</td><td class="num">12 of 48 units</td><td class="num">Fixed shape</td><td>The boundary plate</td></tr>
 <tr><td><code>brace-sm</code></td><td class="num">2 px</td><td class="num">4</td><td class="num">4</td><td class="num">10 px</td><td class="num">17 px</td><td>A lifetime in a code listing</td></tr>
-<tr><td><code>brace-md</code></td><td class="num">3 px</td><td class="num">6.5</td><td class="num">7.5</td><td class="num">17 px</td><td class="num">30 px</td><td>A card, the memory panel</td></tr>
+<tr><td><code>brace-md</code></td><td class="num">3 px</td><td class="num">6.5</td><td class="num">7.5</td><td class="num">17 px</td><td class="num">30 px</td><td>A tenant's card on a phone, the settings cascade</td></tr>
 <tr><td><code>brace-lg</code></td><td class="num">4 px</td><td class="num">9</td><td class="num">10</td><td class="num">23 px</td><td class="num">40 px</td><td>The frame of a console workspace</td></tr>
 </tbody>
 </table></div>

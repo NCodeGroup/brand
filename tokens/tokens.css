@@ -179,7 +179,7 @@
 
   /* ---- the brace: the width of each stretching brace, as build.mjs draws it in brace/ */
   --nc-brace-sm: 10px; /* a lifetime in a code listing */
-  --nc-brace-md: 17px; /* a card, the memory panel */
+  --nc-brace-md: 17px; /* a tenant's card on a phone, the settings cascade */
   --nc-brace-lg: 23px; /* the frame of a console workspace */
 
   /* ---- type roles: a font shorthand each, with its width and tracking beside it as --nc-type-<role>-stretch and -tracking, and its case as -case where it sets one */

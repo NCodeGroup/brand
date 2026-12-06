@@ -1379,56 +1379,21 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
 .monitor__lamps { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nc-space-3) var(--nc-space-6); padding: var(--nc-space-2) var(--nc-space-3) var(--nc-space-4); }
 .monitor__lamps .label { color: var(--nc-color-text-secondary); }
 .monitor__size { margin-inline-start: auto; display: flex; align-items: center; gap: var(--nc-space-3); }
-.monitor__screen pre { padding-block: 1rem 1.0625rem; font-size: 0.78125rem; }
 
-/* The memory panel: the key's 32 bytes, held between braces the way the mark holds its letter. */
-.memory { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: var(--nc-space-4); align-items: stretch; padding: 1.25rem 1.375rem 1.375rem 1.125rem; border-top: var(--nc-border-hair) solid var(--nc-color-screen-border); }
-.memory__offsets { display: grid; gap: 0.375rem; align-items: center; }
-.memory__offset { font-family: var(--nc-font-mono); font-stretch: var(--nc-width-code); font-size: var(--nc-text-2xs); color: var(--nc-color-on-screen-muted); }
-.memory__cells { --nc-brace-gap: 0.625rem; display: grid; gap: 0.375rem; margin-inline: calc(var(--nc-brace-lg) + 0.625rem); }
-.memory__row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.375rem; align-items: center; }
+/* A memory cell: one byte of a secret on a screen. A zeroed byte is hollow, and the byte being zeroed is lit. */
 .cell {
-  --nc-i: calc(var(--nc-r, 0) * 8 + var(--nc-c, 0));
   display: grid; place-items: center; height: 2.625rem;
   border-radius: var(--nc-radius-cell);
   background-color: var(--nc-color-screen-raised);
-  box-shadow: inset 0 0 0 1px transparent;
   color: var(--nc-color-screen-hot);
   font-family: var(--nc-font-mono); font-stretch: var(--nc-width-readout); font-size: 0.9375rem; font-weight: var(--nc-weight-medium); line-height: 1; font-feature-settings: "zero" 1;
 }
 .cell b, .cell i { grid-area: 1 / 1; font: inherit; font-feature-settings: inherit; }
 .cell i { opacity: 0; }
-/* The still frame, shown as it is when motion is reduced: the sweep has reached the twentieth byte. */
 .cell--zero { background-color: transparent; box-shadow: inset 0 0 0 1px var(--nc-color-screen-border); color: var(--nc-color-on-screen-muted); }
 .cell--zero b { opacity: 0; }
 .cell--zero i { opacity: 1; }
 .cell--cursor { background-color: var(--nc-color-screen-lit); color: var(--nc-color-screen); }
-
-.memory__row:nth-child(2) { --nc-r: 1; }
-.memory__row:nth-child(3) { --nc-r: 2; }
-.memory__row:nth-child(4) { --nc-r: 3; }
-.cell:nth-child(2) { --nc-c: 1; }
-.cell:nth-child(3) { --nc-c: 2; }
-.cell:nth-child(4) { --nc-c: 3; }
-.cell:nth-child(5) { --nc-c: 4; }
-.cell:nth-child(6) { --nc-c: 5; }
-.cell:nth-child(7) { --nc-c: 6; }
-.cell:nth-child(8) { --nc-c: 7; }
-
-/* In motion: the key is rented, held, then zeroed byte by byte as its owner is disposed. Values tick; they never fade. */
-@media (prefers-reduced-motion: no-preference) {
-  .memory--live .cell, .memory--live .cell b, .memory--live .cell i { animation-duration: 9s; animation-timing-function: var(--nc-ease-tick); animation-iteration-count: infinite; animation-delay: calc(var(--nc-i) * 60ms); animation-fill-mode: both; }
-  .memory--live .cell { animation-name: cell-box; }
-  .memory--live .cell b { animation-name: cell-live; }
-  .memory--live .cell i { animation-name: cell-zero; }
-}
-@keyframes cell-box {
-  0% { background-color: var(--nc-color-screen-raised); box-shadow: inset 0 0 0 1px transparent; color: var(--nc-color-screen-hot); }
-  44% { background-color: var(--nc-color-screen-lit); box-shadow: inset 0 0 0 1px transparent; color: var(--nc-color-screen); }
-  46%, 100% { background-color: transparent; box-shadow: inset 0 0 0 1px var(--nc-color-screen-border); color: var(--nc-color-on-screen-muted); }
-}
-@keyframes cell-live { 0% { opacity: 1; } 46%, 100% { opacity: 0; } }
-@keyframes cell-zero { 0% { opacity: 0; } 46%, 100% { opacity: 1; } }
 
 .claims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--nc-space-4); }
 .claims--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1506,10 +1471,6 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .landing .key:not(.key--sm, .key--icon) { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
   .headline { font-size: var(--nc-text-4xl); }
   .claims--4 { grid-template-columns: minmax(0, 1fr); }
-  .memory { grid-template-columns: minmax(0, 1fr); padding-inline: 0.75rem; }
-  .memory__offsets { display: none; }
-  .memory__cells { --nc-brace-image: url("../brace/brace-md.svg"); --nc-brace-width: var(--nc-brace-md); --nc-brace-gap: 0.375rem; gap: 0.25rem; margin-inline: calc(var(--nc-brace-md) + 0.375rem); }
-  .memory__row { gap: 0.25rem; }
   .cell { height: 2rem; font-size: var(--nc-text-xs); font-stretch: var(--nc-width-code); }
   .lattice__row { grid-template-columns: minmax(0, 1fr) auto; }
   .lattice__row .label { display: none; }

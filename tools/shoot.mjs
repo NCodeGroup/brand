@@ -104,7 +104,7 @@ const problems = [];
 const taken = [];
 mkdirSync(outDir, { recursive: true });
 for (const job of selected) {
-  // Reduced motion pins the animated parts (the memory panel, the loading lamps) to their designed still state.
+  // Reduced motion pins the animated parts (the loading lamps) to their designed still state.
   const context = await browser.newContext({ viewport: job.size, deviceScaleFactor: 1, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const name = [job.scene, job.theme, job.size.width, job.suffix].filter(Boolean).join('-');

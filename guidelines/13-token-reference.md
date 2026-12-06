@@ -299,7 +299,7 @@ Public.
 | Custom property | Value | What it is |
 |---|---|---|
 | `--nc-brace-sm` | `10px` | a lifetime in a code listing |
-| `--nc-brace-md` | `17px` | a card, the memory panel |
+| `--nc-brace-md` | `17px` | a tenant's card on a phone, the settings cascade |
 | `--nc-brace-lg` | `23px` | the frame of a console workspace |
 
 ### Primitives: color ramps

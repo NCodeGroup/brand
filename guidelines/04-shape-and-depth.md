@@ -38,13 +38,12 @@ and the platform boundary wear it. Don't use stripes for decoration, for an erro
 **A brace marks a scope: it is drawn around what one named boundary holds, a security boundary or the lifetime of a
 secret, and nowhere else.**
 
-A motif drawn everywhere stops meaning anything, so the brace has six uses and a list of places it never goes.
+A motif drawn everywhere stops meaning anything, so the brace has five uses and a list of places it never goes.
 
 | Place | What it holds | Size and ink |
 |---|---|---|
 | The console's workspace | Everything the active boundary governs: the selector and the page | `brace-lg`, the ink of the boundary's kind |
 | A tenant's card: sign-in, consent, an authorization error | What the tenant shows its user | `brace-lg`, `brace-md` on a phone, `scope-tenant` |
-| The memory panel | The bytes of a key while it is in scope | `brace-lg`, lit |
 | A listing | The lines in which a secret lives, from the line that creates it to the line where it is zeroed | `brace-sm`, in the gutter: lit on a screen, `--nc-color-code-keyword` on a quiet listing |
 | A diagram of the settings cascade | Each boundary's settings, nested | `brace-md`, left side only, one ink per kind |
 | The boundary plate | The kind and the name of a boundary | The mark's own brace, in the plate's ink |
@@ -65,7 +64,7 @@ twice the mark's for the same stroke, so the shape still reads as a brace when t
 |---|---:|---:|---:|---:|---:|---|
 | `brace-mark` | 4 of 64 units | 5 | 6 | 12 of 48 units | Fixed shape | The boundary plate |
 | `brace-sm` | 2 px | 4 | 4 | 10 px | 17 px | A lifetime in a code listing |
-| `brace-md` | 3 px | 6.5 | 7.5 | 17 px | 30 px | A card, the memory panel |
+| `brace-md` | 3 px | 6.5 | 7.5 | 17 px | 30 px | A tenant's card on a phone, the settings cascade |
 | `brace-lg` | 4 px | 9 | 10 | 23 px | 40 px | The frame of a console workspace |
 <!-- /generated:braces -->
 
