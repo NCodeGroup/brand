@@ -52,7 +52,8 @@ flowchart LR
   a change to a source ends with `pnpm run build` and its commit holds what the build wrote
   ([ADR-1000](decisions/1000-one-token-source-and-one-generator-write-every-committed-file.md)).
 - No npm dependency: every script the build, the check and the tests run uses Node.js built-ins alone, so
-  `package.json` has none; `pnpm-lock.yaml` records only pnpm itself. Only the by-hand tools load Playwright, from wherever Node.js finds it.
+  `package.json` has none; `pnpm-lock.yaml` records only pnpm itself. Only the by-hand tools load Playwright,
+  from wherever Node.js finds it.
 - The build writes and removes real files inside the repository alone: it refuses a symbolic link in a folder it
   writes, and a font or icon name with a path in it.
 - Every external input is pinned by SHA-256 in a lock beside it, `src/fonts/fonts.lock.json` and
