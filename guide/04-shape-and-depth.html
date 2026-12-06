@@ -108,6 +108,15 @@ Flush: a 1-pixel lip, <code>--nc-elevation-flush</code>. Raised: a 2-pixel lip, 
 <li><em>Focus is one ring.</em> 2 pixels of <code>--nc-color-focus</code>, 2 pixels clear of the part, on everything. On a screen the
 ring is lit, <code>--nc-color-screen-lit</code>, and a listing that scrolls draws it just inside its own edge.</li>
 </ul>
+<h2 id="a-page-that-is-read">A Page That Is Read</h2>
+<p>A page that is read is flat (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1019-pages-that-are-read-take-the-calm-style.md">the decision</a>).
+Nothing on it is raised, recessed or moved: no lip, no shade, no glint and no travel. The sheet is
+<code>--nc-color-sheet</code>, edged by a 1-pixel hairline, <code>--nc-color-border</code>, with the 14-pixel radius <code>--nc-radius-module</code>.
+A listing, a card and the links to the previous and next page are edged the same way, with the 10-pixel radius
+<code>--nc-radius-panel</code>, a listing by <code>--nc-color-code-border</code>. A key keeps its face and its edge, and a chosen key, tab
+or entry of the navigation is told by its ink, <code>--nc-color-primary-text</code>, and by a line beside or under it. Space
+separates the parts of the page; a hairline is drawn only where space cannot: under the page's head, under a
+table's head and between its rows.</p>
 <h2 id="hazard-tape">Hazard Tape</h2>
 <p>Amber and near-black stripes at 45 degrees, <code>--nc-color-hazard</code> and <code>--nc-color-on-hazard</code>. Tape means "this is not
 routine", and it is the only pattern in the system: a non-production tenant's banner, a caution, a pre-release notice
@@ -122,7 +131,7 @@ secret, and nowhere else.</strong></p>
 <tr><td>The console's workspace</td><td>Everything the active boundary governs: the selector and the page</td><td><code>brace-lg</code>, the ink of the boundary's kind</td></tr>
 <tr><td>A tenant's card: sign-in, consent, an authorization error</td><td>What the tenant shows its user</td><td><code>brace-lg</code>, <code>brace-md</code> on a phone, <code>scope-tenant</code></td></tr>
 <tr><td>The memory panel</td><td>The bytes of a key while it is in scope</td><td><code>brace-lg</code>, lit</td></tr>
-<tr><td>A listing</td><td>The lines in which a secret lives, from the line that creates it to the line where it is zeroed</td><td><code>brace-sm</code>, lit, in the gutter</td></tr>
+<tr><td>A listing</td><td>The lines in which a secret lives, from the line that creates it to the line where it is zeroed</td><td><code>brace-sm</code>, in the gutter: lit on a screen, <code>--nc-color-code-keyword</code> on a quiet listing</td></tr>
 <tr><td>A diagram of the settings cascade</td><td>Each boundary's settings, nested</td><td><code>brace-md</code>, left side only, one ink per kind</td></tr>
 <tr><td>The boundary plate</td><td>The kind and the name of a boundary</td><td>The mark's own brace, in the plate's ink</td></tr>
 </tbody>
@@ -147,7 +156,7 @@ twice the mark's for the same stroke, so the shape still reads as a brace when t
 </table></div>
 <p><em>Inks.</em> A tenant's brace is <code>--nc-color-scope-tenant</code>, from the tenant's secondary color. A team's is
 <code>--nc-color-scope-team</code>, plain ink. The platform's is hazard tape, <code>--nc-color-scope-platform</code> striped with
-<code>--nc-color-on-hazard</code>. On a screen a brace is <code>--nc-color-screen-lit</code>. The ink agrees with the boundary plate, whose
+<code>--nc-color-on-hazard</code>. On a screen a brace is <code>--nc-color-screen-lit</code>, and on a quiet listing <code>--nc-color-code-keyword</code>. The ink agrees with the boundary plate, whose
 icon and word say the kind, so the kind is never told by color alone.</p>
 <p><em>One frame in a view.</em> A view has at most one pair of frame braces. A dialog restates the boundary with the plate,
 not with a second frame. On a phone the console drops the frame and keeps the plate, which stays in view on the sticky
@@ -162,6 +171,7 @@ ink, <code>.lifetime</code> marks a secret's lines in a listing, and <code>.boun
       <h2 class="label" id="toc-title">On this page</h2>
       <ol class="toc">
         <li><a class="toc__link" href="#shape-and-depth">Shape and Depth</a></li>
+        <li><a class="toc__link" href="#a-page-that-is-read">A Page That Is Read</a></li>
         <li><a class="toc__link" href="#hazard-tape">Hazard Tape</a></li>
         <li><a class="toc__link" href="#the-brace">The Brace</a></li>
       </ol>
