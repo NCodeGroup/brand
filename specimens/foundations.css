@@ -322,6 +322,14 @@
 .rolesw-on-screen-secondary { background: var(--nc-color-on-screen-secondary); }
 .rolesw-on-screen-muted { background: var(--nc-color-on-screen-muted); }
 .rolesw-screen-hot { background: var(--nc-color-screen-hot); }
+.rolesw-code-surface { background: var(--nc-color-code-surface); }
+.rolesw-code-border { background: var(--nc-color-code-border); }
+.rolesw-code-text { background: var(--nc-color-code-text); }
+.rolesw-code-name { background: var(--nc-color-code-name); }
+.rolesw-code-comment { background: var(--nc-color-code-comment); }
+.rolesw-code-keyword { background: var(--nc-color-code-keyword); }
+.rolesw-code-literal { background: var(--nc-color-code-literal); }
+.rolesw-code-mark { background: var(--nc-color-code-mark); }
 .rolesw-scope-tenant { background: var(--nc-color-scope-tenant); }
 .rolesw-scope-team { background: var(--nc-color-scope-team); }
 .rolesw-scope-platform { background: var(--nc-color-scope-platform); }
