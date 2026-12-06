@@ -46,17 +46,17 @@ uppercase role, and it carries its case as `--nc-type-label-case`; a mono role a
 <!-- generated:typeroles -->
 | Role | Family | Size / line | Weight | Width | Tracking | Use |
 |---|---|---|---|---|---|---|
-| `headline` | Instrument Sans | 60 / 60 | 600 | 86% | -0.028em | The one headline of a landing page |
+| `headline` | Instrument Sans | 52 / 56 | 700 | 100% | -0.03em | The one headline of a landing page |
 | `title` | Instrument Sans | 40 / 43 | 600 | 86% | -0.022em | The title of a page |
-| `title-long` | Instrument Sans | 32 / 35 | 600 | 86% | -0.022em | The title of a long-form page |
+| `title-long` | Instrument Sans | 36 / 43 | 700 | 100% | -0.02em | The title of a page that is read |
 | `heading` | Instrument Sans | 24 / 28 | 600 | 86% | -0.012em | A section |
-| `heading-long` | Instrument Sans | 24 / 28 | 600 | 86% | -0.012em | A section of a long-form page |
+| `heading-long` | Instrument Sans | 28 / 35 | 700 | 100% | -0.02em | A section of a page that is read |
 | `subheading` | Instrument Sans | 20 / 26 | 600 | 86% | -0.012em | A group within a section, the title of a dialog |
 | `subheading-long` | Instrument Sans | 22 / 30 | 700 | 100% | -0.02em | The third heading level of a page that is read |
 | `minor` | Instrument Sans | 16 / 21 | 600 | 100% | 0 | The smallest heading |
-| `lead` | Instrument Sans | 18 / 27 | 400 | 100% | 0 | The first paragraph of a long-form page |
+| `lead` | Instrument Sans | 18 / 29 | 400 | 100% | 0 | The first paragraph of a page that is read |
 | `body` | Instrument Sans | 16 / 24 | 400 | 100% | 0 | Running text outside long-form pages |
-| `reading` | Instrument Sans | 15 / 24 | 400 | 100% | 0 | Long-form documentation, on the measure |
+| `reading` | Instrument Sans | 17 / 30 | 400 | 100% | 0 | The text of a page that is read, on the measure |
 | `nav` | Instrument Sans | 15 / 20 | 400 | 100% | 0 | An entry of a documentation page's navigation |
 | `nav-group` | Instrument Sans | 16 / 22 | 600 | 100% | 0 | A group of a documentation page's navigation, in sentence case |
 | `index` | Instrument Sans | 14 / 20 | 400 | 100% | 0 | An entry of a page's index of its headings |
@@ -64,7 +64,7 @@ uppercase role, and it carries its case as `--nc-type-label-case`; a mono role a
 | `field` | Instrument Sans | 13 / 17 | 600 | 100% | 0 | The label of a field: sentence case, because a form is read, not scanned |
 | `label` | Instrument Sans | 11 / 13 | 600 | 82% | 0.08em, uppercase | Engraved: the name of a fixed part. Column heads, group heads, tags, the boundary's kind |
 | `value` | Martian Mono | 13 / 18 | 500 | 75% | -0.01em | Displayed: anything read off the system |
-| `code` | Martian Mono | 13 / 21 | 400 | 75% | 0 | A listing |
+| `code` | Martian Mono | 14 / 24 | 400 | 75% | 0 | A listing |
 | `readout` | Martian Mono | 12 / 12 | 500 | 100% | 0 | A short value on a screen |
 <!-- /generated:typeroles -->
 

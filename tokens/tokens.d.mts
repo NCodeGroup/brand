@@ -315,7 +315,7 @@ export declare const type: {
     readonly fontStretch: string;
     readonly letterSpacing: string;
   };
-  /** the title of a long-form page */
+  /** the title of a page that is read */
   readonly "title-long": {
     readonly fontFamily: readonly string[];
     readonly fontSize: string;
@@ -333,7 +333,7 @@ export declare const type: {
     readonly fontStretch: string;
     readonly letterSpacing: string;
   };
-  /** a section of a long-form page */
+  /** a section of a page that is read */
   readonly "heading-long": {
     readonly fontFamily: readonly string[];
     readonly fontSize: string;
@@ -369,7 +369,7 @@ export declare const type: {
     readonly fontStretch: string;
     readonly letterSpacing: string;
   };
-  /** the first paragraph of a long-form page */
+  /** the first paragraph of a page that is read */
   readonly lead: {
     readonly fontFamily: readonly string[];
     readonly fontSize: string;
@@ -387,7 +387,7 @@ export declare const type: {
     readonly fontStretch: string;
     readonly letterSpacing: string;
   };
-  /** long-form documentation, on the measure */
+  /** the text of a page that is read, on the measure */
   readonly reading: {
     readonly fontFamily: readonly string[];
     readonly fontSize: string;
