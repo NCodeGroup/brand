@@ -3,9 +3,9 @@
  * Writes every generated file of NCode Brand from the hand-written sources in src/, and the generated blocks of
  * guidelines/ and specimens/.
  *
- *     node build.mjs            writes each file that is missing or would change   (npm run build)
+ *     node build.mjs            writes each file that is missing or would change   (pnpm run build)
  *     node build.mjs --check    writes nothing; lists each file that is missing, would change or would be removed,
- *                               and exits 1 when one would                         (npm run check)
+ *                               and exits 1 when one would                         (pnpm run check)
  *     node build.mjs --archive <folder>
  *                               checks as --check does and, when no file would change, writes
  *                               <folder>/brand-<version>.tar.gz: manifest.json
@@ -336,7 +336,7 @@ function main() {
   console.log(`Contrast: ${report.measured} measurements of ${report.pairings} pairings, ${failing.length} below the requirement.`);
   for (const r of failing) console.error(`  ${r.brand}, ${r.theme}: ${r.fg} on ${r.bg} is ${r.ratio}, needs ${r.need}`);
   const files = changed === 1 ? '1 file' : `${changed} files`;
-  if (check) console.log(changed ? `Missing, stale or extra: ${files}. Run npm run build and commit what it writes.` : 'No file would change.');
+  if (check) console.log(changed ? `Missing, stale or extra: ${files}. Run pnpm run build and commit what it writes.` : 'No file would change.');
   else console.log(changed ? `Wrote or removed ${files}.` : 'No file changed.');
   const code = (check && changed) || failing.length ? 1 : 0;
   if (values.archive !== undefined && code === 0) {
