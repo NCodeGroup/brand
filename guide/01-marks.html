@@ -186,24 +186,24 @@ the mark's differ.</li>
 </ul>
 <h2 id="favicon">Favicon</h2>
 <p>Copy <code>favicon/</code> to the site's root, change <code>name</code> and <code>short_name</code> in <code>site.webmanifest</code>, and add:</p>
-<div class="screen wide"><pre><code><span class="line">&lt;link rel="icon" href="/favicon.ico" sizes="32x32"&gt;</span>
+<div class="listing wide"><pre><code><span class="line">&lt;link rel="icon" href="/favicon.ico" sizes="32x32"&gt;</span>
 <span class="line">&lt;link rel="icon" href="/favicon.svg" type="image/svg+xml"&gt;</span>
 <span class="line">&lt;link rel="apple-touch-icon" href="/apple-touch-icon.png"&gt;</span>
 <span class="line">&lt;link rel="manifest" href="/site.webmanifest"&gt;</span></code></pre></div>
 <p><code>favicon/transparent/</code> is the mark without a tile: blue in <code>favicon.ico</code>, light blue in <code>favicon-dark.ico</code>, and either
 in <code>favicon.svg</code>, by the reader's color scheme.</p>
-<div class="screen wide"><pre><code><span class="line">&lt;link rel="icon" href="/favicon.ico" sizes="32x32" media="(prefers-color-scheme: light)"&gt;</span>
+<div class="listing wide"><pre><code><span class="line">&lt;link rel="icon" href="/favicon.ico" sizes="32x32" media="(prefers-color-scheme: light)"&gt;</span>
 <span class="line">&lt;link rel="icon" href="/favicon-dark.ico" sizes="32x32" media="(prefers-color-scheme: dark)"&gt;</span>
 <span class="line">&lt;link rel="icon" href="/favicon.svg" type="image/svg+xml"&gt;</span></code></pre></div>
 <h2 id="badges">Badges</h2>
 <p>Shields.io takes a logo of its own as a data URI in the <code>logo</code> parameter and can't recolor it, so the mark comes in
 three colors: white for a badge's default gray label, blue and light blue for a label color of your own. Each
 <code>badge/shields-logo-&lt;color&gt;.txt</code> holds one line, ready to follow <code>logo=</code>:</p>
-<div class="screen wide"><pre><code><span class="line">![NuGet](https://img.shields.io/nuget/v/NCode.Example?logo=&lt;the line in badge/shields-logo-white.txt&gt;)</span></code></pre></div>
+<div class="listing wide"><pre><code><span class="line">![NuGet](https://img.shields.io/nuget/v/NCode.Example?logo=&lt;the line in badge/shields-logo-white.txt&gt;)</span></code></pre></div>
 <h2 id="in-a-readme">In a README</h2>
 <p>Name a file by its address at a release's tag, so a README keeps the logo it was written with. GitHub shows the image
 that matches the reader's theme when a <code>&lt;picture&gt;</code> names both:</p>
-<div class="screen wide"><pre><code><span class="line">&lt;picture&gt;</span>
+<div class="listing wide"><pre><code><span class="line">&lt;picture&gt;</span>
 <span class="line">  &lt;source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NCodeGroup/brand/v0.1.0/logo/ncode/lockup/ncode-lockup-light.svg"&gt;</span>
 <span class="line">  &lt;img src="https://raw.githubusercontent.com/NCodeGroup/brand/v0.1.0/logo/ncode/lockup/ncode-lockup-blue.svg" alt="NCode" height="48"&gt;</span>
 <span class="line">&lt;/picture&gt;</span></code></pre></div>

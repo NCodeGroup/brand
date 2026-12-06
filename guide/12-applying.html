@@ -100,7 +100,7 @@ Every path below is from the root of a release; keep the release's folders side 
 <code>css/base.css</code> finds the braces in <code>brace/</code> and <code>css/fonts.css</code> finds the fonts in <code>fonts/</code>.</p>
 <h2 id="a-page-in-plain-html-and-css">A Page in Plain HTML and CSS</h2>
 <p>Take <code>tokens/tokens.css</code>, <code>css/fonts.css</code> with <code>fonts/</code>, and <code>css/base.css</code> with <code>brace/</code>, and load them in that order:</p>
-<div class="screen wide"><pre><code><span class="line">&lt;link rel="stylesheet" href="brand/css/fonts.css"&gt;</span>
+<div class="listing wide"><pre><code><span class="line">&lt;link rel="stylesheet" href="brand/css/fonts.css"&gt;</span>
 <span class="line">&lt;link rel="stylesheet" href="brand/tokens/tokens.css"&gt;</span>
 <span class="line">&lt;link rel="stylesheet" href="brand/css/base.css"&gt;</span></code></pre></div>
 <p>The page then runs under <code>Content-Security-Policy: default-src 'self'</code>: the fonts and the brace masks come from its own
@@ -130,7 +130,7 @@ tint and no edge.</p>
 screen does: keywords lit, literals amber and comments dimmed. Each color is the custom property of its role, so
 <code>tokens/tokens.css</code> decides it, a tenant's color included. One theme serves both page themes, because a screen is the
 same in both. Name it in the toolchain's <code>ec.config.mjs</code>:</p>
-<div class="screen wide"><pre><code><span class="line">import { readFileSync } from 'node:fs';</span>
+<div class="listing wide"><pre><code><span class="line">import { readFileSync } from 'node:fs';</span>
 <span class="line">import { defineEcConfig } from '@astrojs/starlight/expressive-code';</span>
 <span class="line"></span>
 <span class="line">const screen = JSON.parse(readFileSync(new URL('./src/brand/syntax/instrument-screen.json', import.meta.url), 'utf8'));</span>
@@ -215,7 +215,7 @@ no <code>light-dark()</code>, relative color or <code>color-mix()</code>. It der
 file, and the SIL Open Font License asks every copy of a font to carry its license. Name the theme in the VS Code
 extension's <code>markdown.marp.themes</code> setting, or give its path to Marp CLI's <code>--theme-set</code> option, and choose it in the
 deck's front matter:</p>
-<div class="screen wide"><pre><code><span class="line">---</span>
+<div class="listing wide"><pre><code><span class="line">---</span>
 <span class="line">marp: true</span>
 <span class="line">theme: instrument</span>
 <span class="line">paginate: true</span>
@@ -237,7 +237,7 @@ default or <code>dark</code>, puts that theme's semantic colors and shadows unde
 (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1011-the-design-tokens-resolver-file-is-one-self-contained-document-with-a-theme-modifier.md">the decision</a>).</p>
 <h2 id="icons">Icons</h2>
 <p>Take <code>icons/sprite.svg</code> beside <code>css/base.css</code>, and use an icon by its symbol, <code>i-&lt;name&gt;</code>:</p>
-<div class="screen wide"><pre><code><span class="line">&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="brand/icons/sprite.svg#i-search"/&gt;&lt;/svg&gt;</span></code></pre></div>
+<div class="listing wide"><pre><code><span class="line">&lt;svg class="icon" aria-hidden="true"&gt;&lt;use href="brand/icons/sprite.svg#i-search"/&gt;&lt;/svg&gt;</span></code></pre></div>
 <p>The sprite loads from the page's own origin, under <code>default-src 'self'</code>, and <code>.icon</code> gives the icon its size and
 stroke. Take <code>icons/&lt;name&gt;.svg</code> for one icon alone, and <code>icons/icons.json</code> for a component that draws an icon's
 shapes inline. Vendor <code>icons/LICENSE-Lucide.txt</code> with any icon from Lucide: <a class="link" href="07-icons.html">Icons</a> says which they
@@ -256,7 +256,7 @@ release's <code>manifest.json</code> lists for it.</li>
 release. Name the script itself too, so <code>--update</code> keeps it at the release's SHA-256 and <code>--check</code> holds it
 there. Take every file a stylesheet loads, here the six fonts <code>css/fonts.css</code> names, and each font family's
 license with its fonts:</p>
-<div class="screen wide"><pre><code><span class="line">{</span>
+<div class="listing wide"><pre><code><span class="line">{</span>
 <span class="line">  "version": "0.16.0",</span>
 <span class="line">  "files": {</span>
 <span class="line">    "vendor-brand.mjs": { "source": "vendoring/vendor-brand.mjs", "sha256": "" },</span>
