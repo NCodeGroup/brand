@@ -32,7 +32,7 @@ one.
 ## Options considered
 
 - **Keep the kit in NCode Identity** (rejected). It leaves a second generator, in Python, that repeats the drawing code
-  and that `npm run check` here does not cover.
+  and that `pnpm run check` here does not cover.
 - **A second generator script here** (rejected). Two writers in one repository drift as two repositories do, and each
   needs its own check.
 - **One kit writer, with each kit as data** (chosen). A change to a margin, a size or an encoder is one edit, and every
@@ -43,7 +43,7 @@ one.
 ## Consequences
 
 - A new product mark is a letters function and a source file in `src/logo/`.
-- A change to the kit writer changes every kit at once, and `npm run check` lists each file that differs.
+- A change to the kit writer changes every kit at once, and `pnpm run check` lists each file that differs.
 - `tools/compare-kit.mjs` compares a port with the kit it came from, with a tolerance of one level for the PNGs that
   Python and JavaScript round differently.
 - A text outline changes only with the release of its font that its source records: the outlines are path data, and no

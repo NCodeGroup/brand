@@ -53,7 +53,7 @@ Lucide 1.72.0 was released on 2026-11-11, read from its GitHub releases on 2026-
 
 - A new NCode icon is a symbol in `src/icons/ncode.svg`. A new Lucide icon is its file in `src/icons/lucide/` and its
   SHA-256 in the lock.
-- Moving to another Lucide tag changes every pinned file and the lock in one pull request, and `npm run check` lists
+- Moving to another Lucide tag changes every pinned file and the lock in one pull request, and `pnpm run check` lists
   each icon that changes. Nothing moves the lock on its own.
 - Adding an icon is a minor version, and renaming or removing one is a major version
   ([1004](1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md)).

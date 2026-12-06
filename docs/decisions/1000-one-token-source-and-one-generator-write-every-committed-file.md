@@ -15,7 +15,7 @@ and the colors it measures.
 ## Decision
 
 Every token is written once, in `src/tokens.source.json`. Everything else a release carries is generated from the
-sources in `src/` by one Node.js script, `build.mjs`, and committed. `npm run build` writes; `npm run check` writes
+sources in `src/` by one Node.js script, `build.mjs`, and committed. `pnpm run build` writes; `pnpm run check` writes
 nothing and fails, naming each file, when a committed file is missing, differs from what the sources give, or is a file
 the generator does not write. The tables of the guide and of `specimens/foundations.html` are generated blocks inside
 hand-written files, between `generated:` markers; the build and the check fail, naming the block, when a block the
