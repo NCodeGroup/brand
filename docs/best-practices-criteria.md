@@ -82,7 +82,7 @@ The [passing criteria](https://www.bestpractices.dev/en/criteria/0), 67 in all.
 | `build_common_tools` | SUGGESTED | yes | no | **Check**: Met with the language's usual build tools; N/A without a build. |
 | `build_floss_tools` | SHOULD | yes | no | **Check**: Met when every build tool is FLOSS; N/A without a build. |
 | `test` | MUST | no | no | **Check**: Met once the project has an automated test suite: [CONTRIBUTING.md](../CONTRIBUTING.md) names its command, and `.github/workflows/ci.yml` runs it. |
-| `test_invocation` | SHOULD | no | no | **Met**: `npm run test`, the test command [CONTRIBUTING.md](../CONTRIBUTING.md) names. |
+| `test_invocation` | SHOULD | no | no | **Met**: `pnpm run test`, the test command [CONTRIBUTING.md](../CONTRIBUTING.md) names. |
 | `test_most` | SUGGESTED | no | no | **Check**: a measured coverage figure ([Checks](#checks)), even when CI doesn't gate on it. |
 | `test_continuous_integration` | SUGGESTED | no | no | **Met**: `.github/workflows/ci.yml` runs the build and the tests on every pull request. |
 | `test_policy` | MUST | no | no | **Met**: [CONTRIBUTING.md](../CONTRIBUTING.md) says that a change that adds or changes behavior adds or updates the automated tests that cover it. |
@@ -245,7 +245,7 @@ The [gold criteria](https://www.bestpractices.dev/en/criteria/2), 23 in all.
 | `code_review_standards` | MUST | yes | yes | **Met**: [CONTRIBUTING.md](../CONTRIBUTING.md) says what a reviewer checks in each pull request and when one is acceptable. |
 | `two_person_review` | MUST | no | no | **Person**: at least half of the changes reviewed before release by someone other than their author; Unmet with one maintainer, as NCode Review's approval is a bot's. |
 | `build_reproducible` | MUST | yes | yes | **Check**: N/A when no build occurs; otherwise Met once a rebuild of a release's tag is shown to match it. |
-| `test_invocation` | MUST | no | yes | **Met**: `npm run test`, the test command [CONTRIBUTING.md](../CONTRIBUTING.md) names. |
+| `test_invocation` | MUST | no | yes | **Met**: `pnpm run test`, the test command [CONTRIBUTING.md](../CONTRIBUTING.md) names. |
 | `test_continuous_integration` | MUST | no | yes | **Met**: `.github/workflows/ci.yml` runs the build and the tests on every pull request. |
 | `test_statement_coverage90` | MUST | yes | no | **Check**: a measured statement coverage of 90% or more ([Checks](#checks)). |
 | `test_branch_coverage80` | MUST | yes | no | **Check**: a measured branch coverage of 80% or more ([Checks](#checks)). |
