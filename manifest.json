@@ -1176,8 +1176,8 @@
       "sha256": "d080931ee1201f544287625250132e79dc73dfa7f477a76912e48697afc65f6b"
     },
     "tokens/tokens.css": {
-      "bytes": 38530,
-      "sha256": "0067a7d3d2ddae9c2683295e817b19725655535804b34972f38504d26941787c"
+      "bytes": 38650,
+      "sha256": "e312f54440e68b87f9e23dc65e0b777a9a05a691a20d469d7e7f99ce51c11ea6"
     },
     "tokens/tokens.d.mts": {
       "bytes": 29481,
@@ -1196,8 +1196,8 @@
       "sha256": "88900f856070f4e98f0038ccbdbdcee374a2de4b99e3dd373c31812f1083c09d"
     },
     "tokens/tokens.static.css": {
-      "bytes": 25366,
-      "sha256": "8b4a391c82b3d9a9f6f28cbf4d0b4416710ac53d5762133314f00a1aa1505126"
+      "bytes": 25456,
+      "sha256": "d241e679551f48bef0e5b69728bf909f1a1d7e2cc25c2d752b55370c714d51cd"
     },
     "vendoring/vendor-brand.mjs": {
       "bytes": 12960,

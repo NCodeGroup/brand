@@ -349,7 +349,7 @@
       },
       "code": {
         "$brand": true,
-        "$note": "A quiet listing on a page that is read: a pale field, the text's own inks, and the brand for keywords. code-keyword and code-mark follow a tenant's color as primary-text and primary-subtle do.",
+        "$note": "A quiet listing on a page that is read: a field a step off the sheet in each theme, the text's own inks, and the brand for keywords. code-keyword and code-mark follow a tenant's color as primary-text and primary-subtle do.",
         "code-surface": { "value": { "light": "{stone.100}", "dark": "{stone.975}" }, "note": "the field of a listing" },
         "code-border": { "value": "{color.border}", "note": "the hairline around a listing: decoration" },
         "code-text": { "value": "{color.text-secondary}", "note": "code that no other role colors" },

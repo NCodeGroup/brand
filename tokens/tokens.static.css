@@ -350,7 +350,7 @@
   --nc-color-on-screen-muted: #9BAACF;
   --nc-color-screen-hot: #FAC13B;
 
-  /* A quiet listing on a page that is read: a pale field, the text's own inks, and the brand for keywords. code-keyword and code-mark follow a tenant's color as primary-text and primary-subtle do. */
+  /* A quiet listing on a page that is read: a field a step off the sheet in each theme, the text's own inks, and the brand for keywords. code-keyword and code-mark follow a tenant's color as primary-text and primary-subtle do. */
   --nc-color-code-surface: #F0F0ED;
   --nc-color-code-border: #D9D9D4;
   --nc-color-code-text: #4B4B45;
@@ -451,7 +451,7 @@
 
     /* The screen, derived from --nc-brand-secondary: what you are shown. A screen is the same in both themes: a deep field of the hue with lit values on it. NCode Blue yields exactly NCode Navy and NCode Blue Light. */
 
-    /* A quiet listing on a page that is read: a pale field, the text's own inks, and the brand for keywords. code-keyword and code-mark follow a tenant's color as primary-text and primary-subtle do. */
+    /* A quiet listing on a page that is read: a field a step off the sheet in each theme, the text's own inks, and the brand for keywords. code-keyword and code-mark follow a tenant's color as primary-text and primary-subtle do. */
     --nc-color-code-surface: #0A0A08;
     --nc-color-code-border: #343430;
     --nc-color-code-text: #BEBEB8;
@@ -552,7 +552,7 @@
 
     /* The screen, derived from --nc-brand-secondary: what you are shown. A screen is the same in both themes: a deep field of the hue with lit values on it. NCode Blue yields exactly NCode Navy and NCode Blue Light. */
 
-    /* A quiet listing on a page that is read: a pale field, the text's own inks, and the brand for keywords. code-keyword and code-mark follow a tenant's color as primary-text and primary-subtle do. */
+    /* A quiet listing on a page that is read: a field a step off the sheet in each theme, the text's own inks, and the brand for keywords. code-keyword and code-mark follow a tenant's color as primary-text and primary-subtle do. */
     --nc-color-code-surface: #0A0A08;
     --nc-color-code-border: #343430;
     --nc-color-code-text: #BEBEB8;
