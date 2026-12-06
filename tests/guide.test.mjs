@@ -66,20 +66,21 @@ describe('guideFiles', () => {
     const text = guideFiles(input()).get('guide/index.html');
     assert.ok(text.includes('<title>Start Here · Instrument</title>'));
     assert.ok(text.includes('href="02-b.html#one"'));
-    assert.match(text, /<a class="navkey" href="index\.html" aria-current="page">/);
-    assert.ok(!text.includes('<a class="navkey" href="01-a.html" aria-current="page">'));
-    const nav = [...text.matchAll(/<li><a class="navkey" href="([^"]+)"/g)].map((match) => match[1]);
+    assert.match(text, /<a class="navgroup__link" href="index\.html" aria-current="page">/);
+    assert.ok(!text.includes('<a class="navgroup__link" href="01-a.html" aria-current="page">'));
+    const nav = [...text.matchAll(/<li><a class="navgroup__link" href="([^"]+)"/g)].map((match) => match[1]);
     assert.ok(nav.indexOf('index.html') < nav.indexOf('01-a.html'));
     assert.ok(nav.indexOf('01-a.html') < nav.indexOf('02-b.html'));
-    assert.match(text, /pagenav__key--next" href="01-a\.html"/);
-    assert.ok(!text.includes('pagenav__key--prev'));
+    assert.match(text, /pagenav__link--next" href="01-a\.html"/);
+    assert.ok(!text.includes('pagenav__link--prev'));
+    assert.ok(!text.includes('lamp'), 'no lamp');
   });
 
   test('the last page lists its level-2 headings and has a prev key and no next key', () => {
     const text = guideFiles(input()).get('guide/02-b.html');
     assert.match(text, /<a class="toc__link" href="#one">/);
-    assert.ok(text.includes('pagenav__key--prev'));
-    assert.ok(!text.includes('pagenav__key--next'));
+    assert.ok(text.includes('pagenav__link--prev'));
+    assert.ok(!text.includes('pagenav__link--next'));
   });
 
   test('a page with no level-2 heading has no table of contents', () => {

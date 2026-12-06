@@ -14,4 +14,3 @@
 /* A table wider than the sheet scrolls inside its frame. */
 .prose .tableframe { overflow-x: auto; }
 .prose .table th, .prose .table td { height: auto; padding-block: 0.5rem; line-height: 1.5; vertical-align: top; }
-.pagenav__key--next { grid-column: 2; }
