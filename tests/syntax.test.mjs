@@ -31,7 +31,7 @@ describe('the syntax theme', () => {
   });
 
   test('uses the roles that the .tk-* classes of the stylesheet use', () => {
-    const classes = [...read('src/css/base.css').matchAll(/\.tk-[a-z] \{ color: var\(--nc-color-([a-z-]+)\); \}/g)].map((x) => x[1]);
+    const classes = [...read('src/css/base.css').matchAll(/^\.tk-[a-z] \{ color: var\(--nc-color-([a-z-]+)\); \}/gm)].map((x) => x[1]);
     assert.equal(classes.length, 5);
     assert.deepEqual([...roles].sort(), [...new Set(classes)].sort());
   });
@@ -61,6 +61,15 @@ describe('the code syntax theme', () => {
       assert.equal(rule.settings.foreground, `var(--nc-color-${CODE_ROLES[screen]})`);
     });
     assert.deepEqual(Object.values(CODE_ROLES).sort(), ['code-comment', 'code-keyword', 'code-literal', 'code-name', 'code-text']);
+  });
+
+  test("a quiet listing colors each .tk-* class with the code role that takes its screen role's place", () => {
+    const css = read('src/css/base.css');
+    const pairs = (re) => Object.fromEntries([...css.matchAll(re)].map((x) => [x[1], x[2]]));
+    const screen = pairs(/^\.tk-([a-z]) \{ color: var\(--nc-color-([a-z-]+)\); \}/gm);
+    const listing = pairs(/^\.listing \.tk-([a-z]) \{ color: var\(--nc-color-([a-z-]+)\); \}/gm);
+    assert.equal(Object.keys(listing).length, 5);
+    for (const [k, role] of Object.entries(listing)) assert.equal(role, CODE_ROLES[screen[k]], `.tk-${k}`);
   });
 
   test('names no color, only tokens, and each of its roles is measured on code-surface at the text ratio in both themes', () => {

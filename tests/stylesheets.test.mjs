@@ -176,6 +176,14 @@ describe('long-form density', () => {
     }
   });
 
+  test('a listing on a read page is quiet: code-surface, edged by code-border, in the code role', () => {
+    const base = rules(read('css/base.css'));
+    const listing = find(base, '.listing').find((r) => !r.at.length && r.declarations.background);
+    assert.equal(listing.declarations.background, 'var(--nc-color-code-surface)');
+    assert.equal(listing.declarations.border, 'var(--nc-border-hair) solid var(--nc-color-code-border)');
+    assert.ok(find(base, '.listing pre').some((r) => !r.at.length && r.declarations.font === 'var(--nc-type-code)'));
+  });
+
   test("the guide states the widths css/starlight.css gives Starlight's content panel and sidebar, and the measure", () => {
     const at = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations));
     const applying = read('guidelines/12-applying.md').replace(/\s+/g, ' ');

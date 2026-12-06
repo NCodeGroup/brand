@@ -1166,36 +1166,49 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .docs__head { padding-bottom: var(--nc-space-7); border-bottom: var(--nc-border-hair) solid var(--nc-color-border); }
 .docs__head > .lead { max-width: var(--nc-measure); margin-top: var(--nc-space-5); }
 
-/* Running text keeps the measure; listings and tables use the width of the sheet. */
-.prose { font: var(--nc-type-reading); font-stretch: var(--nc-width-text); }
-.prose > :not(.wide) { max-width: var(--nc-measure); }
-.prose > * + * { margin-top: var(--nc-space-5); }
-.prose > h1 { margin-top: var(--nc-space-4); font: var(--nc-type-title-long); font-stretch: var(--nc-type-title-long-stretch); letter-spacing: var(--nc-type-title-long-tracking); }
-.prose > .lead { margin-top: var(--nc-space-4); }
+/* Running text keeps the measure; a listing and a table take the width of the column, one bleed before the text. */
+.prose { font: var(--nc-type-reading); font-stretch: var(--nc-type-reading-stretch); letter-spacing: var(--nc-type-reading-tracking); }
+.prose > :not(.wide, .docs__head) { max-width: var(--nc-measure); }
+.prose > * + * { margin-top: 1.25rem; }
+.prose > h1, .docs__head > h1 { font: var(--nc-type-title-long); font-stretch: var(--nc-type-title-long-stretch); letter-spacing: var(--nc-type-title-long-tracking); }
 .prose > h2 {
-  margin-top: 2.5rem; padding-top: var(--nc-space-7);
-  border-top: var(--nc-border-hair) solid var(--nc-color-border);
-  font: var(--nc-type-heading-long); font-stretch: var(--nc-type-heading-long-stretch);
-  letter-spacing: var(--nc-type-heading-long-tracking);
-  scroll-margin-top: var(--nc-space-5);
+  margin-top: 3.5rem;
+  font: var(--nc-type-heading-long); font-stretch: var(--nc-type-heading-long-stretch); letter-spacing: var(--nc-type-heading-long-tracking);
+  scroll-margin-top: var(--nc-space-6);
 }
-.prose > h2 + * { margin-top: var(--nc-space-5); }
-.prose > h3 { margin-top: var(--nc-space-7); }
-.prose > h3 + * { margin-top: var(--nc-space-4); }
+.prose > h3 { margin-top: 2.5rem; font: var(--nc-type-subheading-long); font-stretch: var(--nc-type-subheading-long-stretch); letter-spacing: var(--nc-type-subheading-long-tracking); }
+.prose > .docs__head + * { margin-top: 2.5rem; }
+.prose > h2 + *, .prose > h3 + *, .prose > .tabs + * { margin-top: var(--nc-space-4); }
+.prose > .callout + .callout { margin-top: var(--nc-space-4); }
 .prose p { text-wrap: pretty; }
-.prose > .wide { margin-inline: calc(var(--nc-bleed) * -1); }
-.prose > .screen.wide, .prose > .tableframe.wide { margin-block: var(--nc-space-6); }
-.prose > h2 + .wide { margin-top: 1.25rem; }
-.prose > .wide + .alert { margin-top: var(--nc-space-6); }
-.prose > .alert + .alert { margin-top: var(--nc-space-4); }
-.prose .screen .line { padding-inline: var(--nc-bleed); }
-.prose .screen__head { padding-inline-start: var(--nc-bleed); }
-.prose .command { padding-inline-start: var(--nc-bleed); }
+.prose > .wide { margin-inline-start: calc(var(--nc-bleed) * -1); }
 
-.callout { padding-block: 0.75rem 0.8125rem; padding-inline-end: 1.25rem; font-size: var(--nc-text-md); }
-.callout p { line-height: 1.55; }
-.callout > .icon { margin-top: 0.25em; }
-.callout .alert__word { margin-bottom: 0.3125rem; }
+/*
+ * A quiet listing: code on code-surface, edged by a hairline, in the text's own inks. Keywords take the brand as text,
+ * literals amber, and a marked line the wash of a selected option.
+ */
+.listing { position: relative; overflow: hidden; border: var(--nc-border-hair) solid var(--nc-color-code-border); border-radius: var(--nc-radius-panel); background: var(--nc-color-code-surface); color: var(--nc-color-code-text); }
+.listing__head { display: flex; align-items: center; justify-content: space-between; gap: var(--nc-space-4); min-height: 2.5rem; padding: 0 var(--nc-space-3) 0 var(--nc-bleed); border-bottom: var(--nc-border-hair) solid var(--nc-color-code-border); }
+.listing__name { display: inline-flex; align-items: center; gap: var(--nc-space-3); font-family: var(--nc-font-mono); font-stretch: var(--nc-width-code); font-size: var(--nc-text-sm); color: var(--nc-color-code-name); }
+.listing__tools { display: flex; align-items: center; gap: var(--nc-space-3); font-size: var(--nc-text-sm); color: var(--nc-color-code-comment); }
+.listing pre { padding: var(--nc-space-5) 0; overflow-x: auto; font: var(--nc-type-code); font-stretch: var(--nc-type-code-stretch); letter-spacing: var(--nc-type-code-tracking); font-feature-settings: "zero" 1; tab-size: 4; }
+.listing code { padding: 0; border-radius: 0; background: none; color: inherit; font-size: inherit; }
+.listing pre code { display: block; width: max-content; min-width: 100%; white-space: normal; }
+.listing .line { display: block; min-height: 1.7143em; padding: 0 var(--nc-bleed); white-space: pre; }
+.listing .line--lit { background: var(--nc-color-code-mark); }
+.listing .tk-k { color: var(--nc-color-code-keyword); }
+.listing .tk-t { color: var(--nc-color-code-name); }
+.listing .tk-c { color: var(--nc-color-code-comment); }
+.listing .tk-n { color: var(--nc-color-code-literal); }
+.listing .tk-p { color: var(--nc-color-code-text); }
+.listing .key--ghost { --nc-key-ink: var(--nc-color-code-text); }
+.listing pre:focus, .listing--command code:focus { outline-offset: calc(var(--nc-focus-width) * -1); }
+.listing__foot { display: flex; align-items: center; gap: var(--nc-space-3); padding: 0.625rem var(--nc-bleed) 0.6875rem; border-top: var(--nc-border-hair) solid var(--nc-color-code-border); font-size: var(--nc-text-md); line-height: 1.45; }
+.listing__foot code { color: var(--nc-color-code-name); }
+/* A one-line command, with its copy key. */
+.listing--command { display: flex; align-items: center; gap: var(--nc-space-4); min-height: var(--nc-control-lg); padding: 0 var(--nc-space-2) 0 var(--nc-bleed); }
+.listing--command code { flex: 1 1 auto; min-width: 0; overflow-x: auto; white-space: nowrap; font: var(--nc-type-code); font-stretch: var(--nc-type-code-stretch); }
+.listing .command__prompt { color: var(--nc-color-code-comment); }
 
 /*
  * The lifetime of a secret, drawn in the gutter of a listing: a brace from the line that creates it to the
@@ -1214,6 +1227,8 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   }
 }
 .screen .lifetime .line--lit { box-shadow: none; }
+/* On a quiet listing the brace and its legend take the keyword's ink. */
+.listing .lifetime::before, .listing .legend-brace { background: var(--nc-color-code-keyword); }
 /* The legend of a listing: the small brace, and what it stands for there. */
 .legend-brace { flex: none; width: 0.25rem; height: 1rem; background: var(--nc-color-screen-lit); }
 @supports ((-webkit-mask-image: url("../brace/brace-mark.svg")) or (mask-image: url("../brace/brace-mark.svg"))) {
