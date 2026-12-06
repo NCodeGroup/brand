@@ -1,6 +1,6 @@
 # 1012. The syntax theme names the screen's tokens rather than their colors
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 1020: the listing of a page that is read takes syntax/instrument-code.json)
 - **Date:** 2026-11-16
 - **Deciders:** NCode Group
 

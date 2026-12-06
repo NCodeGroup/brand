@@ -77,11 +77,12 @@ records are indexed in [project-template/](project-template/README.md).
 | [1009](1009-a-release-carries-an-attested-archive-and-vendor-brand-verifies-it-before-writing.md) | A release carries an attested archive, and vendor-brand.mjs verifies it before writing (amends 1001) | Accepted (amended by 1014) |
 | [1010](1010-the-guide-and-the-specimens-are-published-on-github-pages-from-committed-files.md) | The guide and the specimens are published on GitHub Pages from committed files (amends 1000) | Accepted (amended by 1015) |
 | [1011](1011-the-design-tokens-resolver-file-is-one-self-contained-document-with-a-theme-modifier.md) | The Design Tokens resolver file is one self-contained document with a theme modifier | Accepted |
-| [1012](1012-the-syntax-theme-names-the-screens-tokens-rather-than-their-colors.md) | The syntax theme names the screen's tokens rather than their colors | Accepted |
+| [1012](1012-the-syntax-theme-names-the-screens-tokens-rather-than-their-colors.md) | The syntax theme names the screen's tokens rather than their colors | Accepted (amended by 1020) |
 | [1013](1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md) | Slides are a Marp theme, and the email and the theme carry every value written out | Accepted |
 | [1014](1014-a-release-is-drafted-with-its-archive-and-published-immutable.md) | A release is drafted with its archive and published immutable (amends 1009) | Accepted |
 | [1015](1015-the-guide-and-the-specimens-are-served-at-brand-ncode-io.md) | The guide and the specimens are served at brand.ncode.io (amends 1010) | Accepted |
 | [1016](1016-inline-code-is-a-tint-without-an-edge-and-a-run-in-label-is-italic.md) | Inline code is a tint without an edge, and a run-in label is italic | Accepted |
-| [1017](1017-long-form-text-is-15-pixels-on-a-42-rem-measure-and-a-documentation-frame-stays-together-in-the-middle-of-the-window.md) | Long-form text is 15 pixels on a 42 rem measure, and a documentation frame stays together in the middle of the window | Accepted (amended by 1019) |
+| [1017](1017-long-form-text-is-15-pixels-on-a-42-rem-measure-and-a-documentation-frame-stays-together-in-the-middle-of-the-window.md) | Long-form text is 15 pixels on a 42 rem measure, and a documentation frame stays together in the middle of the window | Superseded by 1020 |
 | [1018](1018-a-copy-under-another-license-is-listed-with-the-versions-that-carried-it.md) | A copy under another license is listed with the versions that carried it (amends 1003) | Accepted |
 | [1019](1019-pages-that-are-read-take-the-calm-style.md) | Pages that are read take the calm style (amends 1017) | Accepted |
+| [1020](1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md) | Long-form text is 17 pixels on a 42 rem measure, in a sheet that holds its index (supersedes 1017, amends 1012) | Accepted |
