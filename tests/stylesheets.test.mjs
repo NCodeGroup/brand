@@ -241,6 +241,23 @@ describe('a read page at narrow widths', () => {
   });
 });
 
+describe('a read page is flat', () => {
+  test('its scenes in base.css draw no shadow but the overlay of the navigation sheet, move nothing and set nothing in capitals', () => {
+    const css = read('css/base.css');
+    const start = css.lastIndexOf('/*', css.indexOf('scene: documentation, in the calm style'));
+    const end = css.lastIndexOf('/*', css.indexOf('scene: landing and product'));
+    assert.ok(start > 0 && end > start);
+    const scope = rules(css.slice(start, end));
+    assert.ok(scope.length > 60 && scope.some((r) => r.selector === '.docs__sheet') && scope.some((r) => r.selector === '.landing__section'), `${scope.length} rules`);
+    for (const { selector, declarations } of scope) {
+      const shadow = declarations['box-shadow'];
+      if (shadow) assert.ok(shadow === 'none' || (shadow === 'var(--nc-elevation-overlay)' && selector === ':root[data-nav="open"] .docs__nav'), `${selector}: ${shadow}`);
+      if (declarations.transform) assert.equal(declarations.transform, 'none', selector);
+      if (declarations['text-transform']) assert.notEqual(declarations['text-transform'], 'uppercase', selector);
+    }
+  });
+});
+
 describe('the foundations page', () => {
   test('every swatch\'s step, hex and ratio reach 4.5 to 1 against the ink foundations.css paints them in', () => {
     const sheet = rules(read('specimens/foundations.css'));
