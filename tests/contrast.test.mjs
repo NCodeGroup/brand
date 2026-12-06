@@ -71,8 +71,8 @@ describe('a palette below its floor', () => {
       assert.equal(r.pass, false, r.bg);
     }
     assert.ok(rows('border-strong', 'dark').every((r) => r.pass), 'stone 400 is light enough for every dark ground');
-    // A listing's comments are the engraved labels' ink, so they fall with it.
-    assert.deepEqual(rows('code-comment', 'light').map((r) => r.pass), [false]);
+    // A listing's comments are the engraved labels' ink, so they fall with it, on its field and on a marked line.
+    assert.deepEqual(rows('code-comment', 'light').map((r) => r.pass), [false, false]);
     const fallen = ['text-muted', 'border-strong', 'code-comment'];
     assert.ok(low.rows.filter((r) => !fallen.includes(r.fg)).every((r) => r.pass));
   });
@@ -92,7 +92,7 @@ describe('a palette below its floor', () => {
       const built = runNode(repo.dir, ['build.mjs']);
       assert.equal(built.code, 1, built.output);
       assert.match(built.output, /^ {2}NCode Blue, light: text-muted on page is 2\.53, needs 4\.5$/m);
-      assert.match(built.output, /^Contrast: \d+ measurements of \d+ pairings, 7 below the requirement\.$/m);
+      assert.match(built.output, /^Contrast: \d+ measurements of \d+ pairings, 18 below the requirement\.$/m);
       const checked = runNode(repo.dir, ['build.mjs', '--check']);
       assert.equal(checked.code, 1, checked.output);
       assert.match(checked.output, /No file would change\./);
@@ -113,6 +113,17 @@ describe('a quiet listing', () => {
     assert.equal(PAIRINGS.find((x) => x.fg === 'code-keyword' && x.bg === 'code-surface').brand, true);
     for (const fg of ['text', 'text-secondary', 'text-muted', 'primary-text']) {
       assert.ok(PAIRINGS.some((x) => x.fg === fg && x.bg === 'sheet' && x.need === TEXT), `the gate measures ${fg} on sheet`);
+    }
+  });
+
+  test('each of its text roles is measured on code-mark, a marked line, at 4.5 to 1 in both themes, for every brand and stress color', () => {
+    for (const fg of CODE) {
+      const p = PAIRINGS.find((x) => x.fg === fg && x.bg === 'code-mark');
+      assert.ok(p, `the gate measures ${fg} on code-mark`);
+      assert.equal(p.need, TEXT, fg);
+      assert.deepEqual(p.themes, ['light', 'dark'], fg);
+      assert.equal(p.brand, true, fg);
+      assert.equal(p.anyColor, true, fg);
     }
   });
 

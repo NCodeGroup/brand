@@ -108,6 +108,7 @@ requirement; [Accessibility](10-accessibility.md) says what is measured and why.
 | Quiet listing: comments | 1 | 4.5 | 5.71 / 6.40 |  |  |
 | Quiet listing: keywords | 1 | 4.5 | 7.84 / 7.85 | 5.44 / 7.61 | 5.16 / 7.52 |
 | Quiet listing: literals | 1 | 4.5 | 5.69 / 12.03 |  |  |
+| Quiet listing: a marked line | 5 | 4.5 | 5.67 / 4.64 | 5.58 / 4.58 | 5.39 / 4.58 |
 | Screen: values | 1 | 4.5 | 15.40 / 15.40 | 14.79 / 14.79 | 14.52 / 14.52 |
 | Screen: code | 1 | 4.5 | 10.23 / 10.23 | 9.99 / 9.99 | 9.92 / 9.92 |
 | Screen: comments, unlit steps | 1 | 4.5 | 6.63 / 6.63 | 6.46 / 6.46 | 6.41 / 6.41 |
@@ -146,5 +147,5 @@ requirement; [Accessibility](10-accessibility.md) says what is measured and why.
 | Info: alert text | 1 | 4.5 | 16.49 / 15.83 |  |  |
 | Danger: key, hover | 1 | 4.5 | 8.12 / 9.73 |  |  |
 
-1168 measurements of 145 pairings: 0 below the requirement.
+1278 measurements of 150 pairings: 0 below the requirement.
 <!-- /generated:contrast -->

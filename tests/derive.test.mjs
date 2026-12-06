@@ -91,6 +91,19 @@ describe('the contrast guards', () => {
     assert.deepEqual(failures, []);
   });
 
+  test('with comments too dim for a marked line, the guard darkens the dark wash until they reach their floor', () => {
+    // No color of the sweep needs it: the guard holds a quiet listing's comments and literals on a marked line for any
+    // color, so a dimmer ink shows it.
+    const data = deriveData(m);
+    const dark = { ...data.themes.dark, fixed: { ...data.themes.dark.fixed, 'text-muted': '#8A8A8A' } };
+    const derived = createDerive({ ...data, themes: { ...data.themes, dark } }).deriveBrand('#0F766E');
+    assert.deepEqual(derived.adjusted.dark, ['primary-subtle']);
+    assert.equal(derived.dark['code-mark'], derived.dark['primary-subtle']);
+    assert.notEqual(derived.dark['code-mark'], lib.deriveBrand('#0F766E').dark['code-mark']);
+    const ratio = contrast(derived.dark['code-comment'], derived.dark['code-mark']);
+    assert.ok(ratio >= 4.5 && ratio < 4.5 * 1.05, `code-comment on code-mark is ${ratio.toFixed(2)}`);
+  });
+
   test('a secondary color drives the screens and the tenant braces, and the primary keeps the keys', () => {
     const derived = lib.deriveBrand('#0F766E', '#7C2D12');
     assert.equal(derived.light.primary, '#0F766E');

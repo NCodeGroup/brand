@@ -1168,8 +1168,8 @@
       "sha256": "103a04f42c169cf9eeba117923999c7145f377065a6ed0f1e17a6e3777b17a74"
     },
     "tokens/derive.mjs": {
-      "bytes": 38445,
-      "sha256": "0833e873b2b4dbca7edca517f5d7ce8155d2bfc7aff26182f95d4f7368387bf0"
+      "bytes": 38969,
+      "sha256": "c1bf5c73c47510f3aca4e4f44d44fdd0b1ed565f0f6c8caaf4beae9505feabb6"
     },
     "tokens/derive.vectors.json": {
       "bytes": 49686,

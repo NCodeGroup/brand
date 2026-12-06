@@ -36,8 +36,9 @@ tenant's color as they do; the others take the values of `border`, `text-seconda
 `warning-text`, and `code-surface` is stone 100 and stone 975. The type roles are `subheading-long`, 22 pixels on a
 line of 30 at weight 700 and -0.02 em, `nav`, 15 on 20, `nav-group`, 16 on 22 at weight 600, and `index`, 14 on
 20, all at width 100%. The type scale holds a step of 22 pixels beside the steps 1017 names. The contrast gate holds
-each code ink on `code-surface`, and `text`, `text-secondary`, `text-muted` and `primary-text` on `sheet`, at 4.5
-to 1 in both themes, and the tenant derivation holds `code-keyword` as it holds `primary-text`
+each code ink on `code-surface` and on `code-mark`, and `text`, `text-secondary`, `text-muted` and `primary-text` on
+`sheet`, at 4.5 to 1 in both themes, and the tenant derivation holds `code-keyword` as it holds `primary-text`, and
+each code ink on `code-mark` as it holds text on `primary-subtle`
 ([1006](1006-contrast-is-computed-in-node-and-the-tenant-derivation-guards-it.md)). `code-border` is decoration.
 
 The console, the sign-in pages, email and slides keep the Instrument grammar until each is redrawn as work of its

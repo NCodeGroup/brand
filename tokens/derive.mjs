@@ -1057,6 +1057,20 @@ const DATA = {
           ],
           "bg": "primary-subtle",
           "floor": 4.5
+        },
+        {
+          "fg": [
+            "code-comment"
+          ],
+          "bg": "code-mark",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "code-literal"
+          ],
+          "bg": "code-mark",
+          "floor": 4.5
         }
       ]
     },
@@ -1079,6 +1093,20 @@ const DATA = {
             "text-secondary"
           ],
           "bg": "primary-subtle",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "code-comment"
+          ],
+          "bg": "code-mark",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "code-literal"
+          ],
+          "bg": "code-mark",
           "floor": 4.5
         }
       ]
