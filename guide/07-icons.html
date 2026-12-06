@@ -27,26 +27,26 @@
     <span class="sitebar__product">Instrument</span>
   </a>
 
-  <a class="key key--icon sitebar__menu" href="07-icons.html?nav=1" aria-label="Menu">
+  <a class="key key--icon key--ghost sitebar__menu" href="07-icons.html?nav=1" aria-label="Menu">
     <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-menu"/></svg>
   </a>
 
   <div class="sitebar__tools">
-    <span class="readout" title="Version"><span class="vh">Version </span>v0.16.0</span>
-    <a class="key sitebar__github" href="https://github.com/NCodeGroup/brand">
+    <span class="sitebar__version"><span class="vh">Version </span>v0.16.0</span>
+    <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
     </a>
     <span class="keyset themeswitch" role="group" aria-label="Theme">
-      <a class="key key--icon themeswitch__light" href="07-icons.html?theme=light" aria-label="Light theme"><svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-sun"/></svg></a>
-      <a class="key key--icon themeswitch__dark" href="07-icons.html?theme=dark" aria-label="Dark theme"><svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-moon"/></svg></a>
+      <a class="key key--icon key--ghost themeswitch__light" href="07-icons.html?theme=light" aria-label="Light theme"><svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-sun"/></svg></a>
+      <a class="key key--icon key--ghost themeswitch__dark" href="07-icons.html?theme=dark" aria-label="Dark theme"><svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-moon"/></svg></a>
     </span>
   </div>
 </header>
 
 <div class="docs__frame">
 
-  <nav class="plate docs__nav" aria-label="Guide">
+  <nav class="docs__nav" aria-label="Guide">
     <div class="sheet__head only-sheet">
       <span class="sitebar__brand">
         <svg class="logo logo--ncode" viewBox="0 0 212 64" role="img" aria-label="NCode"><use href="#logo-ncode"/></svg>
@@ -55,8 +55,8 @@
       <a class="key key--icon key--ghost" href="07-icons.html" aria-label="Close the menu"><svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-close"/></svg></a>
     </div>
     <section class="navgroup">
-      <h2 class="label navgroup__label">Guide</h2>
-      <ul class="navlist">
+      <h2 class="navgroup__label">Guide</h2>
+      <ul class="navgroup__list">
         <li><a class="navgroup__link" href="index.html">Start Here</a></li>
         <li><a class="navgroup__link" href="01-marks.html">1. Marks</a></li>
         <li><a class="navgroup__link" href="02-color.html">2. Color</a></li>
@@ -75,22 +75,22 @@
       </ul>
     </section>
     <section class="navgroup">
-      <h2 class="label navgroup__label">Specimens</h2>
-      <ul class="navlist">
-        <li><a class="navkey" href="../specimens/foundations.html"><span>Foundations</span></a></li>
-        <li><a class="navkey" href="../specimens/docs.html"><span>Documentation</span></a></li>
-        <li><a class="navkey" href="../specimens/hero.html"><span>Landing</span></a></li>
-        <li><a class="navkey" href="../specimens/product.html"><span>Product</span></a></li>
-        <li><a class="navkey" href="../specimens/signin.html"><span>Sign-in</span></a></li>
-        <li><a class="navkey" href="../specimens/consent.html"><span>Consent</span></a></li>
-        <li><a class="navkey" href="../specimens/console.html"><span>Console</span></a></li>
-        <li><a class="navkey" href="../specimens/settings.html"><span>Settings</span></a></li>
-        <li><a class="navkey" href="../specimens/states.html"><span>States</span></a></li>
+      <h2 class="navgroup__label">Specimens</h2>
+      <ul class="navgroup__list">
+        <li><a class="navgroup__link" href="../specimens/foundations.html">Foundations</a></li>
+        <li><a class="navgroup__link" href="../specimens/docs.html">Documentation</a></li>
+        <li><a class="navgroup__link" href="../specimens/hero.html">Landing</a></li>
+        <li><a class="navgroup__link" href="../specimens/product.html">Product</a></li>
+        <li><a class="navgroup__link" href="../specimens/signin.html">Sign-in</a></li>
+        <li><a class="navgroup__link" href="../specimens/consent.html">Consent</a></li>
+        <li><a class="navgroup__link" href="../specimens/console.html">Console</a></li>
+        <li><a class="navgroup__link" href="../specimens/settings.html">Settings</a></li>
+        <li><a class="navgroup__link" href="../specimens/states.html">States</a></li>
       </ul>
     </section>
   </nav>
 
-  <main class="plate docs__sheet" id="content">
+  <main class="docs__sheet" id="content">
     <article class="prose">
 <h1 id="7-icons">7. Icons</h1>
 <p>An icon is a line drawing in the same hand as the mark: square-edged, one weight, no fill.</p>
@@ -138,15 +138,6 @@ at 16 and 20 pixels.</p>
 licenses: the ISC License, and the MIT License for the icons Lucide derives from Feather. Both ask every copy to carry
 its notice, so vendor <code>icons/LICENSE-Lucide.txt</code> with any Lucide icon; each Lucide file and the sprite name it.</p>
     </article>
-    <nav class="pagenav" aria-label="Previous and next page">
-      <a class="pagenav__link pagenav__link--prev" href="06-components.html">
-        <span class="pagenav__dir">Previous</span><span class="pagenav__title">6. Components</span>
-      </a>
-      <a class="pagenav__link pagenav__link--next" href="08-motion.html">
-        <span class="pagenav__dir">Next</span><span class="pagenav__title">8. Motion</span>
-      </a>
-    </nav>
-  </main>
     <aside class="docs__toc" aria-labelledby="toc-title">
       <h2 class="label" id="toc-title">On this page</h2>
       <ol class="toc">
@@ -156,6 +147,15 @@ its notice, so vendor <code>icons/LICENSE-Lucide.txt</code> with any Lucide icon
         <li><a class="toc__link" href="#license">License</a></li>
       </ol>
     </aside>
+    <nav class="pagenav" aria-label="Previous and next page">
+      <a class="pagenav__link pagenav__link--prev" href="06-components.html">
+        <span class="pagenav__dir">Previous</span><span class="pagenav__title">6. Components</span>
+      </a>
+      <a class="pagenav__link pagenav__link--next" href="08-motion.html">
+        <span class="pagenav__dir">Next</span><span class="pagenav__title">8. Motion</span>
+      </a>
+    </nav>
+  </main>
 </div>
 
 <a class="navscrim" href="07-icons.html" aria-label="Close the menu"></a>
