@@ -94,13 +94,13 @@ const HOW_TO = {
   lucide:
     "To take it, copy each icon the lock names from the new tag's `icons/` folder into `src/icons/lucide/`, " +
     "and its `LICENSE` file into `src/icons/LICENSE-Lucide.txt`, then set the lock's version, addresses and " +
-    "SHA-256 hashes to match, as its `$description` says. Run `npm run build` and compare each icon that changes " +
+    "SHA-256 hashes to match, as its `$description` says. Run `pnpm run build` and compare each icon that changes " +
     'with the grid in `guidelines/07-icons.md`.',
   fonts:
     "To take it, set the family's `version`, `tarball` and `integrity` in the lock to the new release's, as " +
     '`npm view <package>@<version> dist.tarball dist.integrity` prints them, then run ' +
     '`node tools/refresh-fonts.mjs --pin`: it checks the tarball against that integrity, copies each file the ' +
-    'lock names into `src/fonts/` and pins its SHA-256. Run `npm run build`, then compare the specimens before ' +
+    'lock names into `src/fonts/` and pins its SHA-256. Run `pnpm run build`, then compare the specimens before ' +
     'and after with `node tools/shoot.mjs`.',
 };
 

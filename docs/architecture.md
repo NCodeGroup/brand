@@ -6,8 +6,8 @@ requirements.
 ## Components
 
 Every token is written once, in `src/tokens.source.json`, and one Node.js script with no packages, `build.mjs`, writes
-every file a consumer takes from it and from the other sources in `src/`. `npm run build` writes them, and
-`npm run check` writes nothing and fails when a committed file is not what the sources give. The generated files are
+every file a consumer takes from it and from the other sources in `src/`. `pnpm run build` writes them, and
+`pnpm run check` writes nothing and fails when a committed file is not what the sources give. The generated files are
 committed: a release packs them into an attested archive that consumers vendor with `vendoring/vendor-brand.mjs`, and
 GitHub Pages publishes the guide and the specimens from them at https://brand.ncode.io/.
 
@@ -49,10 +49,10 @@ flowchart LR
 ## Design Rules
 
 - One source, one generator: every token is written once, and `build.mjs` writes every generated file and block, so
-  a change to a source ends with `npm run build` and its commit holds what the build wrote
+  a change to a source ends with `pnpm run build` and its commit holds what the build wrote
   ([ADR-1000](decisions/1000-one-token-source-and-one-generator-write-every-committed-file.md)).
 - No npm dependency: every script the build, the check and the tests run uses Node.js built-ins alone, so
-  `package.json` has none and no lockfile. Only the by-hand tools load Playwright, from wherever Node.js finds it.
+  `package.json` has none; `pnpm-lock.yaml` records only pnpm itself. Only the by-hand tools load Playwright, from wherever Node.js finds it.
 - The build writes and removes real files inside the repository alone: it refuses a symbolic link in a folder it
   writes, and a font or icon name with a path in it.
 - Every external input is pinned by SHA-256 in a lock beside it, `src/fonts/fonts.lock.json` and
@@ -77,7 +77,7 @@ flowchart LR
 
 ## Build and Release
 
-CI runs `npm run check`, the build and the tests on every pull request, and fails when the build or the tests change a
+CI runs `pnpm run check`, the build and the tests on every pull request, and fails when the build or the tests change a
 file (`.github/workflows/ci.yml`). `AGENTS.md`'s Landing section sets `release: tag`, so each release is tagged as its
 pull request merges, as
 [ADR-0016](decisions/project-template/0016-releases-are-tagged-and-published-when-their-pull-request-merges.md)
