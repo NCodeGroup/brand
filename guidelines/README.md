@@ -50,6 +50,7 @@ Every path is from the root of a release. Keep the release's folders side by sid
 | A page in plain HTML and CSS | `tokens/tokens.css`, `css/fonts.css` with `fonts/`, `css/base.css` with `brace/` |
 | A documentation site on Starlight | `tokens/tokens.css`, `css/fonts.css` with `fonts/`, `css/starlight.css` |
 | Code blocks highlighted by Expressive Code | `syntax/instrument-screen.json`, on a page that loads `tokens/tokens.css` |
+| A quiet listing highlighted by Expressive Code, on a page that is read | `syntax/instrument-code.json`, on a page that loads `tokens/tokens.css` |
 | A Material UI application | `mui/instrument.json`, `tokens/tokens.mjs`, `tokens/derive.mjs`, `css/fonts.css` with `fonts/` |
 | A tool or a format with its own theme | `tokens/tokens.json`, in the Design Tokens format 2025.10, or `tokens/tokens.resolver.json`, with the two themes as a modifier |
 | An email | `email/instrument.html`, every value written inline |

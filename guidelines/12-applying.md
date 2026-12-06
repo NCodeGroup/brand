@@ -67,6 +67,10 @@ the contrast gate holds each role at 4.5 to 1 on the screen. The frame around a 
 `styleOverrides`, stays in the toolchain with its other rules
 ([the decision](../docs/decisions/1012-the-syntax-theme-names-the-screens-tokens-rather-than-their-colors.md)).
 
+A quiet listing on a page that is read, as [the calm style](02-color.md#a-page-that-is-read) draws it, takes
+`syntax/instrument-code.json` in the same place and the same way. Its colors are the `code-*` roles, so one theme serves
+both page themes and a tenant's color reaches its keywords.
+
 ## A Material UI Application
 
 Take `mui/instrument.json`, `tokens/tokens.mjs` with `tokens.d.mts`, `tokens/derive.mjs` with `derive.d.mts` and
