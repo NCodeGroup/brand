@@ -1,7 +1,10 @@
 // Takes screenshots of the specimens in specimens/ and the guide's pages in guide/, served over HTTP under a strict Content-Security-Policy,
 // default-src 'self'. It waits for the fonts, and fails when a page logs an error or a warning, a request fails, no
-// web font loads, or a page scrolls sideways. On the documentation and landing specimens it also fails a part drawn with a shadow or moved, capitals other than "On this page", a listing off --nc-color-code-surface and, at 1440 pixels, a frame that is not the navigation and then the sheet with the index inside it, or a listing too narrow for a line of 95 characters (docs/decisions/1020). Run it by hand: it needs Playwright (tools/browser.mjs), and nothing
-// else runs it.
+// web font loads, or a page scrolls sideways. On the documentation and landing specimens it also fails a part drawn
+// with a shadow or moved, capitals other than "On this page", a listing off --nc-color-code-surface and, at 1440
+// pixels, a frame that is not the navigation and then the sheet with the index inside it, or a listing too narrow
+// for a line of 95 characters (docs/decisions/1020). Run it by hand: it needs Playwright (tools/browser.mjs), and
+// nothing else runs it.
 //   node tools/shoot.mjs --out=<folder>                 every shot
 //   node tools/shoot.mjs --out=<folder> console docs    only the shots of those scenes
 // A name is <scene>-<theme>-<width>[-<suffix>]. "-full" is the whole page, taken by making the window as tall as the

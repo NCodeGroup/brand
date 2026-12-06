@@ -190,7 +190,7 @@
       "control-sm": { "value": 1.75, "unit": "rem", "note": "28px" },
       "control-md": { "value": 2.25, "unit": "rem", "note": "36px" },
       "control-lg": { "value": 2.75, "unit": "rem", "note": "44px: every control on a phone" },
-      "measure": { "value": 42, "unit": "rem", "note": "the reading column of long-form documentation: about 95 characters at the reading size" },
+      "measure": { "value": 42, "unit": "rem", "note": "the reading column of long-form documentation: about 86 characters at the reading size" },
       "bleed": { "value": 1.25, "unit": "rem", "note": "how far a listing or a table starts before the reading column, so its content lines up with the text" }
     },
 

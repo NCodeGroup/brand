@@ -151,7 +151,7 @@
   --nc-control-sm: 1.75rem; /* 28px */
   --nc-control-md: 2.25rem; /* 36px */
   --nc-control-lg: 2.75rem; /* 44px: every control on a phone */
-  --nc-measure: 42rem; /* the reading column of long-form documentation: about 95 characters at the reading size */
+  --nc-measure: 42rem; /* the reading column of long-form documentation: about 86 characters at the reading size */
   --nc-bleed: 1.25rem; /* how far a listing or a table starts before the reading column, so its content lines up with the text */
 
   /* Media queries cannot read custom properties, so base.css repeats these numbers; they are exported for a Material UI theme's breakpoints. */

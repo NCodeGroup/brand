@@ -539,7 +539,7 @@ export declare const size: {
   readonly "control-md": string;
   /** 44px: every control on a phone */
   readonly "control-lg": string;
-  /** the reading column of long-form documentation: about 95 characters at the reading size */
+  /** the reading column of long-form documentation: about 86 characters at the reading size */
   readonly measure: string;
   /** how far a listing or a table starts before the reading column, so its content lines up with the text */
   readonly bleed: string;
