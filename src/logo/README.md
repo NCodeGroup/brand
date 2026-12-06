@@ -4,7 +4,7 @@
 [logo/ncode/](../../logo/ncode/) and [brace/brace-mark.svg](../../brace/brace-mark.svg) from, and
 [identity.json](identity.json) holds the geometry of the `{id}` mark, which build.mjs draws every file of
 [logo/identity/](../../logo/identity/) from. [kit.md](kit.md) is the text of [logo/README.md](../../logo/README.md).
-Edit them here and run `npm run build`. The marks are NCode Group's: [TRADEMARKS.md](../../TRADEMARKS.md) says how you
+Edit them here and run `pnpm run build`. The marks are NCode Group's: [TRADEMARKS.md](../../TRADEMARKS.md) says how you
 may use them.
 
 Both sources have the same members. Each describes the numbers of its own drawing in `$fields`, `$master` and

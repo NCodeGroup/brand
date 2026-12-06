@@ -11,7 +11,7 @@ how to use them.
 build.mjs draws `ncode/` from [src/logo/ncode.json](../src/logo/ncode.json) and `identity/` from
 [src/logo/identity.json](../src/logo/identity.json), in the colors of the blue ramp of
 [src/tokens.source.json](../src/tokens.source.json). Never edit a file here: change the source and run
-`npm run build`.
+`pnpm run build`.
 
 ## License
 
