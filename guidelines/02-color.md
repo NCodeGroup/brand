@@ -90,15 +90,15 @@ requirement; [Accessibility](10-accessibility.md) says what is measured and why.
 | Text on a ghost key, touched | 3 | 4.5 | 12.21 / 9.39 |  |  |
 | Secondary text | 7 | 4.5 | 6.19 / 7.92 |  |  |
 | Engraved labels, setting keys, placeholders | 5 | 4.5 | 5.35 / 4.78 |  |  |
-| Inline code | 4 | 4.5 | 13.06 / 10.31 |  |  |
+| Inline code | 5 | 4.5 | 13.06 / 10.31 |  |  |
 | Edge of a control | 6 | 3 | 3.09 / 3.37 |  |  |
 | NCode's mark | 4 | 3 | 7.35 / 5.86 |  |  |
 | Brand as text, lamp, focus ring | 6 | 4.5 | 7.35 / 5.68 | 5.10 / 5.52 | 4.84 / 5.50 |
 | Primary key: label | 1 | 4.5 | 8.95 / 7.16 | 5.17 / 6.97 | 4.82 / 6.91 |
 | Primary key, hover | 1 | 4.5 | 11.11 / 8.99 | 6.97 / 8.82 | 6.52 / 8.73 |
 | Primary key, pressed | 1 | 4.5 | 12.77 / 5.47 | 8.59 / 5.32 | 8.08 / 5.30 |
-| Primary key against its plate: its face | 3 | 3 | 7.35 / 5.86 | 4.25 / 5.68 |  |
-| Primary key against its plate: its edge or its face | 3 | 3 | 10.48 / 5.86 | 7.05 / 5.68 | 3.90 / 5.61 |
+| Primary key against its plate: its face | 4 | 3 | 7.35 / 5.86 | 4.25 / 5.68 |  |
+| Primary key against its plate: its edge or its face | 4 | 3 | 10.48 / 5.86 | 7.05 / 5.68 | 3.90 / 5.61 |
 | Text on a selected option | 1 | 4.5 | 15.69 / 12.56 | 16.09 / 12.42 | 14.92 / 12.40 |
 | Secondary text on a selected option | 1 | 4.5 | 7.67 / 7.68 | 7.86 / 7.59 | 7.29 / 7.58 |
 | Text on the sheet of a read page | 3 | 4.5 | 6.52 / 5.81 |  |  |
@@ -147,5 +147,5 @@ requirement; [Accessibility](10-accessibility.md) says what is measured and why.
 | Info: alert text | 1 | 4.5 | 16.49 / 15.83 |  |  |
 | Danger: key, hover | 1 | 4.5 | 8.12 / 9.73 |  |  |
 
-1278 measurements of 150 pairings: 0 below the requirement.
+1312 measurements of 153 pairings: 0 below the requirement.
 <!-- /generated:contrast -->

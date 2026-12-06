@@ -236,7 +236,7 @@ describe('inline code', () => {
     assert.deepEqual(Object.keys(code[0].declarations).filter((k) => k.startsWith('border') && k !== 'border-radius'), []);
     const starlight = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations));
     assert.equal(starlight['--sl-color-bg-inline-code'], 'var(--nc-color-code-tint)');
-    for (const bg of ['page', 'surface', 'surface-raised', 'surface-sunken']) {
+    for (const bg of ['page', 'surface', 'surface-raised', 'surface-sunken', 'sheet']) {
       assert.ok(PAIRINGS.some((p) => p.fg === 'text' && p.bg === `${bg}+code-tint` && p.need === TEXT), bg);
     }
   });
