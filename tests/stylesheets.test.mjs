@@ -216,6 +216,31 @@ describe('long-form density', () => {
   });
 });
 
+describe('a read page at narrow widths', () => {
+  const base = rules(read('css/base.css'));
+  const within = (query, selector) => find(base.filter((r) => r.at.join(' ') === query), selector);
+  const hides = (query, selector) => within(query, selector).some((r) => r.declarations.display === 'none');
+
+  test('at 1280 pixels and below the index is left out and the sheet is one column, as the layout guide says', () => {
+    assert.ok(hides('@media (max-width: 80rem)', '.docs__toc'));
+    assert.equal(within('@media (max-width: 80rem)', '.docs__sheet')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
+    assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes('At 1280 pixels and below the index is left out.'));
+  });
+
+  test('at 960 pixels and below the navigation is a sheet over the page, and the site bar leaves out the version, the links and GitHub', () => {
+    assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes('At 960 pixels and below the navigation is a sheet over the page'));
+    assert.equal(within('@media (max-width: 60rem)', '.docs__frame')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
+    assert.ok(hides('@media (max-width: 60rem)', '.docs__nav'));
+    const open = within('@media (max-width: 60rem)', ':root[data-nav="open"] .docs__nav')[0].declarations;
+    assert.equal(open.display, 'block');
+    assert.equal(open.position, 'fixed');
+    assert.equal(open.background, 'var(--nc-color-sheet)');
+    // The guide's site bar marks its version as .sitebar__version, so that is the class the narrow rule hides.
+    assert.ok(read('src/guide/page.html').includes('class="sitebar__version"'));
+    for (const selector of ['.sitebar__github', '.sitebar__version', '.sitebar__links']) assert.ok(hides('@media (max-width: 60rem)', selector), selector);
+  });
+});
+
 describe('the foundations page', () => {
   test('every swatch\'s step, hex and ratio reach 4.5 to 1 against the ink foundations.css paints them in', () => {
     const sheet = rules(read('specimens/foundations.css'));

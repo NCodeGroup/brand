@@ -1098,7 +1098,6 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .sitebar__links { display: flex; gap: var(--nc-space-2); margin-inline-start: var(--nc-space-5); }
 .sitebar__tools { margin-inline-start: auto; display: flex; align-items: center; gap: var(--nc-space-4); }
 .sitebar__menu { display: none; }
-.sitebar .readout { height: 1.75rem; padding: 0 0.5625rem; }
 
 /* ================================================================== scene: documentation, in the calm style */
 /*
@@ -1282,7 +1281,7 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .sitebar { flex-wrap: wrap; padding-inline: var(--nc-space-4); }
   .sitebar__menu { display: inline-flex; order: 3; }
   .sitebar__tools { order: 2; }
-  .sitebar__github, .sitebar .readout, .sitebar__links { display: none; }
+  .sitebar__github, .sitebar__version, .sitebar__links { display: none; }
   .sitebar__search { order: 4; flex: 1 1 100%; }
   .docs .sitebar__brand { width: auto; }
   .docs .sitebar { padding: var(--nc-space-3) var(--nc-space-4); }
