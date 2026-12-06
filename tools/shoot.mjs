@@ -1,6 +1,6 @@
 // Takes screenshots of the specimens in specimens/ and the guide's pages in guide/, served over HTTP under a strict Content-Security-Policy,
 // default-src 'self'. It waits for the fonts, and fails when a page logs an error or a warning, a request fails, no
-// web font loads, or a page scrolls sideways. Run it by hand: it needs Playwright (tools/browser.mjs), and nothing
+// web font loads, or a page scrolls sideways. On the documentation and landing specimens it also fails a part drawn with a shadow or moved, capitals other than "On this page", a listing off --nc-color-code-surface and, at 1440 pixels, a frame that is not the navigation and then the sheet with the index inside it, or a listing too narrow for a line of 95 characters (docs/decisions/1020). Run it by hand: it needs Playwright (tools/browser.mjs), and nothing
 // else runs it.
 //   node tools/shoot.mjs --out=<folder>                 every shot
 //   node tools/shoot.mjs --out=<folder> console docs    only the shots of those scenes
@@ -15,6 +15,46 @@ const desktop = { width: 1440, height: 900 };
 const phone = { width: 390, height: 844 };
 const SCENES = ['foundations', 'docs', 'hero', 'product', 'signin', 'consent', 'console', 'settings', 'states'];
 const onPhone = ['foundations', 'docs', 'signin', 'consent', 'console', 'settings'];
+
+/** The calm style's promises on a documentation or landing specimen (docs/decisions/1020), checked in the page. */
+function calmProblems(frame) {
+  const out = [];
+  const name = (el) => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}${[...el.classList].map((c) => `.${c}`).join('')}`;
+  const probe = document.createElement('div');
+  probe.style.background = 'var(--nc-color-code-surface)';
+  document.body.append(probe);
+  const surface = getComputedStyle(probe).backgroundColor;
+  probe.remove();
+  for (const el of document.body.querySelectorAll('*')) {
+    if (el.closest('.sprite')) continue;
+    const style = getComputedStyle(el);
+    if (style.boxShadow !== 'none') out.push(`${name(el)} is drawn with a shadow, ${style.boxShadow}`);
+    if (el.matches('.key') && style.transform !== 'none') out.push(`${name(el)} is moved, ${style.transform}`);
+    const text = [...el.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join('').trim();
+    if (text && style.textTransform === 'uppercase' && text !== 'On this page') out.push(`${name(el)} is in capitals: ${text}`);
+  }
+  for (const el of document.querySelectorAll('pre, .listing--command')) {
+    const field = el.closest('.listing');
+    if (!field || getComputedStyle(field).backgroundColor !== surface) out.push(`${name(el)} is not on --nc-color-code-surface`);
+  }
+  if (frame) {
+    const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+    const [nav, sheet, toc] = ['.docs__nav', '.docs__sheet', '.docs__toc'].map(box);
+    if (!(toc.width > 0 && nav.right <= sheet.left && toc.left >= sheet.left && toc.right <= sheet.right)) out.push('the frame is not the navigation, then the sheet with the index inside it');
+    const pre = document.querySelector('.docs__sheet figure.listing pre');
+    const line = document.createElement('span');
+    const chars = document.createElement('span');
+    line.className = 'line';
+    chars.textContent = 'x'.repeat(95);
+    line.append(chars);
+    pre.querySelector('code').append(line);
+    const padding = getComputedStyle(line);
+    const need = chars.getBoundingClientRect().width + parseFloat(padding.paddingLeft) + parseFloat(padding.paddingRight);
+    line.remove();
+    if (need > pre.clientWidth) out.push(`a listing line of 95 characters needs ${Math.ceil(need)}px, and the listing is ${pre.clientWidth}px wide`);
+  }
+  return out;
+}
 
 const jobs = [];
 for (const scene of SCENES) {
@@ -80,6 +120,7 @@ for (const job of selected) {
   await page.waitForTimeout(150);
   const { overflow, height } = await page.evaluate(() => ({ overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, height: document.documentElement.scrollHeight }));
   if (overflow > 0) problems.push(`${name}: the page scrolls sideways by ${overflow}px`);
+  if (['docs', 'hero'].includes(job.scene) && !job.query) for (const p of await page.evaluate(calmProblems, job.scene === 'docs' && job.size.width === desktop.width)) problems.push(`${name}: ${p}`);
   if (!job.onlyFull) {
     await page.screenshot({ path: path.join(outDir, `${name}.png`) });
     taken.push({ name, width: job.size.width, height: job.size.height, overflow });
