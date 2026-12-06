@@ -15,8 +15,6 @@
 <body class="docs">
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
 <!-- generated:icons -->
-  <symbol id="i-arrow-left" viewBox="0 0 16 16"><path d="M13.5 8H3M7 3.5 2.5 8 7 12.5" vector-effect="non-scaling-stroke"/></symbol>
-  <symbol id="i-arrow-right" viewBox="0 0 16 16"><path d="M2.5 8H13M9 3.5 13.5 8 9 12.5" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-arrow-up-right" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-caution" viewBox="0 0 16 16"><path d="M8 2 14.5 13.5h-13L8 2Z" vector-effect="non-scaling-stroke"/><path d="M8 6.5V10" vector-effect="non-scaling-stroke"/><circle cx="8" cy="11.6" r=".85" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-close" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" vector-effect="non-scaling-stroke"/></symbol>
@@ -112,35 +110,39 @@
       </section>
   </nav>
 
-  <main class="plate docs__sheet" id="content">
+  <main class="docs__sheet" id="content">
     <article class="prose">
-      <nav class="crumbs label" aria-label="Breadcrumb">
-        <a href="#start-here">Start here</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Quick start</span>
-      </nav>
-
-      <h1>Quick start</h1>
-      <p class="lead">This page derives a key from a password, verifies an HMAC-SHA256 signature with it, and zeroes the derived key and the expected MAC when the method returns.</p>
+      <header class="docs__head">
+        <h1>Quick start</h1>
+        <p class="lead">This page derives a key from a password, verifies an HMAC-SHA256 signature with it, and zeroes the derived key and the expected MAC when the method returns.</p>
+      </header>
 
       <h2 id="install">Install</h2>
 
-      <div class="screen command wide">
+      <p>Add the package with the .NET CLI, or reference it in the project file.</p>
+
+      <div class="tabs" role="tablist" aria-label="How to install">
+        <button class="tabs__tab" type="button" role="tab" id="tab-cli" aria-selected="true" aria-controls="panel-cli">.NET CLI</button>
+        <button class="tabs__tab" type="button" role="tab" id="tab-reference" aria-selected="false" aria-controls="panel-reference" tabindex="-1">PackageReference</button>
+      </div>
+      <div class="listing listing--command wide" role="tabpanel" id="panel-cli" aria-labelledby="tab-cli">
         <code><span class="command__prompt" aria-hidden="true">$ </span>dotnet add package NCode.Buffers</code>
-        <span class="label" aria-hidden="true">Shell</span>
-        <button class="key key--sm key--icon key--screen" type="button" aria-label="Copy the command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        <button class="key key--sm key--icon key--ghost" type="button" aria-label="Copy the command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      </div>
+      <div class="listing wide" role="tabpanel" id="panel-reference" aria-labelledby="tab-reference" hidden>
+        <pre><code><span class="line">&lt;<span class="tk-t">PackageReference</span> Include=<span class="tk-n">"NCode.Buffers"</span> Version=<span class="tk-n">"5.0.0"</span> /&gt;</span></code></pre>
       </div>
 
       <h2 id="verify">Verify a signature</h2>
 
       <p><code>BufferFactory.Rent</code> hands back a pinned, pooled buffer and an owner. Disposing the owner zeroes the whole buffer, so the key never outlives the method.</p>
 
-      <figure class="screen wide">
-        <figcaption class="screen__head">
-          <span class="screen__name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Signatures.cs</span>
-          <span class="screen__tools">
-            <span class="label" aria-hidden="true">C#</span>
-            <button class="key key--sm key--icon key--screen" type="button" aria-label="Copy the code"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <figure class="listing wide">
+        <figcaption class="listing__head">
+          <span class="listing__name"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Signatures.cs</span>
+          <span class="listing__tools">
+            <span>C#</span>
+            <button class="key key--sm key--icon key--ghost" type="button" aria-label="Copy the code"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
           </span>
         </figcaption>
         <pre><code><span class="line"><span class="tk-k">public static bool</span> <span class="tk-t">VerifySignature</span>(</span>
@@ -163,17 +165,23 @@
 <span class="line">    <span class="tk-k">return</span> <span class="tk-t">CryptographicOperations</span>.FixedTimeEquals(expected, signature);</span>
 <span class="line">}</span></span></code></pre>
         <!-- The one brace in the listing marks a scope: the lifetime of the key. -->
-        <p class="screen__foot"><span class="legend-brace" aria-hidden="true"></span><span>The brace spans the lifetime of <code>key</code>: from the line that rents it to the brace that ends the method, where it is zeroed.</span></p>
+        <p class="listing__foot"><span class="legend-brace" aria-hidden="true"></span><span>The brace spans the lifetime of <code>key</code>: from the line that rents it to the brace that ends the method, where it is zeroed.</span></p>
       </figure>
 
-      <aside class="alert callout" aria-labelledby="note-1">
+      <aside class="callout" aria-labelledby="note-1">
         <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
-        <p><strong class="label alert__word" id="note-1">Note</strong><code>Rent</code> hands back a span sliced to exactly the length you asked for, even when the pooled buffer behind it is larger.</p>
+        <div>
+          <p class="callout__word" id="note-1">Note</p>
+          <p><code>Rent</code> hands back a span sliced to exactly the length you asked for, even when the pooled buffer behind it is larger.</p>
+        </div>
       </aside>
 
-      <aside class="alert alert--warning callout" aria-labelledby="caution-1">
+      <aside class="callout callout--caution" aria-labelledby="caution-1">
         <svg class="icon" aria-hidden="true"><use href="#i-caution"/></svg>
-        <p><strong class="label alert__word" id="caution-1">Caution</strong>There is no finalizer. A buffer that is never disposed is never zeroed, so always use <code>using</code>.</p>
+        <div>
+          <p class="callout__word" id="caution-1">Caution</p>
+          <p>There is no finalizer. A buffer that is never disposed is never zeroed, so always use <code>using</code>.</p>
+        </div>
       </aside>
 
       <p><em>What happens:</em> the key and the expected MAC are zeroed when the method exits, by <code>return</code> or by a thrown exception.</p>
@@ -184,57 +192,59 @@
         <table class="table spec" role="table">
           <thead role="rowgroup">
             <tr role="row">
-              <th class="label" role="columnheader" scope="col">API</th>
-              <th class="label" role="columnheader" scope="col">Use it when</th>
-              <th class="label" role="columnheader" scope="col">Pooled</th>
+              <th role="columnheader" scope="col">API</th>
+              <th role="columnheader" scope="col">Use it when</th>
+              <th role="columnheader" scope="col">Pooled</th>
             </tr>
           </thead>
           <tbody role="rowgroup">
             <tr role="row">
               <th role="rowheader" scope="row"><code>Rent</code></th>
               <td role="cell">You need a temporary buffer for a key, password or other secret</td>
-              <td role="cell"><span class="status"><span class="label cell-label">Pooled</span><span class="lamp lamp--success" aria-hidden="true"></span>Yes</span></td>
+              <td role="cell"><span class="cell-label">Pooled</span>Yes</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row"><code>CreatePooledBufferWriter</code></th>
               <td role="cell">You write a secret whose length you don't know up front</td>
-              <td role="cell"><span class="status"><span class="label cell-label">Pooled</span><span class="lamp lamp--success" aria-hidden="true"></span>Yes</span></td>
+              <td role="cell"><span class="cell-label">Pooled</span>Yes</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row"><code>CreatePinnedArray</code></th>
               <td role="cell">An API needs a <code>T[]</code>, within one synchronous scope</td>
-              <td role="cell"><span class="status status--off"><span class="label cell-label">Pooled</span><span class="lamp lamp--off" aria-hidden="true"></span>No</span></td>
+              <td role="cell"><span class="cell-label">Pooled</span>No</td>
             </tr>
             <tr role="row">
               <th role="rowheader" scope="row"><code>GetSecureLifetime</code></th>
               <td role="cell">You already have the memory, usually <code>stackalloc</code></td>
-              <td role="cell"><span class="status status--off"><span class="label cell-label">Pooled</span><span class="lamp lamp--off" aria-hidden="true"></span>No</span></td>
+              <td role="cell"><span class="cell-label">Pooled</span>No</td>
             </tr>
           </tbody>
         </table>
       </div>
+
+      <h2 id="next">Next steps</h2>
+
+      <div class="cards">
+        <a class="card" href="#derive"><span class="card__title">Derive a key from a password</span><span class="card__text">Rent a buffer for the derived key and pass its span to <code>Rfc2898DeriveBytes.Pbkdf2</code>.</span></a>
+        <a class="card" href="#threat-model"><span class="card__title">Threat model and limits</span><span class="card__text">What zeroing protects against, and what it does not.</span></a>
+      </div>
     </article>
 
+    <aside class="docs__toc" aria-labelledby="toc-title">
+      <h2 class="label" id="toc-title">On this page</h2>
+      <ol class="toc">
+        <li><a class="toc__link" href="#install" aria-current="location">Install</a></li>
+        <li><a class="toc__link" href="#verify">Verify a signature</a></li>
+        <li><a class="toc__link" href="#choosing">Choosing a buffer</a></li>
+        <li><a class="toc__link" href="#next">Next steps</a></li>
+      </ol>
+    </aside>
+
     <nav class="pagenav" aria-label="Previous and next page">
-      <a class="key pagenav__key pagenav__key--prev" href="#why">
-        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-arrow-left"/></svg>
-        <span><span class="label">Previous</span><span class="pagenav__title">Why NCode.Buffers</span></span>
-      </a>
-      <a class="key pagenav__key pagenav__key--next" href="#choosing-a-buffer">
-        <span><span class="label">Next</span><span class="pagenav__title">Choosing a buffer</span></span>
-        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-      </a>
+      <a class="pagenav__link pagenav__link--prev" href="#why"><span class="pagenav__dir">Previous</span><span class="pagenav__title">Why NCode.Buffers</span></a>
+      <a class="pagenav__link pagenav__link--next" href="#choosing"><span class="pagenav__dir">Next</span><span class="pagenav__title">Choosing a buffer</span></a>
     </nav>
   </main>
-
-  <aside class="docs__toc" aria-labelledby="toc-title">
-    <h2 class="label" id="toc-title">On this page</h2>
-    <ol class="toc">
-      <li><a class="toc__link" href="#install" aria-current="location"><span class="lamp" aria-hidden="true"></span>Install</a></li>
-      <li><a class="toc__link" href="#verify"><span class="lamp lamp--off" aria-hidden="true"></span>Verify a signature</a></li>
-      <li><a class="toc__link" href="#choosing"><span class="lamp lamp--off" aria-hidden="true"></span>Choosing a buffer</a></li>
-    </ol>
-  </aside>
 
 </div>
 
