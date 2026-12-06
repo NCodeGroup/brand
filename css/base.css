@@ -1236,19 +1236,43 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 }
 .screen__foot code { color: var(--nc-color-on-screen); }
 
-.tableframe { border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-panel); overflow: hidden; }
+/* A table without a frame: a hairline under its head and between its rows, its cells one bleed in, in line with the text. */
+.tableframe { overflow-x: auto; }
+.docs .table th { background: none; color: var(--nc-color-text); font-weight: var(--nc-weight-semibold); }
 .spec { font-size: var(--nc-text-md); }
 .spec th, .spec td { padding-inline: var(--nc-bleed); }
 .spec th[scope="row"] { border-bottom: var(--nc-border-hair) solid var(--nc-color-border); background: none; font-weight: var(--nc-weight-regular); white-space: nowrap; }
 .spec td, .spec th[scope="row"] { height: 2.75rem; padding-block: 0.5rem; line-height: 1.5; }
 .spec tbody tr:last-child th { border-bottom: 0; }
 
-.pagenav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--nc-space-4); margin-top: var(--nc-space-8); padding-top: var(--nc-space-6); border-top: var(--nc-border-hair) solid var(--nc-color-border); }
-.pagenav__key { justify-content: space-between; min-height: 3.5rem; padding: var(--nc-space-3) var(--nc-space-5); white-space: normal; text-align: start; }
-.pagenav__key--prev { justify-content: flex-start; gap: var(--nc-space-5); }
-.pagenav__key--next { text-align: end; }
-.pagenav__key .label { display: block; margin-bottom: 0.3125rem; }
-.pagenav__title { display: block; font-size: var(--nc-text-md); font-weight: var(--nc-weight-semibold); line-height: 1.25; }
+/* A callout: a bar at its start, an icon and a word in sentence case, on the sheet. A caution's bar is hazard tape. */
+.callout { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--nc-space-4); padding: var(--nc-space-1) 0 var(--nc-space-1) 1.25rem; font-size: var(--nc-text-base); line-height: 1.625; }
+.callout::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px; border-radius: 2px; background: var(--nc-color-info-mark); }
+.callout > .icon { margin-top: 0.3em; color: var(--nc-color-info-mark); }
+.callout__word { font-weight: var(--nc-weight-semibold); }
+.callout--caution::before { width: 6px; border-radius: 0; background: repeating-linear-gradient(-45deg, var(--nc-color-hazard) 0 3px, var(--nc-color-on-hazard) 3px 6px); }
+.callout--caution > .icon { color: var(--nc-color-warning-mark); }
+
+/* Cards: a hairline box, a title and a line, with no depth. */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--nc-space-5); }
+.card { display: block; padding: 1.25rem 1.5rem 1.375rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-panel); }
+a.card:hover { border-color: var(--nc-color-border-strong); }
+.card__title { display: block; font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); color: var(--nc-color-text); }
+.card__text { display: block; margin-top: var(--nc-space-3); font-size: var(--nc-text-md); line-height: 1.55; color: var(--nc-color-text-secondary); }
+
+/* Tabs: words on a hairline, the chosen one underlined in the brand as text. */
+.tabs { display: flex; gap: var(--nc-space-6); border-bottom: var(--nc-border-hair) solid var(--nc-color-border); }
+.tabs__tab { margin-bottom: calc(var(--nc-border-hair) * -1); padding: var(--nc-space-3) 0; border-bottom: var(--nc-border-bold) solid transparent; font: var(--nc-type-nav); font-weight: var(--nc-weight-medium); color: var(--nc-color-text-secondary); cursor: pointer; }
+.tabs__tab:hover { color: var(--nc-color-text); }
+.tabs__tab[aria-selected="true"] { border-bottom-color: var(--nc-color-primary-text); color: var(--nc-color-primary-text); }
+
+/* Previous and next: two hairline boxes at the foot of the page. */
+.pagenav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--nc-space-5); margin-top: 4rem; }
+.pagenav__link { display: block; padding: 1rem 1.25rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-panel); }
+.pagenav__link:hover { border-color: var(--nc-color-border-strong); }
+.pagenav__link--next { grid-column: 2; text-align: end; }
+.pagenav__dir { display: block; font-size: var(--nc-text-md); line-height: 1.4; color: var(--nc-color-text-secondary); }
+.pagenav__title { display: block; margin-top: var(--nc-space-1); font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); color: var(--nc-color-primary-text); }
 
 @media (max-width: 80rem) {
   .docs__frame { grid-template-columns: 15.5rem minmax(0, 1fr); }
