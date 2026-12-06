@@ -36,7 +36,7 @@ read another file. The primitives' group `color` gives the tier `primitive` to e
 ## Consequences
 
 - A resolver-aware tool gets one theme at a time under `theme`.
-- Both files hold the same tokens, and `npm run check` proves it: the generator writes both, and a test resolves each
+- Both files hold the same tokens, and `pnpm run check` proves it: the generator writes both, and a test resolves each
   theme and compares the result with `tokens/tokens.json`.
 - The semantic tokens sit under `theme`, not under `color`, so a consumer that reads the resolved tree reads
   `theme.color.text`.

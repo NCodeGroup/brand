@@ -105,7 +105,7 @@ access acting against the repository, and a vulnerability in Node.js, the GitHub
 
 ## Evidence
 
-- **Gate:** CI checks the decision index, runs `npm run check`, the build and the tests on every pull request, and
+- **Gate:** CI checks the decision index, runs `pnpm run check`, the build and the tests on every pull request, and
   fails when the build or the tests change a file (`.github/workflows/ci.yml`).
 - **Requirements under test:** `tests/build.test.mjs` checks R1 and R2, a symbolic link where the build writes, a font
   name that leaves `src/fonts`, and a font or Lucide icon that is unpinned, missing or changed;

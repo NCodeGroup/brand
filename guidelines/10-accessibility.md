@@ -8,7 +8,7 @@ The floor, stated once. Every surface built on Instrument meets it, and the buil
   focus ring.
 - *The ratios are computed, not estimated.* build.mjs resolves every token with the same color math a browser uses
   and measures every pairing the components use, for NCode's brand, for four tenant combinations and for six stress
-  colors, in light and dark: [the table](02-color.md#computed-contrast). The build and `npm test` fail when one is below
+  colors, in light and dark: [the table](02-color.md#computed-contrast). The build and `pnpm run test` fail when one is below
   its requirement.
 - *Meaning is never carried by color alone.* A status has a lamp shape and a word. A boundary has an icon, a word and
   a fill. A switch shows an I or an O. An error has an icon and a message.

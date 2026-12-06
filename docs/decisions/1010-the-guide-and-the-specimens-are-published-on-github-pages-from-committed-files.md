@@ -17,11 +17,11 @@ read 2026-11-16).
 ## Decision
 
 `build.mjs` renders each page of the guide to HTML in `guide/` and writes the root `index.html`, which opens the guide.
-They are generated, committed and checked by `npm run check`, and a release does not carry them. `lib/markdown.mjs`
+They are generated, committed and checked by `pnpm run check`, and a release does not carry them. `lib/markdown.mjs`
 renders the subset of Markdown the guide uses and throws on anything else. A link to a file the site publishes keeps
 its relative path; a link to another repository path or to a folder goes to it on GitHub, on `main`.
 
-`.github/workflows/pages.yml` runs `npm run check`, copies `index.html` and `brace/`, `css/`, `fonts/`, `guide/`,
+`.github/workflows/pages.yml` runs `pnpm run check`, copies `index.html` and `brace/`, `css/`, `fonts/`, `guide/`,
 `icons/`, `logo/`, `specimens/` and `tokens/`, and deploys them, building nothing. Only its deploy job holds
 `pages: write` and `id-token: write`, and every action is pinned by its commit SHA. Every page states
 `default-src 'self'; base-uri 'none'; form-action 'self'` in a `<meta>` element. The address is

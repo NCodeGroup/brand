@@ -1,7 +1,7 @@
 name: Pages
 
 # Publishes the guide and the specimens at https://brand.ncode.io/ on each push to main (ADR-1010, ADR-1015). It
-# builds nothing: build.mjs wrote every page and it is committed, and npm run check proves the committed files are
+# builds nothing: build.mjs wrote every page and it is committed, and pnpm run check proves the committed files are
 # what the sources give before the site is copied from them. The job that assembles the site reads the repository
 # with contents: read alone; only the deploy job can write, and only to Pages. Pages must publish from GitHub Actions
 # (Settings > Pages > Source), a setting a maintainer makes once.
@@ -31,8 +31,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .node-version
+      # Installs the pnpm version package.json's packageManager field names (ADR-0202).
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - name: Check that every committed page is what the sources give
-        run: npm run check
+        run: pnpm run check
       # The folders the pages load, as lib/guide.mjs's SITE_FOLDERS lists them, and the root page.
       - name: Copy the site's files
         shell: pwsh

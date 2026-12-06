@@ -142,7 +142,7 @@ jobs:
           $a = 1
 
           "$a"
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
       - name: Bash here
         shell: bash
         run: echo "\${{ github.ref }}"
@@ -155,7 +155,7 @@ jobs:
 `;
   assert.deepEqual(runSteps(sample), [
     { line: 13, shell: 'pwsh', script: '$a = 1\n\n"$a"' },
-    { line: 16, shell: 'pwsh', script: 'npm ci' },
+    { line: 16, shell: 'pwsh', script: 'pnpm install --frozen-lockfile' },
     { line: 19, shell: 'bash', script: 'echo "${{ github.ref }}"' },
     { line: 25, shell: 'bash', script: 'echo two' },
   ]);
@@ -266,7 +266,7 @@ test('pages.yml pins every action, writes only from its deploy job, and copies t
   assert.match(text, /^permissions:\n  contents: read\n/m);
   const writes = [...text.matchAll(/^\s+([\w-]+): write$/gm)].map((match) => match[1]).sort();
   assert.deepEqual(writes, ['id-token', 'pages']);
-  assert.ok(text.includes('npm run check'), 'pages.yml must run npm run check');
+  assert.ok(text.includes('pnpm run check'), 'pages.yml must run pnpm run check');
   const list = /foreach \(\$folder in ([^)]*)\)/.exec(text);
   assert.ok(list, 'pages.yml must copy the site folders with a foreach ($folder in ...) loop');
   const folders = [...list[1].matchAll(/'([^']+)'/g)].map((match) => match[1]);
