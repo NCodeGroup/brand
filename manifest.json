@@ -1155,6 +1155,10 @@
       "bytes": 302796,
       "sha256": "bbf0fc3c3d88130e2160d8a46da3f85f8f7f13627a7d80c17d9621b8084ba9af"
     },
+    "syntax/instrument-code.json": {
+      "bytes": 2807,
+      "sha256": "add6c59f8b883ce7fafc87887bdc30ee5929fac53df5ffccca01da48a5529d7e"
+    },
     "syntax/instrument-screen.json": {
       "bytes": 2686,
       "sha256": "9d65954f89d145a75bad6836ca98740f746062df0ef27de6960d1881f7f5f37e"
