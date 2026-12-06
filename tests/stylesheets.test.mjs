@@ -184,6 +184,16 @@ describe('long-form density', () => {
     assert.ok(find(base, '.listing pre').some((r) => !r.at.length && r.declarations.font === 'var(--nc-type-code)'));
   });
 
+  test('on a phone a read page sets its text at 16 pixels, its title at 32, a section at 24 and a listing at 13', () => {
+    const phone = rules(read('css/base.css')).filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
+    const fontSize = (selector) => find(phone, selector).find((r) => r.declarations['font-size'])?.declarations['font-size'];
+    assert.equal(fontSize('.prose'), 'var(--nc-text-base)');
+    assert.equal(fontSize('.prose > h1'), 'var(--nc-text-3xl)');
+    assert.equal(fontSize('.docs__head > h1'), 'var(--nc-text-3xl)');
+    assert.equal(fontSize('.prose > h2'), 'var(--nc-text-2xl)');
+    assert.equal(fontSize('.listing pre'), 'var(--nc-text-sm)');
+  });
+
   test("the guide states the widths css/starlight.css gives Starlight's content panel and sidebar, and the measure", () => {
     const at = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations));
     const applying = read('guidelines/12-applying.md').replace(/\s+/g, ' ');

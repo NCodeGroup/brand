@@ -1275,7 +1275,7 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
 .pagenav__title { display: block; margin-top: var(--nc-space-1); font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); color: var(--nc-color-primary-text); }
 
 @media (max-width: 80rem) {
-  .docs__frame { grid-template-columns: 15.5rem minmax(0, 1fr); }
+  .docs__sheet { grid-template-columns: minmax(0, 1fr); }
   .docs__toc { display: none; }
 }
 @media (max-width: 60rem) {
@@ -1285,35 +1285,36 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .sitebar__github, .sitebar .readout, .sitebar__links { display: none; }
   .sitebar__search { order: 4; flex: 1 1 100%; }
   .docs .sitebar__brand { width: auto; }
+  .docs .sitebar { padding: var(--nc-space-3) var(--nc-space-4); }
   .docs__frame { grid-template-columns: minmax(0, 1fr); padding: 0 var(--nc-space-3) var(--nc-space-3); }
   .docs__nav { display: none; }
   .docs__sheet { padding: 2rem; }
 
-  /* The selector moves into a sheet, as the console's does. */
+  /* The navigation moves into a sheet over the page, as the console's does. */
   :root[data-nav="open"] .docs__nav {
     display: block; position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 60;
-    width: min(21rem, calc(100vw - 3rem)); max-height: none; padding: var(--nc-space-4);
-    border-width: 0 var(--nc-border-hair) 0 0; border-radius: 0 var(--nc-radius-module) var(--nc-radius-module) 0;
-    box-shadow: var(--nc-elevation-overlay);
+    width: min(21rem, calc(100vw - 3rem)); max-height: none; padding: var(--nc-space-4) var(--nc-space-5);
+    border-inline-end: var(--nc-border-hair) solid var(--nc-color-border); border-radius: 0 var(--nc-radius-module) var(--nc-radius-module) 0;
+    background: var(--nc-color-sheet); box-shadow: var(--nc-elevation-overlay);
   }
-  :root[data-nav="open"] .docs__nav .only-sheet { display: flex; margin-bottom: var(--nc-space-4); }
+  :root[data-nav="open"] .docs__nav .only-sheet { display: flex; margin-bottom: var(--nc-space-5); }
   :root[data-nav="open"] .navscrim { display: block; position: fixed; inset: 0; z-index: 55; background: var(--nc-color-scrim); }
-  .docs__nav .navkey { min-height: 2.5rem; }
-  .docs__nav { font-size: var(--nc-text-md); }
+  .navgroup__link { padding-block: 0.625rem; }
 }
 @media (max-width: 40rem) {
   .docs__sheet { padding: 1.75rem var(--nc-bleed) 1.5rem; }
   .sitebar > .key, .sitebar .keyset > .key { min-height: var(--nc-control-lg); }
   .sitebar .key--icon { width: var(--nc-control-lg); }
   .sitebar .well { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
-  /* A phone is read in worse light than a desk: running text is the body size there. Headings keep their roles. */
+  /* A phone is read in worse light than a desk: text is 16 pixels on a line of 28, the title 32 and a section's heading 24. */
   .prose { font-size: var(--nc-text-base); }
-  .prose > h2 { margin-top: var(--nc-space-7); padding-top: var(--nc-space-6); }
-  /* On a phone a listing runs from edge to edge of the sheet, so the most code shows. */
-  .prose > .screen.wide { border-radius: 0; }
+  .prose > h1, .docs__head > h1 { font-size: var(--nc-text-3xl); }
+  .prose > h2 { margin-top: 2.5rem; font-size: var(--nc-text-2xl); }
+  /* A listing runs from edge to edge of the sheet, at 13 pixels, so the most code shows. */
+  .prose > .listing.wide { margin-inline: calc(var(--nc-bleed) * -1); border-inline: 0; border-radius: 0; }
+  .listing pre, .listing--command code { font-size: var(--nc-text-sm); }
   .screen pre { font-size: var(--nc-text-xs); }
   .command > .label { display: none; }
-  .callout { font-size: var(--nc-text-md); }
 
   /* The table becomes a list: the API and its answer on one line, when to use it below. */
   .spec, .spec tbody { display: block; }
@@ -1326,7 +1327,8 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .spec td:nth-child(2) { order: 2; flex: 1 1 100%; font-size: var(--nc-text-md); color: var(--nc-color-text-secondary); }
   .spec code { white-space: normal; overflow-wrap: anywhere; }
 
-  .pagenav { grid-template-columns: minmax(0, 1fr); margin-top: var(--nc-space-7); }
+  .pagenav { grid-template-columns: minmax(0, 1fr); margin-top: var(--nc-space-8); }
+  .pagenav__link--next { grid-column: 1; }
 }
 
 /* ================================================================== scene: landing and product */
