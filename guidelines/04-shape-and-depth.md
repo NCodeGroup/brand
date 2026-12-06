@@ -71,7 +71,8 @@ twice the mark's for the same stroke, so the shape still reads as a brace when t
 
 *Inks.* A tenant's brace is `--nc-color-scope-tenant`, from the tenant's secondary color. A team's is
 `--nc-color-scope-team`, plain ink. The platform's is hazard tape, `--nc-color-scope-platform` striped with
-`--nc-color-on-hazard`. On a screen a brace is `--nc-color-screen-lit`, and on a quiet listing `--nc-color-code-keyword`. The ink agrees with the boundary plate, whose
+`--nc-color-on-hazard`. On a screen a brace is `--nc-color-screen-lit`, and on a quiet listing
+`--nc-color-code-keyword`. The ink agrees with the boundary plate, whose
 icon and word say the kind, so the kind is never told by color alone.
 
 *One frame in a view.* A view has at most one pair of frame braces. A dialog restates the boundary with the plate,

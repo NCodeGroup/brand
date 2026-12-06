@@ -51,7 +51,11 @@ Starlight draws inline code on `--sl-color-bg-inline-code`, which `css/starlight
 and gives it no border. Keep it so in the toolchain's rules: [inline code](03-typography.md#in-running-text) has a
 tint and no edge.
 
-Take `syntax/instrument-code.json` for the code blocks of a page that is read. It is Expressive Code's syntax theme for a quiet listing: keywords in the brand as text, literals amber and comments in the text's muted ink, each the custom property of its `code-*` role, so `tokens/tokens.css` decides it, a tenant's color included, and one theme serves both page themes. Set the block's field to `--nc-color-code-surface` and its edge to `--nc-color-code-border` in the toolchain's `styleOverrides`. Name it in the toolchain's `ec.config.mjs`:
+Take `syntax/instrument-code.json` for the code blocks of a page that is read. It is Expressive Code's syntax theme for
+a quiet listing: keywords in the brand as text, literals amber and comments in the text's muted ink, each the custom
+property of its `code-*` role, so `tokens/tokens.css` decides it, a tenant's color included, and one theme serves both
+page themes. Set the block's field to `--nc-color-code-surface` and its edge to `--nc-color-code-border` in the
+toolchain's `styleOverrides`. Name it in the toolchain's `ec.config.mjs`:
 
 ```js
 import { readFileSync } from 'node:fs';
@@ -72,7 +76,9 @@ the contrast gate holds each role at 4.5 to 1 on its field. The frame around a c
 `styleOverrides`, stays in the toolchain with its other rules
 ([the decision](../docs/decisions/1012-the-syntax-theme-names-the-screens-tokens-rather-than-their-colors.md)).
 
-Code on a screen, on a page outside the calm style, takes `syntax/instrument-screen.json` the same way: keywords lit, literals amber and comments dimmed, one theme for both page themes, because a screen is the same in both ([the decision](../docs/decisions/1012-the-syntax-theme-names-the-screens-tokens-rather-than-their-colors.md)).
+Code on a screen, on a page outside the calm style, takes `syntax/instrument-screen.json` the same way: keywords lit,
+literals amber and comments dimmed, one theme for both page themes, because a screen is the same in both
+([the decision](../docs/decisions/1012-the-syntax-theme-names-the-screens-tokens-rather-than-their-colors.md)).
 
 ## A Material UI Application
 
