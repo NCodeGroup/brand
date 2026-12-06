@@ -11,9 +11,9 @@ export function chromium() {
     return require('playwright').chromium;
   } catch {
     throw new Error(
-      'These tools need Playwright: run "npm install --global playwright" and "npx playwright install chromium", then set ' +
-        'NODE_PATH to the folder "npm root -g" prints, because Node.js does not look in npm\'s global folder ' +
-        '(in PowerShell: $env:NODE_PATH = (npm root -g)).',
+      'These tools need Playwright: run "pnpm add --global playwright" and "playwright install chromium", then set ' +
+        'NODE_PATH to the node_modules folder that holds it, because Node.js does not look in pnpm\'s global folders ' +
+        '(in PowerShell: $env:NODE_PATH = Split-Path -Parent (pnpm ls --global --json | ConvertFrom-Json)[0].dependencies.playwright.path).',
     );
   }
 }

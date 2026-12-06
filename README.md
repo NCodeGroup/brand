@@ -40,7 +40,7 @@ release's archive, once the GitHub CLI has verified its build provenance, and ch
 | [src/](src/) | The sources: the tokens, the stylesheets, the fonts and the Lucide icons with their locks, NCode's icons, the marks' geometry |
 
 Every file in `tokens/`, `css/`, `fonts/`, `brace/`, `icons/`, `logo/`, `mui/`, `syntax/`, `email/`, `slides/` and `guide/`, and `manifest.json`
-and `index.html`, is generated: change its source in `src/` or `guidelines/` and run `npm run build`.
+and `index.html`, is generated: change its source in `src/` or `guidelines/` and run `pnpm run build`.
 
 This repository is public for transparency and doesn't take outside contributions, as
 [CONTRIBUTING.md](CONTRIBUTING.md) says.
@@ -48,20 +48,20 @@ This repository is public for transparency and doesn't take outside contribution
 ## Development
 
 A GitHub Codespace, or VS Code with the Dev Containers extension, opens the repository in its dev container:
-[.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) installs PowerShell 7 and the Node.js release
-`.node-version` names, so the commands below run as they are. It doesn't install Playwright, which the by-hand tools
+[.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) installs PowerShell 7, the Node.js release
+`.node-version` names and pnpm, so the commands below run as they are. It doesn't install Playwright, which the by-hand tools
 need: [CONTRIBUTING.md](CONTRIBUTING.md) says how.
 
-Run from the repository root in PowerShell 7.6 or later. The scripts need only the Node.js release `.node-version`
-names.
+Run from the repository root in PowerShell 7.6 or later. The scripts need the Node.js release `.node-version`
+names and pnpm, which [CONTRIBUTING.md](CONTRIBUTING.md) says how to install.
 
 | Task | Command |
 |---|---|
-| Build | `npm run build` |
-| Check | `npm run check` |
-| Test | `npm run test` |
+| Build | `pnpm run build` |
+| Check | `pnpm run check` |
+| Test | `pnpm run test` |
 
-`npm run check` writes nothing and fails when a committed generated file is not what the sources give, or when a
+`pnpm run check` writes nothing and fails when a committed generated file is not what the sources give, or when a
 contrast pairing is below its floor; it is the gate before a push, and CI runs it. `tools/shoot.mjs` and
 `tools/browser-check.mjs` check the specimens, the guide's pages and the colors in a browser, by hand, with Playwright.
 

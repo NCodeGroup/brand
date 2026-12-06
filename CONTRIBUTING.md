@@ -4,11 +4,11 @@ This repository is public for transparency and doesn't take outside contribution
 
 ## Prerequisites
 
-A GitHub Codespace or a dev container has the first two of these: [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) installs Git, PowerShell 7 and the Node.js release `.node-version` names when it is created.
+A GitHub Codespace or a dev container has the first two of these: [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) installs Git, PowerShell 7.6 or later, the Node.js release `.node-version` names and pnpm when it is created.
 
-- Git, and PowerShell 7.6 or later (`pwsh`): every command here runs from the repository root in PowerShell 7.
-- Node.js, the release `.node-version` names, and npm. There are no packages to install: every script uses Node.js built-ins.
-- For a change to the stylesheets, the tokens, a specimen or the guide's pages: Playwright with its Chromium. Run `npm install --global playwright` and `npx playwright install chromium`, then point `NODE_PATH` at the folder `npm root -g` prints, because Node.js does not look in npm's global folder: `$env:NODE_PATH = (npm root -g)` in PowerShell. Only the by-hand tools in `tools/` use it.
+- Git, and PowerShell 7.6 or later (`pwsh`): every command here runs from the repository root in PowerShell 7.6 or later.
+- Node.js, the release `.node-version` names, and pnpm. Install pnpm once with `npm install --global pnpm`: it then runs the version `package.json`'s `packageManager` field names ([the decision](docs/decisions/project-template/0202-nodejs-packages-are-installed-with-pnpm.md)). There are no packages to install: every script uses Node.js built-ins, and `pnpm-lock.yaml` records only pnpm itself.
+- For a change to the stylesheets, the tokens, a specimen or the guide's pages: Playwright with its Chromium. Run `pnpm setup` once and open a new shell, so pnpm's global folder is on `PATH`. Then run `pnpm add --global playwright` and `playwright install chromium`, and point `NODE_PATH` at the `node_modules` folder that holds Playwright, because Node.js does not look in pnpm's global folders: `$env:NODE_PATH = Split-Path -Parent (pnpm ls --global --json | ConvertFrom-Json)[0].dependencies.playwright.path` in PowerShell. Only the by-hand tools in `tools/` use it.
 - On Windows, `git config --global core.longpaths true`, once: a plan's worktree under `.claude/worktrees/` can pass Windows' 260-character path limit.
 
 ## Set Up
@@ -19,17 +19,17 @@ Once in each clone, run `git config core.hooksPath .githooks`. It turns on `.git
 
 | Task | Command |
 | --- | --- |
-| Build | `npm run build` |
-| Check | `npm run check` |
-| Test | `npm run test` |
+| Build | `pnpm run build` |
+| Check | `pnpm run check` |
+| Test | `pnpm run test` |
 
 CI runs the same commands on every pull request, the check first, and fails when the build or the tests change a file. The tests also parse every PowerShell step of `.github/workflows/` with `pwsh`, because a step of `publish.yml` runs only when a release is published. CI's `Markdown checks` job runs `node .template/check-markdown.mjs`, which fails when a relative link or heading anchor in a tracked Markdown file outside a `vendor/` folder points nowhere. `.github/workflows/dependency-review.yml` fails a pull request that adds a dependency with a known vulnerability of moderate severity or above.
 
 The sources are `src/`, `lib/`, `build.mjs`, `guidelines/` and `specimens/`. Every file in `tokens/`, `css/`, `fonts/`,
 `brace/`, `icons/`, `logo/`, `mui/`, `syntax/`, `email/`, `slides/` and `guide/`, `manifest.json`, `index.html`, and each block between
-`generated:` markers in `guidelines/` and `specimens/`, is written by `npm run build`: change its source, run the
+`generated:` markers in `guidelines/` and `specimens/`, is written by `pnpm run build`: change its source, run the
 build and commit what it writes.
-`npm run check` fails on a generated file edited by hand.
+`pnpm run check` fails on a generated file edited by hand.
 
 For a change to the stylesheets, the tokens, a specimen or the guide's pages, also run
 `node tools/shoot.mjs --out=<folder>` before and after it and compare the screenshots, and
