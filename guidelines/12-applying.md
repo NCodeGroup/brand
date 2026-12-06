@@ -24,38 +24,47 @@ color.
 ## A Documentation Site on Starlight
 
 Take `tokens/tokens.css`, `css/fonts.css` with `fonts/`, and `css/starlight.css`, and name them in Starlight's
-`customCss`, in that order. `css/starlight.css` sets Starlight's own custom properties (`--sl-*`) from the tokens: the
-colors of both themes, the two families, the type sizes, the headings of a long-form page, the shadows and the
-layout's widths. Starlight's inverted text on the accent, its primary link button and its search field's focus border
-are pairings the contrast gate measures for any tenant's color. It holds no rule for Starlight's markup. The rules that
-make the sidebar's current page a latched key, a code block a screen and a callout an alert depend on the markup of
-one Starlight version, so they live in the documentation toolchain, beside the version they were written for. Set the
-reading voice there too. Starlight sets no size on running text, which keeps the browser's 16 pixels: it reads its
-`--sl-text-body`, which `css/starlight.css` sets to the `reading` step, for a card's text alone. Its
-`--sl-content-width`, 52 rem in `css/starlight.css`, bounds the content panel, listings and tables included, not the
-measure of running text, and its `--sl-sidebar-width`, 17 rem, is the selector with the gutter on each side of it.
-In the toolchain's own rules, set running text in the `reading` role, 15 pixels, on the 42 rem `--nc-measure`, as
-`.prose` does in `css/base.css`. Keep the selector, the sheet and the page index together in the middle of a wide
-window, as `.docs__frame` does there. Give a hero with no image one column: Starlight keeps a second column for the
-image whether or not the page has one, which leaves a headline about 490 pixels beside a sidebar.
+`customCss`, in that order. `css/starlight.css` sets Starlight's own custom properties (`--sl-*`) from the tokens:
+the colors of both themes, the two families, the type sizes, the headings of a page that is read, the shadows and
+the layout's widths. Starlight's inverted text on the accent, its primary link button and its search field's focus
+border are pairings the contrast gate measures for any tenant's color. It holds no rule for Starlight's markup. The
+rules that draw the sidebar as words on a hairline, a code block as a quiet listing and a callout with its bar depend
+on the markup of one Starlight version, so they live in the documentation toolchain, beside the version they were
+written for, and follow the documentation scene of `css/base.css`, `.docs__frame`
+([the decision](../docs/decisions/1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md)).
+Starlight sets no size on running text, which keeps the browser's 16 pixels: it reads its `--sl-text-body`, which
+`css/starlight.css` sets to the `reading` step, 17 pixels, for a card's text alone. In the toolchain's own rules,
+set running text in the `reading` role, 17 pixels on a line of 1.75, on the 42 rem `--nc-measure`, as `.prose`
+does in `css/base.css`, and 16 pixels on a phone. `css/starlight.css` sets the headings to the steps of a page that
+is read, the title 36 pixels, a section 28, a group 22 and the smallest heading 18, on a line of 1.25, with the title
+at 32 and a section at 24 on a phone, and code to 14 pixels, 13 on a phone. Its `--sl-content-width`, 53 rem,
+bounds the content column, listings and tables included, not the measure of running text: it holds a listing line
+of 95 characters at 14 pixels inside the listing's padding. The column is padded 1.25 rem, and 2.5 rem from 50 rem
+up. Its `--sl-sidebar-width`, 17 rem, is the navigation with the gutter on each side of it, and its
+`--sl-nav-height`, 4 rem, is the site bar, with 1.5 rem at its sides. Starlight paints its page with
+`--sl-color-black`, which is `--nc-color-sheet`. Keep the navigation and the sheet together in the middle of a wide
+window, with the index of the page's headings inside the sheet, as `.docs__frame` does there. Give a hero with no
+image one column: Starlight keeps a second column for the image whether or not the page has one, which leaves a
+headline about 490 pixels beside a sidebar.
 
 Starlight draws inline code on `--sl-color-bg-inline-code`, which `css/starlight.css` sets to `--nc-color-code-tint`,
 and gives it no border. Keep it so in the toolchain's rules: [inline code](03-typography.md#in-running-text) has a
 tint and no edge.
 
-Take `syntax/instrument-screen.json` for the code blocks. It is Expressive Code's syntax theme, which colors code as a
-screen does: keywords lit, literals amber and comments dimmed. Each color is the custom property of its role, so
-`tokens/tokens.css` decides it, a tenant's color included. One theme serves both page themes, because a screen is the
-same in both. Name it in the toolchain's `ec.config.mjs`:
+Take `syntax/instrument-code.json` for the code blocks of a page that is read. It is Expressive Code's syntax theme for
+a quiet listing: keywords in the brand as text, literals amber and comments in the text's muted ink, each the custom
+property of its `code-*` role, so `tokens/tokens.css` decides it, a tenant's color included, and one theme serves both
+page themes. Set the block's field to `--nc-color-code-surface` and its edge to `--nc-color-code-border` in the
+toolchain's `styleOverrides`. Name it in the toolchain's `ec.config.mjs`:
 
 ```js
 import { readFileSync } from 'node:fs';
 import { defineEcConfig } from '@astrojs/starlight/expressive-code';
 
-const screen = JSON.parse(readFileSync(new URL('./src/brand/syntax/instrument-screen.json', import.meta.url), 'utf8'));
+const code = JSON.parse(readFileSync(new URL('./src/brand/syntax/instrument-code.json', import.meta.url), 'utf8'));
 
 export default defineEcConfig({
-  themes: [screen],
+  themes: [code],
   useStarlightDarkModeSwitch: false,
   useStarlightUiThemeColors: false,
   minSyntaxHighlightingColorContrast: 0,
@@ -63,13 +72,13 @@ export default defineEcConfig({
 ```
 
 Keep `minSyntaxHighlightingColorContrast` at 0: Expressive Code's correction can't compute with a custom property, and
-the contrast gate holds each role at 4.5 to 1 on the screen. The frame around a code block, Expressive Code's
+the contrast gate holds each role at 4.5 to 1 on its field. The frame around a code block, Expressive Code's
 `styleOverrides`, stays in the toolchain with its other rules
 ([the decision](../docs/decisions/1012-the-syntax-theme-names-the-screens-tokens-rather-than-their-colors.md)).
 
-A quiet listing on a page that is read, as [the calm style](02-color.md#a-page-that-is-read) draws it, takes
-`syntax/instrument-code.json` in the same place and the same way. Its colors are the `code-*` roles, so one theme serves
-both page themes and a tenant's color reaches its keywords.
+Code on a screen, on a page outside the calm style, takes `syntax/instrument-screen.json` the same way: keywords lit,
+literals amber and comments dimmed, one theme for both page themes, because a screen is the same in both
+([the decision](../docs/decisions/1012-the-syntax-theme-names-the-screens-tokens-rather-than-their-colors.md)).
 
 ## A Material UI Application
 
@@ -206,7 +215,7 @@ Take files from one tagged release, and prove in your own gate that they did not
 
    ```json
    {
-     "version": "0.16.0",
+     "version": "0.17.0",
      "files": {
        "vendor-brand.mjs": { "source": "vendoring/vendor-brand.mjs", "sha256": "" },
        "src/brand/tokens/tokens.css": { "source": "tokens/tokens.css", "sha256": "" },
@@ -223,10 +232,10 @@ Take files from one tagged release, and prove in your own gate that they did not
    }
    ```
 
-3. Run `node vendor-brand.mjs --update 0.16.0`. It needs the [GitHub CLI](https://cli.github.com), `gh`, signed in
-   with `gh auth login`, or with `GH_TOKEN` in CI. It downloads the release's archive, `brand-0.16.0.tar.gz`, from
-   the GitHub release `v0.16.0`, and has `gh attestation verify` prove its build provenance: signed by
-   [publish.yml](../.github/workflows/publish.yml) for the tag `v0.16.0` on a GitHub-hosted runner. It refuses the
+3. Run `node vendor-brand.mjs --update 0.17.0`. It needs the [GitHub CLI](https://cli.github.com), `gh`, signed in
+   with `gh auth login`, or with `GH_TOKEN` in CI. It downloads the release's archive, `brand-0.17.0.tar.gz`, from
+   the GitHub release `v0.17.0`, and has `gh attestation verify` prove its build provenance: signed by
+   [publish.yml](../.github/workflows/publish.yml) for the tag `v0.17.0` on a GitHub-hosted runner. It refuses the
    archive unless the attestation names its SHA-256, its `manifest.json` is that version, and it holds every file
    the manifest lists, at the manifest's size and SHA-256, and nothing else. Only then does it write the files and
    pin each hash in the lock. A release never changes, so once the lock pins a version, it refuses a file of that
@@ -240,4 +249,4 @@ request: a value change shows there, line by line. [Versions and license](14-ver
 kind of version number means.
 
 To check an archive yourself, run
-`gh attestation verify brand-0.16.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml`.
+`gh attestation verify brand-0.17.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml`.

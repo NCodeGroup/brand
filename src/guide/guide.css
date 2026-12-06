@@ -1,6 +1,6 @@
 /*
  * The guide's own rules, after css/base.css: what a page of guide/ needs beyond the documentation scene. Lists,
- * tables and code listings in long-form text, and the page keys at its foot. No release carries this file.
+ * inline code that wraps and tables that scroll inside their frame. No release carries this file.
  */
 .prose ul, .prose ol { padding-inline-start: 1.375rem; }
 .prose ul { list-style: square; }
@@ -13,4 +13,3 @@
 /* A table wider than the sheet scrolls inside its frame. */
 .prose .tableframe { overflow-x: auto; }
 .prose .table th, .prose .table td { height: auto; padding-block: 0.5rem; line-height: 1.5; vertical-align: top; }
-.pagenav__key--next { grid-column: 2; }

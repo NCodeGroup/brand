@@ -1,4 +1,4 @@
-/* NCode Brand 0.16.0: css/base.css, copied by build.mjs from src/css/base.css; edit that file. Apache-2.0. */
+/* NCode Brand 0.17.0: css/base.css, copied by build.mjs from src/css/base.css; edit that file. Apache-2.0. */
 /*
  * Instrument: NCode's element and component styles, built only from tokens/tokens.css.
  *
@@ -81,7 +81,7 @@ a { color: inherit; text-decoration: none; }
 /* ------------------------------------------------------------------ type */
 
 .headline, h1, h2, h3, .h1, .h2, .h3 { text-wrap: balance; }
-.headline { font: var(--nc-type-headline); font-stretch: var(--nc-width-display); letter-spacing: -0.028em; }
+.headline { font: var(--nc-type-headline); font-stretch: var(--nc-type-headline-stretch); letter-spacing: var(--nc-type-headline-tracking); }
 h1, .h1 { font: var(--nc-type-title); font-stretch: var(--nc-width-display); letter-spacing: var(--nc-tracking-display); }
 h2, .h2 { font: var(--nc-type-heading); font-stretch: var(--nc-width-display); letter-spacing: var(--nc-tracking-heading); }
 h3, .h3 { font: var(--nc-type-subheading); font-stretch: var(--nc-width-display); letter-spacing: var(--nc-tracking-heading); }
@@ -730,8 +730,6 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 }
 .navkey[aria-current] .icon { color: var(--nc-color-primary-text); }
 .navkey code { font-size: 0.82em; padding: 0.05em 0.3em; }
-.navgroup + .navgroup { margin-top: var(--nc-space-5); }
-.navgroup__label { padding: var(--nc-space-2) 0.625rem var(--nc-space-3); }
 
 /* ------------------------------------------------------------------ display and mode indicator */
 
@@ -1100,67 +1098,116 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .sitebar__links { display: flex; gap: var(--nc-space-2); margin-inline-start: var(--nc-space-5); }
 .sitebar__tools { margin-inline-start: auto; display: flex; align-items: center; gap: var(--nc-space-4); }
 .sitebar__menu { display: none; }
-.sitebar .readout { height: 1.75rem; padding: 0 0.5625rem; }
 
-/* ================================================================== scene: documentation */
+/* ================================================================== scene: documentation, in the calm style */
 /*
- * A manual on the bench: the selector and the page index are plates on the case; the page itself is the
- * brightest sheet. The three stand together in the middle of a wide window, no wider than 90rem, so the page index
- * stays beside the text it indexes. Long-form text is dense enough to scan: the reading size on a 42rem measure, a
- * title one step above a section's heading, and a rule above each section. Listings and tables start one bleed
- * before the text, so what is in them lines up with it.
+ * A page that is read (docs/decisions/1019 and 1020): the site bar and the navigation stand on the page, and one
+ * sheet, edged by a hairline, holds the text and the index of its headings. Nothing on it is raised, lit or engraved
+ * but the index's name: space separates its parts, and a hairline is drawn only where space cannot. The frame is no
+ * wider than 90rem, in the middle of the window. The guide's own pages in guide/ are drawn by these rules too.
  */
 
 .docs .sitebar, .docs__frame { max-width: 90rem; margin-inline: auto; }
-.docs__frame { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr) 13rem; gap: var(--nc-space-4); align-items: start; padding: 0 var(--nc-space-4) var(--nc-space-4); }
-.docs .sitebar__brand { width: 15rem; }
-.docs__nav { position: sticky; top: var(--nc-space-4); max-height: calc(100vh - 2 * var(--nc-space-4)); overflow: auto; padding: var(--nc-space-4) var(--nc-space-3); font-size: var(--nc-text-sm); }
-.docs__nav .navlist { gap: var(--nc-space-1); }
-.docs__nav .navkey { min-height: var(--nc-control-sm); padding-block: var(--nc-space-2); }
-.docs__sheet { min-width: 0; padding: 2.5rem 3rem; background: var(--nc-color-surface-raised); }
-.docs__toc { position: sticky; top: var(--nc-space-4); padding: var(--nc-space-5) var(--nc-space-3) 0 var(--nc-space-4); }
+.docs .sitebar { min-height: 4rem; padding: 0 1.5rem; gap: var(--nc-space-6); }
+.docs .sitebar__brand { flex: none; width: 14rem; }
+.docs .sitebar__product { border-inline-start-color: var(--nc-color-border); font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); }
+.docs .sitebar__search { flex: 0 1 22rem; }
+.docs .sitebar__tools { gap: var(--nc-space-4); }
+.docs .sitebar__links { gap: var(--nc-space-1); margin-inline-start: 0; }
+.docs .sitebar__links > .key[aria-current] { background: none; color: var(--nc-color-primary-text); }
+.docs .sitebar__version { font: var(--nc-type-value); font-stretch: var(--nc-type-value-stretch); color: var(--nc-color-text-secondary); }
 
-.toc { display: grid; gap: 0.125rem; margin-top: var(--nc-space-4); }
-.toc__link { display: flex; align-items: center; gap: 0.625rem; padding: var(--nc-space-2) 0; border-radius: 2px; font-size: var(--nc-text-sm); line-height: 1.4; color: var(--nc-color-text-secondary); }
-.toc__link:hover { color: var(--nc-color-text); }
-.toc__link[aria-current] { color: var(--nc-color-text); font-weight: var(--nc-weight-semibold); }
-.toc .lamp--off { color: var(--nc-color-lamp-unlit); }
-
-.crumbs { display: flex; gap: var(--nc-space-3); }
-.crumbs a { border-radius: 2px; }
-.crumbs a:hover { color: var(--nc-color-text); }
-.crumbs [aria-current] { color: var(--nc-color-text-secondary); }
-
-/* Running text keeps the measure; listings and tables use the width of the sheet. */
-.prose { font: var(--nc-type-reading); font-stretch: var(--nc-width-text); }
-.prose > :not(.wide) { max-width: var(--nc-measure); }
-.prose > * + * { margin-top: var(--nc-space-5); }
-.prose > h1 { margin-top: var(--nc-space-4); font: var(--nc-type-title-long); font-stretch: var(--nc-type-title-long-stretch); letter-spacing: var(--nc-type-title-long-tracking); }
-.prose > .lead { margin-top: var(--nc-space-4); }
-.prose > h2 {
-  margin-top: 2.5rem; padding-top: var(--nc-space-7);
-  border-top: var(--nc-border-hair) solid var(--nc-color-border);
-  font: var(--nc-type-heading-long); font-stretch: var(--nc-type-heading-long-stretch);
-  letter-spacing: var(--nc-type-heading-long-tracking);
-  scroll-margin-top: var(--nc-space-5);
+/* Flat: no part of a page that is read is raised, recessed or moved. A chosen key is told by its ink. */
+.docs .key, .docs .key:active, .docs .key.is-pressed,
+.docs .key[aria-pressed="true"], .docs .key[aria-selected="true"], .docs .key[aria-current] { margin-block-end: 0; box-shadow: none; transform: none; }
+:root[data-theme="light"] .docs .themeswitch__light, :root[data-theme="dark"] .docs .themeswitch__dark { transform: none; box-shadow: none; background: none; color: var(--nc-color-primary-text); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .docs .themeswitch__light { transform: none; box-shadow: none; background: none; color: var(--nc-color-primary-text); }
 }
-.prose > h2 + * { margin-top: var(--nc-space-5); }
-.prose > h3 { margin-top: var(--nc-space-7); }
-.prose > h3 + * { margin-top: var(--nc-space-4); }
-.prose p { text-wrap: pretty; }
-.prose > .wide { margin-inline: calc(var(--nc-bleed) * -1); }
-.prose > .screen.wide, .prose > .tableframe.wide { margin-block: var(--nc-space-6); }
-.prose > h2 + .wide { margin-top: 1.25rem; }
-.prose > .wide + .alert { margin-top: var(--nc-space-6); }
-.prose > .alert + .alert { margin-top: var(--nc-space-4); }
-.prose .screen .line { padding-inline: var(--nc-bleed); }
-.prose .screen__head { padding-inline-start: var(--nc-bleed); }
-.prose .command { padding-inline-start: var(--nc-bleed); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .docs .themeswitch__dark { transform: none; box-shadow: none; background: none; color: var(--nc-color-primary-text); }
+}
+.docs .themeswitch { gap: var(--nc-space-1); }
+.docs .themeswitch > .key { margin-inline-start: 0; border-radius: var(--nc-radius-control); }
+.docs .well, .docs kbd { box-shadow: none; }
 
-.callout { padding-block: 0.75rem 0.8125rem; padding-inline-end: 1.25rem; font-size: var(--nc-text-md); }
-.callout p { line-height: 1.55; }
-.callout > .icon { margin-top: 0.25em; }
-.callout .alert__word { margin-bottom: 0.3125rem; }
+.docs__frame { display: grid; grid-template-columns: 17rem minmax(0, 1fr); align-items: start; padding: 0 1.5rem 1.5rem 0; }
+.docs__nav { position: sticky; top: 0; max-height: 100vh; overflow: auto; padding: 1.5rem 1.5rem 2rem; }
+.navgroup + .navgroup { margin-top: var(--nc-space-6); }
+.navgroup__label { margin-bottom: var(--nc-space-3); font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); color: var(--nc-color-text); }
+/* The entries stand on a hairline; the current one is the brand as text, with its stretch of the line in the same color. */
+.navgroup__list { border-inline-start: var(--nc-border-hair) solid var(--nc-color-border); }
+.navgroup__link {
+  display: block; margin-inline-start: calc(var(--nc-border-hair) * -1); padding: 0.375rem 0 0.375rem var(--nc-space-5);
+  border-inline-start: var(--nc-border-hair) solid transparent;
+  font: var(--nc-type-nav); font-stretch: var(--nc-type-nav-stretch); letter-spacing: var(--nc-type-nav-tracking);
+  color: var(--nc-color-text-secondary);
+}
+.navgroup__link:hover { color: var(--nc-color-text); }
+.navgroup__link[aria-current="page"] { border-inline-start-color: var(--nc-color-primary-text); color: var(--nc-color-primary-text); }
+
+.docs__sheet {
+  display: grid; grid-template-columns: minmax(0, 53rem) 11rem; column-gap: 2.5rem; align-items: start;
+  min-width: 0; padding: 2.5rem;
+  border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-module);
+  background: var(--nc-color-sheet);
+}
+.docs__sheet > .prose { grid-column: 1; grid-row: 1; }
+.docs__sheet > .pagenav { grid-column: 1; grid-row: 2; }
+/* The index of the page's headings, inside the sheet, under the page's one engraved label. */
+.docs__toc { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 1.5rem; }
+.toc { display: grid; gap: var(--nc-space-1); margin-top: var(--nc-space-4); }
+.toc__link { display: block; padding-block: var(--nc-space-2); font: var(--nc-type-index); font-stretch: var(--nc-type-index-stretch); letter-spacing: var(--nc-type-index-tracking); color: var(--nc-color-text-secondary); }
+.toc__link:hover { color: var(--nc-color-text); }
+.toc__link[aria-current] { color: var(--nc-color-primary-text); }
+
+/* The head of a page: its title, its first paragraph and the one rule under them. */
+.docs__head { padding-bottom: var(--nc-space-7); border-bottom: var(--nc-border-hair) solid var(--nc-color-border); }
+.docs__head > .lead { max-width: var(--nc-measure); margin-top: var(--nc-space-5); }
+
+/* Running text keeps the measure; a listing and a table take the width of the column, one bleed before the text. */
+.prose { font: var(--nc-type-reading); font-stretch: var(--nc-type-reading-stretch); letter-spacing: var(--nc-type-reading-tracking); }
+.prose > :not(.wide, .docs__head) { max-width: var(--nc-measure); }
+.prose > * + * { margin-top: 1.25rem; }
+.prose > h1, .docs__head > h1 { font: var(--nc-type-title-long); font-stretch: var(--nc-type-title-long-stretch); letter-spacing: var(--nc-type-title-long-tracking); }
+.prose > h2 {
+  margin-top: 3.5rem;
+  font: var(--nc-type-heading-long); font-stretch: var(--nc-type-heading-long-stretch); letter-spacing: var(--nc-type-heading-long-tracking);
+  scroll-margin-top: var(--nc-space-6);
+}
+.prose > h3 { margin-top: 2.5rem; font: var(--nc-type-subheading-long); font-stretch: var(--nc-type-subheading-long-stretch); letter-spacing: var(--nc-type-subheading-long-tracking); }
+.prose > .docs__head + * { margin-top: 2.5rem; }
+.prose > h2 + *, .prose > h3 + *, .prose > .tabs + * { margin-top: var(--nc-space-4); }
+.prose > .callout + .callout { margin-top: var(--nc-space-4); }
+.prose p { text-wrap: pretty; }
+.prose > .wide { margin-inline-start: calc(var(--nc-bleed) * -1); }
+
+/*
+ * A quiet listing: code on code-surface, edged by a hairline, in the text's own inks. Keywords take the brand as text,
+ * literals amber, and a marked line the wash of a selected option.
+ */
+.listing { position: relative; overflow: hidden; border: var(--nc-border-hair) solid var(--nc-color-code-border); border-radius: var(--nc-radius-panel); background: var(--nc-color-code-surface); color: var(--nc-color-code-text); }
+.listing__head { display: flex; align-items: center; justify-content: space-between; gap: var(--nc-space-4); min-height: 2.5rem; padding: 0 var(--nc-space-3) 0 var(--nc-bleed); border-bottom: var(--nc-border-hair) solid var(--nc-color-code-border); }
+.listing__name { display: inline-flex; align-items: center; gap: var(--nc-space-3); font-family: var(--nc-font-mono); font-stretch: var(--nc-width-code); font-size: var(--nc-text-sm); color: var(--nc-color-code-name); }
+.listing__tools { display: flex; align-items: center; gap: var(--nc-space-3); font-size: var(--nc-text-sm); color: var(--nc-color-code-comment); }
+.listing pre { padding: var(--nc-space-5) 0; overflow-x: auto; font: var(--nc-type-code); font-stretch: var(--nc-type-code-stretch); letter-spacing: var(--nc-type-code-tracking); font-feature-settings: "zero" 1; tab-size: 4; }
+.listing code { padding: 0; border-radius: 0; background: none; color: inherit; font-size: inherit; }
+.listing pre code { display: block; width: max-content; min-width: 100%; white-space: normal; }
+.listing .line { display: block; min-height: 1.7143em; padding: 0 var(--nc-bleed); white-space: pre; }
+.listing .line--lit { background: var(--nc-color-code-mark); }
+.listing .tk-k { color: var(--nc-color-code-keyword); }
+.listing .tk-t { color: var(--nc-color-code-name); }
+.listing .tk-c { color: var(--nc-color-code-comment); }
+.listing .tk-n { color: var(--nc-color-code-literal); }
+.listing .tk-p { color: var(--nc-color-code-text); }
+.listing .key--ghost { --nc-key-ink: var(--nc-color-code-text); }
+.listing pre:focus, .listing--command code:focus { outline-offset: calc(var(--nc-focus-width) * -1); }
+.listing__foot { display: flex; align-items: center; gap: var(--nc-space-3); padding: 0.625rem var(--nc-bleed) 0.6875rem; border-top: var(--nc-border-hair) solid var(--nc-color-code-border); font-size: var(--nc-text-md); line-height: 1.45; }
+.listing__foot code { color: var(--nc-color-code-name); }
+/* A one-line command, with its copy key. */
+.listing--command { display: flex; align-items: center; gap: var(--nc-space-4); min-height: var(--nc-control-lg); padding: 0 var(--nc-space-2) 0 var(--nc-bleed); }
+.listing--command code { flex: 1 1 auto; min-width: 0; overflow-x: auto; white-space: nowrap; font: var(--nc-type-code); font-stretch: var(--nc-type-code-stretch); }
+.listing .command__prompt { color: var(--nc-color-code-comment); }
 
 /*
  * The lifetime of a secret, drawn in the gutter of a listing: a brace from the line that creates it to the
@@ -1179,6 +1226,8 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   }
 }
 .screen .lifetime .line--lit { box-shadow: none; }
+/* On a quiet listing the brace and its legend take the keyword's ink. */
+.listing .lifetime::before, .listing .legend-brace { background: var(--nc-color-code-keyword); }
 /* The legend of a listing: the small brace, and what it stands for there. */
 .legend-brace { flex: none; width: 0.25rem; height: 1rem; background: var(--nc-color-screen-lit); }
 @supports ((-webkit-mask-image: url("../brace/brace-mark.svg")) or (mask-image: url("../brace/brace-mark.svg"))) {
@@ -1186,60 +1235,85 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 }
 .screen__foot code { color: var(--nc-color-on-screen); }
 
-.tableframe { border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-panel); overflow: hidden; }
+/* A table without a frame: a hairline under its head and between its rows, its cells one bleed in, in line with the text. */
+.tableframe { overflow-x: auto; }
+.docs .table th { background: none; color: var(--nc-color-text); font-weight: var(--nc-weight-semibold); }
 .spec { font-size: var(--nc-text-md); }
 .spec th, .spec td { padding-inline: var(--nc-bleed); }
 .spec th[scope="row"] { border-bottom: var(--nc-border-hair) solid var(--nc-color-border); background: none; font-weight: var(--nc-weight-regular); white-space: nowrap; }
 .spec td, .spec th[scope="row"] { height: 2.75rem; padding-block: 0.5rem; line-height: 1.5; }
 .spec tbody tr:last-child th { border-bottom: 0; }
 
-.pagenav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--nc-space-4); margin-top: var(--nc-space-8); padding-top: var(--nc-space-6); border-top: var(--nc-border-hair) solid var(--nc-color-border); }
-.pagenav__key { justify-content: space-between; min-height: 3.5rem; padding: var(--nc-space-3) var(--nc-space-5); white-space: normal; text-align: start; }
-.pagenav__key--prev { justify-content: flex-start; gap: var(--nc-space-5); }
-.pagenav__key--next { text-align: end; }
-.pagenav__key .label { display: block; margin-bottom: 0.3125rem; }
-.pagenav__title { display: block; font-size: var(--nc-text-md); font-weight: var(--nc-weight-semibold); line-height: 1.25; }
+/* A callout: a bar at its start, an icon and a word in sentence case, on the sheet. A caution's bar is hazard tape. */
+.callout { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--nc-space-4); padding: var(--nc-space-1) 0 var(--nc-space-1) 1.25rem; font-size: var(--nc-text-base); line-height: 1.625; }
+.callout::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px; border-radius: 2px; background: var(--nc-color-info-mark); }
+.callout > .icon { margin-top: 0.3em; color: var(--nc-color-info-mark); }
+.callout__word { font-weight: var(--nc-weight-semibold); }
+.callout--caution::before { width: 6px; border-radius: 0; background: repeating-linear-gradient(-45deg, var(--nc-color-hazard) 0 3px, var(--nc-color-on-hazard) 3px 6px); }
+.callout--caution > .icon { color: var(--nc-color-warning-mark); }
+
+/* Cards: a hairline box, a title and a line, with no depth. */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--nc-space-5); }
+.card { display: block; padding: 1.25rem 1.5rem 1.375rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-panel); }
+a.card:hover { border-color: var(--nc-color-border-strong); }
+.card__title { display: block; font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); color: var(--nc-color-text); }
+.card__text { display: block; margin-top: var(--nc-space-3); font-size: var(--nc-text-md); line-height: 1.55; color: var(--nc-color-text-secondary); }
+
+/* Tabs: words on a hairline, the chosen one underlined in the brand as text. */
+.tabs { display: flex; gap: var(--nc-space-6); border-bottom: var(--nc-border-hair) solid var(--nc-color-border); }
+.tabs__tab { margin-bottom: calc(var(--nc-border-hair) * -1); padding: var(--nc-space-3) 0; border-bottom: var(--nc-border-bold) solid transparent; font: var(--nc-type-nav); font-weight: var(--nc-weight-medium); color: var(--nc-color-text-secondary); cursor: pointer; }
+.tabs__tab:hover { color: var(--nc-color-text); }
+.tabs__tab[aria-selected="true"] { border-bottom-color: var(--nc-color-primary-text); color: var(--nc-color-primary-text); }
+
+/* Previous and next: two hairline boxes at the foot of the page. */
+.pagenav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--nc-space-5); margin-top: 4rem; }
+.pagenav__link { display: block; padding: 1rem 1.25rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-panel); }
+.pagenav__link:hover { border-color: var(--nc-color-border-strong); }
+.pagenav__link--next { grid-column: 2; text-align: end; }
+.pagenav__dir { display: block; font-size: var(--nc-text-md); line-height: 1.4; color: var(--nc-color-text-secondary); }
+.pagenav__title { display: block; margin-top: var(--nc-space-1); font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); color: var(--nc-color-primary-text); }
 
 @media (max-width: 80rem) {
-  .docs__frame { grid-template-columns: 15.5rem minmax(0, 1fr); }
+  .docs__sheet { grid-template-columns: minmax(0, 1fr); }
   .docs__toc { display: none; }
 }
 @media (max-width: 60rem) {
   .sitebar { flex-wrap: wrap; padding-inline: var(--nc-space-4); }
   .sitebar__menu { display: inline-flex; order: 3; }
   .sitebar__tools { order: 2; }
-  .sitebar__github, .sitebar .readout, .sitebar__links { display: none; }
+  .sitebar__github, .sitebar__version, .sitebar__links { display: none; }
   .sitebar__search { order: 4; flex: 1 1 100%; }
   .docs .sitebar__brand { width: auto; }
+  .docs .sitebar { padding: var(--nc-space-3) var(--nc-space-4); }
   .docs__frame { grid-template-columns: minmax(0, 1fr); padding: 0 var(--nc-space-3) var(--nc-space-3); }
   .docs__nav { display: none; }
   .docs__sheet { padding: 2rem; }
 
-  /* The selector moves into a sheet, as the console's does. */
+  /* The navigation moves into a sheet over the page, as the console's does. */
   :root[data-nav="open"] .docs__nav {
     display: block; position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 60;
-    width: min(21rem, calc(100vw - 3rem)); max-height: none; padding: var(--nc-space-4);
-    border-width: 0 var(--nc-border-hair) 0 0; border-radius: 0 var(--nc-radius-module) var(--nc-radius-module) 0;
-    box-shadow: var(--nc-elevation-overlay);
+    width: min(21rem, calc(100vw - 3rem)); max-height: none; padding: var(--nc-space-4) var(--nc-space-5);
+    border-inline-end: var(--nc-border-hair) solid var(--nc-color-border); border-radius: 0 var(--nc-radius-module) var(--nc-radius-module) 0;
+    background: var(--nc-color-sheet); box-shadow: var(--nc-elevation-overlay);
   }
-  :root[data-nav="open"] .docs__nav .only-sheet { display: flex; margin-bottom: var(--nc-space-4); }
+  :root[data-nav="open"] .docs__nav .only-sheet { display: flex; margin-bottom: var(--nc-space-5); }
   :root[data-nav="open"] .navscrim { display: block; position: fixed; inset: 0; z-index: 55; background: var(--nc-color-scrim); }
-  .docs__nav .navkey { min-height: 2.5rem; }
-  .docs__nav { font-size: var(--nc-text-md); }
+  .navgroup__link { padding-block: 0.625rem; }
 }
 @media (max-width: 40rem) {
   .docs__sheet { padding: 1.75rem var(--nc-bleed) 1.5rem; }
   .sitebar > .key, .sitebar .keyset > .key { min-height: var(--nc-control-lg); }
   .sitebar .key--icon { width: var(--nc-control-lg); }
   .sitebar .well { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
-  /* A phone is read in worse light than a desk: running text is the body size there. Headings keep their roles. */
+  /* A phone is read in worse light than a desk: text is 16 pixels on a line of 28, the title 32 and a section's heading 24. */
   .prose { font-size: var(--nc-text-base); }
-  .prose > h2 { margin-top: var(--nc-space-7); padding-top: var(--nc-space-6); }
-  /* On a phone a listing runs from edge to edge of the sheet, so the most code shows. */
-  .prose > .screen.wide { border-radius: 0; }
+  .prose > h1, .docs__head > h1 { font-size: var(--nc-text-3xl); }
+  .prose > h2 { margin-top: 2.5rem; font-size: var(--nc-text-2xl); }
+  /* A listing runs from edge to edge of the sheet, at 13 pixels, so the most code shows. */
+  .prose > .listing.wide { margin-inline: calc(var(--nc-bleed) * -1); border-inline: 0; border-radius: 0; }
+  .listing pre, .listing--command code { font-size: var(--nc-text-sm); }
   .screen pre { font-size: var(--nc-text-xs); }
   .command > .label { display: none; }
-  .callout { font-size: var(--nc-text-md); }
 
   /* The table becomes a list: the API and its answer on one line, when to use it below. */
   .spec, .spec tbody { display: block; }
@@ -1252,7 +1326,39 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   .spec td:nth-child(2) { order: 2; flex: 1 1 100%; font-size: var(--nc-text-md); color: var(--nc-color-text-secondary); }
   .spec code { white-space: normal; overflow-wrap: anywhere; }
 
-  .pagenav { grid-template-columns: minmax(0, 1fr); margin-top: var(--nc-space-7); }
+  .pagenav { grid-template-columns: minmax(0, 1fr); margin-top: var(--nc-space-8); }
+  .pagenav__link--next { grid-column: 1; }
+}
+
+/* ================================================================== scene: landing, in the calm style */
+/*
+ * A landing page stands in the frame of a documentation page: the site bar, then one sheet with no navigation and no
+ * index. The package's ID, the headline, one line, two keys and the install command, then the sections in their order.
+ */
+.docs__frame--landing { grid-template-columns: minmax(0, 1fr); padding-inline-start: 1.5rem; }
+.docs__sheet--landing { display: block; padding: 4rem 4rem 4.5rem; }
+.landing__package { font: var(--nc-type-value); font-stretch: var(--nc-type-value-stretch); letter-spacing: var(--nc-type-value-tracking); font-feature-settings: "zero" 1; color: var(--nc-color-text-secondary); }
+.docs__sheet--landing .headline { max-width: 46rem; margin-top: var(--nc-space-5); }
+.landing__line { max-width: 36rem; margin-top: 1.25rem; font: var(--nc-type-lead); font-stretch: var(--nc-type-lead-stretch); color: var(--nc-color-text-secondary); text-wrap: pretty; }
+.landing__keys { display: flex; flex-wrap: wrap; gap: var(--nc-space-4); margin-top: var(--nc-space-7); }
+.landing__install { max-width: 28rem; margin-top: var(--nc-space-6); }
+.landing__section { margin-top: 4.5rem; }
+.landing__section > h2 { font: var(--nc-type-heading-long); font-stretch: var(--nc-type-heading-long-stretch); letter-spacing: var(--nc-type-heading-long-tracking); }
+.landing__section > * + * { margin-top: var(--nc-space-5); }
+.landing__section > p, .landing__facts { max-width: var(--nc-measure); font: var(--nc-type-reading); font-stretch: var(--nc-type-reading-stretch); }
+.landing__facts { display: grid; gap: var(--nc-space-3); }
+.landing__facts li { display: flex; align-items: center; gap: var(--nc-space-3); }
+.landing__facts .icon { flex: none; color: var(--nc-color-text-secondary); }
+
+@media (max-width: 60rem) {
+  .docs__frame--landing { padding-inline-start: var(--nc-space-3); }
+  .docs__sheet--landing { padding: 3rem 2rem; }
+}
+@media (max-width: 40rem) {
+  .docs__sheet--landing { padding: 2rem var(--nc-bleed) 2.5rem; }
+  .docs__sheet--landing .key:not(.key--sm, .key--icon) { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
+  .landing__section { margin-top: 3rem; }
+  .landing__section > h2 { font-size: var(--nc-text-2xl); }
 }
 
 /* ================================================================== scene: landing and product */
@@ -1273,56 +1379,21 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .monitor__lamps { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nc-space-3) var(--nc-space-6); padding: var(--nc-space-2) var(--nc-space-3) var(--nc-space-4); }
 .monitor__lamps .label { color: var(--nc-color-text-secondary); }
 .monitor__size { margin-inline-start: auto; display: flex; align-items: center; gap: var(--nc-space-3); }
-.monitor__screen pre { padding-block: 1rem 1.0625rem; font-size: 0.78125rem; }
 
-/* The memory panel: the key's 32 bytes, held between braces the way the mark holds its letter. */
-.memory { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: var(--nc-space-4); align-items: stretch; padding: 1.25rem 1.375rem 1.375rem 1.125rem; border-top: var(--nc-border-hair) solid var(--nc-color-screen-border); }
-.memory__offsets { display: grid; gap: 0.375rem; align-items: center; }
-.memory__offset { font-family: var(--nc-font-mono); font-stretch: var(--nc-width-code); font-size: var(--nc-text-2xs); color: var(--nc-color-on-screen-muted); }
-.memory__cells { --nc-brace-gap: 0.625rem; display: grid; gap: 0.375rem; margin-inline: calc(var(--nc-brace-lg) + 0.625rem); }
-.memory__row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.375rem; align-items: center; }
+/* A memory cell: one byte of a secret on a screen. A zeroed byte is hollow, and the byte being zeroed is lit. */
 .cell {
-  --nc-i: calc(var(--nc-r, 0) * 8 + var(--nc-c, 0));
   display: grid; place-items: center; height: 2.625rem;
   border-radius: var(--nc-radius-cell);
   background-color: var(--nc-color-screen-raised);
-  box-shadow: inset 0 0 0 1px transparent;
   color: var(--nc-color-screen-hot);
   font-family: var(--nc-font-mono); font-stretch: var(--nc-width-readout); font-size: 0.9375rem; font-weight: var(--nc-weight-medium); line-height: 1; font-feature-settings: "zero" 1;
 }
 .cell b, .cell i { grid-area: 1 / 1; font: inherit; font-feature-settings: inherit; }
 .cell i { opacity: 0; }
-/* The still frame, shown as it is when motion is reduced: the sweep has reached the twentieth byte. */
 .cell--zero { background-color: transparent; box-shadow: inset 0 0 0 1px var(--nc-color-screen-border); color: var(--nc-color-on-screen-muted); }
 .cell--zero b { opacity: 0; }
 .cell--zero i { opacity: 1; }
 .cell--cursor { background-color: var(--nc-color-screen-lit); color: var(--nc-color-screen); }
-
-.memory__row:nth-child(2) { --nc-r: 1; }
-.memory__row:nth-child(3) { --nc-r: 2; }
-.memory__row:nth-child(4) { --nc-r: 3; }
-.cell:nth-child(2) { --nc-c: 1; }
-.cell:nth-child(3) { --nc-c: 2; }
-.cell:nth-child(4) { --nc-c: 3; }
-.cell:nth-child(5) { --nc-c: 4; }
-.cell:nth-child(6) { --nc-c: 5; }
-.cell:nth-child(7) { --nc-c: 6; }
-.cell:nth-child(8) { --nc-c: 7; }
-
-/* In motion: the key is rented, held, then zeroed byte by byte as its owner is disposed. Values tick; they never fade. */
-@media (prefers-reduced-motion: no-preference) {
-  .memory--live .cell, .memory--live .cell b, .memory--live .cell i { animation-duration: 9s; animation-timing-function: var(--nc-ease-tick); animation-iteration-count: infinite; animation-delay: calc(var(--nc-i) * 60ms); animation-fill-mode: both; }
-  .memory--live .cell { animation-name: cell-box; }
-  .memory--live .cell b { animation-name: cell-live; }
-  .memory--live .cell i { animation-name: cell-zero; }
-}
-@keyframes cell-box {
-  0% { background-color: var(--nc-color-screen-raised); box-shadow: inset 0 0 0 1px transparent; color: var(--nc-color-screen-hot); }
-  44% { background-color: var(--nc-color-screen-lit); box-shadow: inset 0 0 0 1px transparent; color: var(--nc-color-screen); }
-  46%, 100% { background-color: transparent; box-shadow: inset 0 0 0 1px var(--nc-color-screen-border); color: var(--nc-color-on-screen-muted); }
-}
-@keyframes cell-live { 0% { opacity: 1; } 46%, 100% { opacity: 0; } }
-@keyframes cell-zero { 0% { opacity: 0; } 46%, 100% { opacity: 1; } }
 
 .claims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--nc-space-4); }
 .claims--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1400,10 +1471,6 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   .landing .key:not(.key--sm, .key--icon) { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
   .headline { font-size: var(--nc-text-4xl); }
   .claims--4 { grid-template-columns: minmax(0, 1fr); }
-  .memory { grid-template-columns: minmax(0, 1fr); padding-inline: 0.75rem; }
-  .memory__offsets { display: none; }
-  .memory__cells { --nc-brace-image: url("../brace/brace-md.svg"); --nc-brace-width: var(--nc-brace-md); --nc-brace-gap: 0.375rem; gap: 0.25rem; margin-inline: calc(var(--nc-brace-md) + 0.375rem); }
-  .memory__row { gap: 0.25rem; }
   .cell { height: 2rem; font-size: var(--nc-text-xs); font-stretch: var(--nc-width-code); }
   .lattice__row { grid-template-columns: minmax(0, 1fr) auto; }
   .lattice__row .label { display: none; }

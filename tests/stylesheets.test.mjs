@@ -112,21 +112,18 @@ describe('Starlight', () => {
     assert.ok(BRANDS.length > 1);
   });
 
-  test("its headings follow the guide: the long-form roles' steps at every width, as base.css sets a long-form page", () => {
+  test("its headings follow the guide: a read page's steps, and the phone's steps at 640 pixels and below", () => {
     const type = m.source.semantic.type;
     const all = rules(read('css/starlight.css'));
     const at = Object.assign({}, ...all.filter((r) => !r.at.length).map((r) => r.declarations));
     assert.equal(at['--sl-text-h1'], `var(--nc-text-${type['title-long'].size})`);
     assert.equal(at['--sl-text-h2'], `var(--nc-text-${type['heading-long'].size})`);
-    assert.equal(at['--sl-text-h3'], `var(--nc-text-${type.subheading.size})`);
+    assert.equal(at['--sl-text-h3'], `var(--nc-text-${type['subheading-long'].size})`);
+    assert.equal(at['--sl-text-h4'], `var(--nc-text-${type.lead.size})`);
+    assert.equal(at['--sl-text-code'], `var(--nc-text-${type.code.size})`);
     assert.equal(at['--sl-line-height-headings'], String(type['heading-long'].leading));
-    // No width resizes a heading, in Starlight or on base.css's own long-form page.
-    const heading = (r) => Object.keys(r.declarations).some((name) => /^--sl-text-h\d$/.test(name));
-    assert.deepEqual(all.filter((r) => r.at.length && heading(r)), []);
-    const prose = rules(read('css/base.css'));
-    for (const selector of ['.prose > h1', '.prose > h2']) {
-      assert.deepEqual(find(prose, selector).filter((r) => r.at.length && 'font-size' in r.declarations), [], selector);
-    }
+    const phone = Object.assign({}, ...all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)').map((r) => r.declarations));
+    assert.deepEqual(['--sl-text-h1', '--sl-text-h2', '--sl-text-body', '--sl-text-code'].map((n) => phone[n]), ['var(--nc-text-3xl)', 'var(--nc-text-2xl)', 'var(--nc-text-base)', 'var(--nc-text-sm)']);
     for (const step of ['xl', '2xl', '3xl', '4xl', '5xl', '6xl']) assert.equal(at[`--sl-text-${step}`], `var(--nc-text-${step})`, step);
   });
 
@@ -142,43 +139,122 @@ describe('long-form density', () => {
   const size = (step) => m.source.base.font.size[step].value * 16;
   const type = m.source.semantic.type;
 
-  test('long-form text is one step above the interface and one below the body size, on a measure of at most 100 characters', () => {
-    assert.ok(size(type.ui.size) < size(type.reading.size) && size(type.reading.size) < size(type.body.size));
+  test('long-form text is 17 pixels on a line of 1.75, above the body size, on a measure of 80 to 100 characters', () => {
+    assert.equal(size(type.reading.size), 17);
+    assert.equal(m.source.base.font.leading[type.reading.leading], 1.75);
+    assert.ok(size(type.reading.size) > size(type.body.size));
     // Instrument Sans sets about 0.46 em to a character of English text at the reading size.
     const characters = (m.source.base.size.measure.value * 16) / (size(type.reading.size) * 0.46);
     assert.ok(characters >= 80 && characters <= 100, `the measure holds about ${Math.round(characters)} characters`);
   });
 
-  test('a long-form page steps from its text to its title in the order the guide gives', () => {
-    const steps = ['reading', 'lead', 'subheading', 'heading-long', 'title-long'].map((role) => size(type[role].size));
+  test('a read page steps from its text to its title in the order the guide gives, each at width 100%', () => {
+    const roles = ['reading', 'lead', 'subheading-long', 'heading-long', 'title-long'];
+    const steps = roles.map((role) => size(type[role].size));
     assert.deepEqual(steps, [...steps].sort((a, b) => a - b));
     assert.equal(new Set(steps).size, steps.length);
     assert.ok(size(type['title-long'].size) <= size(type.reading.size) * 2.25, 'the title is at most 2.25 times the text');
     assert.ok(size(type.headline.size) <= size(type.reading.size) * 4, 'the headline is at most 4 times the text');
+    for (const role of [...roles, 'headline']) assert.equal(type[role].width, 'text', role);
   });
 
-  test('the documentation frame is capped at the width the guide states and centred, with its selector and page index at the dense interface size', () => {
+  test('the documentation frame is capped at the width the guide states and centred: the navigation, then the sheet with the index inside it', () => {
     const base = rules(read('css/base.css'));
     const frame = find(base, '.docs__frame').filter((r) => !r.at.length && r.declarations['margin-inline'] === 'auto');
     assert.equal(frame.length, 1);
     const cap = /^(\d+)rem$/.exec(frame[0].declarations['max-width'])?.[1];
     assert.equal(cap, '90');
     assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes(`no wider than ${cap} rem`), `the guide states ${cap} rem`);
-    for (const selector of ['.docs__nav', '.toc__link']) {
-      assert.ok(find(base, selector).some((r) => !r.at.length && r.declarations['font-size'] === 'var(--nc-text-sm)'), selector);
+    const columns = find(base, '.docs__frame').filter((r) => !r.at.length && r.declarations['grid-template-columns']);
+    assert.equal(columns[0].declarations['grid-template-columns'], '17rem minmax(0, 1fr)');
+    const sheet = find(base, '.docs__sheet').filter((r) => !r.at.length && r.declarations.background)[0];
+    assert.equal(sheet.declarations.background, 'var(--nc-color-sheet)');
+    assert.equal(sheet.declarations['border-radius'], 'var(--nc-radius-module)');
+    assert.equal(sheet.declarations['grid-template-columns'], 'minmax(0, 53rem) 11rem');
+    for (const [selector, role] of [['.navgroup__link', 'nav'], ['.navgroup__label', 'nav-group'], ['.toc__link', 'index']]) {
+      assert.ok(find(base, selector).some((r) => !r.at.length && r.declarations.font === `var(--nc-type-${role})`), selector);
     }
+  });
+
+  test('a listing on a read page is quiet: code-surface, edged by code-border, in the code role', () => {
+    const base = rules(read('css/base.css'));
+    const listing = find(base, '.listing').find((r) => !r.at.length && r.declarations.background);
+    assert.equal(listing.declarations.background, 'var(--nc-color-code-surface)');
+    assert.equal(listing.declarations.border, 'var(--nc-border-hair) solid var(--nc-color-code-border)');
+    assert.ok(find(base, '.listing pre').some((r) => !r.at.length && r.declarations.font === 'var(--nc-type-code)'));
+  });
+
+  test('on a phone a read page sets its text at 16 pixels, its title at 32, a section at 24 and a listing at 13', () => {
+    const phone = rules(read('css/base.css')).filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
+    const fontSize = (selector) => find(phone, selector).find((r) => r.declarations['font-size'])?.declarations['font-size'];
+    assert.equal(fontSize('.prose'), 'var(--nc-text-base)');
+    assert.equal(fontSize('.prose > h1'), 'var(--nc-text-3xl)');
+    assert.equal(fontSize('.docs__head > h1'), 'var(--nc-text-3xl)');
+    assert.equal(fontSize('.prose > h2'), 'var(--nc-text-2xl)');
+    assert.equal(fontSize('.listing pre'), 'var(--nc-text-sm)');
   });
 
   test("the guide states the widths css/starlight.css gives Starlight's content panel and sidebar, and the measure", () => {
     const at = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations));
     const applying = read('guidelines/12-applying.md').replace(/\s+/g, ' ');
-    for (const [name, width] of [['--sl-content-width', '52'], ['--sl-sidebar-width', '17']]) {
+    for (const [name, width] of [['--sl-content-width', '53'], ['--sl-sidebar-width', '17'], ['--sl-nav-height', '4']]) {
       assert.equal(at[name], `${width}rem`, name);
       assert.ok(applying.includes(`\`${name}\`, ${width} rem`), `the guide states ${name} as ${width} rem`);
     }
     const measure = m.source.base.size.measure.value;
     assert.ok(applying.includes(`${measure} rem \`--nc-measure\``), `the guide states the measure as ${measure} rem`);
     assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes(`${measure} rem measure, \`--nc-measure\``));
+  });
+
+  test("a listing line of 95 characters at the code role fits Starlight's content column and base.css's, inside the listing's padding", () => {
+    const at = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations));
+    const line = 95 * size(type.code.size) * 0.6; // Martian Mono at 75% sets a character in 0.6 em
+    const padding = 2 * m.source.base.size.bleed.value * 16;
+    assert.ok(line + padding <= parseFloat(at['--sl-content-width']) * 16, `${line + padding} pixels of line and padding`);
+    const sheet = find(rules(read('css/base.css')), '.docs__sheet').filter((r) => !r.at.length && r.declarations['grid-template-columns'])[0];
+    assert.ok(sheet.declarations['grid-template-columns'].startsWith(`minmax(0, ${at['--sl-content-width']})`));
+  });
+});
+
+describe('a read page at narrow widths', () => {
+  const base = rules(read('css/base.css'));
+  const within = (query, selector) => find(base.filter((r) => r.at.join(' ') === query), selector);
+  const hides = (query, selector) => within(query, selector).some((r) => r.declarations.display === 'none');
+
+  test('at 1280 pixels and below the index is left out and the sheet is one column, as the layout guide says', () => {
+    assert.ok(hides('@media (max-width: 80rem)', '.docs__toc'));
+    assert.equal(within('@media (max-width: 80rem)', '.docs__sheet')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
+    assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes('At 1280 pixels and below the index is left out.'));
+  });
+
+  test('at 960 pixels and below the navigation is a sheet over the page, and the site bar leaves out the version, the links and GitHub', () => {
+    assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes('At 960 pixels and below the navigation is a sheet over the page'));
+    assert.equal(within('@media (max-width: 60rem)', '.docs__frame')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
+    assert.ok(hides('@media (max-width: 60rem)', '.docs__nav'));
+    const open = within('@media (max-width: 60rem)', ':root[data-nav="open"] .docs__nav')[0].declarations;
+    assert.equal(open.display, 'block');
+    assert.equal(open.position, 'fixed');
+    assert.equal(open.background, 'var(--nc-color-sheet)');
+    // The guide's site bar marks its version as .sitebar__version, so that is the class the narrow rule hides.
+    assert.ok(read('src/guide/page.html').includes('class="sitebar__version"'));
+    for (const selector of ['.sitebar__github', '.sitebar__version', '.sitebar__links']) assert.ok(hides('@media (max-width: 60rem)', selector), selector);
+  });
+});
+
+describe('a read page is flat', () => {
+  test('its scenes in base.css draw no shadow but the overlay of the navigation sheet, move nothing and set nothing in capitals', () => {
+    const css = read('css/base.css');
+    const start = css.lastIndexOf('/*', css.indexOf('scene: documentation, in the calm style'));
+    const end = css.lastIndexOf('/*', css.indexOf('scene: landing and product'));
+    assert.ok(start > 0 && end > start);
+    const scope = rules(css.slice(start, end));
+    assert.ok(scope.length > 60 && scope.some((r) => r.selector === '.docs__sheet') && scope.some((r) => r.selector === '.landing__section'), `${scope.length} rules`);
+    for (const { selector, declarations } of scope) {
+      const shadow = declarations['box-shadow'];
+      if (shadow) assert.ok(shadow === 'none' || (shadow === 'var(--nc-elevation-overlay)' && selector === ':root[data-nav="open"] .docs__nav'), `${selector}: ${shadow}`);
+      if (declarations.transform) assert.equal(declarations.transform, 'none', selector);
+      if (declarations['text-transform']) assert.notEqual(declarations['text-transform'], 'uppercase', selector);
+    }
   });
 });
 
@@ -235,7 +311,7 @@ describe('inline code', () => {
     assert.deepEqual(Object.keys(code[0].declarations).filter((k) => k.startsWith('border') && k !== 'border-radius'), []);
     const starlight = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations));
     assert.equal(starlight['--sl-color-bg-inline-code'], 'var(--nc-color-code-tint)');
-    for (const bg of ['page', 'surface', 'surface-raised', 'surface-sunken']) {
+    for (const bg of ['page', 'surface', 'surface-raised', 'surface-sunken', 'sheet']) {
       assert.ok(PAIRINGS.some((p) => p.fg === 'text' && p.bg === `${bg}+code-tint` && p.need === TEXT), bg);
     }
   });
