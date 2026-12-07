@@ -166,6 +166,9 @@ Public.
 | `--nc-type-nav` | `400 0.9375rem/1.3333 Instrument Sans Variable` | an entry of a documentation page's navigation |
 | `--nc-type-nav-stretch` | `100%` | the width of nav |
 | `--nc-type-nav-tracking` | `0` | the letter spacing of nav |
+| `--nc-type-nav-current` | `500 0.9375rem/1.3333 Instrument Sans Variable` | the current entry of a documentation page's navigation |
+| `--nc-type-nav-current-stretch` | `100%` | the width of nav-current |
+| `--nc-type-nav-current-tracking` | `0` | the letter spacing of nav-current |
 | `--nc-type-nav-group` | `600 1rem/1.375 Instrument Sans Variable` | a group of a documentation page's navigation, in sentence case |
 | `--nc-type-nav-group-stretch` | `100%` | the width of nav-group |
 | `--nc-type-nav-group-tracking` | `0` | the letter spacing of nav-group |

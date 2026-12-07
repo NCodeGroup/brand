@@ -1,6 +1,6 @@
 # 1020. Long-form text is 17 pixels on a 42 rem measure, in a sheet that holds its index
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 1021: the current entry of the navigation is set in nav-current, at weight 500)
 - **Date:** 2026-12-06
 - **Deciders:** NCode Group
 - **Supersedes:** 1017

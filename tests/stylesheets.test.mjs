@@ -171,9 +171,14 @@ describe('long-form density', () => {
     assert.equal(sheet.declarations.background, 'var(--nc-color-sheet)');
     assert.equal(sheet.declarations['border-radius'], 'var(--nc-radius-module)');
     assert.equal(sheet.declarations['grid-template-columns'], 'minmax(0, 53rem) 11rem');
-    for (const [selector, role] of [['.navgroup__link', 'nav'], ['.navgroup__label', 'nav-group'], ['.toc__link', 'index']]) {
+    for (const [selector, role] of [['.navgroup__link', 'nav'], ['.navgroup__link[aria-current="page"]', 'nav-current'], ['.navgroup__label', 'nav-group'], ['.toc__link', 'index']]) {
       assert.ok(find(base, selector).some((r) => !r.at.length && r.declarations.font === `var(--nc-type-${role})`), selector);
     }
+  });
+
+  test("the current entry of a documentation page's navigation is nav at weight 500, in a role of its own", () => {
+    for (const field of ['family', 'size', 'leading', 'width', 'tracking']) assert.equal(type['nav-current'][field], type.nav[field], field);
+    assert.equal(m.source.base.font.weight[type['nav-current'].weight], 500);
   });
 
   test('a listing on a read page is quiet: code-surface, edged by code-border, in the code role', () => {

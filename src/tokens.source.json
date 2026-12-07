@@ -387,6 +387,7 @@
       "body": { "family": "sans", "size": "base", "leading": "normal", "weight": "regular", "width": "text", "tracking": "normal", "note": "running text outside long-form pages" },
       "reading": { "family": "sans", "size": "reading", "leading": "reading", "weight": "regular", "width": "text", "tracking": "normal", "note": "the text of a page that is read, on the measure" },
       "nav": { "family": "sans", "size": "nav", "leading": 1.3333, "weight": "regular", "width": "text", "tracking": "normal", "note": "an entry of a documentation page's navigation" },
+      "nav-current": { "family": "sans", "size": "nav", "leading": 1.3333, "weight": "medium", "width": "text", "tracking": "normal", "note": "the current entry of a documentation page's navigation" },
       "nav-group": { "family": "sans", "size": "base", "leading": 1.375, "weight": "semibold", "width": "text", "tracking": "normal", "note": "a group of a documentation page's navigation, in sentence case" },
       "index": { "family": "sans", "size": "md", "leading": 1.4286, "weight": "regular", "width": "text", "tracking": "normal", "note": "an entry of a page's index of its headings" },
       "ui": { "family": "sans", "size": "md", "leading": "normal", "weight": "regular", "width": "text", "tracking": "normal", "note": "the interface" },

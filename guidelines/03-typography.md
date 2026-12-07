@@ -58,6 +58,7 @@ uppercase role, and it carries its case as `--nc-type-label-case`; a mono role a
 | `body` | Instrument Sans | 16 / 24 | 400 | 100% | 0 | Running text outside long-form pages |
 | `reading` | Instrument Sans | 17 / 30 | 400 | 100% | 0 | The text of a page that is read, on the measure |
 | `nav` | Instrument Sans | 15 / 20 | 400 | 100% | 0 | An entry of a documentation page's navigation |
+| `nav-current` | Instrument Sans | 15 / 20 | 500 | 100% | 0 | The current entry of a documentation page's navigation |
 | `nav-group` | Instrument Sans | 16 / 22 | 600 | 100% | 0 | A group of a documentation page's navigation, in sentence case |
 | `index` | Instrument Sans | 14 / 20 | 400 | 100% | 0 | An entry of a page's index of its headings |
 | `ui` | Instrument Sans | 14 / 21 | 400 | 100% | 0 | The interface |
@@ -88,10 +89,13 @@ A documentation page or a landing page in the calm style sets its headings and i
 tracked -0.02 em; its third heading level is `subheading-long`, 22 pixels on a line of 30 at weight 700, tracked -0.02
 em. Its text is `reading`, 17 pixels on a line of 1.75, and its first paragraph `lead`, 18 on 29. Its navigation is set
 in `nav`, 15 pixels on a line of 20, under group names in `nav-group`, 16 pixels on a line of 22 at weight 600, in
-sentence case and never engraved. The index of the page's headings is `index`, 14 pixels on a line of 20, under the
-page's one engraved label, "On this page". A landing page's headline is `headline`, 52 pixels on a line of 56 at weight
-700, tracked -0.03 em. The console, the sign-in pages, email and slides keep the interface's roles: `title`, `heading`,
-`subheading`, `minor`, `ui` and `label`.
+sentence case and never engraved. Its current entry is `nav-current`, the same 15 pixels on a line of 20 at weight 500,
+in the brand as text
+([the decision](../docs/decisions/1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md)).
+The index of the page's headings is `index`, 14 pixels on a line of 20, under the page's one engraved label, "On this
+page". A landing page's headline is `headline`, 52 pixels on a line of 56 at weight 700, tracked -0.03 em. The console,
+the sign-in pages, email and slides keep the interface's roles: `title`, `heading`, `subheading`, `minor`, `ui` and
+`label`.
 
 ## In Running Text
 

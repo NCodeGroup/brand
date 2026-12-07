@@ -81,7 +81,7 @@ in the documentation scene, `.docs__frame`, and [specimens/docs.html](../specime
 
 | Part | Classes | Use it for |
 |---|---|---|
-| Navigation | `.navgroup`, `.navgroup__label`, `.navgroup__list`, `.navgroup__link` | The pages of a site: group names in sentence case, entries on a hairline, the current one in the brand as text |
+| Navigation | `.navgroup`, `.navgroup__label`, `.navgroup__list`, `.navgroup__link` | The pages of a site: group names in sentence case, entries on a hairline, the current one in the brand as text, at weight 500 |
 | Sheet | `.docs__sheet`, `.docs__head` | The page and the index of its headings; the head is the title, the first paragraph and one rule |
 | Index | `.docs__toc`, `.toc__link` | The page's headings under "On this page", the page's one engraved label |
 | Listing | `.listing`, `.listing--command`, `.listing__head`, `.listing__foot` | Code on `--nc-color-code-surface`, in the text's own inks, with keywords in the brand as text and literals in amber |

@@ -32,7 +32,7 @@
   </a>
 
   <div class="sitebar__tools">
-    <span class="sitebar__version"><span class="vh">Version </span>v0.17.0</span>
+    <span class="sitebar__version"><span class="vh">Version </span>v0.18.0</span>
     <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
@@ -142,6 +142,7 @@ uppercase role, and it carries its case as <code>--nc-type-label-case</code>; a 
 <tr><td><code>body</code></td><td>Instrument Sans</td><td>16 / 24</td><td>400</td><td>100%</td><td>0</td><td>Running text outside long-form pages</td></tr>
 <tr><td><code>reading</code></td><td>Instrument Sans</td><td>17 / 30</td><td>400</td><td>100%</td><td>0</td><td>The text of a page that is read, on the measure</td></tr>
 <tr><td><code>nav</code></td><td>Instrument Sans</td><td>15 / 20</td><td>400</td><td>100%</td><td>0</td><td>An entry of a documentation page's navigation</td></tr>
+<tr><td><code>nav-current</code></td><td>Instrument Sans</td><td>15 / 20</td><td>500</td><td>100%</td><td>0</td><td>The current entry of a documentation page's navigation</td></tr>
 <tr><td><code>nav-group</code></td><td>Instrument Sans</td><td>16 / 22</td><td>600</td><td>100%</td><td>0</td><td>A group of a documentation page's navigation, in sentence case</td></tr>
 <tr><td><code>index</code></td><td>Instrument Sans</td><td>14 / 20</td><td>400</td><td>100%</td><td>0</td><td>An entry of a page's index of its headings</td></tr>
 <tr><td><code>ui</code></td><td>Instrument Sans</td><td>14 / 21</td><td>400</td><td>100%</td><td>0</td><td>The interface</td></tr>
@@ -169,10 +170,13 @@ primitives: a component reads a role, not a step.</p>
 tracked -0.02 em; its third heading level is <code>subheading-long</code>, 22 pixels on a line of 30 at weight 700, tracked -0.02
 em. Its text is <code>reading</code>, 17 pixels on a line of 1.75, and its first paragraph <code>lead</code>, 18 on 29. Its navigation is set
 in <code>nav</code>, 15 pixels on a line of 20, under group names in <code>nav-group</code>, 16 pixels on a line of 22 at weight 600, in
-sentence case and never engraved. The index of the page's headings is <code>index</code>, 14 pixels on a line of 20, under the
-page's one engraved label, "On this page". A landing page's headline is <code>headline</code>, 52 pixels on a line of 56 at weight
-700, tracked -0.03 em. The console, the sign-in pages, email and slides keep the interface's roles: <code>title</code>, <code>heading</code>,
-<code>subheading</code>, <code>minor</code>, <code>ui</code> and <code>label</code>.</p>
+sentence case and never engraved. Its current entry is <code>nav-current</code>, the same 15 pixels on a line of 20 at weight 500,
+in the brand as text
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md">the decision</a>).
+The index of the page's headings is <code>index</code>, 14 pixels on a line of 20, under the page's one engraved label, "On this
+page". A landing page's headline is <code>headline</code>, 52 pixels on a line of 56 at weight 700, tracked -0.03 em. The console,
+the sign-in pages, email and slides keep the interface's roles: <code>title</code>, <code>heading</code>, <code>subheading</code>, <code>minor</code>, <code>ui</code> and
+<code>label</code>.</p>
 <h2 id="in-running-text">In Running Text</h2>
 <p>A value in a sentence, such as a type, a member, a file or a command, is inline code: Martian Mono on
 <code>--nc-color-code-tint</code>, the text color thinned to a tint, with no edge. The face marks the value, and the tint shows

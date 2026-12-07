@@ -380,6 +380,7 @@
 .ty-body { font: var(--nc-type-body); font-stretch: var(--nc-type-body-stretch); letter-spacing: var(--nc-type-body-tracking); }
 .ty-reading { font: var(--nc-type-reading); font-stretch: var(--nc-type-reading-stretch); letter-spacing: var(--nc-type-reading-tracking); }
 .ty-nav { font: var(--nc-type-nav); font-stretch: var(--nc-type-nav-stretch); letter-spacing: var(--nc-type-nav-tracking); }
+.ty-nav-current { font: var(--nc-type-nav-current); font-stretch: var(--nc-type-nav-current-stretch); letter-spacing: var(--nc-type-nav-current-tracking); }
 .ty-nav-group { font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); }
 .ty-index { font: var(--nc-type-index); font-stretch: var(--nc-type-index-stretch); letter-spacing: var(--nc-type-index-tracking); }
 .ty-ui { font: var(--nc-type-ui); font-stretch: var(--nc-type-ui-stretch); letter-spacing: var(--nc-type-ui-tracking); }
