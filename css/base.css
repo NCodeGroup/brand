@@ -1135,7 +1135,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .docs__nav { position: sticky; top: 0; max-height: 100vh; overflow: auto; padding: 1.5rem 1.5rem 2rem; }
 .navgroup + .navgroup { margin-top: var(--nc-space-6); }
 .navgroup__label { margin-bottom: var(--nc-space-3); font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); color: var(--nc-color-text); }
-/* The entries stand on a hairline; the current one is the brand as text, with its stretch of the line in the same color. */
+/* The entries stand on a hairline; the current one is nav-current, the brand as text at weight 500, with its stretch of the line in the same color. */
 .navgroup__list { border-inline-start: var(--nc-border-hair) solid var(--nc-color-border); }
 .navgroup__link {
   display: block; margin-inline-start: calc(var(--nc-border-hair) * -1); padding: 0.375rem 0 0.375rem var(--nc-space-5);
@@ -1144,7 +1144,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   color: var(--nc-color-text-secondary);
 }
 .navgroup__link:hover { color: var(--nc-color-text); }
-.navgroup__link[aria-current="page"] { border-inline-start-color: var(--nc-color-primary-text); color: var(--nc-color-primary-text); }
+.navgroup__link[aria-current="page"] { border-inline-start-color: var(--nc-color-primary-text); font: var(--nc-type-nav-current); font-stretch: var(--nc-type-nav-current-stretch); letter-spacing: var(--nc-type-nav-current-tracking); color: var(--nc-color-primary-text); }
 
 .docs__sheet {
   display: grid; grid-template-columns: minmax(0, 53rem) 11rem; column-gap: 2.5rem; align-items: start;
