@@ -34,8 +34,9 @@ A deep field of the secondary hue with lit type on it. Class `.screen`, and `.re
 
 - *Rule.* What the system reports is shown on a screen: code, commands, counts, a document, a secret. A screen is the
   same in both themes.
-- *Do.* Light a line to point at it. Keep amber, `--nc-color-screen-hot`, for literals and for sensitive values. In
-  long-form text, keep a listing to the lines the paragraph explains, and set one name as inline code in the sentence.
+- *Do.* Light a line to point at it. Keep amber, `--nc-color-screen-hot`, for literals and for sensitive values. On
+  a page that is read, code goes in a quiet listing instead, below: keep it to the lines the paragraph explains, and
+  set one name as inline code in the sentence.
 - *Don't.* Don't put running text or a form on a screen. Don't color syntax in more than the one hue and amber.
 
 ## Engraved Names, Displayed Values
@@ -70,6 +71,28 @@ One dark screen in the console's bar. Class `.display`.
 
 Classes `.hazard` and `.alert--warning`. Tape means "this is not routine": [Shape, depth and the brace](04-shape-and-depth.md#hazard-tape)
 has its rule.
+
+## On a Page That Is Read
+
+A documentation page and a landing page draw their parts flat and quiet
+([Shape, depth and the brace](04-shape-and-depth.md#a-page-that-is-read)). Each class here is in `css/base.css`,
+in the documentation scene, `.docs__frame`, and [specimens/docs.html](../specimens/docs.html) and
+[specimens/hero.html](../specimens/hero.html) show them.
+
+| Part | Classes | Use it for |
+|---|---|---|
+| Navigation | `.navgroup`, `.navgroup__label`, `.navgroup__list`, `.navgroup__link` | The pages of a site: group names in sentence case, entries on a hairline, the current one in the brand as text |
+| Sheet | `.docs__sheet`, `.docs__head` | The page and the index of its headings; the head is the title, the first paragraph and one rule |
+| Index | `.docs__toc`, `.toc__link` | The page's headings under "On this page", the page's one engraved label |
+| Listing | `.listing`, `.listing--command`, `.listing__head`, `.listing__foot` | Code on `--nc-color-code-surface`, in the text's own inks, with keywords in the brand as text and literals in amber |
+| Callout | `.callout`, `.callout--caution` | A note: a bar at its start, an icon and a word in sentence case; a caution's bar is hazard tape |
+| Card | `.cards`, `.card` | A link to a page, or a claim, with a title and a line |
+| Tabs | `.tabs`, `.tabs__tab` | Versions of the same content: words on a hairline, the chosen one underlined in the brand as text |
+| Previous and next | `.pagenav`, `.pagenav__link` | The pages before and after this one, at the foot of the sheet |
+
+- *Rule.* A key is flat on a page that is read: it keeps its face and edge and does not move. A table has no frame,
+  and its head is in sentence case.
+- *Don't.* Don't put a lamp, a plate, a screen or an engraved name on a page that is read, except the index's name.
 
 ## The Rest of the Kit
 

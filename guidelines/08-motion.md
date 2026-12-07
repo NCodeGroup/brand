@@ -11,7 +11,9 @@ never decorates, and it never delays.
 | A dialog or a menu | Arrives in 280 ms, and leaves faster than it arrives, or at once | `--nc-dur-enter` |
 | A readout: a count, a status, a memory cell, a lamp | Changes in one step: it never fades, slides or counts up | `--nc-ease-tick` |
 
-- Nothing moves on its own except a readout that is live, such as the hero's memory panel or a boot sequence's lamps.
+- Nothing moves on its own except a readout that is live, such as a boot sequence's lamps.
+- On a page that is read a key does not travel and a chosen key does not stay down: it changes color only
+  ([Shape, depth and the brace](04-shape-and-depth.md#a-page-that-is-read)).
 - Nothing loops in an application; a waiting state is a lamp that steps and a word that says what is awaited.
 - No parallax, no scroll-driven animation, no entrance animation on page content, no skeleton shimmer, no ripple.
 - Layout never animates: a row that appears is there.

@@ -119,14 +119,19 @@
         "xs": { "value": 0.75, "note": "12px" },
         "sm": { "value": 0.8125, "note": "13px: dense interface, code, field labels" },
         "md": { "value": 0.875, "note": "14px: interface" },
-        "reading": { "value": 0.9375, "note": "15px: long-form documentation" },
+        "nav": { "value": 0.9375, "note": "15px: an entry of a documentation page's navigation" },
         "base": { "value": 1, "note": "16px" },
+        "reading": { "value": 1.0625, "note": "17px: the text of a page that is read" },
         "lg": { "value": 1.125, "note": "18px: lead" },
         "xl": { "value": 1.25, "note": "20px" },
+        "subheading-long": { "value": 1.375, "note": "22px: the third heading level of a page that is read" },
         "2xl": { "value": 1.5, "note": "24px" },
+        "heading-long": { "value": 1.75, "note": "28px: a section of a page that is read" },
         "3xl": { "value": 2, "note": "32px" },
+        "title-long": { "value": 2.25, "note": "36px: the title of a page that is read" },
         "4xl": { "value": 2.5, "note": "40px" },
         "5xl": { "value": 3, "note": "48px" },
+        "headline": { "value": 3.25, "note": "52px: the headline of a landing page" },
         "6xl": { "value": 3.75, "note": "60px" }
       },
       "leading": {
@@ -135,7 +140,7 @@
         "tight": 1.08,
         "snug": 1.3,
         "normal": 1.5,
-        "reading": 1.6
+        "reading": 1.75
       },
       "tracking": {
         "$tier": "primitive", "$css": "tracking", "$type": "dimension", "$unit": "em",
@@ -185,7 +190,7 @@
       "control-sm": { "value": 1.75, "unit": "rem", "note": "28px" },
       "control-md": { "value": 2.25, "unit": "rem", "note": "36px" },
       "control-lg": { "value": 2.75, "unit": "rem", "note": "44px: every control on a phone" },
-      "measure": { "value": 42, "unit": "rem", "note": "the reading column of long-form documentation: about 95 characters at the reading size" },
+      "measure": { "value": 42, "unit": "rem", "note": "the reading column of long-form documentation: about 86 characters at the reading size" },
       "bleed": { "value": 1.25, "unit": "rem", "note": "how far a listing or a table starts before the reading column, so its content lines up with the text" }
     },
 
@@ -219,7 +224,7 @@
       "$note": "The brace is drawn the way the mark's brace is: straight stems, circular hooks at the ends and a cusp of two arcs whose tip is half the stroke high. w is the stroke, r the hook's radius and c the cusp's, both on the centerline, and e the straight end of a hook, all in pixels. 'mark' is the mark's own brace in its 64-unit grid. The others take any height: their hooks and cusp keep their size and only the stems stretch. Their radii are about twice the mark's for the same stroke, so the shape still reads as a brace when the stems are long.",
       "mark": { "w": 4, "r": 5, "c": 6, "e": 1 },
       "sm": { "w": 2, "r": 4, "c": 4, "e": 2, "note": "a lifetime in a code listing" },
-      "md": { "w": 3, "r": 6.5, "c": 7.5, "e": 3, "note": "a card, the memory panel" },
+      "md": { "w": 3, "r": 6.5, "c": 7.5, "e": 3, "note": "a tenant's card on a phone, the settings cascade" },
       "lg": { "w": 4, "r": 9, "c": 10, "e": 4, "note": "the frame of a console workspace" }
     }
   },
@@ -241,7 +246,8 @@
         "surface": { "value": { "light": "{stone.50}", "dark": "{stone.925}" }, "note": "a plate" },
         "surface-raised": { "value": { "light": "{stone.0}", "dark": "{stone.850}" }, "note": "the brightest sheet: a dialog, a menu, a page of documentation" },
         "surface-sunken": { "value": { "light": "{stone.100}", "dark": "{stone.950}" }, "note": "a recess cut into a plate: a table head, a footer" },
-        "well": { "value": { "light": "{stone.0}", "dark": "{stone.975}" }, "note": "a field" }
+        "well": { "value": { "light": "{stone.0}", "dark": "{stone.975}" }, "note": "a field" },
+        "sheet": { "value": { "light": "{stone.0}", "dark": "{stone.925}" }, "note": "the ground of a page that is read, in the calm style: documentation and landing pages" }
       },
       "control": {
         "$note": "A neutral key.",
@@ -345,6 +351,18 @@
         "on-screen-muted": { "from": "{brand-secondary}", "l": "0.74", "c": "min(c * 0.24, 0.058)", "h": "h + 4" },
         "screen-hot": { "value": "{amber.300}", "note": "a literal, a sensitive value" }
       },
+      "code": {
+        "$brand": true,
+        "$note": "A quiet listing on a page that is read: a field a step off the sheet in each theme, the text's own inks, and the brand for keywords. code-keyword and code-mark follow a tenant's color as primary-text and primary-subtle do.",
+        "code-surface": { "value": { "light": "{stone.100}", "dark": "{stone.975}" }, "note": "the field of a listing" },
+        "code-border": { "value": "{color.border}", "note": "the hairline around a listing: decoration" },
+        "code-text": { "value": "{color.text-secondary}", "note": "code that no other role colors" },
+        "code-name": { "value": "{color.text}", "note": "types, functions and members" },
+        "code-comment": { "value": "{color.text-muted}", "note": "comments" },
+        "code-keyword": { "value": "{color.primary-text}", "note": "keywords" },
+        "code-literal": { "value": "{color.warning-text}", "note": "strings, numbers and other literals" },
+        "code-mark": { "value": "{color.primary-subtle}", "note": "the wash behind a marked line" }
+      },
       "scope": {
         "$brand": true,
         "$note": "The ink of a scope brace on the case, one per kind of security boundary.",
@@ -357,21 +375,25 @@
     "type": {
       "$tier": "semantic",
       "$note": "Type roles. Each names a family, a size, a line height, a weight, a width and a tracking from the primitives (or gives a number). tokens.css carries each as a font shorthand, --nc-type-<role>; width and tracking are set beside it.",
-      "headline": { "family": "sans", "size": "6xl", "leading": "flat", "weight": "semibold", "width": "display", "tracking": -0.028, "note": "the one headline of a landing page" },
+      "headline": { "family": "sans", "size": "headline", "leading": 1.0769, "weight": "bold", "width": "text", "tracking": -0.03, "note": "the one headline of a landing page" },
       "title": { "family": "sans", "size": "4xl", "leading": "tight", "weight": "semibold", "width": "display", "tracking": "display", "note": "the title of a page" },
-      "title-long": { "family": "sans", "size": "3xl", "leading": "tight", "weight": "semibold", "width": "display", "tracking": "display", "note": "the title of a long-form page" },
+      "title-long": { "family": "sans", "size": "title-long", "leading": 1.1944, "weight": "bold", "width": "text", "tracking": -0.02, "note": "the title of a page that is read" },
       "heading": { "family": "sans", "size": "2xl", "leading": 1.18, "weight": "semibold", "width": "display", "tracking": "heading", "note": "a section" },
-      "heading-long": { "family": "sans", "size": "2xl", "leading": 1.18, "weight": "semibold", "width": "display", "tracking": "heading", "note": "a section of a long-form page" },
+      "heading-long": { "family": "sans", "size": "heading-long", "leading": 1.25, "weight": "bold", "width": "text", "tracking": -0.02, "note": "a section of a page that is read" },
       "subheading": { "family": "sans", "size": "xl", "leading": "snug", "weight": "semibold", "width": "display", "tracking": "heading", "note": "a group within a section, the title of a dialog" },
+      "subheading-long": { "family": "sans", "size": "subheading-long", "leading": 1.3636, "weight": "bold", "width": "text", "tracking": -0.02, "note": "the third heading level of a page that is read" },
       "minor": { "family": "sans", "size": "base", "leading": "snug", "weight": "semibold", "width": "text", "tracking": "normal", "note": "the smallest heading" },
-      "lead": { "family": "sans", "size": "lg", "leading": 1.5, "weight": "regular", "width": "text", "tracking": "normal", "note": "the first paragraph of a long-form page" },
+      "lead": { "family": "sans", "size": "lg", "leading": 1.6111, "weight": "regular", "width": "text", "tracking": "normal", "note": "the first paragraph of a page that is read" },
       "body": { "family": "sans", "size": "base", "leading": "normal", "weight": "regular", "width": "text", "tracking": "normal", "note": "running text outside long-form pages" },
-      "reading": { "family": "sans", "size": "reading", "leading": "reading", "weight": "regular", "width": "text", "tracking": "normal", "note": "long-form documentation, on the measure" },
+      "reading": { "family": "sans", "size": "reading", "leading": "reading", "weight": "regular", "width": "text", "tracking": "normal", "note": "the text of a page that is read, on the measure" },
+      "nav": { "family": "sans", "size": "nav", "leading": 1.3333, "weight": "regular", "width": "text", "tracking": "normal", "note": "an entry of a documentation page's navigation" },
+      "nav-group": { "family": "sans", "size": "base", "leading": 1.375, "weight": "semibold", "width": "text", "tracking": "normal", "note": "a group of a documentation page's navigation, in sentence case" },
+      "index": { "family": "sans", "size": "md", "leading": 1.4286, "weight": "regular", "width": "text", "tracking": "normal", "note": "an entry of a page's index of its headings" },
       "ui": { "family": "sans", "size": "md", "leading": "normal", "weight": "regular", "width": "text", "tracking": "normal", "note": "the interface" },
       "field": { "family": "sans", "size": "sm", "leading": "snug", "weight": "semibold", "width": "text", "tracking": "normal", "note": "the label of a field: sentence case, because a form is read, not scanned" },
       "label": { "family": "sans", "size": "2xs", "leading": 1.2, "weight": "semibold", "width": "label", "tracking": "label", "case": "uppercase", "note": "engraved: the name of a fixed part. Column heads, group heads, tags, the boundary's kind" },
       "value": { "family": "mono", "size": "sm", "leading": 1.4, "weight": "medium", "width": "code", "tracking": -0.01, "note": "displayed: anything read off the system" },
-      "code": { "family": "mono", "size": "sm", "leading": 1.6, "weight": "regular", "width": "code", "tracking": "normal", "note": "a listing" },
+      "code": { "family": "mono", "size": "md", "leading": 1.7143, "weight": "regular", "width": "code", "tracking": "normal", "note": "a listing" },
       "readout": { "family": "mono", "size": "xs", "leading": "flat", "weight": "medium", "width": "readout", "tracking": "normal", "note": "a short value on a screen" }
     },
 

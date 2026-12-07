@@ -1,5 +1,5 @@
 /*
- * The tenant derivation of NCode Brand 0.15.0: a tenant's primary and secondary color -> every color they touch,
+ * The tenant derivation of NCode Brand 0.17.0: a tenant's primary and secondary color -> every color they touch,
  * light and dark, with each pairing held at its contrast floor. It computes what tokens/tokens.css derives in CSS,
  * then moves a color whose pairing is below its floor (4.5 to 1 for text, 3 to 1 for a part) until it reaches it.
  * For NCode Blue and the proof colors it changes nothing, so it agrees with tokens.css.
@@ -402,6 +402,14 @@ const DATA = {
     "on-screen-secondary",
     "on-screen-muted",
     "screen-hot",
+    "code-surface",
+    "code-border",
+    "code-text",
+    "code-name",
+    "code-comment",
+    "code-keyword",
+    "code-literal",
+    "code-mark",
     "scope-tenant",
     "scope-team",
     "scope-platform"
@@ -409,7 +417,9 @@ const DATA = {
   "ramps": {
     "stone.0": "#FFFFFF",
     "amber.300": "#FAC13B",
-    "stone.925": "#171714"
+    "stone.100": "#F0F0ED",
+    "stone.925": "#171714",
+    "stone.975": "#0A0A08"
   },
   "themes": {
     "light": {
@@ -515,6 +525,14 @@ const DATA = {
           "h": "h + 4"
         },
         "screen-hot": "{amber.300}",
+        "code-surface": "{stone.100}",
+        "code-border": "{color.border}",
+        "code-text": "{color.text-secondary}",
+        "code-name": "{color.text}",
+        "code-comment": "{color.text-muted}",
+        "code-keyword": "{color.primary-text}",
+        "code-literal": "{color.warning-text}",
+        "code-mark": "{color.primary-subtle}",
         "scope-tenant": {
           "from": "{brand-secondary}",
           "l": "min(l, 0.48)",
@@ -531,6 +549,7 @@ const DATA = {
         "surface-raised": "#FFFFFF",
         "surface-sunken": "#F0F0ED",
         "well": "#FFFFFF",
+        "sheet": "#FFFFFF",
         "control": "#FFFFFF",
         "control-hover": "#F0F0ED",
         "control-pressed": "#D9D9D4",
@@ -678,6 +697,14 @@ const DATA = {
           "h": "h + 4"
         },
         "screen-hot": "{amber.300}",
+        "code-surface": "{stone.975}",
+        "code-border": "{color.border}",
+        "code-text": "{color.text-secondary}",
+        "code-name": "{color.text}",
+        "code-comment": "{color.text-muted}",
+        "code-keyword": "{color.primary-text}",
+        "code-literal": "{color.warning-text}",
+        "code-mark": "{color.primary-subtle}",
         "scope-tenant": "{color.screen-lit}",
         "scope-team": "{color.text}",
         "scope-platform": "{color.hazard}"
@@ -689,6 +716,7 @@ const DATA = {
         "surface-raised": "#282824",
         "surface-sunken": "#11110F",
         "well": "#0A0A08",
+        "sheet": "#171714",
         "control": "#282824",
         "control-hover": "#343430",
         "control-pressed": "#11110F",
@@ -787,7 +815,21 @@ const DATA = {
           "fg": [
             "primary-text"
           ],
+          "bg": "sheet",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "primary-text"
+          ],
           "bg": "primary-subtle",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "code-keyword"
+          ],
+          "bg": "code-surface",
           "floor": 4.5
         }
       ]
@@ -838,7 +880,21 @@ const DATA = {
           "fg": [
             "primary"
           ],
+          "bg": "sheet",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "primary"
+          ],
           "bg": "primary-subtle",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "code-keyword"
+          ],
+          "bg": "code-surface",
           "floor": 4.5
         }
       ]
@@ -1001,6 +1057,20 @@ const DATA = {
           ],
           "bg": "primary-subtle",
           "floor": 4.5
+        },
+        {
+          "fg": [
+            "code-comment"
+          ],
+          "bg": "code-mark",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "code-literal"
+          ],
+          "bg": "code-mark",
+          "floor": 4.5
         }
       ]
     },
@@ -1023,6 +1093,20 @@ const DATA = {
             "text-secondary"
           ],
           "bg": "primary-subtle",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "code-comment"
+          ],
+          "bg": "code-mark",
+          "floor": 4.5
+        },
+        {
+          "fg": [
+            "code-literal"
+          ],
+          "bg": "code-mark",
           "floor": 4.5
         }
       ]
@@ -1190,6 +1274,14 @@ const DATA = {
     "on-screen-secondary": "--nc-color-on-screen-secondary",
     "on-screen-muted": "--nc-color-on-screen-muted",
     "screen-hot": "--nc-color-screen-hot",
+    "code-surface": "--nc-color-code-surface",
+    "code-border": "--nc-color-code-border",
+    "code-text": "--nc-color-code-text",
+    "code-name": "--nc-color-code-name",
+    "code-comment": "--nc-color-code-comment",
+    "code-keyword": "--nc-color-code-keyword",
+    "code-literal": "--nc-color-code-literal",
+    "code-mark": "--nc-color-code-mark",
     "scope-tenant": "--nc-color-scope-tenant",
     "scope-team": "--nc-color-scope-team",
     "scope-platform": "--nc-color-scope-platform",
@@ -1200,7 +1292,7 @@ const DATA = {
 const derive = createDerive(DATA);
 
 /** The NCode Brand release this module came from. */
-export const version = "0.15.0";
+export const version = "0.17.0";
 export const deriveBrand = derive.deriveBrand;
 export const customProperties = derive.customProperties;
 export const derivedColors = derive.derivedColors;

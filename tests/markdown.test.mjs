@@ -66,7 +66,7 @@ describe('renderMarkdown', () => {
   test('a fenced block keeps its blank lines and escapes its content', () => {
     assert.equal(
       renderMarkdown('```html\n<a>\n\n```').html,
-      '<div class="screen wide"><pre><code><span class="line">&lt;a&gt;</span>\n<span class="line"></span></code></pre></div>',
+      '<div class="listing wide"><pre><code><span class="line">&lt;a&gt;</span>\n<span class="line"></span></code></pre></div>',
     );
   });
 
@@ -77,7 +77,7 @@ describe('renderMarkdown', () => {
   test('a list item with a fence keeps its blocks', () => {
     assert.equal(
       renderMarkdown('1. Copy it.\n2. Write:\n\n   ```json\n   {}\n   ```\n\n3. Run it.').html,
-      '<ol>\n<li>Copy it.</li>\n<li><p>Write:</p>\n<div class="screen wide"><pre><code><span class="line">{}</span></code></pre></div></li>\n<li>Run it.</li>\n</ol>',
+      '<ol>\n<li>Copy it.</li>\n<li><p>Write:</p>\n<div class="listing wide"><pre><code><span class="line">{}</span></code></pre></div></li>\n<li>Run it.</li>\n</ol>',
     );
   });
 
