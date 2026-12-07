@@ -58,6 +58,7 @@ uppercase role, and it carries its case as `--nc-type-label-case`; a mono role a
 | `body` | Instrument Sans | 16 / 24 | 400 | 100% | 0 | Running text outside long-form pages |
 | `reading` | Instrument Sans | 17 / 30 | 400 | 100% | 0 | The text of a page that is read, on the measure |
 | `nav` | Instrument Sans | 15 / 20 | 400 | 100% | 0 | An entry of a documentation page's navigation |
+| `nav-current` | Instrument Sans | 15 / 20 | 500 | 100% | 0 | The current entry of a documentation page's navigation |
 | `nav-group` | Instrument Sans | 16 / 22 | 600 | 100% | 0 | A group of a documentation page's navigation, in sentence case |
 | `index` | Instrument Sans | 14 / 20 | 400 | 100% | 0 | An entry of a page's index of its headings |
 | `ui` | Instrument Sans | 14 / 21 | 400 | 100% | 0 | The interface |

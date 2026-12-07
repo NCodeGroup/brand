@@ -1616,6 +1616,34 @@
               },
               "$description": "an entry of a documentation page's navigation"
             },
+            "nav-current": {
+              "$value": {
+                "fontFamily": "{font.family.sans}",
+                "fontSize": "{font.size.nav}",
+                "fontWeight": "{font.weight.medium}",
+                "letterSpacing": {
+                  "value": 0,
+                  "unit": "rem"
+                },
+                "lineHeight": 1.3333
+              },
+              "$extensions": {
+                "org.ncode.instrument": {
+                  "fontStretch": "100%",
+                  "letterSpacing": "0em",
+                  "css": "--nc-type-nav-current",
+                  "cssStretch": {
+                    "property": "--nc-type-nav-current-stretch",
+                    "value": "var(--nc-width-text)"
+                  },
+                  "cssTracking": {
+                    "property": "--nc-type-nav-current-tracking",
+                    "value": "var(--nc-tracking-normal)"
+                  }
+                }
+              },
+              "$description": "the current entry of a documentation page's navigation"
+            },
             "nav-group": {
               "$value": {
                 "fontFamily": "{font.family.sans}",

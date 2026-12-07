@@ -405,6 +405,15 @@ export declare const type: {
     readonly fontStretch: string;
     readonly letterSpacing: string;
   };
+  /** the current entry of a documentation page's navigation */
+  readonly "nav-current": {
+    readonly fontFamily: readonly string[];
+    readonly fontSize: string;
+    readonly fontWeight: number;
+    readonly lineHeight: number;
+    readonly fontStretch: string;
+    readonly letterSpacing: string;
+  };
   /** a group of a documentation page's navigation, in sentence case */
   readonly "nav-group": {
     readonly fontFamily: readonly string[];
@@ -674,6 +683,9 @@ export declare const property: {
   readonly "nc-type-nav": string;
   readonly "nc-type-nav-stretch": string;
   readonly "nc-type-nav-tracking": string;
+  readonly "nc-type-nav-current": string;
+  readonly "nc-type-nav-current-stretch": string;
+  readonly "nc-type-nav-current-tracking": string;
   readonly "nc-type-nav-group": string;
   readonly "nc-type-nav-group-stretch": string;
   readonly "nc-type-nav-group-tracking": string;

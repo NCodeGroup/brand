@@ -453,6 +453,24 @@ export const type = {
     "fontStretch": "100%",
     "letterSpacing": "0"
   },
+  "nav-current": {
+    "fontFamily": [
+      "Instrument Sans Variable",
+      "Instrument Sans",
+      "system-ui",
+      "-apple-system",
+      "Segoe UI",
+      "Roboto",
+      "Helvetica Neue",
+      "Arial",
+      "sans-serif"
+    ],
+    "fontSize": "0.9375rem",
+    "fontWeight": 500,
+    "lineHeight": 1.3333,
+    "fontStretch": "100%",
+    "letterSpacing": "0"
+  },
   "nav-group": {
     "fontFamily": [
       "Instrument Sans Variable",
@@ -758,6 +776,9 @@ export const property = {
   "nc-type-nav": "--nc-type-nav",
   "nc-type-nav-stretch": "--nc-type-nav-stretch",
   "nc-type-nav-tracking": "--nc-type-nav-tracking",
+  "nc-type-nav-current": "--nc-type-nav-current",
+  "nc-type-nav-current-stretch": "--nc-type-nav-current-stretch",
+  "nc-type-nav-current-tracking": "--nc-type-nav-current-tracking",
   "nc-type-nav-group": "--nc-type-nav-group",
   "nc-type-nav-group-stretch": "--nc-type-nav-group-stretch",
   "nc-type-nav-group-tracking": "--nc-type-nav-group-tracking",

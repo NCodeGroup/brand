@@ -176,6 +176,11 @@ describe('long-form density', () => {
     }
   });
 
+  test("the current entry of a documentation page's navigation is nav at weight 500, in a role of its own", () => {
+    for (const field of ['family', 'size', 'leading', 'width', 'tracking']) assert.equal(type['nav-current'][field], type.nav[field], field);
+    assert.equal(m.source.base.font.weight[type['nav-current'].weight], 500);
+  });
+
   test('a listing on a read page is quiet: code-surface, edged by code-border, in the code role', () => {
     const base = rules(read('css/base.css'));
     const listing = find(base, '.listing').find((r) => !r.at.length && r.declarations.background);
