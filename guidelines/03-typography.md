@@ -90,11 +90,12 @@ tracked -0.02 em; its third heading level is `subheading-long`, 22 pixels on a l
 em. Its text is `reading`, 17 pixels on a line of 1.75, and its first paragraph `lead`, 18 on 29. Its navigation is set
 in `nav`, 15 pixels on a line of 20, under group names in `nav-group`, 16 pixels on a line of 22 at weight 600, in
 sentence case and never engraved. Its current entry is `nav-current`, the same 15 pixels on a line of 20 at weight 500,
-in the brand as text ([the
-decision](../docs/decisions/1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md)). The
-index of the page's headings is `index`, 14 pixels on a line of 20, under the page's one engraved label, "On this page".
-A landing page's headline is `headline`, 52 pixels on a line of 56 at weight 700, tracked -0.03 em. The console, the
-sign-in pages, email and slides keep the interface's roles: `title`, `heading`, `subheading`, `minor`, `ui` and `label`.
+in the brand as text
+([the decision](../docs/decisions/1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md)).
+The index of the page's headings is `index`, 14 pixels on a line of 20, under the page's one engraved label, "On this
+page". A landing page's headline is `headline`, 52 pixels on a line of 56 at weight 700, tracked -0.03 em. The console,
+the sign-in pages, email and slides keep the interface's roles: `title`, `heading`, `subheading`, `minor`, `ui` and
+`label`.
 
 ## In Running Text
 
