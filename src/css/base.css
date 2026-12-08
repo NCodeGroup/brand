@@ -88,7 +88,8 @@ h4, .h4 { font: var(--nc-type-minor); font-stretch: var(--nc-width-text); }
 
 .lead { font: var(--nc-type-lead); font-stretch: var(--nc-width-text); color: var(--nc-color-text-secondary); text-wrap: pretty; }
 
-/* Engraved: the name of a fixed part. Column heads, group heads, tags, the kind of a boundary. Never a sentence. */
+/* Engraved: the kind of a boundary in an application, and the one capitals label of a page that is read
+   (docs/decisions/1029). The pages not yet redrawn name their fixed parts with it. Never a sentence. */
 .label {
   font: var(--nc-type-label);
   font-stretch: var(--nc-width-label);
@@ -792,7 +793,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .console__nav { padding: var(--nc-space-4) var(--nc-space-3); }
 /* The selector stays in view under the bar. */
 .console__nav > .console__selector { position: sticky; top: 5rem; }
-.console__nav-label { padding: var(--nc-space-2) 0.625rem 0.625rem; }
+.console__nav-label { padding: var(--nc-space-2) 0.625rem 0.625rem; font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); color: var(--nc-color-text); }
 .only-sheet { display: none; }
 .navscrim { display: none; }
 
@@ -815,6 +816,8 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   content: ""; position: absolute; inset: 0; opacity: 0.45;
   background: repeating-linear-gradient(to bottom, transparent 0 calc(2.5rem - 1px), var(--nc-color-border) calc(2.5rem - 1px) 2.5rem);
 }
+/* A column head is in sentence case, as on a page that is read (docs/decisions/1029). */
+.datatable th { background: none; color: var(--nc-color-text); font-weight: var(--nc-weight-semibold); }
 .datatable th:first-child, .datatable td:first-child { padding-inline-start: 1.5rem; }
 .datatable th:last-child, .datatable td:last-child { padding-inline-end: 1.125rem; }
 .datatable th:nth-child(1) { width: 30%; }
@@ -843,6 +846,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .datafoot__pager { gap: var(--nc-space-5); }
 .datafoot__rows { gap: 0.625rem; }
 .datafoot__rows .select { width: 4.25rem; }
+.datafoot__label { color: var(--nc-color-text-secondary); }
 .datafoot__keys { display: flex; gap: 0.375rem; }
 .datafoot .key { margin-block-end: 0; }
 
@@ -996,7 +1000,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   .datapanel__rest { display: none; }
 
   .datafoot { padding-inline: 1rem 0.5rem; }
-  .datafoot__rows .label { display: none; }
+  .datafoot__label { display: none; }
   .datafoot .key--sm { width: var(--nc-control-md); min-height: var(--nc-control-md); }
   .datafoot .well--sm { min-height: var(--nc-control-md); }
   .emptystate { padding: 1.5rem 1rem 1.75rem; }
