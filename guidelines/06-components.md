@@ -78,6 +78,23 @@ The console's state, as words on its bar. Class `.display`.
 - *Do.* Keep it in view. The bar is sticky, so the boundary is on screen at every scroll position and on a phone.
 - *Don't.* Don't put a key, a link or a field on it. Don't add a second display to a page.
 
+## A Client's Settings
+
+The parts of a form that saves. Classes `.field--switch`, `.listing--json`, `.savebar` and `.secret`.
+
+- *Rule.* A switch row is the switch and what it switches, edged by a hairline on the sheet, with no fill: the name
+  and its explanation at the start, and the switch at the end of the line. The settings in effect are a document read
+  off the system, so they are a quiet listing, `.listing--json`, with each limit on a marked line. The save bar says
+  its state as a status: `.status--warning` for changes not saved, `.status--danger` for a field to correct, and
+  `.status--success` once saved
+  ([the decision](../docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md)).
+  A secret shown once is its value in `--nc-color-code-literal` on `--nc-color-code-surface`, edged by
+  `--nc-color-code-border`, with its copy key
+  ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)).
+- *Do.* Say that a part is read-only in a word beside the `lock` icon. Keep the save key disabled while a field is in
+  error.
+- *Don't.* Don't put the settings in effect or a secret on a screen. Don't mark a part with an engraved tag.
+
 ## Hazard Tape
 
 Classes `.hazard` and `.alert--warning`. Tape means "this is not routine": [Shape, depth and the brace](04-shape-and-depth.md#hazard-tape)

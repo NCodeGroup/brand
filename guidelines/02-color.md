@@ -133,23 +133,23 @@ requirement; [Accessibility](10-accessibility.md) says what is measured and why.
 | Scope brace: tenant | 2 | 3 | 7.35 / 7.11 | 5.10 / 6.90 | 4.84 / 6.82 |
 | Scope brace: team | 2 | 3 | 14.74 / 15.73 |  |  |
 | Scope brace: platform (the stronger stripe of the tape) | 2 | 3 | 14.74 / 9.27 |  |  |
-| Success: text | 4 | 4.5 | 5.80 / 8.95 |  |  |
+| Success: text | 5 | 4.5 | 5.80 / 8.95 |  |  |
 | Success: lamp, icon, bar | 6 | 3 | 4.07 / 8.95 |  |  |
 | Success: label on fill | 1 | 4.5 | 4.96 / 10.18 |  |  |
 | Success: alert text | 1 | 4.5 | 16.66 / 14.73 |  |  |
-| Warning: text | 4 | 4.5 | 5.33 / 8.98 |  |  |
+| Warning: text | 5 | 4.5 | 5.33 / 8.98 |  |  |
 | Warning: lamp, icon, bar | 6 | 3 | 3.36 / 8.98 |  |  |
 | Warning: label on fill | 1 | 4.5 | 9.27 / 9.27 |  |  |
 | Warning: alert text | 1 | 4.5 | 16.69 / 14.82 |  |  |
-| Danger: text | 5 | 4.5 | 6.67 / 7.00 |  |  |
+| Danger: text | 6 | 4.5 | 6.67 / 7.00 |  |  |
 | Danger: lamp, icon, bar | 6 | 3 | 4.99 / 7.00 |  |  |
 | Danger: label on fill | 1 | 4.5 | 6.07 / 8.20 |  |  |
 | Danger: alert text | 1 | 4.5 | 16.43 / 15.19 |  |  |
-| Info: text | 4 | 4.5 | 9.10 / 5.86 |  |  |
+| Info: text | 5 | 4.5 | 9.10 / 5.86 |  |  |
 | Info: lamp, icon, bar | 6 | 3 | 7.35 / 5.86 |  |  |
 | Info: label on fill | 1 | 4.5 | 8.95 / 7.16 |  |  |
 | Info: alert text | 1 | 4.5 | 16.49 / 15.83 |  |  |
 | Danger: key, hover | 1 | 4.5 | 8.12 / 9.73 |  |  |
 
-1390 measurements of 162 pairings: 0 below the requirement.
+1398 measurements of 166 pairings: 0 below the requirement.
 <!-- /generated:contrast -->

@@ -3,9 +3,9 @@
 // web font loads, or a page scrolls sideways. On the documentation and landing specimens it also fails a part drawn
 // with a shadow or moved, capitals other than "On this page", a listing off --nc-color-code-surface and, at 1440
 // pixels, a frame that is not the navigation and then the sheet with the index inside it, or a listing too narrow
-// for a line of 95 characters (docs/decisions/1020). On the console, the sign-in and consent pages and the states it
-// fails a part drawn with a lip, a glint, an inset shade or a key that moves (docs/decisions/1022). Run it by hand: it
-// needs Playwright (tools/browser.mjs), and nothing else runs it.
+// for a line of 95 characters (docs/decisions/1020). On the console, a client's settings, the sign-in and consent pages
+// and the states it fails a part drawn with a lip, a glint, an inset shade or a key that moves (docs/decisions/1022).
+// Run it by hand: it needs Playwright (tools/browser.mjs), and nothing else runs it.
 //   node tools/shoot.mjs --out=<folder>                 every shot
 //   node tools/shoot.mjs --out=<folder> console docs    only the shots of those scenes
 // A name is <scene>-<theme>-<width>[-<suffix>]. "-full" is the whole page, taken by making the window as tall as the
@@ -147,7 +147,7 @@ for (const job of selected) {
   const { overflow, height } = await page.evaluate(() => ({ overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, height: document.documentElement.scrollHeight }));
   if (overflow > 0) problems.push(`${name}: the page scrolls sideways by ${overflow}px`);
   if (['docs', 'hero'].includes(job.scene) && !job.query) for (const p of await page.evaluate(calmProblems, job.scene === 'docs' && job.size.width === desktop.width)) problems.push(`${name}: ${p}`);
-  if (['console', 'signin', 'consent', 'states'].includes(job.scene)) for (const p of await page.evaluate(flatProblems)) problems.push(`${name}: ${p}`);
+  if (['console', 'settings', 'signin', 'consent', 'states'].includes(job.scene)) for (const p of await page.evaluate(flatProblems)) problems.push(`${name}: ${p}`);
   if (!job.onlyFull) {
     await page.screenshot({ path: path.join(outDir, `${name}.png`) });
     taken.push({ name, width: job.size.width, height: job.size.height, overflow });

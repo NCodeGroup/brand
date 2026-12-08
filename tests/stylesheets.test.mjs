@@ -325,6 +325,10 @@ describe('an application is flat', () => {
     assert.doesNotMatch(read('specimens/console.html'), /class="[^"]*\blamp/);
   });
 
+  test("a client's settings draw no lamp, no screen and no engraved tag", () => {
+    assert.doesNotMatch(read('specimens/settings.html'), /class="[^"]*\b(lamp|screen|tag)\b/);
+  });
+
   test('the sign-in, consent and states markup draws no lamp, plate, screen or engraved name', () => {
     for (const page of ['signin', 'consent', 'states']) {
       const classes = [...read(`specimens/${page}.html`).matchAll(/class="([^"]*)"/g)].flatMap((match) => match[1].split(/\s+/));

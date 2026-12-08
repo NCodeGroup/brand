@@ -855,7 +855,8 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 
 .fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .fieldset > legend { padding: 0; margin-bottom: 0.375rem; }
-.switchrow { display: flex; justify-content: space-between; align-items: center; gap: var(--nc-space-5); padding: 0.625rem 0.875rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-control); background: var(--nc-color-surface-sunken); font-weight: var(--nc-weight-semibold); }
+/* A switch and what it switches on one line, edged by a hairline with no fill, as a client's switch row is. */
+.switchrow { display: flex; justify-content: space-between; align-items: center; gap: var(--nc-space-5); padding: 0.625rem 0.875rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-control); font-weight: var(--nc-weight-semibold); }
 
 /* ---- a client's page: the densest form the console has */
 
@@ -869,7 +870,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .settings { flex: 1 1 auto; display: flex; flex-direction: column; border-top: var(--nc-border-hair) solid var(--nc-color-border); }
 .settings__body { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr) 22.5rem; align-items: start; }
 .settings__form { padding: 0 1.5rem; }
-.settings__aside { align-self: stretch; padding: 1.25rem 1.25rem 1.5rem; border-inline-start: var(--nc-border-hair) solid var(--nc-color-border); background: var(--nc-color-surface-sunken); }
+.settings__aside { align-self: stretch; padding: 1.25rem 1.25rem 1.5rem; border-inline-start: var(--nc-border-hair) solid var(--nc-color-border); }
 .settings__sticky { position: sticky; top: 5.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--nc-space-5); }
 
 .formsection { display: grid; gap: 1.125rem; padding-block: 1.375rem 1.625rem; }
@@ -879,30 +880,36 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .formsection__text { max-width: 38rem; font-size: var(--nc-text-sm); line-height: 1.45; color: var(--nc-color-text-secondary); text-wrap: pretty; }
 .fieldgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.125rem var(--nc-space-6); align-items: start; }
 .field--wide { grid-column: 1 / -1; }
-/* A switch and what it switches: the name and the explanation on the left, the switch at the end of the line. */
-.field--switch { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--nc-space-5); padding: 0.625rem 0.75rem 0.6875rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-control); background: var(--nc-color-surface-sunken); }
+/* A switch and what it switches, edged by a hairline on the sheet: the name and the explanation on the left, the switch
+   at the end of the line. */
+.field--switch { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--nc-space-5); padding: 0.625rem 0.75rem 0.6875rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-control); }
 .field--switch .field__head, .field--switch .field__hint { grid-column: 1; }
 .field--switch .switch { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 .field__lock { color: var(--nc-color-text-muted); }
 
 .asidehead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--nc-space-4); margin-bottom: var(--nc-space-3); }
 .asidehead__title { font: var(--nc-type-field); font-stretch: var(--nc-width-text); }
+/* What can't be changed says so in a word beside the lock, in sentence case (docs/decisions/1029). */
+.asidehead__note { display: inline-flex; align-items: center; gap: 0.375rem; font-size: var(--nc-text-sm); color: var(--nc-color-text-secondary); }
+.asidehead__note > .icon { color: var(--nc-color-text-muted); }
 .aside__text { font-size: var(--nc-text-sm); line-height: 1.45; color: var(--nc-color-text-secondary); text-wrap: pretty; }
-/* A document read off the system. In a narrow rail a long value wraps, hanging under its own line. */
-.jsonscreen pre { padding-block: 0.75rem; font-size: var(--nc-text-xs); line-height: 1.65; }
-.jsonscreen pre code { width: auto; }
-.jsonscreen .line { padding-inline: 0.875rem; min-height: 1.65em; white-space: pre-wrap; overflow-wrap: anywhere; }
-.jsonscreen .line--member { padding-inline-start: 2.75rem; text-indent: -1rem; }
+/* A document read off the system: a quiet listing, each limit on a marked line (docs/decisions/1026). In a narrow rail a
+   long value wraps, hanging under its own line. */
+.listing.listing--json pre { padding-block: 0.75rem; font-size: var(--nc-text-xs); line-height: 1.65; }
+.listing.listing--json pre code { width: auto; }
+.listing.listing--json .line { padding-inline: 0.875rem; min-height: 1.65em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.listing.listing--json .line--member { padding-inline-start: 2.75rem; text-indent: -1rem; }
 .limits { display: flex; flex-wrap: wrap; gap: var(--nc-space-2) var(--nc-space-3); margin-top: var(--nc-space-3); }
 
-/* The save bar stays at the bottom of the window while the form scrolls under it. */
+/* The save bar stays at the bottom of the window, on the sheet, while the form scrolls under it. It says its state as a
+   status (docs/decisions/1023). */
 .savebar {
   position: sticky; bottom: 0; z-index: 10;
   display: flex; align-items: center; justify-content: space-between; gap: var(--nc-space-4) var(--nc-space-5); flex-wrap: wrap;
   padding: 0.75rem 1.25rem 0.75rem 1.5rem;
-  border-top: var(--nc-border-hair) solid var(--nc-color-border-strong);
+  border-top: var(--nc-border-hair) solid var(--nc-color-border);
   border-radius: 0 0 calc(var(--nc-radius-module) - 1px) calc(var(--nc-radius-module) - 1px);
-  background: var(--nc-color-surface-raised);
+  background: var(--nc-color-sheet);
 }
 .savebar__state { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nc-space-2) var(--nc-space-5); font-size: var(--nc-text-sm); }
 .savebar__keys { display: flex; gap: 0.625rem; margin-inline-start: auto; }
@@ -912,9 +919,15 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 :root[data-dialog="open"] .savebar__dirty { display: none; }
 :root[data-dialog="open"] .savebar__saved { display: inline-flex; }
 
-/* A secret shown once: a value on a screen, in the color of a sensitive value, with its copy key. */
-.secret { display: flex; align-items: center; gap: var(--nc-space-3); padding: 0.5rem 0.5rem 0.5rem 1rem; }
-.screen .secret__value { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: none; color: var(--nc-color-screen-hot); font-size: var(--nc-text-sm); line-height: 1.6; white-space: normal; word-break: break-all; }
+/* A secret shown once: a value in the literal's ink on the field of a listing, edged by its hairline, with its copy key
+   (docs/decisions/1026). */
+.secret {
+  display: flex; align-items: center; gap: var(--nc-space-3); padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border: var(--nc-border-hair) solid var(--nc-color-code-border); border-radius: var(--nc-radius-panel);
+  background: var(--nc-color-code-surface);
+}
+.secret .secret__value { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: none; color: var(--nc-color-code-literal); font-size: var(--nc-text-sm); line-height: 1.6; white-space: normal; word-break: break-all; }
+.secret .key--ghost { --nc-key-ink: var(--nc-color-code-text); margin-block-end: 0; }
 
 /* ---- the console at 1088px and below: the selector, the way out and the session move into a sheet */
 
