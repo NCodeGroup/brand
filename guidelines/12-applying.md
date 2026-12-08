@@ -114,10 +114,10 @@ stays in the application, under its own type check and tests.
 ## An Email
 
 Take `email/instrument.html`: an HTML email in the light theme with every value written inline, its key in NCode's
-colors or a tenant's. It has no `<style>` element, no custom property and no web font, because most
-email clients drop all three: its type falls back from Instrument Sans and Martian Mono to the reader's system faces.
-It lays out one column, 600 pixels wide, in tables, which Outlook on Windows needs. It asks the client for the light
-scheme alone, and a client that forces a dark scheme still inverts it
+colors or a tenant's. It has no `<style>` element, no custom property and no web font, because most email clients drop
+all three: its type falls back from Instrument Sans and Martian Mono to the reader's system faces. It lays out one
+column, 600 pixels wide, in tables, which Outlook on Windows needs. It asks the client for the light scheme alone, and
+a client that forces a dark scheme still inverts it
 ([the decision](../docs/decisions/1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md)).
 
 It is drawn in the calm style. The message is one sheet on the page, edged by a hairline, with the lockup above it
