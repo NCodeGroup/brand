@@ -181,7 +181,7 @@ Public.
 | `--nc-type-field` | `600 0.8125rem/1.3 Instrument Sans Variable` | the label of a field: sentence case, because a form is read, not scanned |
 | `--nc-type-field-stretch` | `100%` | the width of field |
 | `--nc-type-field-tracking` | `0` | the letter spacing of field |
-| `--nc-type-label` | `600 0.6875rem/1.2 Instrument Sans Variable` | engraved: the name of a fixed part. Column heads, group heads, tags, the boundary's kind |
+| `--nc-type-label` | `600 0.6875rem/1.2 Instrument Sans Variable` | engraved: the kind of a boundary, and the one capitals label of a page that is read |
 | `--nc-type-label-stretch` | `82%` | the width of label |
 | `--nc-type-label-tracking` | `0.08em` | the letter spacing of label |
 | `--nc-type-label-case` | `uppercase` | the case of label |

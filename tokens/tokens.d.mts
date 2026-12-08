@@ -450,7 +450,7 @@ export declare const type: {
     readonly fontStretch: string;
     readonly letterSpacing: string;
   };
-  /** engraved: the name of a fixed part. Column heads, group heads, tags, the boundary's kind */
+  /** engraved: the kind of a boundary, and the one capitals label of a page that is read */
   readonly label: {
     readonly fontFamily: readonly string[];
     readonly fontSize: string;

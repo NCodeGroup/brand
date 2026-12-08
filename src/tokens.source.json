@@ -392,7 +392,7 @@
       "index": { "family": "sans", "size": "md", "leading": 1.4286, "weight": "regular", "width": "text", "tracking": "normal", "note": "an entry of a page's index of its headings" },
       "ui": { "family": "sans", "size": "md", "leading": "normal", "weight": "regular", "width": "text", "tracking": "normal", "note": "the interface" },
       "field": { "family": "sans", "size": "sm", "leading": "snug", "weight": "semibold", "width": "text", "tracking": "normal", "note": "the label of a field: sentence case, because a form is read, not scanned" },
-      "label": { "family": "sans", "size": "2xs", "leading": 1.2, "weight": "semibold", "width": "label", "tracking": "label", "case": "uppercase", "note": "engraved: the name of a fixed part. Column heads, group heads, tags, the boundary's kind" },
+      "label": { "family": "sans", "size": "2xs", "leading": 1.2, "weight": "semibold", "width": "label", "tracking": "label", "case": "uppercase", "note": "engraved: the kind of a boundary, and the one capitals label of a page that is read" },
       "value": { "family": "mono", "size": "sm", "leading": 1.4, "weight": "medium", "width": "code", "tracking": -0.01, "note": "displayed: anything read off the system" },
       "code": { "family": "mono", "size": "md", "leading": 1.7143, "weight": "regular", "width": "code", "tracking": "normal", "note": "a listing" },
       "readout": { "family": "mono", "size": "xs", "leading": "flat", "weight": "medium", "width": "readout", "tracking": "normal", "note": "a short value on a screen" }

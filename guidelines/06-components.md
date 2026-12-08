@@ -46,14 +46,17 @@ A deep field of the secondary hue with lit type on it. Class `.screen`, and `.re
   explains, and set one name as inline code in the sentence.
 - *Don't.* Don't put running text or a form on a screen. Don't color syntax in more than the one hue and amber.
 
-## Engraved Names, Displayed Values
+## Names and Values
 
 Two type voices. Classes `.label` and `.value`.
 
-- *Rule.* A fixed part of the case is named in narrow capitals: a column head, a group head, a tag, the kind of a
-  boundary. A value the system reports is monospace. Everything a person reads as a sentence is sentence case.
+- *Rule.* A name is in sentence case: a column head, the name of a selector's group, a control's label. The kind of a
+  boundary is the one engraved name, in narrow capitals, on its plate and in the display's steps
+  ([the decision](../docs/decisions/1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md)).
+  A value the system reports is monospace.
 - *Do.* Set the label of a field in sentence case, and show the key a setting is stored under beside it as a value.
-- *Don't.* Don't engrave a sentence, a caption or a field label. Don't set prose in monospace.
+- *Don't.* Don't engrave a sentence, a caption, a field label, a column head or the name of a group. Don't set prose
+  in monospace.
 
 ## The Boundary Plate
 
@@ -108,7 +111,7 @@ in the documentation scene, `.docs__frame`, and [specimens/docs.html](../specime
 | Plate | `.plate`, `.plate--raised` | A panel edged by a hairline; a raised plate is drawn the same |
 | Alert | `.alert`, the info alert; `.alert--success`, `--warning` and `--danger` | A message with a signal bar, an icon and a word; a caution wears tape |
 | Chip and tag | `.chip`, `.tag` | A status on its kind's wash; an engraved name with an edge |
-| Table | `.table` | Rows of values: an engraved head on a sunken ground, values in the value voice |
+| Table | `.table` | Rows of values: a head in sentence case, values in the value voice |
 | Selector | `.navkey` | A column of names, the current one in the brand as text at weight 600, with a line at its start |
 | Dialog | `.dialog` | An overlay that restates its boundary with the plate beside its title; a sheet on a phone |
 | Tooltip | `.tooltip` | A small screen: the screen's field and its ink |

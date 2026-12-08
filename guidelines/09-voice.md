@@ -46,8 +46,8 @@ costs. The same voice runs through a README, a decision record, an error message
 - *A destructive action names its object and its consequence*: "Delete client billing-service. Tokens it holds stop
   working."
 - *An empty state says what would be here and how to add it*: "No clients yet. Create one to request tokens."
-- *A name is engraved, a value is displayed*: a narrow uppercase label names a part, and a monospace value is read off
-  the system. Don't write a value in the label voice or a label in the value voice.
+- *A name is said, a value is displayed*: a name is in sentence case, the kind of a boundary is the one engraved name,
+  and a monospace value is read off the system. Don't write a value in the label voice or a label in the value voice.
 
 A product or landing page keeps the same voice. Its first line is the README's first line: what it is and the
 property that matters. Proof, such as a number, a standard or a signed release, replaces praise.

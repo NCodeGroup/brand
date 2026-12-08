@@ -136,6 +136,7 @@
 .fd-sig .alert { justify-self: stretch; }
 .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nc-space-5) var(--nc-space-5); }
 .pairs dd { margin: var(--nc-space-2) 0 0; font-size: var(--nc-text-md); }
+.pairs dt { color: var(--nc-color-text-secondary); }
 .pairs .value { font-size: var(--nc-text-sm); }
 
 /* components */

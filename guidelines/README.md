@@ -1,7 +1,7 @@
 # Start Here
 
 NCode's look and feel is called Instrument. Its mark is a value held between the braces of code, and every NCode
-surface is built the same way: a neutral, precisely made case of engraved labels, keys and wells, drawn flat, that
+surface is built the same way: a neutral, precisely made case of keys and wells, drawn flat, that
 holds live values, with the mark's own brace drawn around what one boundary holds.
 
 This guide says what Instrument is made of, when to use each part, and which file in this repository carries it. The
@@ -10,11 +10,11 @@ the whole kit, and each other page is a scene from a real surface.
 
 ## Principles
 
-1. *The frame is fixed, the value is live.* Structure is stone and engraved type. Color belongs to values, to state
+1. *The frame is fixed, the value is live.* Structure is stone and neutral type. Color belongs to values, to state
    and to the tenant.
 2. *A brace marks a scope.* The mark's brace is drawn around what one boundary holds, and nowhere else.
-3. *Names are engraved, values are displayed.* A fixed part carries narrow capitals. Anything read off the system is
-   monospace.
+3. *Names are said, values are displayed.* A name is in sentence case, and a boundary's kind is the one engraved name.
+   Anything read off the system is monospace.
 4. *Flat, with one soft shadow.* A part is a hairline edge around a face; nothing is raised, recessed or moved, and
    the one soft shadow is under an overlay.
 5. *State is colored, and said.* The brand as text, or a status's color, with a weight, a line or an icon, always

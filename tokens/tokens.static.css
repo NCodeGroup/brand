@@ -224,7 +224,7 @@
   --nc-type-field: var(--nc-weight-semibold) var(--nc-text-sm)/var(--nc-leading-snug) var(--nc-font-sans); /* the label of a field: sentence case, because a form is read, not scanned */
   --nc-type-field-stretch: var(--nc-width-text);
   --nc-type-field-tracking: var(--nc-tracking-normal);
-  --nc-type-label: var(--nc-weight-semibold) var(--nc-text-2xs)/1.2 var(--nc-font-sans); /* uppercase: engraved: the name of a fixed part. Column heads, group heads, tags, the boundary's kind */
+  --nc-type-label: var(--nc-weight-semibold) var(--nc-text-2xs)/1.2 var(--nc-font-sans); /* uppercase: engraved: the kind of a boundary, and the one capitals label of a page that is read */
   --nc-type-label-stretch: var(--nc-width-label);
   --nc-type-label-tracking: var(--nc-tracking-label);
   --nc-type-label-case: uppercase;
