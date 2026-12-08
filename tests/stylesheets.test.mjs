@@ -362,6 +362,19 @@ describe('the product page', () => {
     }
   });
 
+  test("the parts below the copy stand one gap apart, set in one rule, as far apart as a landing page's sections", () => {
+    const top = rules(css).filter((rule) => !rule.at.length);
+    const parts = ['.claims', '.sectionhead', '.cta', '.sitefoot'];
+    const shared = top.filter((rule) => parts.every((selector) => find([rule], selector).length));
+    assert.equal(shared.length, 1, 'one rule sets the gap of the four');
+    assert.equal(shared[0].declarations['margin-top'], find(top, '.landing__section')[0].declarations['margin-top']);
+    for (const selector of parts) {
+      for (const rule of find(top, selector).filter((r) => r !== shared[0])) {
+        assert.ok(!('margin-top' in rule.declarations || 'margin' in rule.declarations), `${selector} { margin }`);
+      }
+    }
+  });
+
   test("its markup draws no lamp, plate, readout, tag or chip, one screen, and engraves only a boundary's kind", () => {
     const classes = [...read('specimens/product.html').matchAll(/class="([^"]*)"/g)].flatMap((match) => match[1].split(/\s+/));
     for (const name of ['lamp', 'plate', 'plate--raised', 'readout', 'tag', 'chip']) assert.ok(!classes.includes(name), `product.html draws .${name}`);

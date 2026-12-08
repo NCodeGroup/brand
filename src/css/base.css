@@ -1382,6 +1382,9 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
 
 .product .hazard { max-width: none; }
 
+/* The parts below the copy stand as far apart as a landing page's sections, .landing__section. */
+.claims, .sectionhead, .cta, .sitefoot { margin-top: 4.5rem; }
+
 .pitch { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr); gap: var(--nc-space-8); align-items: center; }
 .pitch__eyebrow { display: flex; flex-wrap: wrap; gap: var(--nc-space-2) var(--nc-space-5); font-size: var(--nc-text-md); font-weight: var(--nc-weight-medium); color: var(--nc-color-text-secondary); }
 .pitch__note { max-width: 36rem; margin-top: var(--nc-space-5); font-size: var(--nc-text-sm); line-height: 1.5; color: var(--nc-color-text-secondary); }
@@ -1425,7 +1428,7 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
 .lattice__client .icon { color: var(--nc-color-on-screen-muted); }
 
 /* What it does: each claim a hairline box with no fill, its icon at the end of its title. */
-.claims { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--nc-space-5); margin-top: 4.5rem; }
+.claims { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--nc-space-5); }
 .claim { position: relative; padding: 1.25rem 1.5rem 1.375rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-panel); }
 .claim__title { padding-inline-end: 2rem; font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); }
 .claim__text { margin-top: var(--nc-space-3); font-size: var(--nc-text-md); line-height: 1.55; color: var(--nc-color-text-secondary); text-wrap: pretty; }
@@ -1437,7 +1440,7 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
 .standards .status { color: var(--nc-color-text); }
 
 /* A section's head: its name in sentence case and its heading, and beside them what the section shows. */
-.sectionhead { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr); gap: var(--nc-space-8); align-items: end; margin: 4.5rem 0 var(--nc-space-6); }
+.sectionhead { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr); gap: var(--nc-space-8); align-items: end; margin-bottom: var(--nc-space-6); }
 .sectionhead__name { margin-bottom: var(--nc-space-3); font-size: var(--nc-text-md); font-weight: var(--nc-weight-semibold); color: var(--nc-color-text-secondary); }
 .sectionhead h2 { font: var(--nc-type-heading-long); font-stretch: var(--nc-type-heading-long-stretch); letter-spacing: var(--nc-type-heading-long-tracking); }
 .sectionhead__text { max-width: 38rem; font: var(--nc-type-reading); font-stretch: var(--nc-type-reading-stretch); color: var(--nc-color-text-secondary); text-wrap: pretty; }
@@ -1458,11 +1461,11 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
 .placeholder { padding: 0.0625rem 0.3125rem; border: var(--nc-border-hair) dashed var(--nc-color-warning-mark); border-radius: var(--nc-radius-plate); background: var(--nc-color-warning-subtle); color: var(--nc-color-warning-text); font-family: var(--nc-font-mono); font-stretch: var(--nc-width-code); font-size: 0.86em; white-space: nowrap; }
 
 /* The call to start, on the sheet: a heading, a line and two keys. */
-.cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--nc-space-6) var(--nc-space-8); margin-top: 4.5rem; }
+.cta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--nc-space-6) var(--nc-space-8); }
 .cta h2 { font: var(--nc-type-heading-long); font-stretch: var(--nc-type-heading-long-stretch); letter-spacing: var(--nc-type-heading-long-tracking); }
 .cta p { max-width: 40rem; margin-top: var(--nc-space-4); font: var(--nc-type-reading); font-stretch: var(--nc-type-reading-stretch); color: var(--nc-color-text-secondary); text-wrap: pretty; }
 .cta__keys { display: flex; flex-wrap: wrap; gap: var(--nc-space-4); }
-.sitefoot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--nc-space-4) var(--nc-space-6); margin-top: 4.5rem; padding-top: var(--nc-space-5); border-top: var(--nc-border-hair) solid var(--nc-color-border); font-size: var(--nc-text-sm); color: var(--nc-color-text-secondary); }
+.sitefoot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--nc-space-4) var(--nc-space-6); padding-top: var(--nc-space-5); border-top: var(--nc-border-hair) solid var(--nc-color-border); font-size: var(--nc-text-sm); color: var(--nc-color-text-secondary); }
 .sitefoot__links { display: flex; flex-wrap: wrap; gap: var(--nc-space-5); }
 
 @media (max-width: 68rem) {
