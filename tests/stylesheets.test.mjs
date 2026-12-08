@@ -187,16 +187,15 @@ describe('long-form density', () => {
     assert.equal(listing.declarations.background, 'var(--nc-color-code-surface)');
     assert.equal(listing.declarations.border, 'var(--nc-border-hair) solid var(--nc-color-code-border)');
     assert.ok(find(base, '.listing pre').some((r) => !r.at.length && r.declarations.font === 'var(--nc-type-code)'));
+    assert.ok(find(base, '.listing .line').some((r) => !r.at.length && r.declarations['min-height'] === `${type.code.leading}em`), 'a line is the code role\'s');
   });
 
-  test('on a phone a read page sets its text at 16 pixels, its title at 32, a section at 24 and a listing at 13', () => {
+  test("on a phone a read page takes the desk's sizes: base.css sets no size for it at 640 pixels and below", () => {
     const phone = rules(read('css/base.css')).filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
-    const fontSize = (selector) => find(phone, selector).find((r) => r.declarations['font-size'])?.declarations['font-size'];
-    assert.equal(fontSize('.prose'), 'var(--nc-text-base)');
-    assert.equal(fontSize('.prose > h1'), 'var(--nc-text-3xl)');
-    assert.equal(fontSize('.docs__head > h1'), 'var(--nc-text-3xl)');
-    assert.equal(fontSize('.prose > h2'), 'var(--nc-text-2xl)');
-    assert.equal(fontSize('.listing pre'), 'var(--nc-text-sm)');
+    for (const selector of ['.prose', '.prose > h1', '.docs__head > h1', '.prose > h2', '.listing pre', '.listing--command code', '.landing__section > h2']) {
+      assert.ok(!find(phone, selector).some((r) => r.declarations['font-size']), selector);
+    }
+    assert.ok(find(phone, '.prose > h2').some((r) => r.declarations['margin-top'] === '2.5rem'), 'a section keeps its margin');
   });
 
   test("the guide states the widths css/starlight.css gives Starlight's content panel, sidebar and site bar, and the measure", () => {
