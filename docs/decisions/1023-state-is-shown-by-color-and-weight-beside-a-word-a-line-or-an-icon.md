@@ -39,8 +39,8 @@ works alone ([guidelines/10-accessibility.md](../../guidelines/10-accessibility.
   ([1021](1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md)), so the two speak with
   one voice, and color never works alone ([guidelines/10-accessibility.md](../../guidelines/10-accessibility.md)): a
   word, a line or an icon always sits with it.
-- **A lamp beside a word.** Rejected: the lamp is the Instrument grammar's light, which the design drops ("Goes: ...
-  lamps beside entries", section 1), and a dot of color beside every entry competes with the one accent.
+- **A lamp beside a word.** Rejected: the lamp is the Instrument grammar's light, which the design does not draw
+  ("Goes: ... lamps beside entries", section 1), and a dot of color beside every entry competes with the one accent.
 
 ## Consequences
 

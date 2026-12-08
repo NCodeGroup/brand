@@ -15,7 +15,7 @@ consumer depends on.
 
 ## Decision
 
-**The system is still Instrument, and its files keep their names.**
+**The system is Instrument, and its files carry its name.**
 
 1. The system's name is Instrument.
 2. `mui/instrument.json`, `syntax/instrument-screen.json`, `syntax/instrument-code.json`, `email/instrument.html` and
@@ -32,7 +32,8 @@ consumer depends on.
 
 ## Consequences
 
-- No file moves, so no consumer's vendored path changes and the release is a minor version before 1.0.0.
+- Each file has one path in every release, so a consumer's vendored path is stable, and the release is a minor
+  version before 1.0.0.
 - A reader finds the same file names in every release, whatever the style an application takes.
 
 ## References

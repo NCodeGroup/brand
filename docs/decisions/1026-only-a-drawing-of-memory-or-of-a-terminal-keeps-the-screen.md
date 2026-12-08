@@ -12,12 +12,12 @@ screen"
 ([the design](https://github.com/NCodeGroup/docs/blob/153e37673df50da024d7a54fd0e10370d6f10558/sketch/DESIGN.md),
 section 3). A deep blue field in every bar and under every value is the loud field
 a page that is read does not have ([1019](1019-pages-that-are-read-take-the-calm-style.md)), and it competes with the
-one accent. An application that takes the calm style needs a rule for what stays on the screen and what leaves it.
+one accent. An application that takes the calm style needs a rule for which of its surfaces are drawn on the screen.
 
 ## Decision
 
-**A drawing of memory or of a terminal keeps the deep blue screen, and every other surface of an application leaves
-it.**
+**A drawing of memory or of a terminal keeps the deep blue screen, and every other surface of an application is
+drawn without it.**
 
 1. A drawing of memory or of a terminal keeps the deep blue screen, the `screen` roles and
    `syntax/instrument-screen.json`
@@ -46,9 +46,9 @@ it.**
 
 ## Consequences
 
-- The console's display, the secret, the document, the tooltip and Material UI's data change as each surface is
-  redrawn.
-- A tenant's `secondaryColor` still drives screens, the lit boundary plate and the tenant's braces.
+- The console's display, the secret, the document, the tooltip and Material UI's data take the drawing this record
+  gives as each surface is redrawn.
+- A tenant's `secondaryColor` drives screens, the lit boundary plate and the tenant's braces.
 - The gate measures the boundary plate (`screen` with `screen-lit`, `on-screen` and `hazard`) against the page
   ([1006](1006-contrast-is-computed-in-node-and-the-tenant-derivation-guards-it.md)).
 

@@ -32,8 +32,9 @@ reaches an application built on Material UI.
 
 ## Consequences
 
-- A change of value of three public roles is a minor version before 1.0.0
-  ([1004](1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md)), and the changelog names it.
+- A value change of a public role is a minor version before 1.0.0
+  ([1004](1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md)), and the changelog names the three
+  roles whose width it sets.
 - Nothing reads `--nc-width-display`, since the three roles take `--nc-width-text`;
   [1027](1027-the-tokens-only-the-instrument-grammar-used-are-retired.md) lists it among the tokens that go.
 

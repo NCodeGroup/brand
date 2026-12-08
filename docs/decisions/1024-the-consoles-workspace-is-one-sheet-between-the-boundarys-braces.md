@@ -46,7 +46,7 @@ sheet.**
 - The contrast gate measures the edge of a control and each status mark on `sheet`. `text`, `text-secondary`,
   `text-muted` and `primary-text` on `sheet` are measured already
   ([1006](1006-contrast-is-computed-in-node-and-the-tenant-derivation-guards-it.md)).
-- The brace rule is unchanged: the braces mark a boundary, and no frame is drawn from them
+- By the brace rule the braces mark a boundary, and no frame is drawn from them
   (`guidelines/04-shape-and-depth.md`).
 
 ## References

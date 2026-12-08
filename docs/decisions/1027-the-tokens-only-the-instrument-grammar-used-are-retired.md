@@ -9,9 +9,9 @@
 An application takes the calm style ([1022](1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md)).
 A key, a well, a check, a radio, a switch and a plate are a hairline edge on a face, and the console draws no lamp.
 The tokens that drew the Instrument grammar's lip, glint, shade, travel and raised shadows have no reader in an
-application. A token no style needs invites the grammar back.
+application. A token no style needs invites the grammar's drawing.
 
-Other files still read some of them: the scenes of `css/base.css` that are not yet redrawn, the email's key slot
+Other files read some of them: the scenes of `css/base.css` that are not yet redrawn, the email's key slot
 `primary_lip`, the shadows of `mui/instrument.json` and the tenant derivation. Consumers vendor these files from a
 tagged release ([1001](1001-consumers-vendor-files-from-a-tagged-release-and-check-their-hashes.md)), so a token
 removed before its last reader is redrawn breaks a consumer.
@@ -51,9 +51,9 @@ This record removes none.
 
 - **List them and remove each when its last reader is redrawn** (chosen). The list says which tokens the calm style
   does not draw, and no consumer breaks before its file is redrawn.
-- **Remove them in this release.** Rejected: pages, the email and Material UI's data still read them, and a release
+- **Remove them in this release.** Rejected: pages, the email and Material UI's data read them, and a release
   would break those consumers.
-- **Keep them.** Rejected: a token no style needs invites the grammar back.
+- **Keep them.** Rejected: a token no style needs invites the grammar's drawing.
 
 ## Consequences
 
