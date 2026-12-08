@@ -46,7 +46,18 @@ page's sections in their order, each under a heading of 28 pixels. No picture st
 in the first screen: the first screen says what the package is and how to get it. The headline is 52 pixels, the
 `headline` role, 48 at 1088 pixels and below and 40 on a phone. The line under it is 18 pixels on a measure of 36 rem.
 The keys are the interface's, 36 pixels, and 44 on a phone: a landing page is read at a desk like the documentation it
-leads to. A product page keeps the instrument beside its copy.
+leads to.
+
+A product page stands in the same frame, under the hazard band while the product is not released. Its copy is on the
+left: the protocols it implements and its license as words in `--nc-color-text-secondary`, the headline, one line, two
+keys and a note. The drawing is on the right: the lattice of boundaries a setting passes through, on a flat screen,
+since a drawing of memory keeps the screen
+([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)). On it each
+boundary's kind is the one engraved name, and what a boundary does to the setting is a word in sentence case. Below
+them stand the claims, hairline boxes with no fill, then the specifications as values with the certification as a
+status, the comparison as a table without a frame, the call to start and the foot. A fact nobody has decided yet is a
+placeholder in square brackets, `.placeholder`, never a number. At 1088 pixels and below the drawing moves
+under the copy.
 
 ## The Console
 
