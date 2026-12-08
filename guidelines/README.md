@@ -1,8 +1,8 @@
 # Start Here
 
 NCode's look and feel is called Instrument. Its mark is a value held between the braces of code, and every NCode
-surface is built the same way: a neutral, precisely made case of keys and wells, drawn flat, that
-holds live values, with the mark's own brace drawn around what one boundary holds.
+surface is built the same way: a neutral, precisely made case of keys and wells, drawn flat, that holds live values,
+with the mark's own brace drawn around what one boundary holds.
 
 This guide says what Instrument is made of, when to use each part, and which file in this repository carries it. The
 pages in [specimens/](../specimens/) show every part at work: [foundations.html](../specimens/foundations.html) holds

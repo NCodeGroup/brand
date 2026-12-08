@@ -1,7 +1,7 @@
 # 8. Motion
 
-Readouts tick, switches slide, and nothing else moves. Motion says that something was pressed or that a value changed. It
-never decorates, and it never delays.
+Readouts tick, switches slide, and nothing else moves. Motion says that something was pressed or that a value changed.
+It never decorates, and it never delays.
 
 | What moves | How | Tokens |
 |---|---|---|
@@ -23,4 +23,5 @@ never decorates, and it never delays.
 - Movement uses `transform`, never the separate `translate` and `rotate` properties, so one feature less is needed.
 
 `prefers-reduced-motion: reduce` removes every animation and transition, as `css/base.css` does. Each animated part
-rests in a designed still state, and a state is still told by position, by a line or an icon, and by a word, so nothing is lost.
+rests in a designed still state, and a state is still told by position, by a line or an icon, and by a word, so
+nothing is lost.
