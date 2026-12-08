@@ -21,8 +21,8 @@ its secondary color and the theme.
 
 - *`primaryColor` colors what you press.* It becomes `--nc-brand`. Keys, links, the focus ring, selection and lit
   lamps derive from it.
-- *`secondaryColor` colors what you are shown.* It becomes `--nc-brand-secondary`. Screens, the display, the lit
-  boundary plate and the tenant's scope braces derive from it. It follows the primary until a tenant sets it.
+- *`secondaryColor` colors what you are shown.* It becomes `--nc-brand-secondary`. Screens, the lit boundary plate and
+  the tenant's scope braces derive from it. It follows the primary until a tenant sets it.
 - *`mode`* pins the theme with `data-theme`. Without it the page follows the system setting.
 - *`logoUrl`* fills the nameplate of the tenant's card.
 
@@ -63,6 +63,6 @@ and stress colors and the hard cases, so a consumer's tests can assert the same 
 ## The Limit
 
 The face of a primary key lighter than about OKLCH lightness 0.75 is faint on a light plate: yellow `#FACC15` is 1.3
-to 1 on the page and 1.4 to 1 on a plate. Its edge, its lip and its label still mark it, and no guard changes it,
-because the face is the tenant's own color. Whether a product accepts such a color as it is, warns the tenant or
-darkens it is the product's decision.
+to 1 on the page and 1.4 to 1 on a plate. Its edge and its label still mark it, and no guard changes it, because the
+face is the tenant's own color. Whether a product accepts such a color as it is, warns the tenant or darkens it is the
+product's decision.

@@ -10,8 +10,8 @@ The floor, stated once. Every surface built on Instrument meets it, and the buil
   and measures every pairing the components use, for NCode's brand, for four tenant combinations and for six stress
   colors, in light and dark: [the table](02-color.md#computed-contrast). The build and `pnpm run test` fail when one is below
   its requirement.
-- *Meaning is never carried by color alone.* A status has a lamp shape and a word. A boundary has an icon, a word and
-  a fill. A switch shows an I or an O. An error has an icon and a message.
+- *Meaning is never carried by color alone.* A status has an icon and a word. A boundary has an icon, a word and a
+  fill. A switch shows an I or an O. An error has an icon and a message.
 - *Keyboard focus is visible* on every control, with one ring, lit on a screen, where it reaches 3 to 1 too.
 - *`prefers-reduced-motion` stops all motion*, and each animated part rests in a designed still state.
 - *A table that becomes a list on a phone* keeps its table roles in the markup, and its head stays available to
@@ -19,8 +19,8 @@ The floor, stated once. Every surface built on Instrument meets it, and the buil
 - *Every page runs under `Content-Security-Policy: default-src 'self'`*: no inline styles, no `data:` addresses and no
   request to another origin. `tools/shoot.mjs` serves the specimens under that policy and fails on a violation.
 
-Not measured as requirements, because they are decoration or exempt: the hairlines between parts, disabled text, and
-the unlit lamps of a selector. A word, a weight and a latched key carry those states.
+Not measured as requirements, because they are decoration or exempt: the hairlines between parts and disabled text.
+A word, a weight and a line carry those states.
 
 A tenant's color is the one input no table can list. [Products and tenants](11-products-and-tenants.md) says how its
 pairings are held, and where CSS alone cannot hold them.
