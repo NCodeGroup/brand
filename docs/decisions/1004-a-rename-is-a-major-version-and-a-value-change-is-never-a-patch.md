@@ -40,7 +40,8 @@ as project-template ADR-0015 says. Version 1.0.0 is released when the first prod
 ## Consequences
 
 - A consumer can take patches without looking, and reviews a minor version's screens.
-- The changelog names the tokens and files a release touches, and gives both values of a changed one.
+- Before 1.0.0 the changelog describes the tokens and files as they are, as project-template ADR-0015 says. From
+  1.0.0 it names the tokens and files a release touches, and gives both values of a changed one.
 - After 1.0.0 a public token that is to be renamed is deprecated first: kept, marked `$deprecated` in
   `tokens/tokens.json`, and removed in the next major.
 
