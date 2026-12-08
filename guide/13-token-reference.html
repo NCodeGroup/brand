@@ -32,7 +32,7 @@
   </a>
 
   <div class="sitebar__tools">
-    <span class="sitebar__version"><span class="vh">Version </span>v0.18.0</span>
+    <span class="sitebar__version"><span class="vh">Version </span>v0.19.0</span>
     <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
@@ -140,7 +140,7 @@ repository's own stylesheets read primitives, because they release with them
 <tr><td><code>--nc-color-ghost-pressed</code></td><td><code>rgb(23 23 20 / 0.15)</code></td><td><code>rgb(240 240 237 / 0.18)</code></td><td></td></tr>
 <tr><td><code>--nc-color-border</code></td><td><code>#D9D9D4</code></td><td><code>#343430</code></td><td>a hairline between parts: decoration, it carries no meaning alone</td></tr>
 <tr><td><code>--nc-color-border-strong</code></td><td><code>#797972</code></td><td><code>#797972</code></td><td>the edge of a control: 3 to 1 against every surface in both themes</td></tr>
-<tr><td><code>--nc-color-lamp-unlit</code></td><td><code>#BEBEB8</code></td><td><code>#4B4B45</code></td><td>an unlit lamp in a selector: decoration, the word and the latched key carry the state</td></tr>
+<tr><td><code>--nc-color-lamp-unlit</code></td><td><code>#BEBEB8</code></td><td><code>#4B4B45</code></td><td>an unlit lamp: decoration, and the word carries the state; an application draws no lamp</td></tr>
 <tr><td><code>--nc-color-text</code></td><td><code>#171714</code></td><td><code>#F0F0ED</code></td><td></td></tr>
 <tr><td><code>--nc-color-text-secondary</code></td><td><code>#4B4B45</code></td><td><code>#BEBEB8</code></td><td></td></tr>
 <tr><td><code>--nc-color-text-muted</code></td><td><code>#5E5E58</code></td><td><code>#93938C</code></td><td>engraved labels, placeholders</td></tr>
@@ -175,10 +175,10 @@ repository's own stylesheets read primitives, because they release with them
 <tr><td><code>--nc-color-hazard</code></td><td><code>#F4AD1D</code></td><td><code>#F4AD1D</code></td><td></td></tr>
 <tr><td><code>--nc-color-on-hazard</code></td><td><code>#171714</code></td><td><code>#171714</code></td><td></td></tr>
 <tr><td><code>--nc-color-logo</code></td><td><code>#0033CC</code></td><td><code>#809FFF</code></td><td></td></tr>
-<tr><td><code>--nc-color-lip</code></td><td><code>#BEBEB8</code></td><td><code>#000000</code></td><td>the side of a raised part</td></tr>
-<tr><td><code>--nc-color-shade</code></td><td><code>rgb(23 23 20 / 0.08)</code></td><td><code>rgb(0 0 0 / 0.55)</code></td><td>the shadow inside a recess</td></tr>
-<tr><td><code>--nc-color-screen-shade</code></td><td><code>rgb(0 0 0 / 0.3)</code></td><td><code>rgb(0 0 0 / 0.3)</code></td><td>the shadow inside a screen's top edge, the same in both themes</td></tr>
-<tr><td><code>--nc-color-glint</code></td><td><code>#FFFFFF</code></td><td><code>rgb(255 255 255 / 0.06)</code></td><td>light on a top edge</td></tr>
+<tr><td><code>--nc-color-lip</code></td><td><code>#BEBEB8</code></td><td><code>#000000</code></td><td>the side of a raised part, which no part of an application has</td></tr>
+<tr><td><code>--nc-color-shade</code></td><td><code>rgb(23 23 20 / 0.08)</code></td><td><code>rgb(0 0 0 / 0.55)</code></td><td>the shadow inside a recess, which no part of an application has</td></tr>
+<tr><td><code>--nc-color-screen-shade</code></td><td><code>rgb(0 0 0 / 0.3)</code></td><td><code>rgb(0 0 0 / 0.3)</code></td><td>the shadow inside a screen's top edge on a page not yet redrawn, the same in both themes: a screen in the calm style is flat</td></tr>
+<tr><td><code>--nc-color-glint</code></td><td><code>#FFFFFF</code></td><td><code>rgb(255 255 255 / 0.06)</code></td><td>light on a top edge, which no part of an application has</td></tr>
 <tr><td><code>--nc-color-shadow</code></td><td><code>rgb(23 23 20 / 0.2)</code></td><td><code>rgb(0 0 0 / 0.7)</code></td><td>the only soft shadow, under overlays</td></tr>
 <tr><td><code>--nc-color-scrim</code></td><td><code>rgb(23 23 20 / 0.5)</code></td><td><code>rgb(0 0 0 / 0.68)</code></td><td></td></tr>
 <tr><td><code>--nc-color-primary</code></td><td><code>#0033CC</code></td><td><code>#809FFF</code></td><td>NCode Blue becomes exactly NCode Blue Light in the dark theme</td></tr>
@@ -222,19 +222,19 @@ repository's own stylesheets read primitives, because they release with them
 <tr><td><code>--nc-type-headline-stretch</code></td><td><code>100%</code></td><td>the width of headline</td></tr>
 <tr><td><code>--nc-type-headline-tracking</code></td><td><code>-0.03em</code></td><td>the letter spacing of headline</td></tr>
 <tr><td><code>--nc-type-title</code></td><td><code>600 2.5rem/1.08 Instrument Sans Variable</code></td><td>the title of a page</td></tr>
-<tr><td><code>--nc-type-title-stretch</code></td><td><code>86%</code></td><td>the width of title</td></tr>
+<tr><td><code>--nc-type-title-stretch</code></td><td><code>100%</code></td><td>the width of title</td></tr>
 <tr><td><code>--nc-type-title-tracking</code></td><td><code>-0.022em</code></td><td>the letter spacing of title</td></tr>
 <tr><td><code>--nc-type-title-long</code></td><td><code>700 2.25rem/1.1944 Instrument Sans Variable</code></td><td>the title of a page that is read</td></tr>
 <tr><td><code>--nc-type-title-long-stretch</code></td><td><code>100%</code></td><td>the width of title-long</td></tr>
 <tr><td><code>--nc-type-title-long-tracking</code></td><td><code>-0.02em</code></td><td>the letter spacing of title-long</td></tr>
 <tr><td><code>--nc-type-heading</code></td><td><code>600 1.5rem/1.18 Instrument Sans Variable</code></td><td>a section</td></tr>
-<tr><td><code>--nc-type-heading-stretch</code></td><td><code>86%</code></td><td>the width of heading</td></tr>
+<tr><td><code>--nc-type-heading-stretch</code></td><td><code>100%</code></td><td>the width of heading</td></tr>
 <tr><td><code>--nc-type-heading-tracking</code></td><td><code>-0.012em</code></td><td>the letter spacing of heading</td></tr>
 <tr><td><code>--nc-type-heading-long</code></td><td><code>700 1.75rem/1.25 Instrument Sans Variable</code></td><td>a section of a page that is read</td></tr>
 <tr><td><code>--nc-type-heading-long-stretch</code></td><td><code>100%</code></td><td>the width of heading-long</td></tr>
 <tr><td><code>--nc-type-heading-long-tracking</code></td><td><code>-0.02em</code></td><td>the letter spacing of heading-long</td></tr>
 <tr><td><code>--nc-type-subheading</code></td><td><code>600 1.25rem/1.3 Instrument Sans Variable</code></td><td>a group within a section, the title of a dialog</td></tr>
-<tr><td><code>--nc-type-subheading-stretch</code></td><td><code>86%</code></td><td>the width of subheading</td></tr>
+<tr><td><code>--nc-type-subheading-stretch</code></td><td><code>100%</code></td><td>the width of subheading</td></tr>
 <tr><td><code>--nc-type-subheading-tracking</code></td><td><code>-0.012em</code></td><td>the letter spacing of subheading</td></tr>
 <tr><td><code>--nc-type-subheading-long</code></td><td><code>700 1.375rem/1.3636 Instrument Sans Variable</code></td><td>the third heading level of a page that is read</td></tr>
 <tr><td><code>--nc-type-subheading-long-stretch</code></td><td><code>100%</code></td><td>the width of subheading-long</td></tr>
@@ -269,7 +269,7 @@ repository's own stylesheets read primitives, because they release with them
 <tr><td><code>--nc-type-field</code></td><td><code>600 0.8125rem/1.3 Instrument Sans Variable</code></td><td>the label of a field: sentence case, because a form is read, not scanned</td></tr>
 <tr><td><code>--nc-type-field-stretch</code></td><td><code>100%</code></td><td>the width of field</td></tr>
 <tr><td><code>--nc-type-field-tracking</code></td><td><code>0</code></td><td>the letter spacing of field</td></tr>
-<tr><td><code>--nc-type-label</code></td><td><code>600 0.6875rem/1.2 Instrument Sans Variable</code></td><td>engraved: the name of a fixed part. Column heads, group heads, tags, the boundary's kind</td></tr>
+<tr><td><code>--nc-type-label</code></td><td><code>600 0.6875rem/1.2 Instrument Sans Variable</code></td><td>engraved: the kind of a boundary, and the one capitals label of a page that is read</td></tr>
 <tr><td><code>--nc-type-label-stretch</code></td><td><code>82%</code></td><td>the width of label</td></tr>
 <tr><td><code>--nc-type-label-tracking</code></td><td><code>0.08em</code></td><td>the letter spacing of label</td></tr>
 <tr><td><code>--nc-type-label-case</code></td><td><code>uppercase</code></td><td>the case of label</td></tr>
@@ -302,7 +302,7 @@ repository's own stylesheets read primitives, because they release with them
 <tr><td><code>--nc-elevation-flush</code></td><td><code>inset 0 1px 0 #FFFFFF, 0 1px 0 #BEBEB8</code></td><td><code>inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 0 #000000</code></td><td></td></tr>
 <tr><td><code>--nc-elevation-raised</code></td><td><code>inset 0 1px 0 #FFFFFF, 0 2px 0 #BEBEB8</code></td><td><code>inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 0 #000000</code></td><td></td></tr>
 <tr><td><code>--nc-elevation-floating</code></td><td><code>0 1px 0 #BEBEB8, 0 10px 24px -8px rgb(23 23 20 / 0.2)</code></td><td><code>0 1px 0 #000000, 0 10px 24px -8px rgb(0 0 0 / 0.7)</code></td><td></td></tr>
-<tr><td><code>--nc-elevation-overlay</code></td><td><code>inset 0 1px 0 #FFFFFF, 0 2px 0 #BEBEB8, 0 28px 64px -16px rgb(23 23 20 / 0.2)</code></td><td><code>inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 0 #000000, 0 28px 64px -16px rgb(0 0 0 / 0.7)</code></td><td></td></tr>
+<tr><td><code>--nc-elevation-overlay</code></td><td><code>0 28px 64px -16px rgb(23 23 20 / 0.2)</code></td><td><code>0 28px 64px -16px rgb(0 0 0 / 0.7)</code></td><td></td></tr>
 </tbody>
 </table></div>
 <h3 id="space">Space</h3>
@@ -350,7 +350,7 @@ repository's own stylesheets read primitives, because they release with them
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">Custom property</th><th scope="col">Value</th><th scope="col">What it is</th></tr></thead>
 <tbody>
-<tr><td><code>--nc-travel</code></td><td><code>2px</code></td><td>how far a key stands above its plate, and how far it moves when pressed</td></tr>
+<tr><td><code>--nc-travel</code></td><td><code>2px</code></td><td>the depth of the shade under a screen's top edge, which the pages not yet redrawn draw; a key has no travel</td></tr>
 <tr><td><code>--nc-focus-width</code></td><td><code>2px</code></td><td></td></tr>
 <tr><td><code>--nc-focus-gap</code></td><td><code>2px</code></td><td></td></tr>
 <tr><td><code>--nc-control-sm</code></td><td><code>1.75rem</code></td><td>28px</td></tr>
@@ -375,7 +375,7 @@ repository's own stylesheets read primitives, because they release with them
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">Custom property</th><th scope="col">Value</th><th scope="col">What it is</th></tr></thead>
 <tbody>
-<tr><td><code>--nc-dur-press</code></td><td><code>70ms</code></td><td>a key going down</td></tr>
+<tr><td><code>--nc-dur-press</code></td><td><code>70ms</code></td><td>a press, which no part reads</td></tr>
 <tr><td><code>--nc-dur-quick</code></td><td><code>120ms</code></td><td>hover, a change of color</td></tr>
 <tr><td><code>--nc-dur-move</code></td><td><code>200ms</code></td><td>a switch sliding</td></tr>
 <tr><td><code>--nc-dur-enter</code></td><td><code>280ms</code></td><td>a dialog arriving</td></tr>

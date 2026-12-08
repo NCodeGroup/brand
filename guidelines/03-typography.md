@@ -1,8 +1,10 @@
 # 3. Typography
 
-Two voices carry every surface. A name is engraved: a fixed part of the case is labeled in narrow capitals. A value
-is displayed: anything read off the system is set in a monospace face. Everything a person reads as a sentence is
-sentence case.
+Two voices carry every surface. A name is said: it is in sentence case, and the one engraved name, in narrow capitals,
+is the kind of a security boundary
+([the decision](../docs/decisions/1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md)).
+A value is displayed: anything read off the system is set in a monospace face. Everything a person reads as a sentence
+is sentence case.
 
 ## Families and Licenses
 
@@ -23,9 +25,10 @@ the web font arrives, with `font-display: swap`.
 
 ## Width Is Part of the Voice
 
-Instrument Sans is set at 82% for engraved labels, 86% for the interface's headings and 100% for text; on a page that is
-read, its headings are at 100% too. Martian Mono is set at 75% for values and code, where one character is 0.6 em wide:
-a listing line of 95 characters at 14 pixels is 798 pixels of code. On a readout it is set at 100%.
+Instrument Sans is set at 82% for the one engraved name and at 100% for headings and text, in an application as on a page
+that is read ([the decision](../docs/decisions/1025-an-applications-headings-are-set-at-normal-width.md)). Martian
+Mono is set at 75% for values and code, where one character is 0.6 em wide: a listing line of 95 characters at 14
+pixels is 798 pixels of code. On a readout it is set at 100%.
 
 ## Roles
 
@@ -35,7 +38,7 @@ uppercase role, and it carries its case as `--nc-type-label-case`; a mono role a
 `font-feature-settings: "zero" 1`.
 
 ```css
-.column-head {
+.boundary-kind {
   font: var(--nc-type-label);
   font-stretch: var(--nc-type-label-stretch);
   letter-spacing: var(--nc-type-label-tracking);
@@ -43,15 +46,17 @@ uppercase role, and it carries its case as `--nc-type-label-case`; a mono role a
 }
 ```
 
+Every heading role is at width 100%, and `label` is the one narrow role.
+
 <!-- generated:typeroles -->
 | Role | Family | Size / line | Weight | Width | Tracking | Use |
 |---|---|---|---|---|---|---|
 | `headline` | Instrument Sans | 52 / 56 | 700 | 100% | -0.03em | The one headline of a landing page |
-| `title` | Instrument Sans | 40 / 43 | 600 | 86% | -0.022em | The title of a page |
+| `title` | Instrument Sans | 40 / 43 | 600 | 100% | -0.022em | The title of a page |
 | `title-long` | Instrument Sans | 36 / 43 | 700 | 100% | -0.02em | The title of a page that is read |
-| `heading` | Instrument Sans | 24 / 28 | 600 | 86% | -0.012em | A section |
+| `heading` | Instrument Sans | 24 / 28 | 600 | 100% | -0.012em | A section |
 | `heading-long` | Instrument Sans | 28 / 35 | 700 | 100% | -0.02em | A section of a page that is read |
-| `subheading` | Instrument Sans | 20 / 26 | 600 | 86% | -0.012em | A group within a section, the title of a dialog |
+| `subheading` | Instrument Sans | 20 / 26 | 600 | 100% | -0.012em | A group within a section, the title of a dialog |
 | `subheading-long` | Instrument Sans | 22 / 30 | 700 | 100% | -0.02em | The third heading level of a page that is read |
 | `minor` | Instrument Sans | 16 / 21 | 600 | 100% | 0 | The smallest heading |
 | `lead` | Instrument Sans | 18 / 29 | 400 | 100% | 0 | The first paragraph of a page that is read |
@@ -63,7 +68,7 @@ uppercase role, and it carries its case as `--nc-type-label-case`; a mono role a
 | `index` | Instrument Sans | 14 / 20 | 400 | 100% | 0 | An entry of a page's index of its headings |
 | `ui` | Instrument Sans | 14 / 21 | 400 | 100% | 0 | The interface |
 | `field` | Instrument Sans | 13 / 17 | 600 | 100% | 0 | The label of a field: sentence case, because a form is read, not scanned |
-| `label` | Instrument Sans | 11 / 13 | 600 | 82% | 0.08em, uppercase | Engraved: the name of a fixed part. Column heads, group heads, tags, the boundary's kind |
+| `label` | Instrument Sans | 11 / 13 | 600 | 82% | 0.08em, uppercase | Engraved: the kind of a boundary, and the one capitals label of a page that is read |
 | `value` | Martian Mono | 13 / 18 | 500 | 75% | -0.01em | Displayed: anything read off the system |
 | `code` | Martian Mono | 14 / 24 | 400 | 75% | 0 | A listing |
 | `readout` | Martian Mono | 12 / 12 | 500 | 100% | 0 | A short value on a screen |
@@ -93,9 +98,11 @@ sentence case and never engraved. Its current entry is `nav-current`, the same 1
 in the brand as text
 ([the decision](../docs/decisions/1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md)).
 The index of the page's headings is `index`, 14 pixels on a line of 20, under the page's one engraved label, "On this
-page". A landing page's headline is `headline`, 52 pixels on a line of 56 at weight 700, tracked -0.03 em. The console,
-the sign-in pages, email and slides keep the interface's roles: `title`, `heading`, `subheading`, `minor`, `ui` and
-`label`.
+page". A landing page's headline is `headline`, 52 pixels on a line of 56 at weight 700, tracked -0.03 em. An
+application sets its type in the interface's roles, `title`, `heading`, `subheading`, `minor`, `ui` and `field`, names
+its parts in sentence case, and engraves only a boundary's kind, in `label`
+([the decision](../docs/decisions/1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md)).
+The sign-in pages, email and slides keep their engraved names until each is redrawn.
 
 ## In Running Text
 
@@ -121,7 +128,7 @@ Mono has no italic: a value inside an italic label stays upright.
 - Do set a value in a sentence as inline code, and a run-in label in italic: *What happens:*
 - Do set a field's label in sentence case, and show the key a setting is stored under beside it as a value.
 - Do set an ID, a count, a date, a hash or a secret as a value, in Martian Mono.
-- Don't engrave a sentence, a caption or a field's label.
+- Don't engrave a sentence, a caption, a field's label, a column head or the name of a group.
 - Don't set prose in monospace, or a value in the label voice.
 - Don't load Inter for interface text: it is the wordmark's face, and only as outlines in the logo files.
 - Don't draw an edge around inline code, or set a run-in label in bold.

@@ -109,10 +109,6 @@
 .fd-line--tape { background: repeating-linear-gradient(-45deg, var(--nc-color-on-hazard) 0 8px, var(--nc-color-hazard) 8px 16px); }
 .fd-depth { padding-block: var(--nc-space-6); gap: var(--nc-space-6); }
 .fd-depth__box { display: block; height: 4rem; border-radius: var(--nc-radius-control); border: var(--nc-border-hair) solid var(--nc-color-border-strong); background: var(--nc-color-surface-raised); }
-.fd-depth__box--recessed { background: var(--nc-color-well); box-shadow: var(--nc-elevation-recessed); }
-.fd-depth__box--flush { border-color: var(--nc-color-border); background: var(--nc-color-surface); box-shadow: var(--nc-elevation-flush); }
-.fd-depth__box--raised { box-shadow: var(--nc-elevation-raised); }
-.fd-depth__box--floating { border-color: var(--nc-color-border); box-shadow: var(--nc-elevation-floating); }
 .fd-depth__box--overlay { border-color: var(--nc-color-border); box-shadow: var(--nc-elevation-overlay); }
 .fd-space { display: grid; gap: 0.3125rem; }
 .fd-space p { display: grid; grid-template-columns: 6.5rem 5rem auto; gap: var(--nc-space-4); align-items: center; justify-content: start; }
@@ -140,6 +136,7 @@
 .fd-sig .alert { justify-self: stretch; }
 .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--nc-space-5) var(--nc-space-5); }
 .pairs dd { margin: var(--nc-space-2) 0 0; font-size: var(--nc-text-md); }
+.pairs dt { color: var(--nc-color-text-secondary); }
 .pairs .value { font-size: var(--nc-text-sm); }
 
 /* components */
@@ -177,7 +174,7 @@
 /* the brace */
 .fd-rule { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--nc-space-6); padding: 1.75rem 2rem; }
 .fd-rule__mark { display: flex; align-items: stretch; gap: 0.5rem; height: 4.5rem; color: var(--nc-color-primary-text); }
-.fd-rule__text { font: var(--nc-type-heading); font-stretch: var(--nc-width-display); letter-spacing: var(--nc-tracking-heading); max-width: 54rem; text-wrap: balance; }
+.fd-rule__text { font: var(--nc-type-heading); font-stretch: var(--nc-type-heading-stretch); letter-spacing: var(--nc-tracking-heading); max-width: 54rem; text-wrap: balance; }
 .fd-construct { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--nc-space-5); align-items: end; padding: var(--nc-space-6) var(--nc-space-5) var(--nc-space-5); }
 .fd-construct figure { display: grid; gap: var(--nc-space-4); justify-items: start; }
 .fd-construct figcaption { display: grid; gap: var(--nc-space-2); font-size: var(--nc-text-sm); line-height: 1.45; color: var(--nc-color-text-secondary); }

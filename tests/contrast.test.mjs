@@ -64,7 +64,7 @@ describe('a palette below its floor', () => {
       assert.ok(r.ratio < TEXT, `${r.bg}: ${r.ratio}`);
       assert.equal(r.pass, false, r.bg);
     }
-    assert.equal(rows('border-strong', 'light').length, 6);
+    assert.equal(rows('border-strong', 'light').length, 7);
     for (const r of rows('border-strong', 'light')) {
       assert.equal(r.need, UI, r.bg);
       assert.ok(r.ratio < UI, `${r.bg}: ${r.ratio}`);

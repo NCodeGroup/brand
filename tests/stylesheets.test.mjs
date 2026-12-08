@@ -263,6 +263,50 @@ describe('a read page is flat', () => {
   });
 });
 
+describe('an application is flat', () => {
+  const css = read('css/base.css');
+  const DEPTH = /var\(--nc-(travel|color-(lip|glint|shade|screen-shade|primary-lip|danger-lip|lamp-unlit)|elevation-(recessed|flush|raised|floating))\)/;
+  const section = (from, to) => {
+    const start = css.lastIndexOf('/*', css.indexOf(from));
+    const end = css.lastIndexOf('/*', css.indexOf(to));
+    assert.ok(start > 0 && end > start, `${from} to ${to}`);
+    return rules(css.slice(start, end));
+  };
+  const flat = (scope) => {
+    assert.ok(scope.length > 3, `${scope.length} rules`);
+    for (const { selector, declarations } of scope) {
+      for (const [property, value] of Object.entries(declarations)) assert.ok(!DEPTH.test(value), `${selector} { ${property} }`);
+      const shadow = declarations['box-shadow'];
+      if (shadow) assert.ok(shadow === 'none' || shadow === 'var(--nc-elevation-overlay)', `${selector}: ${shadow}`);
+      if (selector.includes('.key') && declarations.transform) assert.equal(declarations.transform, 'none', selector);
+    }
+  };
+
+  test('its keys are flat', () => flat(section('key (button)', 'well (field)')));
+  test('its wells, checks, radios and switches are flat', () => flat(section('well (field)', 'chip and tag')));
+  test('its plates are flat', () => flat(section('plate (card)', 'A readout: a small screen holding one value.')));
+  test('its selector and its display are flat', () => flat(section('selector (navigation)', 'scene: console')));
+  test('the console scene is flat', () => flat(section('scene: console', 'shared: skip link')));
+
+  test('its check fails on a rule drawn with depth, a stray shadow or a key that moves, and names the rule', () => {
+    const calm = '.a { color: red; } .b { color: red; } .c { color: red; }';
+    for (const [rule, selector] of [
+      ['.well { box-shadow: inset 0 var(--nc-travel) 0 var(--nc-color-shade); }', '.well'],
+      ['.key { border-block-end: 2px solid var(--nc-color-lip); }', '.key'],
+      ['.plate { box-shadow: 0 1px 2px black; }', '.plate'],
+      ['.key:active { transform: translateY(2px); }', '.key:active'],
+    ]) {
+      assert.throws(() => flat(rules(calm + ' ' + rule)), (error) => error.message.includes(selector), rule);
+    }
+    assert.doesNotThrow(() => flat(rules(calm + ' .d { box-shadow: var(--nc-elevation-overlay); }')));
+    assert.throws(() => section('no such section', 'scene: console'));
+  });
+
+  test("the console's markup draws no lamp", () => {
+    assert.doesNotMatch(read('specimens/console.html'), /class="[^"]*\blamp/);
+  });
+});
+
 describe('the foundations page', () => {
   test('every swatch\'s step, hex and ratio reach 4.5 to 1 against the ink foundations.css paints them in', () => {
     const sheet = rules(read('specimens/foundations.css'));

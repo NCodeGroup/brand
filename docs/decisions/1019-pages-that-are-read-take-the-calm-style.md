@@ -1,6 +1,6 @@
 # 1019. Pages that are read take the calm style
 
-- **Status:** Accepted (amended by 1021: the calm style's type roles include nav-current, the current entry of a navigation)
+- **Status:** Accepted (amended by 1021: the calm style's type roles include nav-current, the current entry of a navigation; amended by 1022: an application takes the calm style too, starting with the console)
 - **Date:** 2026-12-06
 - **Deciders:** NCode Group
 - **Amends:** 1017

@@ -29,6 +29,7 @@
   <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2.25 14 5.25 8 8.25 2 5.25 8 2.25ZM2.25 8.25 8 11.1l5.75-2.85M2.25 11 8 13.85 13.75 11" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7.25" width="10" height="6.5" rx="1" vector-effect="non-scaling-stroke"/><path d="M5.25 7.25V5a2.75 2.75 0 0 1 5.5 0v2.25M8 9.75v1.5" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.25h11M2.5 8h11M2.5 11.75h11" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 16 16" stroke-linecap="square"><path d="M3.333 8h9.333" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-people" viewBox="0 0 16 16"><circle cx="6" cy="5.25" r="2.5" vector-effect="non-scaling-stroke"/><path d="M1.5 13.5c.4-2.5 2.1-3.9 4.5-3.9s4.1 1.4 4.5 3.9M10.75 2.9a2.5 2.5 0 0 1 0 4.7M12.25 9.9c1.2.6 2 1.8 2.25 3.6" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-scope" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5" vector-effect="non-scaling-stroke"/><path d="M8 1.25v3.5M8 11.25v3.5M1.25 8h3.5M11.25 8h3.5" vector-effect="non-scaling-stroke"/></symbol>
@@ -36,6 +37,7 @@
   <symbol id="i-server" viewBox="0 0 16 16"><rect x="2.25" y="2.5" width="11.5" height="4.5" rx="1" vector-effect="non-scaling-stroke"/><rect x="2.25" y="9" width="11.5" height="4.5" rx="1" vector-effect="non-scaling-stroke"/><path d="M4.5 4.75h1.25M4.5 11.25h1.25" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-sign-out" viewBox="0 0 16 16"><path d="M6.5 2.75H3.75a1 1 0 0 0-1 1v8.5a1 1 0 0 0 1 1H6.5M10.25 4.75 13.5 8l-3.25 3.25M13.5 8H6.5" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-sliders" viewBox="0 0 16 16"><path d="M1.75 4.75h6M11.5 4.75h2.75M1.75 11.25h2.5M7.75 11.25h6.5" vector-effect="non-scaling-stroke"/><circle cx="9.5" cy="4.75" r="1.75" vector-effect="non-scaling-stroke"/><circle cx="6" cy="11.25" r="1.75" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-success" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" vector-effect="non-scaling-stroke"/><path d="M5 8.25 7.25 10.5 11.25 6" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.5 4.25h11M6 4.25v-1.5h4v1.5M3.75 4.25l.75 9.5h7l.75-9.5M6.75 7v4M9.25 7v4" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-user" viewBox="0 0 16 16"><circle cx="8" cy="5.25" r="2.75" vector-effect="non-scaling-stroke"/><path d="M2.75 13.75c.5-2.75 2.6-4.25 5.25-4.25s4.75 1.5 5.25 4.25" vector-effect="non-scaling-stroke"/></symbol>
 <!-- /generated:icons -->
@@ -61,8 +63,8 @@
     <!-- The display: everything that is state, never a control. Where you are acting, on which page, as whom. -->
     <div class="display console__display">
       <ol class="mode" aria-label="Security boundary">
-        <li class="mode__step"><span class="lamp lamp--off" aria-hidden="true"></span><span class="label">Platform</span></li>
-        <li class="mode__step"><span class="lamp lamp--off" aria-hidden="true"></span><span class="label">Team</span></li>
+        <li class="mode__step"><span class="label">Platform</span></li>
+        <li class="mode__step"><span class="label">Team</span></li>
         <li class="mode__step mode__step--active" aria-current="true">
           <span class="boundary" data-scope="tenant" data-testid="scope-badge">
             <svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>
@@ -73,7 +75,7 @@
       </ol>
       <p class="display__title"><span>Clients</span></p>
       <p class="display__subject" data-testid="session-subject">
-        <span class="lamp lamp--screen" aria-hidden="true"></span>
+        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-user"/></svg>
         <span class="vh">Signed in as</span>
         alex@contoso.example
       </p>
@@ -92,7 +94,7 @@
   <!-- The workspace: everything the active boundary governs, between its braces. -->
   <div class="scope brace" data-scope="tenant">
 
-    <nav class="console__nav plate" aria-label="Tenant">
+    <nav class="console__nav" aria-label="Tenant">
       <div class="sheet__head only-sheet">
         <svg class="logo logo--identity" viewBox="0 0 371 64" role="img" aria-label="NCode Identity"><use href="#logo-identity"/></svg>
         <a class="key key--icon key--ghost" href="console.html" aria-label="Close the menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></a>
@@ -109,15 +111,15 @@
         </a>
       </div>
       <div class="console__selector">
-        <p class="label console__nav-label">Tenant</p>
+        <p class="console__nav-label">Tenant</p>
         <ul class="navlist">
-          <li><a class="navkey" href="console.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-clients"/></svg><span>Clients</span><span class="lamp" aria-hidden="true"></span></a></li>
-          <li><a class="navkey" href="#resource-servers"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Resource servers</span><span class="lamp lamp--off" aria-hidden="true"></span></a></li>
-          <li><a class="navkey" href="#scopes"><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg><span>Scopes</span><span class="lamp lamp--off" aria-hidden="true"></span></a></li>
-          <li><a class="navkey" href="#secrets"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span>Secrets</span><span class="lamp lamp--off" aria-hidden="true"></span></a></li>
-          <li><a class="navkey" href="#encryption-keys"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Encryption keys</span><span class="lamp lamp--off" aria-hidden="true"></span></a></li>
-          <li><a class="navkey" href="#access"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span>Access</span><span class="lamp lamp--off" aria-hidden="true"></span></a></li>
-          <li><a class="navkey" href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Settings</span><span class="lamp lamp--off" aria-hidden="true"></span></a></li>
+          <li><a class="navkey" href="console.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-clients"/></svg><span>Clients</span></a></li>
+          <li><a class="navkey" href="#resource-servers"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Resource servers</span></a></li>
+          <li><a class="navkey" href="#scopes"><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg><span>Scopes</span></a></li>
+          <li><a class="navkey" href="#secrets"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span>Secrets</span></a></li>
+          <li><a class="navkey" href="#encryption-keys"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Encryption keys</span></a></li>
+          <li><a class="navkey" href="#access"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span>Access</span></a></li>
+          <li><a class="navkey" href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Settings</span></a></li>
         </ul>
       </div>
       <div class="sheet__foot only-sheet">
@@ -126,7 +128,7 @@
       </div>
     </nav>
 
-    <main class="console__main plate" id="content">
+    <main class="console__main" id="content">
       <div class="pagehead">
         <div class="pagehead__intro">
           <h1 class="pagehead__title">Clients</h1>
@@ -149,68 +151,68 @@
         <table class="table datatable" role="table" aria-label="Clients">
           <thead role="rowgroup">
             <tr role="row">
-              <th class="label" role="columnheader" scope="col">Client ID</th>
-              <th class="label" role="columnheader" scope="col">Type</th>
-              <th class="label" role="columnheader" scope="col">Status</th>
-              <th class="label" role="columnheader" scope="col">Created</th>
-              <th class="label end" role="columnheader" scope="col">Actions</th>
+              <th role="columnheader" scope="col">Client ID</th>
+              <th role="columnheader" scope="col">Type</th>
+              <th role="columnheader" scope="col">Status</th>
+              <th role="columnheader" scope="col">Created</th>
+              <th class="end" role="columnheader" scope="col">Actions</th>
             </tr>
           </thead>
           <tbody role="rowgroup">
           <tr role="row">
             <td role="cell"><a class="value datatable__id" href="settings.html">web-portal</a></td>
             <td role="cell"><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>Confidential</span></td>
-            <td role="cell"><span class="status"><span class="lamp lamp--success" aria-hidden="true"></span>Active</span></td>
-            <td role="cell"><span class="label cell-label">Created</span><time class="value datatable__date" datetime="2026-09-14">2026-09-14</time></td>
+            <td role="cell"><span class="status status--success"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-success"/></svg>Active</span></td>
+            <td role="cell"><span class="cell-label">Created</span><time class="value datatable__date" datetime="2026-09-14">2026-09-14</time></td>
             <td role="cell" class="end"><span class="rowkeys"><a class="key key--sm key--icon key--row" href="settings.html" aria-label="Edit web-portal"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></a><button class="key key--sm key--icon key--row" type="button" aria-label="Delete web-portal"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button></span></td>
           </tr>
           <tr role="row">
             <td role="cell"><a class="value datatable__id" href="settings.html">mobile-ios</a></td>
             <td role="cell"><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg>Public</span></td>
-            <td role="cell"><span class="status"><span class="lamp lamp--success" aria-hidden="true"></span>Active</span></td>
-            <td role="cell"><span class="label cell-label">Created</span><time class="value datatable__date" datetime="2026-09-14">2026-09-14</time></td>
+            <td role="cell"><span class="status status--success"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-success"/></svg>Active</span></td>
+            <td role="cell"><span class="cell-label">Created</span><time class="value datatable__date" datetime="2026-09-14">2026-09-14</time></td>
             <td role="cell" class="end"><span class="rowkeys"><a class="key key--sm key--icon key--row" href="settings.html" aria-label="Edit mobile-ios"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></a><button class="key key--sm key--icon key--row" type="button" aria-label="Delete mobile-ios"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button></span></td>
           </tr>
           <tr role="row">
             <td role="cell"><a class="value datatable__id" href="settings.html">mobile-android</a></td>
             <td role="cell"><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg>Public</span></td>
-            <td role="cell"><span class="status"><span class="lamp lamp--success" aria-hidden="true"></span>Active</span></td>
-            <td role="cell"><span class="label cell-label">Created</span><time class="value datatable__date" datetime="2026-09-20">2026-09-20</time></td>
+            <td role="cell"><span class="status status--success"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-success"/></svg>Active</span></td>
+            <td role="cell"><span class="cell-label">Created</span><time class="value datatable__date" datetime="2026-09-20">2026-09-20</time></td>
             <td role="cell" class="end"><span class="rowkeys"><a class="key key--sm key--icon key--row" href="settings.html" aria-label="Edit mobile-android"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></a><button class="key key--sm key--icon key--row" type="button" aria-label="Delete mobile-android"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button></span></td>
           </tr>
           <tr role="row" class="is-hovered">
             <td role="cell"><a class="value datatable__id" href="settings.html">billing-service</a></td>
             <td role="cell"><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg>Machine</span></td>
-            <td role="cell"><span class="status"><span class="lamp lamp--success" aria-hidden="true"></span>Active</span></td>
-            <td role="cell"><span class="label cell-label">Created</span><time class="value datatable__date" datetime="2026-10-02">2026-10-02</time></td>
+            <td role="cell"><span class="status status--success"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-success"/></svg>Active</span></td>
+            <td role="cell"><span class="cell-label">Created</span><time class="value datatable__date" datetime="2026-10-02">2026-10-02</time></td>
             <td role="cell" class="end"><span class="rowkeys"><a class="key key--sm key--icon key--row" href="settings.html" aria-label="Edit billing-service"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></a><button class="key key--sm key--icon key--row" type="button" aria-label="Delete billing-service"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button></span></td>
           </tr>
           <tr role="row" class="is-off">
             <td role="cell"><a class="value datatable__id" href="settings.html">reporting-jobs</a></td>
             <td role="cell"><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg>Machine</span></td>
-            <td role="cell"><span class="status status--off"><span class="lamp lamp--off" aria-hidden="true"></span>Disabled</span></td>
-            <td role="cell"><span class="label cell-label">Created</span><time class="value datatable__date" datetime="2026-10-02">2026-10-02</time></td>
+            <td role="cell"><span class="status status--off"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-minus"/></svg>Disabled</span></td>
+            <td role="cell"><span class="cell-label">Created</span><time class="value datatable__date" datetime="2026-10-02">2026-10-02</time></td>
             <td role="cell" class="end"><span class="rowkeys"><a class="key key--sm key--icon key--row" href="settings.html" aria-label="Edit reporting-jobs"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></a><button class="key key--sm key--icon key--row" type="button" aria-label="Delete reporting-jobs"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button></span></td>
           </tr>
           <tr role="row">
             <td role="cell"><a class="value datatable__id" href="settings.html">partner-acme</a></td>
             <td role="cell"><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>Confidential</span></td>
-            <td role="cell"><span class="status"><span class="lamp lamp--success" aria-hidden="true"></span>Active</span></td>
-            <td role="cell"><span class="label cell-label">Created</span><time class="value datatable__date" datetime="2026-10-19">2026-10-19</time></td>
+            <td role="cell"><span class="status status--success"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-success"/></svg>Active</span></td>
+            <td role="cell"><span class="cell-label">Created</span><time class="value datatable__date" datetime="2026-10-19">2026-10-19</time></td>
             <td role="cell" class="end"><span class="rowkeys"><a class="key key--sm key--icon key--row" href="settings.html" aria-label="Edit partner-acme"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></a><button class="key key--sm key--icon key--row" type="button" aria-label="Delete partner-acme"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button></span></td>
           </tr>
           <tr role="row" class="is-off">
             <td role="cell"><a class="value datatable__id" href="settings.html">legacy-intranet</a></td>
             <td role="cell"><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>Confidential</span></td>
-            <td role="cell"><span class="status status--off"><span class="lamp lamp--off" aria-hidden="true"></span>Disabled</span></td>
-            <td role="cell"><span class="label cell-label">Created</span><time class="value datatable__date" datetime="2026-10-27">2026-10-27</time></td>
+            <td role="cell"><span class="status status--off"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-minus"/></svg>Disabled</span></td>
+            <td role="cell"><span class="cell-label">Created</span><time class="value datatable__date" datetime="2026-10-27">2026-10-27</time></td>
             <td role="cell" class="end"><span class="rowkeys"><a class="key key--sm key--icon key--row" href="settings.html" aria-label="Edit legacy-intranet"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></a><button class="key key--sm key--icon key--row" type="button" aria-label="Delete legacy-intranet"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button></span></td>
           </tr>
           <tr role="row">
             <td role="cell"><a class="value datatable__id" href="settings.html">cli-tools</a></td>
             <td role="cell"><span class="kind"><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg>Public</span></td>
-            <td role="cell"><span class="status"><span class="lamp lamp--success" aria-hidden="true"></span>Active</span></td>
-            <td role="cell"><span class="label cell-label">Created</span><time class="value datatable__date" datetime="2026-11-03">2026-11-03</time></td>
+            <td role="cell"><span class="status status--success"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-success"/></svg>Active</span></td>
+            <td role="cell"><span class="cell-label">Created</span><time class="value datatable__date" datetime="2026-11-03">2026-11-03</time></td>
             <td role="cell" class="end"><span class="rowkeys"><a class="key key--sm key--icon key--row" href="settings.html" aria-label="Edit cli-tools"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></a><button class="key key--sm key--icon key--row" type="button" aria-label="Delete cli-tools"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button></span></td>
           </tr>
           </tbody>
@@ -222,7 +224,7 @@
         <p class="datafoot__count"><span class="value">8</span> clients</p>
         <div class="datafoot__pager">
           <label class="datafoot__rows">
-            <span class="label">Rows per page</span>
+            <span class="datafoot__label">Rows per page</span>
             <span class="select">
               <select class="well well--sm well--mono" aria-label="Rows per page">
                 <option selected>25</option>

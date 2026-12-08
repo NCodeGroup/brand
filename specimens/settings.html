@@ -56,8 +56,8 @@
     <!-- The display: everything that is state, never a control. Where you are acting, on which page, as whom. -->
     <div class="display console__display">
       <ol class="mode" aria-label="Security boundary">
-        <li class="mode__step"><span class="lamp lamp--off" aria-hidden="true"></span><span class="label">Platform</span></li>
-        <li class="mode__step"><span class="lamp lamp--off" aria-hidden="true"></span><span class="label">Team</span></li>
+        <li class="mode__step"><span class="label">Platform</span></li>
+        <li class="mode__step"><span class="label">Team</span></li>
         <li class="mode__step mode__step--active" aria-current="true">
           <span class="boundary" data-scope="tenant" data-testid="scope-badge">
             <svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>
@@ -68,7 +68,7 @@
       </ol>
       <p class="display__title"><span>Clients</span></p>
       <p class="display__subject" data-testid="session-subject">
-        <span class="lamp lamp--screen" aria-hidden="true"></span>
+        <svg class="icon icon--sm" aria-hidden="true"><use href="#i-user"/></svg>
         <span class="vh">Signed in as</span>
         alex@contoso.example
       </p>
@@ -87,7 +87,7 @@
   <!-- The workspace: everything the active boundary governs, between its braces. -->
   <div class="scope brace" data-scope="tenant">
 
-    <nav class="console__nav plate" aria-label="Tenant">
+    <nav class="console__nav" aria-label="Tenant">
       <div class="sheet__head only-sheet">
         <svg class="logo logo--identity" viewBox="0 0 371 64" role="img" aria-label="NCode Identity"><use href="#logo-identity"/></svg>
         <a class="key key--icon key--ghost" href="settings.html" aria-label="Close the menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></a>
@@ -104,15 +104,15 @@
         </a>
       </div>
       <div class="console__selector">
-        <p class="label console__nav-label">Tenant</p>
+        <p class="console__nav-label">Tenant</p>
         <ul class="navlist">
-          <li><a class="navkey" href="console.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-clients"/></svg><span>Clients</span><span class="lamp" aria-hidden="true"></span></a></li>
-          <li><a class="navkey" href="#resource-servers"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Resource servers</span><span class="lamp lamp--off" aria-hidden="true"></span></a></li>
-          <li><a class="navkey" href="#scopes"><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg><span>Scopes</span><span class="lamp lamp--off" aria-hidden="true"></span></a></li>
-          <li><a class="navkey" href="#secrets"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span>Secrets</span><span class="lamp lamp--off" aria-hidden="true"></span></a></li>
-          <li><a class="navkey" href="#encryption-keys"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Encryption keys</span><span class="lamp lamp--off" aria-hidden="true"></span></a></li>
-          <li><a class="navkey" href="#access"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span>Access</span><span class="lamp lamp--off" aria-hidden="true"></span></a></li>
-          <li><a class="navkey" href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Settings</span><span class="lamp lamp--off" aria-hidden="true"></span></a></li>
+          <li><a class="navkey" href="console.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-clients"/></svg><span>Clients</span></a></li>
+          <li><a class="navkey" href="#resource-servers"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Resource servers</span></a></li>
+          <li><a class="navkey" href="#scopes"><svg class="icon" aria-hidden="true"><use href="#i-scope"/></svg><span>Scopes</span></a></li>
+          <li><a class="navkey" href="#secrets"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span>Secrets</span></a></li>
+          <li><a class="navkey" href="#encryption-keys"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Encryption keys</span></a></li>
+          <li><a class="navkey" href="#access"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span>Access</span></a></li>
+          <li><a class="navkey" href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Settings</span></a></li>
         </ul>
       </div>
       <div class="sheet__foot only-sheet">
@@ -121,7 +121,7 @@
       </div>
     </nav>
 
-    <main class="console__main plate" id="content">
+    <main class="console__main" id="content">
       <div class="detailhead">
         <a class="key key--sm key--ghost detailhead__back" href="console.html" data-testid="client-detail-back">
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>

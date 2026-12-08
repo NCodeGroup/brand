@@ -14,7 +14,7 @@ between two steps is a sign that a part is the wrong size.
 | 36 px | `--nc-control-md` | Every key and field of the interface |
 | 44 px | `--nc-control-lg` | Every control on a phone, and the primary key of a sign-in card |
 
-A key stands `--nc-travel`, 2 pixels, proud of its plate. A table row is 40 pixels high and its head 36.
+A key is flat and doesn't move. A table row is 40 pixels high and its head 36.
 
 ## Long-Form Pages
 
@@ -50,9 +50,12 @@ leads to. A product page keeps the instrument beside its copy.
 
 ## The Console
 
-The console is a faceplate. A sticky bar holds the brand, the way out of the boundary and the display; below it the
-workspace stands between the braces of the boundary the user acts in, with the selector on a plate that runs the
-workspace's height. A table's unused rows keep the row rhythm, ruled but empty.
+The console is an application in the calm style ([the decision](../docs/decisions/1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md)).
+A sticky bar holds the brand, the way out of the boundary and the display, whose words stand on the bar. Below it the
+workspace stands between the braces of the boundary the user acts in. The selector stands on the page, and the page's
+data is one sheet, `--nc-color-sheet`, edged by a hairline, with the 14-pixel radius `--nc-radius-module`
+([the decision](../docs/decisions/1024-the-consoles-workspace-is-one-sheet-between-the-boundarys-braces.md)). A table's
+unused rows keep the row rhythm, ruled but empty.
 
 ## Breakpoints
 

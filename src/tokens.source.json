@@ -99,7 +99,7 @@
       },
       "width": {
         "$tier": "primitive", "$css": "width", "$type": "number", "$unit": "%",
-        "$note": "Width is part of the voice: labels are engraved narrow, headings a little condensed, text at full width.",
+        "$note": "Width is part of the voice: labels are engraved narrow; headings and text are at full width.",
         "label": 82,
         "display": 86,
         "text": 100,
@@ -184,7 +184,7 @@
 
     "size": {
       "$tier": "semantic", "$css": "", "$type": "dimension",
-      "travel": { "value": 2, "unit": "px", "note": "how far a key stands above its plate, and how far it moves when pressed" },
+      "travel": { "value": 2, "unit": "px", "note": "the depth of the shade under a screen's top edge, which the pages not yet redrawn draw; a key has no travel" },
       "focus-width": { "value": 2, "unit": "px" },
       "focus-gap": { "value": 2, "unit": "px" },
       "control-sm": { "value": 1.75, "unit": "rem", "note": "28px" },
@@ -206,7 +206,7 @@
       "$tier": "semantic",
       "duration": {
         "$css": "dur", "$type": "duration", "$unit": "ms",
-        "press": { "value": 70, "note": "a key going down" },
+        "press": { "value": 70, "note": "a press, which no part reads" },
         "quick": { "value": 120, "note": "hover, a change of color" },
         "move": { "value": 200, "note": "a switch sliding" },
         "enter": { "value": 280, "note": "a dialog arriving" }
@@ -261,7 +261,7 @@
         "$note": "Lines.",
         "border": { "value": { "light": "{stone.300}", "dark": "{stone.800}" }, "note": "a hairline between parts: decoration, it carries no meaning alone" },
         "border-strong": { "value": "{stone.500}", "note": "the edge of a control: 3 to 1 against every surface in both themes" },
-        "lamp-unlit": { "value": { "light": "{stone.400}", "dark": "{stone.700}" }, "note": "an unlit lamp in a selector: decoration, the word and the latched key carry the state" }
+        "lamp-unlit": { "value": { "light": "{stone.400}", "dark": "{stone.700}" }, "note": "an unlit lamp: decoration, and the word carries the state; an application draws no lamp" }
       },
       "text": {
         "$note": "Type.",
@@ -316,11 +316,11 @@
         "logo": { "light": "{blue.600}", "dark": "{blue.300}" }
       },
       "depth": {
-        "$note": "Depth is drawn with hard edges, never with blur: a lip below means raised, a shade above means recessed.",
-        "lip": { "value": { "light": "{stone.400}", "dark": "#000000" }, "note": "the side of a raised part" },
-        "shade": { "value": { "light": { "alpha": ["{stone.925}", 0.08] }, "dark": { "alpha": ["#000000", 0.55] } }, "note": "the shadow inside a recess" },
-        "screen-shade": { "value": { "alpha": ["#000000", 0.3] }, "note": "the shadow inside a screen's top edge, the same in both themes" },
-        "glint": { "value": { "light": "{stone.0}", "dark": { "alpha": ["#FFFFFF", 0.06] } }, "note": "light on a top edge" },
+        "$note": "A part is flat, and the one soft shadow is under an overlay. The lip, the shade and the glint are drawn by no part of an application: docs/decisions/1027 lists them for retirement.",
+        "lip": { "value": { "light": "{stone.400}", "dark": "#000000" }, "note": "the side of a raised part, which no part of an application has" },
+        "shade": { "value": { "light": { "alpha": ["{stone.925}", 0.08] }, "dark": { "alpha": ["#000000", 0.55] } }, "note": "the shadow inside a recess, which no part of an application has" },
+        "screen-shade": { "value": { "alpha": ["#000000", 0.3] }, "note": "the shadow inside a screen's top edge on a page not yet redrawn, the same in both themes: a screen in the calm style is flat" },
+        "glint": { "value": { "light": "{stone.0}", "dark": { "alpha": ["#FFFFFF", 0.06] } }, "note": "light on a top edge, which no part of an application has" },
         "shadow": { "value": { "light": { "alpha": ["{stone.925}", 0.2] }, "dark": { "alpha": ["#000000", 0.7] } }, "note": "the only soft shadow, under overlays" },
         "scrim": { "light": { "alpha": ["{stone.925}", 0.5] }, "dark": { "alpha": ["#000000", 0.68] } }
       },
@@ -376,11 +376,11 @@
       "$tier": "semantic",
       "$note": "Type roles. Each names a family, a size, a line height, a weight, a width and a tracking from the primitives (or gives a number). tokens.css carries each as a font shorthand, --nc-type-<role>; width and tracking are set beside it.",
       "headline": { "family": "sans", "size": "headline", "leading": 1.0769, "weight": "bold", "width": "text", "tracking": -0.03, "note": "the one headline of a landing page" },
-      "title": { "family": "sans", "size": "4xl", "leading": "tight", "weight": "semibold", "width": "display", "tracking": "display", "note": "the title of a page" },
+      "title": { "family": "sans", "size": "4xl", "leading": "tight", "weight": "semibold", "width": "text", "tracking": "display", "note": "the title of a page" },
       "title-long": { "family": "sans", "size": "title-long", "leading": 1.1944, "weight": "bold", "width": "text", "tracking": -0.02, "note": "the title of a page that is read" },
-      "heading": { "family": "sans", "size": "2xl", "leading": 1.18, "weight": "semibold", "width": "display", "tracking": "heading", "note": "a section" },
+      "heading": { "family": "sans", "size": "2xl", "leading": 1.18, "weight": "semibold", "width": "text", "tracking": "heading", "note": "a section" },
       "heading-long": { "family": "sans", "size": "heading-long", "leading": 1.25, "weight": "bold", "width": "text", "tracking": -0.02, "note": "a section of a page that is read" },
-      "subheading": { "family": "sans", "size": "xl", "leading": "snug", "weight": "semibold", "width": "display", "tracking": "heading", "note": "a group within a section, the title of a dialog" },
+      "subheading": { "family": "sans", "size": "xl", "leading": "snug", "weight": "semibold", "width": "text", "tracking": "heading", "note": "a group within a section, the title of a dialog" },
       "subheading-long": { "family": "sans", "size": "subheading-long", "leading": 1.3636, "weight": "bold", "width": "text", "tracking": -0.02, "note": "the third heading level of a page that is read" },
       "minor": { "family": "sans", "size": "base", "leading": "snug", "weight": "semibold", "width": "text", "tracking": "normal", "note": "the smallest heading" },
       "lead": { "family": "sans", "size": "lg", "leading": 1.6111, "weight": "regular", "width": "text", "tracking": "normal", "note": "the first paragraph of a page that is read" },
@@ -392,7 +392,7 @@
       "index": { "family": "sans", "size": "md", "leading": 1.4286, "weight": "regular", "width": "text", "tracking": "normal", "note": "an entry of a page's index of its headings" },
       "ui": { "family": "sans", "size": "md", "leading": "normal", "weight": "regular", "width": "text", "tracking": "normal", "note": "the interface" },
       "field": { "family": "sans", "size": "sm", "leading": "snug", "weight": "semibold", "width": "text", "tracking": "normal", "note": "the label of a field: sentence case, because a form is read, not scanned" },
-      "label": { "family": "sans", "size": "2xs", "leading": 1.2, "weight": "semibold", "width": "label", "tracking": "label", "case": "uppercase", "note": "engraved: the name of a fixed part. Column heads, group heads, tags, the boundary's kind" },
+      "label": { "family": "sans", "size": "2xs", "leading": 1.2, "weight": "semibold", "width": "label", "tracking": "label", "case": "uppercase", "note": "engraved: the kind of a boundary, and the one capitals label of a page that is read" },
       "value": { "family": "mono", "size": "sm", "leading": 1.4, "weight": "medium", "width": "code", "tracking": -0.01, "note": "displayed: anything read off the system" },
       "code": { "family": "mono", "size": "md", "leading": 1.7143, "weight": "regular", "width": "code", "tracking": "normal", "note": "a listing" },
       "readout": { "family": "mono", "size": "xs", "leading": "flat", "weight": "medium", "width": "readout", "tracking": "normal", "note": "a short value on a screen" }
@@ -414,11 +414,7 @@
         { "x": 0, "y": 1, "blur": 0, "spread": 0, "color": "{color.lip}" },
         { "x": 0, "y": 10, "blur": 24, "spread": -8, "color": "{color.shadow}" }
       ],
-      "overlay": [
-        { "inset": true, "x": 0, "y": 1, "blur": 0, "spread": 0, "color": "{color.glint}" },
-        { "x": 0, "y": "{travel}", "blur": 0, "spread": 0, "color": "{color.lip}" },
-        { "x": 0, "y": 28, "blur": 64, "spread": -16, "color": "{color.shadow}" }
-      ]
+      "overlay": [{ "x": 0, "y": 28, "blur": 64, "spread": -16, "color": "{color.shadow}" }]
     }
   }
 }

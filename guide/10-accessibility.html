@@ -32,7 +32,7 @@
   </a>
 
   <div class="sitebar__tools">
-    <span class="sitebar__version"><span class="vh">Version </span>v0.18.0</span>
+    <span class="sitebar__version"><span class="vh">Version </span>v0.19.0</span>
     <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
@@ -102,8 +102,8 @@ focus ring.</li>
 and measures every pairing the components use, for NCode's brand, for four tenant combinations and for six stress
 colors, in light and dark: <a class="link" href="02-color.html#computed-contrast">the table</a>. The build and <code>pnpm run test</code> fail when one is below
 its requirement.</li>
-<li><em>Meaning is never carried by color alone.</em> A status has a lamp shape and a word. A boundary has an icon, a word and
-a fill. A switch shows an I or an O. An error has an icon and a message.</li>
+<li><em>Meaning is never carried by color alone.</em> A status has an icon and a word. A boundary has an icon, a word and a
+fill. A switch shows an I or an O. An error has an icon and a message.</li>
 <li><em>Keyboard focus is visible</em> on every control, with one ring, lit on a screen, where it reaches 3 to 1 too.</li>
 <li><em><code>prefers-reduced-motion</code> stops all motion</em>, and each animated part rests in a designed still state.</li>
 <li><em>A table that becomes a list on a phone</em> keeps its table roles in the markup, and its head stays available to
@@ -111,8 +111,8 @@ assistive technology.</li>
 <li><em>Every page runs under <code>Content-Security-Policy: default-src 'self'</code></em>: no inline styles, no <code>data:</code> addresses and no
 request to another origin. <code>tools/shoot.mjs</code> serves the specimens under that policy and fails on a violation.</li>
 </ul>
-<p>Not measured as requirements, because they are decoration or exempt: the hairlines between parts, disabled text, and
-the unlit lamps of a selector. A word, a weight and a latched key carry those states.</p>
+<p>Not measured as requirements, because they are decoration or exempt: the hairlines between parts and disabled text.
+A word, a weight and a line carry those states.</p>
 <p>A tenant's color is the one input no table can list. <a class="link" href="11-products-and-tenants.html">Products and tenants</a> says how its
 pairings are held, and where CSS alone cannot hold them.</p>
 <h2 id="browser-support">Browser Support</h2>

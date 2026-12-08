@@ -52,7 +52,7 @@ Public.
 | `--nc-color-ghost-pressed` | `rgb(23 23 20 / 0.15)` | `rgb(240 240 237 / 0.18)` |  |
 | `--nc-color-border` | `#D9D9D4` | `#343430` | a hairline between parts: decoration, it carries no meaning alone |
 | `--nc-color-border-strong` | `#797972` | `#797972` | the edge of a control: 3 to 1 against every surface in both themes |
-| `--nc-color-lamp-unlit` | `#BEBEB8` | `#4B4B45` | an unlit lamp in a selector: decoration, the word and the latched key carry the state |
+| `--nc-color-lamp-unlit` | `#BEBEB8` | `#4B4B45` | an unlit lamp: decoration, and the word carries the state; an application draws no lamp |
 | `--nc-color-text` | `#171714` | `#F0F0ED` |  |
 | `--nc-color-text-secondary` | `#4B4B45` | `#BEBEB8` |  |
 | `--nc-color-text-muted` | `#5E5E58` | `#93938C` | engraved labels, placeholders |
@@ -87,10 +87,10 @@ Public.
 | `--nc-color-hazard` | `#F4AD1D` | `#F4AD1D` |  |
 | `--nc-color-on-hazard` | `#171714` | `#171714` |  |
 | `--nc-color-logo` | `#0033CC` | `#809FFF` |  |
-| `--nc-color-lip` | `#BEBEB8` | `#000000` | the side of a raised part |
-| `--nc-color-shade` | `rgb(23 23 20 / 0.08)` | `rgb(0 0 0 / 0.55)` | the shadow inside a recess |
-| `--nc-color-screen-shade` | `rgb(0 0 0 / 0.3)` | `rgb(0 0 0 / 0.3)` | the shadow inside a screen's top edge, the same in both themes |
-| `--nc-color-glint` | `#FFFFFF` | `rgb(255 255 255 / 0.06)` | light on a top edge |
+| `--nc-color-lip` | `#BEBEB8` | `#000000` | the side of a raised part, which no part of an application has |
+| `--nc-color-shade` | `rgb(23 23 20 / 0.08)` | `rgb(0 0 0 / 0.55)` | the shadow inside a recess, which no part of an application has |
+| `--nc-color-screen-shade` | `rgb(0 0 0 / 0.3)` | `rgb(0 0 0 / 0.3)` | the shadow inside a screen's top edge on a page not yet redrawn, the same in both themes: a screen in the calm style is flat |
+| `--nc-color-glint` | `#FFFFFF` | `rgb(255 255 255 / 0.06)` | light on a top edge, which no part of an application has |
 | `--nc-color-shadow` | `rgb(23 23 20 / 0.2)` | `rgb(0 0 0 / 0.7)` | the only soft shadow, under overlays |
 | `--nc-color-scrim` | `rgb(23 23 20 / 0.5)` | `rgb(0 0 0 / 0.68)` |  |
 | `--nc-color-primary` | `#0033CC` | `#809FFF` | NCode Blue becomes exactly NCode Blue Light in the dark theme |
@@ -134,19 +134,19 @@ Public.
 | `--nc-type-headline-stretch` | `100%` | the width of headline |
 | `--nc-type-headline-tracking` | `-0.03em` | the letter spacing of headline |
 | `--nc-type-title` | `600 2.5rem/1.08 Instrument Sans Variable` | the title of a page |
-| `--nc-type-title-stretch` | `86%` | the width of title |
+| `--nc-type-title-stretch` | `100%` | the width of title |
 | `--nc-type-title-tracking` | `-0.022em` | the letter spacing of title |
 | `--nc-type-title-long` | `700 2.25rem/1.1944 Instrument Sans Variable` | the title of a page that is read |
 | `--nc-type-title-long-stretch` | `100%` | the width of title-long |
 | `--nc-type-title-long-tracking` | `-0.02em` | the letter spacing of title-long |
 | `--nc-type-heading` | `600 1.5rem/1.18 Instrument Sans Variable` | a section |
-| `--nc-type-heading-stretch` | `86%` | the width of heading |
+| `--nc-type-heading-stretch` | `100%` | the width of heading |
 | `--nc-type-heading-tracking` | `-0.012em` | the letter spacing of heading |
 | `--nc-type-heading-long` | `700 1.75rem/1.25 Instrument Sans Variable` | a section of a page that is read |
 | `--nc-type-heading-long-stretch` | `100%` | the width of heading-long |
 | `--nc-type-heading-long-tracking` | `-0.02em` | the letter spacing of heading-long |
 | `--nc-type-subheading` | `600 1.25rem/1.3 Instrument Sans Variable` | a group within a section, the title of a dialog |
-| `--nc-type-subheading-stretch` | `86%` | the width of subheading |
+| `--nc-type-subheading-stretch` | `100%` | the width of subheading |
 | `--nc-type-subheading-tracking` | `-0.012em` | the letter spacing of subheading |
 | `--nc-type-subheading-long` | `700 1.375rem/1.3636 Instrument Sans Variable` | the third heading level of a page that is read |
 | `--nc-type-subheading-long-stretch` | `100%` | the width of subheading-long |
@@ -181,7 +181,7 @@ Public.
 | `--nc-type-field` | `600 0.8125rem/1.3 Instrument Sans Variable` | the label of a field: sentence case, because a form is read, not scanned |
 | `--nc-type-field-stretch` | `100%` | the width of field |
 | `--nc-type-field-tracking` | `0` | the letter spacing of field |
-| `--nc-type-label` | `600 0.6875rem/1.2 Instrument Sans Variable` | engraved: the name of a fixed part. Column heads, group heads, tags, the boundary's kind |
+| `--nc-type-label` | `600 0.6875rem/1.2 Instrument Sans Variable` | engraved: the kind of a boundary, and the one capitals label of a page that is read |
 | `--nc-type-label-stretch` | `82%` | the width of label |
 | `--nc-type-label-tracking` | `0.08em` | the letter spacing of label |
 | `--nc-type-label-case` | `uppercase` | the case of label |
@@ -214,7 +214,7 @@ Public.
 | `--nc-elevation-flush` | `inset 0 1px 0 #FFFFFF, 0 1px 0 #BEBEB8` | `inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 0 #000000` |  |
 | `--nc-elevation-raised` | `inset 0 1px 0 #FFFFFF, 0 2px 0 #BEBEB8` | `inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 0 #000000` |  |
 | `--nc-elevation-floating` | `0 1px 0 #BEBEB8, 0 10px 24px -8px rgb(23 23 20 / 0.2)` | `0 1px 0 #000000, 0 10px 24px -8px rgb(0 0 0 / 0.7)` |  |
-| `--nc-elevation-overlay` | `inset 0 1px 0 #FFFFFF, 0 2px 0 #BEBEB8, 0 28px 64px -16px rgb(23 23 20 / 0.2)` | `inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 0 #000000, 0 28px 64px -16px rgb(0 0 0 / 0.7)` |  |
+| `--nc-elevation-overlay` | `0 28px 64px -16px rgb(23 23 20 / 0.2)` | `0 28px 64px -16px rgb(0 0 0 / 0.7)` |  |
 
 ### Space
 
@@ -262,7 +262,7 @@ Public.
 
 | Custom property | Value | What it is |
 |---|---|---|
-| `--nc-travel` | `2px` | how far a key stands above its plate, and how far it moves when pressed |
+| `--nc-travel` | `2px` | the depth of the shade under a screen's top edge, which the pages not yet redrawn draw; a key has no travel |
 | `--nc-focus-width` | `2px` |  |
 | `--nc-focus-gap` | `2px` |  |
 | `--nc-control-sm` | `1.75rem` | 28px |
@@ -287,7 +287,7 @@ Public.
 
 | Custom property | Value | What it is |
 |---|---|---|
-| `--nc-dur-press` | `70ms` | a key going down |
+| `--nc-dur-press` | `70ms` | a press, which no part reads |
 | `--nc-dur-quick` | `120ms` | hover, a change of color |
 | `--nc-dur-move` | `200ms` | a switch sliding |
 | `--nc-dur-enter` | `280ms` | a dialog arriving |

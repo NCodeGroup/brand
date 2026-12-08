@@ -7,7 +7,7 @@ NCode's look and feel: tokens, logos, themes and guidelines.
 
 [//]: # "Badges: once the project is registered at bestpractices.dev, record its number as docs/best-practices-criteria.md says, then add the OpenSSF Best Practices badge that page shows."
 
-The look is called Instrument: a neutral, precisely made case of engraved labels, keys and wells that holds live
+The look is called Instrument: a neutral, precisely made case of keys and wells, drawn flat, that holds live
 values, with the brace of the `{N}` mark drawn around what one boundary holds. Every token is written once, in
 [src/tokens.source.json](src/tokens.source.json), and one Node.js script with no packages, [build.mjs](build.mjs),
 writes everything a consumer takes: the tokens as CSS, Design Tokens JSON, a Design Tokens resolver document and a
