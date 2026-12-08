@@ -219,25 +219,21 @@ kbd {
   background: var(--nc-color-primary-subtle);
   color: var(--nc-color-primary-text);
 }
-.key[aria-pressed="true"]::after, .key[aria-selected="true"]::after, .key[aria-current]::after, .key.is-latched::after,
-:root[data-theme="light"] .themeswitch__light::after, :root[data-theme="dark"] .themeswitch__dark::after {
-  content: ""; position: absolute; inset-inline: var(--nc-space-3); inset-block-end: var(--nc-space-1);
+/* The line along a latched key's foot: a key draws it where a rule below gives its ::after content. */
+.key::after {
+  position: absolute; inset-inline: var(--nc-space-3); inset-block-end: var(--nc-space-1);
   height: var(--nc-border-bold); border-radius: var(--nc-radius-round); background: currentColor;
 }
+.key[aria-pressed="true"]::after, .key[aria-selected="true"]::after, .key[aria-current]::after, .key.is-latched::after,
+:root[data-theme="light"] .themeswitch__light::after, :root[data-theme="dark"] .themeswitch__dark::after { content: ""; }
 /* With no data-theme the page follows the system, and so does the theme switch. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) .themeswitch__light { background: var(--nc-color-primary-subtle); color: var(--nc-color-primary-text); }
-  :root:not([data-theme]) .themeswitch__light::after {
-    content: ""; position: absolute; inset-inline: var(--nc-space-3); inset-block-end: var(--nc-space-1);
-    height: var(--nc-border-bold); border-radius: var(--nc-radius-round); background: currentColor;
-  }
+  :root:not([data-theme]) .themeswitch__light::after { content: ""; }
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .themeswitch__dark { background: var(--nc-color-primary-subtle); color: var(--nc-color-primary-text); }
-  :root:not([data-theme]) .themeswitch__dark::after {
-    content: ""; position: absolute; inset-inline: var(--nc-space-3); inset-block-end: var(--nc-space-1);
-    height: var(--nc-border-bold); border-radius: var(--nc-radius-round); background: currentColor;
-  }
+  :root:not([data-theme]) .themeswitch__dark::after { content: ""; }
 }
 .key:disabled, .key[aria-disabled="true"], .key.is-disabled {
   --nc-key-face: var(--nc-color-surface-sunken); --nc-key-face-hover: var(--nc-color-surface-sunken); --nc-key-face-pressed: var(--nc-color-surface-sunken);
