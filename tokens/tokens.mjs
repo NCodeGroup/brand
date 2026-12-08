@@ -263,11 +263,11 @@ export const type = {
       "Arial",
       "sans-serif"
     ],
-    "fontSize": "2.25rem",
-    "fontWeight": 700,
-    "lineHeight": 1.1944,
+    "fontSize": "1.875rem",
+    "fontWeight": 600,
+    "lineHeight": 1.2667,
     "fontStretch": "100%",
-    "letterSpacing": "-0.02em"
+    "letterSpacing": "-0.012em"
   },
   "heading": {
     "fontFamily": [
@@ -299,11 +299,11 @@ export const type = {
       "Arial",
       "sans-serif"
     ],
-    "fontSize": "1.75rem",
-    "fontWeight": 700,
-    "lineHeight": 1.25,
+    "fontSize": "1.375rem",
+    "fontWeight": 600,
+    "lineHeight": 1.2727,
     "fontStretch": "100%",
-    "letterSpacing": "-0.02em"
+    "letterSpacing": "-0.012em"
   },
   "subheading": {
     "fontFamily": [
@@ -335,11 +335,11 @@ export const type = {
       "Arial",
       "sans-serif"
     ],
-    "fontSize": "1.375rem",
-    "fontWeight": 700,
-    "lineHeight": 1.3636,
+    "fontSize": "1.125rem",
+    "fontWeight": 600,
+    "lineHeight": 1.3333,
     "fontStretch": "100%",
-    "letterSpacing": "-0.02em"
+    "letterSpacing": "-0.012em"
   },
   "minor": {
     "fontFamily": [
@@ -371,9 +371,9 @@ export const type = {
       "Arial",
       "sans-serif"
     ],
-    "fontSize": "1.125rem",
+    "fontSize": "1rem",
     "fontWeight": 400,
-    "lineHeight": 1.6111,
+    "lineHeight": 1.625,
     "fontStretch": "100%",
     "letterSpacing": "0"
   },
@@ -407,9 +407,9 @@ export const type = {
       "Arial",
       "sans-serif"
     ],
-    "fontSize": "1.0625rem",
+    "fontSize": "1rem",
     "fontWeight": 400,
-    "lineHeight": 1.75,
+    "lineHeight": 1.625,
     "fontStretch": "100%",
     "letterSpacing": "0"
   },
@@ -425,9 +425,9 @@ export const type = {
       "Arial",
       "sans-serif"
     ],
-    "fontSize": "0.9375rem",
+    "fontSize": "0.875rem",
     "fontWeight": 400,
-    "lineHeight": 1.3333,
+    "lineHeight": 1.4286,
     "fontStretch": "100%",
     "letterSpacing": "0"
   },
@@ -443,9 +443,9 @@ export const type = {
       "Arial",
       "sans-serif"
     ],
-    "fontSize": "0.9375rem",
+    "fontSize": "0.875rem",
     "fontWeight": 500,
-    "lineHeight": 1.3333,
+    "lineHeight": 1.4286,
     "fontStretch": "100%",
     "letterSpacing": "0"
   },
@@ -461,9 +461,9 @@ export const type = {
       "Arial",
       "sans-serif"
     ],
-    "fontSize": "1rem",
+    "fontSize": "0.8125rem",
     "fontWeight": 600,
-    "lineHeight": 1.375,
+    "lineHeight": 1.3846,
     "fontStretch": "100%",
     "letterSpacing": "0"
   },
@@ -479,9 +479,9 @@ export const type = {
       "Arial",
       "sans-serif"
     ],
-    "fontSize": "0.875rem",
+    "fontSize": "0.8125rem",
     "fontWeight": 400,
-    "lineHeight": 1.4286,
+    "lineHeight": 1.3846,
     "fontStretch": "100%",
     "letterSpacing": "0"
   },
@@ -568,9 +568,9 @@ export const type = {
       "Consolas",
       "monospace"
     ],
-    "fontSize": "0.875rem",
+    "fontSize": "0.8125rem",
     "fontWeight": 400,
-    "lineHeight": 1.7143,
+    "lineHeight": 1.6154,
     "fontStretch": "75%",
     "letterSpacing": "0"
   },

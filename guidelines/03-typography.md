@@ -53,24 +53,24 @@ Every heading role is at width 100%, and `label` is the one narrow role.
 |---|---|---|---|---|---|---|
 | `headline` | Instrument Sans | 52 / 56 | 700 | 100% | -0.03em | The one headline of a landing page |
 | `title` | Instrument Sans | 40 / 43 | 600 | 100% | -0.022em | The title of a page |
-| `title-long` | Instrument Sans | 36 / 43 | 700 | 100% | -0.02em | The title of a page that is read |
+| `title-long` | Instrument Sans | 30 / 38 | 600 | 100% | -0.012em | The title of a page that is read |
 | `heading` | Instrument Sans | 24 / 28 | 600 | 100% | -0.012em | A section |
-| `heading-long` | Instrument Sans | 28 / 35 | 700 | 100% | -0.02em | A section of a page that is read |
+| `heading-long` | Instrument Sans | 22 / 28 | 600 | 100% | -0.012em | A section of a page that is read |
 | `subheading` | Instrument Sans | 20 / 26 | 600 | 100% | -0.012em | A group within a section, the title of a dialog |
-| `subheading-long` | Instrument Sans | 22 / 30 | 700 | 100% | -0.02em | The third heading level of a page that is read |
+| `subheading-long` | Instrument Sans | 18 / 24 | 600 | 100% | -0.012em | The third heading level of a page that is read |
 | `minor` | Instrument Sans | 16 / 21 | 600 | 100% | 0 | The smallest heading |
-| `lead` | Instrument Sans | 18 / 29 | 400 | 100% | 0 | The first paragraph of a page that is read |
+| `lead` | Instrument Sans | 16 / 26 | 400 | 100% | 0 | The first paragraph of a page that is read |
 | `body` | Instrument Sans | 16 / 24 | 400 | 100% | 0 | Running text outside long-form pages |
-| `reading` | Instrument Sans | 17 / 30 | 400 | 100% | 0 | The text of a page that is read, on the measure |
-| `nav` | Instrument Sans | 15 / 20 | 400 | 100% | 0 | An entry of a documentation page's navigation |
-| `nav-current` | Instrument Sans | 15 / 20 | 500 | 100% | 0 | The current entry of a documentation page's navigation |
-| `nav-group` | Instrument Sans | 16 / 22 | 600 | 100% | 0 | A group of a documentation page's navigation, in sentence case |
-| `index` | Instrument Sans | 14 / 20 | 400 | 100% | 0 | An entry of a page's index of its headings |
+| `reading` | Instrument Sans | 16 / 26 | 400 | 100% | 0 | The text of a page that is read, on the measure |
+| `nav` | Instrument Sans | 14 / 20 | 400 | 100% | 0 | An entry of a documentation page's navigation |
+| `nav-current` | Instrument Sans | 14 / 20 | 500 | 100% | 0 | The current entry of a documentation page's navigation |
+| `nav-group` | Instrument Sans | 13 / 18 | 600 | 100% | 0 | A group of a documentation page's navigation, in sentence case |
+| `index` | Instrument Sans | 13 / 18 | 400 | 100% | 0 | An entry of a page's index of its headings |
 | `ui` | Instrument Sans | 14 / 21 | 400 | 100% | 0 | The interface |
 | `field` | Instrument Sans | 13 / 17 | 600 | 100% | 0 | The label of a field: sentence case, because a form is read, not scanned |
 | `label` | Instrument Sans | 11 / 13 | 600 | 82% | 0.08em, uppercase | Engraved: the kind of a boundary, and the one capitals label of a page that is read |
 | `value` | Martian Mono | 13 / 18 | 500 | 75% | -0.01em | Displayed: anything read off the system |
-| `code` | Martian Mono | 14 / 24 | 400 | 75% | 0 | A listing |
+| `code` | Martian Mono | 13 / 21 | 400 | 75% | 0 | A listing |
 | `readout` | Martian Mono | 12 / 12 | 500 | 100% | 0 | A short value on a screen |
 <!-- /generated:typeroles -->
 

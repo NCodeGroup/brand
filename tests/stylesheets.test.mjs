@@ -112,7 +112,7 @@ describe('Starlight', () => {
     assert.ok(BRANDS.length > 1);
   });
 
-  test("its headings follow the guide: a read page's steps, and the phone's steps at 640 pixels and below", () => {
+  test("its headings follow the guide: a read page's steps at every width, with no rule for a phone", () => {
     const type = m.source.semantic.type;
     const all = rules(read('css/starlight.css'));
     const at = Object.assign({}, ...all.filter((r) => !r.at.length).map((r) => r.declarations));
@@ -122,8 +122,7 @@ describe('Starlight', () => {
     assert.equal(at['--sl-text-h4'], `var(--nc-text-${type.lead.size})`);
     assert.equal(at['--sl-text-code'], `var(--nc-text-${type.code.size})`);
     assert.equal(at['--sl-line-height-headings'], String(type['heading-long'].leading));
-    const phone = Object.assign({}, ...all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)').map((r) => r.declarations));
-    assert.deepEqual(['--sl-text-h1', '--sl-text-h2', '--sl-text-body', '--sl-text-code'].map((n) => phone[n]), ['var(--nc-text-3xl)', 'var(--nc-text-2xl)', 'var(--nc-text-base)', 'var(--nc-text-sm)']);
+    assert.deepEqual(all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)'), [], 'a rule that sets a size for a phone');
     for (const step of ['xl', '2xl', '3xl', '4xl', '5xl', '6xl']) assert.equal(at[`--sl-text-${step}`], `var(--nc-text-${step})`, step);
   });
 
@@ -139,23 +138,24 @@ describe('long-form density', () => {
   const size = (step) => m.source.base.font.size[step].value * 16;
   const type = m.source.semantic.type;
 
-  test('long-form text is 17 pixels on a line of 1.75, above the body size, on a measure of 80 to 100 characters', () => {
-    assert.equal(size(type.reading.size), 17);
-    assert.equal(m.source.base.font.leading[type.reading.leading], 1.75);
-    assert.ok(size(type.reading.size) > size(type.body.size));
+  test('long-form text is 16 pixels on a line of 1.625, the body size, on a measure of 80 to 100 characters', () => {
+    assert.equal(size(type.reading.size), 16);
+    assert.equal(m.source.base.font.leading[type.reading.leading], 1.625);
+    assert.equal(size(type.reading.size), size(type.body.size));
     // Instrument Sans sets about 0.46 em to a character of English text at the reading size.
     const characters = (m.source.base.size.measure.value * 16) / (size(type.reading.size) * 0.46);
     assert.ok(characters >= 80 && characters <= 100, `the measure holds about ${Math.round(characters)} characters`);
   });
 
-  test('a read page steps from its text to its title in the order the guide gives, each at width 100%', () => {
-    const roles = ['reading', 'lead', 'subheading-long', 'heading-long', 'title-long'];
+  test("a read page's first paragraph is its text's size, and its steps rise from its text to its title, each at width 100%", () => {
+    assert.equal(size(type.lead.size), size(type.reading.size), "lead is the text's size");
+    const roles = ['reading', 'subheading-long', 'heading-long', 'title-long'];
     const steps = roles.map((role) => size(type[role].size));
     assert.deepEqual(steps, [...steps].sort((a, b) => a - b));
     assert.equal(new Set(steps).size, steps.length);
     assert.ok(size(type['title-long'].size) <= size(type.reading.size) * 2.25, 'the title is at most 2.25 times the text');
     assert.ok(size(type.headline.size) <= size(type.reading.size) * 4, 'the headline is at most 4 times the text');
-    for (const role of [...roles, 'headline']) assert.equal(type[role].width, 'text', role);
+    for (const role of [...roles, 'lead', 'headline']) assert.equal(type[role].width, 'text', role);
   });
 
   test('the documentation frame is capped at the width the guide states and centred: the navigation, then the sheet with the index inside it', () => {

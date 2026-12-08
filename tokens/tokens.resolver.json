@@ -746,42 +746,28 @@
                   "value": 0.8125,
                   "unit": "rem"
                 },
-                "$description": "13px: dense interface, code, field labels"
+                "$description": "13px: dense interface, code, field labels, the index and a group of a documentation page's navigation"
               },
               "md": {
                 "$value": {
                   "value": 0.875,
                   "unit": "rem"
                 },
-                "$description": "14px: interface"
-              },
-              "nav": {
-                "$value": {
-                  "value": 0.9375,
-                  "unit": "rem"
-                },
-                "$description": "15px: an entry of a documentation page's navigation"
+                "$description": "14px: interface, and an entry of a documentation page's navigation"
               },
               "base": {
                 "$value": {
                   "value": 1,
                   "unit": "rem"
                 },
-                "$description": "16px"
-              },
-              "reading": {
-                "$value": {
-                  "value": 1.0625,
-                  "unit": "rem"
-                },
-                "$description": "17px: the text of a page that is read"
+                "$description": "16px: text, and the text of a page that is read"
               },
               "lg": {
                 "$value": {
                   "value": 1.125,
                   "unit": "rem"
                 },
-                "$description": "18px: lead"
+                "$description": "18px: the third heading level of a page that is read"
               },
               "xl": {
                 "$value": {
@@ -790,12 +776,12 @@
                 },
                 "$description": "20px"
               },
-              "subheading-long": {
+              "heading-long": {
                 "$value": {
                   "value": 1.375,
                   "unit": "rem"
                 },
-                "$description": "22px: the third heading level of a page that is read"
+                "$description": "22px: a section of a page that is read"
               },
               "2xl": {
                 "$value": {
@@ -804,12 +790,12 @@
                 },
                 "$description": "24px"
               },
-              "heading-long": {
+              "title-long": {
                 "$value": {
-                  "value": 1.75,
+                  "value": 1.875,
                   "unit": "rem"
                 },
-                "$description": "28px: a section of a page that is read"
+                "$description": "30px: the title of a page that is read"
               },
               "3xl": {
                 "$value": {
@@ -817,13 +803,6 @@
                   "unit": "rem"
                 },
                 "$description": "32px"
-              },
-              "title-long": {
-                "$value": {
-                  "value": 2.25,
-                  "unit": "rem"
-                },
-                "$description": "36px: the title of a page that is read"
               },
               "4xl": {
                 "$value": {
@@ -874,7 +853,7 @@
                 "$value": 1.5
               },
               "reading": {
-                "$value": 1.75
+                "$value": 1.625
               }
             },
             "tracking": {
@@ -1099,7 +1078,7 @@
                 "value": 42,
                 "unit": "rem"
               },
-              "$description": "the reading column of long-form documentation: about 86 characters at the reading size"
+              "$description": "the reading column of long-form documentation: about 91 characters at the reading size"
             },
             "bleed": {
               "$value": {
@@ -1323,17 +1302,17 @@
               "$value": {
                 "fontFamily": "{font.family.sans}",
                 "fontSize": "{font.size.title-long}",
-                "fontWeight": "{font.weight.bold}",
+                "fontWeight": "{font.weight.semibold}",
                 "letterSpacing": {
-                  "value": -0.045,
+                  "value": -0.0225,
                   "unit": "rem"
                 },
-                "lineHeight": 1.1944
+                "lineHeight": 1.2667
               },
               "$extensions": {
                 "org.ncode.instrument": {
                   "fontStretch": "100%",
-                  "letterSpacing": "-0.02em",
+                  "letterSpacing": "-0.012em",
                   "css": "--nc-type-title-long",
                   "cssStretch": {
                     "property": "--nc-type-title-long-stretch",
@@ -1341,7 +1320,7 @@
                   },
                   "cssTracking": {
                     "property": "--nc-type-title-long-tracking",
-                    "value": "-0.02em"
+                    "value": "var(--nc-tracking-heading)"
                   }
                 }
               },
@@ -1379,17 +1358,17 @@
               "$value": {
                 "fontFamily": "{font.family.sans}",
                 "fontSize": "{font.size.heading-long}",
-                "fontWeight": "{font.weight.bold}",
+                "fontWeight": "{font.weight.semibold}",
                 "letterSpacing": {
-                  "value": -0.035,
+                  "value": -0.0165,
                   "unit": "rem"
                 },
-                "lineHeight": 1.25
+                "lineHeight": 1.2727
               },
               "$extensions": {
                 "org.ncode.instrument": {
                   "fontStretch": "100%",
-                  "letterSpacing": "-0.02em",
+                  "letterSpacing": "-0.012em",
                   "css": "--nc-type-heading-long",
                   "cssStretch": {
                     "property": "--nc-type-heading-long-stretch",
@@ -1397,7 +1376,7 @@
                   },
                   "cssTracking": {
                     "property": "--nc-type-heading-long-tracking",
-                    "value": "-0.02em"
+                    "value": "var(--nc-tracking-heading)"
                   }
                 }
               },
@@ -1434,18 +1413,18 @@
             "subheading-long": {
               "$value": {
                 "fontFamily": "{font.family.sans}",
-                "fontSize": "{font.size.subheading-long}",
-                "fontWeight": "{font.weight.bold}",
+                "fontSize": "{font.size.lg}",
+                "fontWeight": "{font.weight.semibold}",
                 "letterSpacing": {
-                  "value": -0.0275,
+                  "value": -0.0135,
                   "unit": "rem"
                 },
-                "lineHeight": 1.3636
+                "lineHeight": 1.3333
               },
               "$extensions": {
                 "org.ncode.instrument": {
                   "fontStretch": "100%",
-                  "letterSpacing": "-0.02em",
+                  "letterSpacing": "-0.012em",
                   "css": "--nc-type-subheading-long",
                   "cssStretch": {
                     "property": "--nc-type-subheading-long-stretch",
@@ -1453,7 +1432,7 @@
                   },
                   "cssTracking": {
                     "property": "--nc-type-subheading-long-tracking",
-                    "value": "-0.02em"
+                    "value": "var(--nc-tracking-heading)"
                   }
                 }
               },
@@ -1490,13 +1469,13 @@
             "lead": {
               "$value": {
                 "fontFamily": "{font.family.sans}",
-                "fontSize": "{font.size.lg}",
+                "fontSize": "{font.size.base}",
                 "fontWeight": "{font.weight.regular}",
                 "letterSpacing": {
                   "value": 0,
                   "unit": "rem"
                 },
-                "lineHeight": 1.6111
+                "lineHeight": 1.625
               },
               "$extensions": {
                 "org.ncode.instrument": {
@@ -1546,13 +1525,13 @@
             "reading": {
               "$value": {
                 "fontFamily": "{font.family.sans}",
-                "fontSize": "{font.size.reading}",
+                "fontSize": "{font.size.base}",
                 "fontWeight": "{font.weight.regular}",
                 "letterSpacing": {
                   "value": 0,
                   "unit": "rem"
                 },
-                "lineHeight": 1.75
+                "lineHeight": 1.625
               },
               "$extensions": {
                 "org.ncode.instrument": {
@@ -1574,13 +1553,13 @@
             "nav": {
               "$value": {
                 "fontFamily": "{font.family.sans}",
-                "fontSize": "{font.size.nav}",
+                "fontSize": "{font.size.md}",
                 "fontWeight": "{font.weight.regular}",
                 "letterSpacing": {
                   "value": 0,
                   "unit": "rem"
                 },
-                "lineHeight": 1.3333
+                "lineHeight": 1.4286
               },
               "$extensions": {
                 "org.ncode.instrument": {
@@ -1602,13 +1581,13 @@
             "nav-current": {
               "$value": {
                 "fontFamily": "{font.family.sans}",
-                "fontSize": "{font.size.nav}",
+                "fontSize": "{font.size.md}",
                 "fontWeight": "{font.weight.medium}",
                 "letterSpacing": {
                   "value": 0,
                   "unit": "rem"
                 },
-                "lineHeight": 1.3333
+                "lineHeight": 1.4286
               },
               "$extensions": {
                 "org.ncode.instrument": {
@@ -1630,13 +1609,13 @@
             "nav-group": {
               "$value": {
                 "fontFamily": "{font.family.sans}",
-                "fontSize": "{font.size.base}",
+                "fontSize": "{font.size.sm}",
                 "fontWeight": "{font.weight.semibold}",
                 "letterSpacing": {
                   "value": 0,
                   "unit": "rem"
                 },
-                "lineHeight": 1.375
+                "lineHeight": 1.3846
               },
               "$extensions": {
                 "org.ncode.instrument": {
@@ -1658,13 +1637,13 @@
             "index": {
               "$value": {
                 "fontFamily": "{font.family.sans}",
-                "fontSize": "{font.size.md}",
+                "fontSize": "{font.size.sm}",
                 "fontWeight": "{font.weight.regular}",
                 "letterSpacing": {
                   "value": 0,
                   "unit": "rem"
                 },
-                "lineHeight": 1.4286
+                "lineHeight": 1.3846
               },
               "$extensions": {
                 "org.ncode.instrument": {
@@ -1799,13 +1778,13 @@
             "code": {
               "$value": {
                 "fontFamily": "{font.family.mono}",
-                "fontSize": "{font.size.md}",
+                "fontSize": "{font.size.sm}",
                 "fontWeight": "{font.weight.regular}",
                 "letterSpacing": {
                   "value": 0,
                   "unit": "rem"
                 },
-                "lineHeight": 1.7143
+                "lineHeight": 1.6154
               },
               "$extensions": {
                 "org.ncode.instrument": {
