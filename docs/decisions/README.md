@@ -80,7 +80,7 @@ records are indexed in [project-template/](project-template/README.md).
 | [1010](1010-the-guide-and-the-specimens-are-published-on-github-pages-from-committed-files.md) | The guide and the specimens are published on GitHub Pages from committed files (amends 1000) | Accepted (amended by 1015) |
 | [1011](1011-the-design-tokens-resolver-file-is-one-self-contained-document-with-a-theme-modifier.md) | The Design Tokens resolver file is one self-contained document with a theme modifier | Accepted |
 | [1012](1012-the-syntax-theme-names-the-screens-tokens-rather-than-their-colors.md) | The syntax theme names the screen's tokens rather than their colors | Accepted (amended by 1020) |
-| [1013](1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md) | Slides are a Marp theme, and the email and the theme carry every value written out | Accepted |
+| [1013](1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md) | Slides are a Marp theme, and the email and the theme carry every value written out | Accepted (amended by 1030) |
 | [1014](1014-a-release-is-drafted-with-its-archive-and-published-immutable.md) | A release is drafted with its archive and published immutable (amends 1009) | Accepted |
 | [1015](1015-the-guide-and-the-specimens-are-served-at-brand-ncode-io.md) | The guide and the specimens are served at brand.ncode.io (amends 1010) | Accepted |
 | [1016](1016-inline-code-is-a-tint-without-an-edge-and-a-run-in-label-is-italic.md) | Inline code is a tint without an edge, and a run-in label is italic | Accepted |
@@ -97,3 +97,4 @@ records are indexed in [project-template/](project-template/README.md).
 | [1027](1027-the-tokens-only-the-instrument-grammar-used-are-retired.md) | The tokens only the Instrument grammar used are retired | Accepted |
 | [1028](1028-the-system-keeps-the-name-instrument-and-its-file-names.md) | The system keeps the name Instrument and its file names | Accepted |
 | [1029](1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md) | An application's names are in sentence case, and only a boundary's kind is engraved | Accepted |
+| [1030](1030-the-email-and-the-slides-take-the-calm-style.md) | The email and the slides take the calm style (amends 1013) | Accepted |
