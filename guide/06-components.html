@@ -127,9 +127,9 @@ A waiting state is a word that says what is awaited, in a live region, <code>rol
 <p>A deep field of the secondary hue with lit type on it. Class <code>.screen</code>, and <code>.readout</code> for one value.</p>
 <ul>
 <li><em>Rule.</em> A drawing of memory or of a terminal is drawn on a screen, flat
-(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md">the decision</a>). A screen is
-the same in both themes. The screens of the pages not yet redrawn, <code>.screen</code> and <code>.readout</code>, keep a shade under
-their top edge, <code>--nc-color-screen-shade</code>, until each page is redrawn.</li>
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md">the decision</a>): memory
+cells, <code>.cell</code>, the lattice of boundaries a setting passes through, <code>.lattice</code>, and a terminal. A screen is the same
+in both themes, and neither <code>.screen</code> nor <code>.readout</code> draws a shade under its top edge.</li>
 <li><em>Do.</em> Light a line to point at it. Keep amber, <code>--nc-color-screen-hot</code>, for literals and for sensitive values.
 Everywhere else, code, a document or a secret goes in a quiet listing, below: keep it to the lines the paragraph
 explains, and set one name as inline code in the sentence.</li>
@@ -203,7 +203,9 @@ in the documentation scene, <code>.docs__frame</code>, and <a class="link" href=
 <ul>
 <li><em>Rule.</em> A key is flat on a page that is read: it keeps its face and edge and does not move. A table has no frame,
 and its head is in sentence case.</li>
-<li><em>Don't.</em> Don't put a lamp, a plate, a screen or an engraved name on a page that is read, except the index's name.</li>
+<li><em>Don't.</em> Don't put a lamp, a plate, a screen or an engraved name on a page that is read, except the index's name.
+A product page keeps the screen of its lattice and the engraved kind of its boundaries
+(<a class="link" href="05-layout.html#landing-and-product-pages">Landing and Product Pages</a>).</li>
 </ul>
 <h2 id="the-rest-of-the-kit">The Rest of the Kit</h2>
 <div class="tableframe wide"><table class="table">

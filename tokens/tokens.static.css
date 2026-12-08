@@ -145,7 +145,7 @@
 
   --nc-border-hair: 1px;
   --nc-border-bold: 2px;
-  --nc-travel: 2px; /* the depth of the shade under a screen's top edge, which the pages not yet redrawn draw; a key has no travel */
+  --nc-travel: 2px; /* the depth of the shade under a screen's top edge, which no screen draws; a key has no travel */
   --nc-focus-width: 2px;
   --nc-focus-gap: 2px;
   --nc-control-sm: 1.75rem; /* 28px */

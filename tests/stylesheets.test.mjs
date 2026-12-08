@@ -337,6 +337,54 @@ describe('an application is flat', () => {
   });
 });
 
+describe('the product page', () => {
+  const css = read('css/base.css');
+
+  test('a screen and a readout are flat: neither draws a shade under its top edge', () => {
+    for (const selector of ['.screen', '.readout']) {
+      const rule = find(rules(css), selector).find((r) => !r.at.length);
+      assert.ok(rule, selector);
+      assert.ok(!('box-shadow' in rule.declarations), `${selector} { box-shadow: ${rule.declarations['box-shadow']} }`);
+    }
+  });
+
+  test('its scene draws no lip, glint, shade or travel, no shadow and nothing that moves', () => {
+    const start = css.lastIndexOf('/*', css.indexOf('scene: landing and product'));
+    const end = css.lastIndexOf('/*', css.indexOf('scene: states'));
+    assert.ok(start > 0 && end > start, 'the scene: landing and product, before the scene: states');
+    const scope = rules(css.slice(start, end));
+    assert.ok(scope.length > 40, `${scope.length} rules`);
+    const depth = /var\(--nc-(travel|color-(lip|glint|shade|screen-shade|primary-lip|danger-lip|lamp-unlit)|elevation-(recessed|flush|raised|floating))\)/;
+    for (const { selector, declarations } of scope) {
+      for (const [property, value] of Object.entries(declarations)) assert.ok(!depth.test(value), `${selector} { ${property} }`);
+      assert.ok(!('box-shadow' in declarations), `${selector} { box-shadow: ${declarations['box-shadow']} }`);
+      if (declarations.transform) assert.equal(declarations.transform, 'none', selector);
+    }
+  });
+
+  test("the parts below the copy stand one gap apart, set in one rule, as far apart as a landing page's sections", () => {
+    const top = rules(css).filter((rule) => !rule.at.length);
+    const parts = ['.claims', '.sectionhead', '.cta', '.sitefoot'];
+    const shared = top.filter((rule) => parts.every((selector) => find([rule], selector).length));
+    assert.equal(shared.length, 1, 'one rule sets the gap of the four');
+    assert.equal(shared[0].declarations['margin-top'], find(top, '.landing__section')[0].declarations['margin-top']);
+    for (const selector of parts) {
+      for (const rule of find(top, selector).filter((r) => r !== shared[0])) {
+        assert.ok(!('margin-top' in rule.declarations || 'margin' in rule.declarations), `${selector} { margin }`);
+      }
+    }
+  });
+
+  test("its markup draws no lamp, plate, readout, tag or chip, one screen, and engraves only a boundary's kind", () => {
+    const classes = [...read('specimens/product.html').matchAll(/class="([^"]*)"/g)].flatMap((match) => match[1].split(/\s+/));
+    for (const name of ['lamp', 'plate', 'plate--raised', 'readout', 'tag', 'chip']) assert.ok(!classes.includes(name), `product.html draws .${name}`);
+    assert.equal(classes.filter((name) => name === 'screen').length, 1, 'one screen, the lattice');
+    const engraved = classes.filter((name) => name === 'label').length;
+    const boundaries = classes.filter((name) => name === 'boundary').length;
+    assert.ok(boundaries > 0 && engraved === boundaries, `${engraved} engraved names for ${boundaries} boundaries`);
+  });
+});
+
 describe('the foundations page', () => {
   test('every swatch\'s step, hex and ratio reach 4.5 to 1 against the ink foundations.css paints them in', () => {
     const sheet = rules(read('specimens/foundations.css'));
