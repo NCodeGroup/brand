@@ -8,7 +8,7 @@
 
 An application takes the calm style that [1019](1019-pages-that-are-read-take-the-calm-style.md) gave pages that are
 read ([1022](1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md)). The console draws no lamps,
-lips or display screen, and the name Instrument came from the grammar that drew them. Five files carry the name in
+lips or display screen, and the name Instrument is the system's, not one grammar's. Five files carry the name in
 their paths. Consumers vendor files from a tagged release by path and check their hashes
 ([1001](1001-consumers-vendor-files-from-a-tagged-release-and-check-their-hashes.md)), so a path is part of what a
 consumer depends on.

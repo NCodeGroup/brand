@@ -50,7 +50,7 @@ This record removes none.
 ## Options considered
 
 - **List them and remove each when its last reader is redrawn** (chosen). The list says which tokens the calm style
-  drops, and no consumer breaks before its file is redrawn.
+  does not draw, and no consumer breaks before its file is redrawn.
 - **Remove them in this release.** Rejected: pages, the email and Material UI's data still read them, and a release
   would break those consumers.
 - **Keep them.** Rejected: a token no style needs invites the grammar back.
@@ -58,7 +58,7 @@ This record removes none.
 ## Consequences
 
 - The tokens listed under "go" stay in `src/tokens.source.json` and in the generated files until their last reader is
-  redrawn. A new style does not read them.
+  redrawn. The calm style does not read them.
 - Removing a token raises the minor version before 1.0.0, and the changelog entry of that release names it.
 - The tokens that stay are the ones a consumer reads, so a theme built on them keeps working.
 

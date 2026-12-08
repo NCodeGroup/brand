@@ -11,8 +11,8 @@ on the deep blue screen. The design keeps the screen roles because "a drawing of
 screen"
 ([the design](https://github.com/NCodeGroup/docs/blob/153e37673df50da024d7a54fd0e10370d6f10558/sketch/DESIGN.md),
 section 3). A deep blue field in every bar and under every value is the loud field
-[1019](1019-pages-that-are-read-take-the-calm-style.md) took off the pages that are read, and it competes with the one
-accent. An application that takes the calm style needs a rule for what stays on the screen and what leaves it.
+a page that is read does not have ([1019](1019-pages-that-are-read-take-the-calm-style.md)), and it competes with the
+one accent. An application that takes the calm style needs a rule for what stays on the screen and what leaves it.
 
 ## Decision
 
@@ -40,7 +40,7 @@ it.**
   roles because "a drawing of memory or of a terminal is still a screen", and the screen's lit inks are what draw
   bytes lit and zeroed.
 - **The screen on every surface of an application.** Rejected: a deep blue field in every bar and under every value
-  is the loud field 1019 took off read pages, and it breaks the one accent.
+  is the loud field a page that is read does not have (1019), and it breaks the one accent.
 - **The quiet listing everywhere.** Rejected: a drawing of memory shows bytes lit and zeroed, which the screen's lit
   inks draw and a quiet listing has no ink for.
 

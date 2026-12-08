@@ -11,7 +11,7 @@
 console, the sign-in pages, consent, settings, states, the product page, email and slides in the Instrument grammar.
 An application is used, not read: a control must show its edge, that it can be pressed or filled, its focus and that it
 is pressed. The Instrument grammar draws a control with a lip, a glint, a travel and a shade, which the calm style
-drops ([the design](https://github.com/NCodeGroup/docs/blob/153e37673df50da024d7a54fd0e10370d6f10558/sketch/DESIGN.md),
+does not draw ([the design](https://github.com/NCodeGroup/docs/blob/153e37673df50da024d7a54fd0e10370d6f10558/sketch/DESIGN.md),
 sections 2 and 4).
 
 ## Decision
@@ -33,7 +33,7 @@ sections 2 and 4).
    `0 28px 64px -16px` `shadow`.
 6. The contrast gate holds every edge at 3 to 1 and every label at 4.5 to 1 in both themes through its pairings
    ([1006](1006-contrast-is-computed-in-node-and-the-tenant-derivation-guards-it.md)), and it measures the edge of a
-   control on `sheet` too. A tenant's color drives only the primary key, which the derivation guards as before.
+   control on `sheet` too. A tenant's color drives only the primary key, which the derivation guards.
 7. The console takes the calm style, as 1022 to 1026 say. The sign-in pages, consent, settings, states, the product
    page, email and slides keep the Instrument grammar until each is redrawn as work of its own.
 
@@ -51,7 +51,7 @@ sections 2 and 4).
   the `recessed`, `flush` and `raised` shadows.
 - `tests/stylesheets.test.mjs` ("an application is flat") and `tools/shoot.mjs` (the console) fail on them.
 - Every specimen that uses these controls takes the drawing.
-- The value of `elevation-overlay` changes, a minor version before 1.0.0
+- The value of `elevation-overlay` is one soft shadow, and a value change is a minor version before 1.0.0
   ([1004](1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md)).
 
 ## References

@@ -7,7 +7,7 @@
 ## Context
 
 The Instrument grammar tells a state by a lamp: a small light beside the current entry of a selector, beside a latched
-key and beside a status. A page that is read drops the lamp, and its navigation marks the current entry by color,
+key and beside a status. A page that is read has no lamp, and its navigation marks the current entry by color,
 weight and a line
 ([1021](1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md)). An application takes the
 calm style as well ([1022](1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md)), so it needs one
@@ -30,8 +30,8 @@ works alone ([guidelines/10-accessibility.md](../../guidelines/10-accessibility.
    in `text-secondary`.
 4. A radio keeps its dot in a ring, a switch keeps its I or O and its position, and a boundary keeps its icon, its
    word and its fill.
-5. The lamp leaves an application: the console draws none, and `.lamp` stays in `css/base.css` only for the pages not
-   yet redrawn.
+5. An application draws no lamp: the console draws none, and `.lamp` is in `css/base.css` only for the pages not yet
+   redrawn.
 
 ## Options considered
 
