@@ -57,6 +57,13 @@ data is one sheet, `--nc-color-sheet`, edged by a hairline, with the 14-pixel ra
 ([the decision](../docs/decisions/1024-the-consoles-workspace-is-one-sheet-between-the-boundarys-braces.md)). A table's
 unused rows keep the row rhythm, ruled but empty.
 
+A client's page is the console's densest form. Its head is the key back to the list, the client's ID as its title in
+the value voice, and a line of its kind, its status and the day it was created, with the client's tabs at its end.
+Below the head the form's sections stand in a column, two fields to a row, and a rail 22.5 rem wide beside them holds
+what the system reads off: the settings in effect and their limits. The rail stands on the sheet with a hairline at
+its start, and at 1088 pixels and below it moves under the form. The save bar stays at the foot of the sheet while
+the form scrolls under it.
+
 ## Breakpoints
 
 Media queries cannot read custom properties, so `css/base.css` repeats these numbers, and `tokens/tokens.mjs` and

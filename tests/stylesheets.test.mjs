@@ -305,6 +305,10 @@ describe('an application is flat', () => {
   test("the console's markup draws no lamp", () => {
     assert.doesNotMatch(read('specimens/console.html'), /class="[^"]*\blamp/);
   });
+
+  test("a client's settings draw no lamp, no screen and no engraved tag", () => {
+    assert.doesNotMatch(read('specimens/settings.html'), /class="[^"]*\b(lamp|screen|tag)\b/);
+  });
 });
 
 describe('the foundations page', () => {

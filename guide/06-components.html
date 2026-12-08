@@ -32,7 +32,7 @@
   </a>
 
   <div class="sitebar__tools">
-    <span class="sitebar__version"><span class="vh">Version </span>v0.19.0</span>
+    <span class="sitebar__version"><span class="vh">Version </span>v0.20.0</span>
     <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
@@ -163,6 +163,22 @@ page, and who is signed in.</li>
 <li><em>Do.</em> Keep it in view. The bar is sticky, so the boundary is on screen at every scroll position and on a phone.</li>
 <li><em>Don't.</em> Don't put a key, a link or a field on it. Don't add a second display to a page.</li>
 </ul>
+<h2 id="a-clients-settings">A Client's Settings</h2>
+<p>The parts of a form that saves. Classes <code>.field--switch</code>, <code>.listing--json</code>, <code>.savebar</code> and <code>.secret</code>.</p>
+<ul>
+<li><em>Rule.</em> A switch row is the switch and what it switches, edged by a hairline on the sheet, with no fill: the name
+and its explanation at the start, and the switch at the end of the line. The settings in effect are a document read
+off the system, so they are a quiet listing, <code>.listing--json</code>, with each limit on a marked line. The save bar says
+its state as a status: <code>.status--warning</code> for changes not saved, <code>.status--danger</code> for a field to correct, and
+<code>.status--success</code> once saved
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md">the decision</a>).
+A secret shown once is its value in <code>--nc-color-code-literal</code> on <code>--nc-color-code-surface</code>, edged by
+<code>--nc-color-code-border</code>, with its copy key
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md">the decision</a>).</li>
+<li><em>Do.</em> Say that a part is read-only in a word beside the <code>lock</code> icon. Keep the save key disabled while a field is in
+error.</li>
+<li><em>Don't.</em> Don't put the settings in effect or a secret on a screen. Don't mark a part with an engraved tag.</li>
+</ul>
 <h2 id="hazard-tape">Hazard Tape</h2>
 <p>Classes <code>.hazard</code> and <code>.alert--warning</code>. Tape means "this is not routine": <a class="link" href="04-shape-and-depth.html#hazard-tape">Shape, depth and the brace</a>
 has its rule.</p>
@@ -212,6 +228,7 @@ and its head is in sentence case.</li>
         <li><a class="toc__link" href="#names-and-values">Names and Values</a></li>
         <li><a class="toc__link" href="#the-boundary-plate">The Boundary Plate</a></li>
         <li><a class="toc__link" href="#the-display">The Display</a></li>
+        <li><a class="toc__link" href="#a-clients-settings">A Client's Settings</a></li>
         <li><a class="toc__link" href="#hazard-tape">Hazard Tape</a></li>
         <li><a class="toc__link" href="#on-a-page-that-is-read">On a Page That Is Read</a></li>
         <li><a class="toc__link" href="#the-rest-of-the-kit">The Rest of the Kit</a></li>
