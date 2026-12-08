@@ -315,6 +315,13 @@ describe('an application is flat', () => {
   test("the console's markup draws no lamp", () => {
     assert.doesNotMatch(read('specimens/console.html'), /class="[^"]*\blamp/);
   });
+
+  test('the sign-in, consent and states markup draws no lamp, plate, screen or engraved name', () => {
+    for (const page of ['signin', 'consent']) {
+      const classes = [...read(`specimens/${page}.html`).matchAll(/class="([^"]*)"/g)].flatMap((match) => match[1].split(/\s+/));
+      for (const name of ['lamp', 'plate', 'plate--raised', 'screen', 'readout', 'label']) assert.ok(!classes.includes(name), `${page}.html draws .${name}`);
+    }
+  });
 });
 
 describe('the foundations page', () => {
