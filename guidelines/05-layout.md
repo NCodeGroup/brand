@@ -20,19 +20,19 @@ A key is flat and doesn't move. A table row is 40 pixels high and its head 36.
 
 A documentation page is read for minutes at a time: its text is set large enough to rest on, and space, not lines,
 tells its parts apart ([the decision](../docs/decisions/1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md)).
-Text runs on a 42 rem measure, `--nc-measure`, at 17 pixels on a line of 1.75, the `reading` role: about 86
-characters to a line. The first paragraph is 18 pixels, `lead`, the title 36, `title-long`, a section's heading 28,
-`heading-long`, and its third level 22, `subheading-long`. On a phone text is 16 pixels on a line of 28, the title 32
-and a section's heading 24.
+Text runs on a 42 rem measure, `--nc-measure`, at 16 pixels on a line of 1.625, the `reading` role: about 91
+characters to a line. The first paragraph is 16 pixels too, `lead`, the title 30, `title-long`, a section's heading
+22, `heading-long`, and its third level 18, `subheading-long`. A phone takes the same sizes
+([the decision](../docs/decisions/1031-long-form-text-is-16-pixels-on-a-line-of-1-625-and-one-scale-serves-every-width.md)).
 
 The head of a page is its title, its first paragraph and one rule under them; it has no breadcrumb. A section starts
 56 pixels after the text before it, with no rule, and blocks of text stand 20 pixels apart. Listings and tables start
 `--nc-bleed`, 20 pixels, before the text and take the width of the column, so what is in them lines up with the
-text: a column of 53 rem holds a listing line of 95 characters at 14 pixels inside the listing's padding. On a phone
-a listing runs from edge to edge of the sheet, at 13 pixels.
+text: a column of 50 rem holds a listing line of 95 characters at 13 pixels inside the listing's padding. On a phone
+a listing runs from edge to edge of the sheet.
 
 The site bar is 4 rem high, with 1.5 rem at its sides. Below it the navigation, 17 rem wide, stands on the page, and
-one sheet beside it holds the text and the index of the page's headings: the column of up to 53 rem, then, 2.5 rem
+one sheet beside it holds the text and the index of the page's headings: the column of up to 50 rem, then, 2.5 rem
 away, the index, 11 rem wide. The sheet is `--nc-color-sheet`, edged by a hairline, with the 14-pixel radius
 `--nc-radius-module`, and padded 2.5 rem. The navigation and the sheet stand together in the middle of the window and
 are no wider than 90 rem together, so the index stays beside the text it indexes. At 1280 pixels and below the index
@@ -42,9 +42,9 @@ is left out. At 960 pixels and below the navigation is a sheet over the page, an
 
 A package's landing page stands in the frame of a documentation page: the site bar, then one sheet with no navigation
 and no index. The sheet holds the package's ID, the headline, one line under it, two keys and the install command,
-then the page's sections in their order, each under a heading of 28 pixels. No picture stands beside the copy and no
+then the page's sections in their order, each under a heading of 22 pixels. No picture stands beside the copy and no
 badge is in the first screen: the first screen says what the package is and how to get it. The headline is 52 pixels,
-the `headline` role, 48 at 1088 pixels and below and 40 on a phone. The line under it is 18 pixels on a measure of 36
+the `headline` role, 48 at 1088 pixels and below and 40 on a phone. The line under it is 16 pixels on a measure of 36
 rem. The keys are the interface's, 36 pixels, and 44 on a phone: a landing page is read at a desk like the
 documentation it leads to.
 
