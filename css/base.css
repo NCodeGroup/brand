@@ -451,7 +451,6 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   min-width: 1.75rem; height: 1.5rem; padding: 0 0.4375rem;
   border-radius: var(--nc-radius-plate);
   background: var(--nc-color-screen);
-  box-shadow: inset 0 var(--nc-travel) 0 var(--nc-color-screen-shade);
   color: var(--nc-color-on-screen);
   font: var(--nc-type-readout); font-stretch: var(--nc-width-readout); font-feature-settings: "zero" 1;
   font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -645,7 +644,6 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   position: relative; overflow: hidden;
   border-radius: var(--nc-radius-panel);
   background: var(--nc-color-screen);
-  box-shadow: inset 0 var(--nc-travel) 0 var(--nc-color-screen-shade);
   color: var(--nc-color-on-screen-secondary);
 }
 .screen__head {

@@ -311,6 +311,18 @@ describe('an application is flat', () => {
   });
 });
 
+describe('the product page', () => {
+  const css = read('css/base.css');
+
+  test('a screen and a readout are flat: neither draws a shade under its top edge', () => {
+    for (const selector of ['.screen', '.readout']) {
+      const rule = find(rules(css), selector).find((r) => !r.at.length);
+      assert.ok(rule, selector);
+      assert.ok(!('box-shadow' in rule.declarations), `${selector} { box-shadow: ${rule.declarations['box-shadow']} }`);
+    }
+  });
+});
+
 describe('the foundations page', () => {
   test('every swatch\'s step, hex and ratio reach 4.5 to 1 against the ink foundations.css paints them in', () => {
     const sheet = rules(read('specimens/foundations.css'));
