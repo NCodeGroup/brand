@@ -15,6 +15,26 @@ const light = resolveColors(m, 'light');
 const dark = resolveColors(m, 'dark');
 const version = readJson('package.json').version;
 
+// The Instrument grammar's depth, which the calm style never draws (docs/decisions/1022, 1027): the colors of a lip, a
+// glint and a shade. A placeholder or a slot that names one writes its value; travel and the shadows have no kind.
+const DEPTH = ['lip', 'glint', 'shade', 'screen-shade', 'primary-lip', 'danger-lip'];
+// A shadow, an inset edge or a part that moves, written by hand.
+const MOVES = /box-shadow|\binset\b|(?<!text-)transform|translate/;
+
+/** Each color a source's placeholders and slots name that is a depth color, a slot's `_` read as `-`. */
+function depthNames(source) {
+  const placeholders = [...source.matchAll(/\[\[(?:color|dark):([\w-]+)\]\]/g)].map((match) => match[1]);
+  const slots = [...source.matchAll(/\{\{ ([a-z_]+) \}\}/g)].map((match) => match[1].replaceAll('_', '-'));
+  return [...placeholders, ...slots].filter((name) => DEPTH.includes(name));
+}
+
+/** The values the depth colors take in `themes` that no other color role there shares, so finding one finds a depth. */
+function depthValues(...themes) {
+  const values = new Set(themes.flatMap((theme) => DEPTH.map((name) => theme[name])));
+  for (const theme of themes) for (const [name, value] of Object.entries(theme)) if (!DEPTH.includes(name)) values.delete(value);
+  return [...values];
+}
+
 describe('lib/templates.mjs', () => {
   test('fills a color role with its light value, and a dark one with its dark value', () => {
     assert.equal(fillTokens('[[color:text]]', m), light.text);
@@ -82,7 +102,7 @@ describe('lib/templates.mjs', () => {
 describe('email/instrument.html', () => {
   const html = read('email/instrument.html');
   const colors = new Set(Object.values(light));
-  const colorSlots = ['on_primary', 'on_screen', 'primary', 'primary_edge', 'primary_lip', 'screen'];
+  const colorSlots = ['on_primary', 'primary', 'primary_edge'];
 
   test('has no placeholder, custom property, style element, stylesheet or script', () => {
     assert.doesNotMatch(html, /\[\[|var\(|--nc-|<style|<link|<script/);
@@ -105,11 +125,19 @@ describe('email/instrument.html', () => {
     for (const hex of hexes) assert.ok(colors.has(hex), `${hex} is not a color of the light theme`);
   });
 
-  test('colors the page with its role, and the key with its lip and the screen with their slots', () => {
+  test('colors the page and its sheet with their roles, the key with its slots and the code as a listing', () => {
     assert.ok(html.includes(`<body style="margin:0;padding:0;background-color:${light.page};">`));
-    assert.ok(html.includes('background-color:{{ primary }};border:1px solid {{ primary_edge }};border-bottom:2px solid {{ primary_lip }};'));
+    assert.ok(html.includes(`background-color:${light.sheet};border:1px solid ${light.border};border-radius:14px;`));
+    assert.ok(html.includes('background-color:{{ primary }};border:1px solid {{ primary_edge }};border-radius:6px;'));
     assert.ok(html.includes('color:{{ on_primary }};text-decoration:none;">{{ action_label }}</a>'));
-    assert.ok(html.includes('background-color:{{ screen }};'));
+    assert.ok(html.includes(`background-color:${light['code-surface']};border:1px solid ${light['code-border']};border-radius:10px;`));
+    assert.ok(html.includes(`color:${light['code-literal']};">{{ code }}</td>`));
+  });
+
+  test('draws no lip, glint, shade or travel', () => {
+    assert.deepEqual(depthNames(read('src/email/instrument.html')), []);
+    for (const value of depthValues(light)) assert.ok(!html.includes(value), `holds ${value}`);
+    assert.doesNotMatch(html, MOVES);
   });
 
   test('writes sizes in pixels', () => {
