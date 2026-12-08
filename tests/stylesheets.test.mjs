@@ -287,6 +287,16 @@ describe('an application is flat', () => {
   test('its plates are flat', () => flat(section('plate (card)', 'A readout: a small screen holding one value.')));
   test('its selector and its display are flat', () => flat(section('selector (navigation)', 'scene: console')));
   test('the console scene is flat', () => flat(section('scene: console', 'shared: skip link')));
+  test("the pages a tenant's users see are flat", () => flat(section("scene: the pages a tenant's users see", 'shared: the site bar')));
+
+  test("the tenant's card is one sheet, edged by a hairline, and a tag on it is in sentence case", () => {
+    const card = find(rules(css), '.auth__card').find((r) => !r.at.length);
+    assert.equal(card.declarations.background, 'var(--nc-color-sheet)');
+    assert.equal(card.declarations.border, 'var(--nc-border-hair) solid var(--nc-color-border)');
+    assert.equal(card.declarations['border-radius'], 'var(--nc-radius-module)');
+    const tag = find(rules(css), '.option__value .tag').find((r) => !r.at.length);
+    assert.equal(tag.declarations['text-transform'], 'none');
+  });
 
   test('its check fails on a rule drawn with depth, a stray shadow or a key that moves, and names the rule', () => {
     const calm = '.a { color: red; } .b { color: red; } .c { color: red; }';
