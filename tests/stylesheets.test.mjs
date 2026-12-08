@@ -321,6 +321,20 @@ describe('the product page', () => {
       assert.ok(!('box-shadow' in rule.declarations), `${selector} { box-shadow: ${rule.declarations['box-shadow']} }`);
     }
   });
+
+  test('its scene draws no lip, glint, shade or travel, no shadow and nothing that moves', () => {
+    const start = css.lastIndexOf('/*', css.indexOf('scene: landing and product'));
+    const end = css.lastIndexOf('/*', css.indexOf('scene: states'));
+    assert.ok(start > 0 && end > start, 'the scene: landing and product, before the scene: states');
+    const scope = rules(css.slice(start, end));
+    assert.ok(scope.length > 40, `${scope.length} rules`);
+    const depth = /var\(--nc-(travel|color-(lip|glint|shade|screen-shade|primary-lip|danger-lip|lamp-unlit)|elevation-(recessed|flush|raised|floating))\)/;
+    for (const { selector, declarations } of scope) {
+      for (const [property, value] of Object.entries(declarations)) assert.ok(!depth.test(value), `${selector} { ${property} }`);
+      assert.ok(!('box-shadow' in declarations), `${selector} { box-shadow: ${declarations['box-shadow']} }`);
+      if (declarations.transform) assert.equal(declarations.transform, 'none', selector);
+    }
+  });
 });
 
 describe('the foundations page', () => {
