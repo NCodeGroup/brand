@@ -12,7 +12,8 @@ weight and a line
 ([1021](1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md)). An application takes the
 calm style as well ([1022](1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md)), so it needs one
 way to show which entry is current, which key is latched and what a status is, without a lamp and without a color that
-works alone ([guidelines/10-accessibility.md](../../guidelines/10-accessibility.md)).
+works alone ([guidelines/10-accessibility.md](../../guidelines/10-accessibility.md)). It also needs a waiting state
+that does not loop, since nothing in an application loops ([guidelines/08-motion.md](../../guidelines/08-motion.md)).
 
 ## Decision
 
@@ -32,6 +33,10 @@ works alone ([guidelines/10-accessibility.md](../../guidelines/10-accessibility.
    word and its fill.
 5. An application draws no lamp: the console draws none, and `.lamp` is in `css/base.css` only for the pages not yet
    redrawn.
+6. A waiting state is a word that says what is awaited, such as "Loading clients", in `text-secondary`, where the
+   result will appear, in a live region, `role="status"`. Nothing loops: no spinner, no lamp that steps and no
+   shimmer. A wait whose steps or amount are known counts them in its word, such as "Signing 2 of 5", and the count
+   changes in one step, as a readout does. A key that starts the wait is disabled until the wait ends.
 
 ## Options considered
 
@@ -41,6 +46,10 @@ works alone ([guidelines/10-accessibility.md](../../guidelines/10-accessibility.
   word, a line or an icon always sits with it.
 - **A lamp beside a word.** Rejected: the lamp is the Instrument grammar's light, which the design does not draw
   ("Goes: ... lamps beside entries", section 1), and a dot of color beside every entry competes with the one accent.
+- **A spinner or a lamp that steps while an application waits.** Rejected: it loops, it says nothing of what is
+  awaited, and an application draws no lamp.
+- **A bar that fills during every wait.** Rejected: most waits have no known amount, and a bar that creeps without one
+  says nothing; a known amount is a count in the word.
 
 ## Consequences
 
@@ -49,6 +58,9 @@ works alone ([guidelines/10-accessibility.md](../../guidelines/10-accessibility.
 - A status is readable in a monochrome rendering and by a person who cannot tell its colors apart, because its word and
   its icon carry the kind.
 - The pages not yet redrawn keep `.lamp` until each is redrawn as work of its own.
+- A waiting state needs no class of its own: it is a word in a live region, so a screen reader says what is awaited,
+  and `prefers-reduced-motion` takes nothing from it. The loading screen of the states page keeps its stepping lamps
+  until that page is redrawn.
 
 ## References
 
@@ -56,5 +68,6 @@ works alone ([guidelines/10-accessibility.md](../../guidelines/10-accessibility.
 - [The design](https://github.com/NCodeGroup/docs/blob/153e37673df50da024d7a54fd0e10370d6f10558/sketch/DESIGN.md),
   section 1
 - [1021](1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md)
-- [guidelines/10-accessibility.md](../../guidelines/10-accessibility.md) and
-  [guidelines/07-icons.md](../../guidelines/07-icons.md)
+- [guidelines/10-accessibility.md](../../guidelines/10-accessibility.md),
+  [guidelines/07-icons.md](../../guidelines/07-icons.md) and
+  [guidelines/08-motion.md](../../guidelines/08-motion.md)

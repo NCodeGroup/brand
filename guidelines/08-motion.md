@@ -14,7 +14,9 @@ never decorates, and it never delays.
 - Nothing moves on its own except a readout that is live, such as a boot sequence's lamps.
 - A key does not travel and a chosen key does not stay down, in an application as on a page that is read: it changes
   color and takes a line ([Shape, depth and the brace](04-shape-and-depth.md#shape-and-depth)).
-- Nothing loops in an application; a waiting state is a lamp that steps and a word that says what is awaited.
+- Nothing loops in an application. A waiting state is a word that says what is awaited, where the result will appear,
+  and a wait whose steps are known counts them, a count that changes in one step
+  ([the decision](../docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md)).
 - No parallax, no scroll-driven animation, no entrance animation on page content, no skeleton shimmer, no ripple.
 - Layout never animates: a row that appears is there.
 - The longest motion is 280 ms; anything longer is a readout that steps.

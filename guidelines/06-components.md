@@ -30,6 +30,7 @@ A word beside a line or an icon. Classes `.status` and `.chip`, and `.navkey` fo
   beside the icon of its kind: `.status--success`, `--warning`, `--danger` and `--info`, and `.status--off` for a
   state that is off
   ([the decision](../docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md)).
+  A waiting state is a word that says what is awaited, in a live region, `role="status"`, and nothing beside it loops.
 - *Do.* Keep the word: it says the state, so the state survives without color.
 - *Don't.* Don't show an icon without its word. Don't draw a lamp, `.lamp`, in an application.
 
