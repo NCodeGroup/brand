@@ -710,50 +710,46 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .table .num, .table .end { text-align: end; }
 
 /* ------------------------------------------------------------------ selector (navigation) */
-/* A column of names with one latched: pressed into its plate, with its lamp lit. */
+/* A column of names, the current one in the brand as text at weight 600 with a line at its start
+   (docs/decisions/1023). */
 
 .navlist { display: grid; gap: 0.1875rem; }
 .navkey {
+  position: relative;
   display: flex; align-items: center; gap: 0.625rem;
   min-height: var(--nc-control-md); padding: 0.375rem 0.625rem;
   border-radius: var(--nc-radius-control);
   color: var(--nc-color-text-secondary); font-weight: var(--nc-weight-medium); line-height: 1.3;
   transition: background-color var(--nc-dur-quick) var(--nc-ease-out);
 }
-.navkey > span:not(.lamp) { flex: 1 1 auto; }
-.navkey .lamp { margin-inline-end: 0.1875rem; }
-.navkey .lamp--off { color: var(--nc-color-lamp-unlit); }
+.navkey > span { flex: 1 1 auto; }
 .navkey:hover { background: var(--nc-color-control-hover); color: var(--nc-color-text); }
-.navkey[aria-current] {
-  background: var(--nc-color-control-pressed);
-  box-shadow: inset 0 var(--nc-travel) 0 var(--nc-color-shade);
-  color: var(--nc-color-text); font-weight: var(--nc-weight-semibold);
+.navkey[aria-current] { color: var(--nc-color-primary-text); font-weight: var(--nc-weight-semibold); }
+.navkey[aria-current]::before {
+  content: ""; position: absolute; inset-block: var(--nc-space-3); inset-inline-start: 0;
+  width: var(--nc-border-bold); border-radius: var(--nc-radius-round); background: currentColor;
 }
 .navkey[aria-current] .icon { color: var(--nc-color-primary-text); }
 .navkey code { font-size: 0.82em; padding: 0.05em 0.3em; }
 
 /* ------------------------------------------------------------------ display and mode indicator */
 
-/* A display: a wide screen set into the case. It holds state, never controls. */
+/* The display: the console's state, as words on its bar (docs/decisions/1026). It holds state, never controls. */
 .display {
   display: flex; align-items: center; gap: var(--nc-space-4);
-  min-height: 2.5rem; padding: 0 0.875rem 0 0.4375rem;
-  border-radius: var(--nc-radius-panel);
-  background: var(--nc-color-screen);
-  box-shadow: inset 0 var(--nc-travel) 0 var(--nc-color-screen-shade);
-  color: var(--nc-color-on-screen);
+  min-height: 2.5rem;
+  color: var(--nc-color-text);
   white-space: nowrap;
 }
-.display .label { color: var(--nc-color-on-screen-muted); }
+.display .label { color: var(--nc-color-text-muted); }
 
 /* The mode indicator: the three security boundaries in order, with the one you are acting in lit and braced. */
 .mode { display: inline-flex; align-items: center; gap: 0.125rem; }
 .mode__step { display: inline-flex; align-items: center; gap: 0.4375rem; height: 1.625rem; padding: 0 0.5rem; }
 .mode__step + .mode__step::before { /* a chevron between steps, drawn with two borders */
   content: ""; width: 0.375rem; height: 0.375rem; margin-inline: 0 0.75rem; transform: translateX(-0.375rem) rotate(45deg);
-  border: solid var(--nc-color-on-screen-muted); border-width: 1.5px 1.5px 0 0;
+  border: solid var(--nc-color-text-muted); border-width: 1.5px 1.5px 0 0;
 }
-.mode .lamp--off { color: var(--nc-color-on-screen-muted); width: 0.4375rem; height: 0.4375rem; }
 .mode__step--active { padding-inline: 0.5rem 0.125rem; }
 .mode__step--active .label { color: inherit; }
 .mode__step:first-child.mode__step--active { padding-inline-start: 0; }
@@ -787,9 +783,9 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .console__menu { display: none; }
 .console__display { flex: 1 1 auto; min-width: 0; }
 .display__title { display: flex; align-items: center; gap: 0.875rem; min-width: 0; font-weight: var(--nc-weight-semibold); }
-.display__title::before { content: ""; flex: none; width: 0.375rem; height: 0.375rem; transform: rotate(45deg); border: solid var(--nc-color-on-screen-muted); border-width: 1.5px 1.5px 0 0; }
+.display__title::before { content: ""; flex: none; width: 0.375rem; height: 0.375rem; transform: rotate(45deg); border: solid var(--nc-color-text-muted); border-width: 1.5px 1.5px 0 0; }
 .display__title > span { overflow: hidden; text-overflow: ellipsis; }
-.display__subject { margin-inline-start: auto; display: flex; align-items: center; gap: 0.625rem; font-family: var(--nc-font-mono); font-stretch: var(--nc-width-code); font-size: var(--nc-text-xs); color: var(--nc-color-on-screen-secondary); }
+.display__subject { margin-inline-start: auto; display: flex; align-items: center; gap: 0.625rem; font-family: var(--nc-font-mono); font-stretch: var(--nc-width-code); font-size: var(--nc-text-xs); color: var(--nc-color-text-secondary); }
 
 /* The workspace: everything the active boundary governs, between its braces. */
 .scope { flex: 1 1 auto; display: grid; grid-template-columns: 14.75rem minmax(0, 1fr); gap: var(--nc-space-4); min-height: 0; }
