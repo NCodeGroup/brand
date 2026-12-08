@@ -318,7 +318,7 @@ describe('an application is flat', () => {
   });
 
   test('the sign-in, consent and states markup draws no lamp, plate, screen or engraved name', () => {
-    for (const page of ['signin', 'consent']) {
+    for (const page of ['signin', 'consent', 'states']) {
       const classes = [...read(`specimens/${page}.html`).matchAll(/class="([^"]*)"/g)].flatMap((match) => match[1].split(/\s+/));
       for (const name of ['lamp', 'plate', 'plate--raised', 'screen', 'readout', 'label']) assert.ok(!classes.includes(name), `${page}.html draws .${name}`);
     }

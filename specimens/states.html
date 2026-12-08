@@ -50,21 +50,18 @@
   <!-- ============================================================ loading -->
   <section class="state state--loading" aria-labelledby="state-loading">
     <header class="state__caption">
-      <p class="label">01</p>
+      <p class="state__number">01</p>
       <h2 class="h4" id="state-loading">Loading: the bootstrap screen</h2>
       <p>Shown while a bundle discovers its configuration. Nothing is known yet, not even the boundary, so no brace is drawn.</p>
     </header>
     <div class="state__stage">
       <div class="boot">
         <svg class="logo logo--mark boot__mark" viewBox="0 0 64 64" role="img" aria-label="NCode Identity"><use href="#logo-identity-mark"/></svg>
-        <p class="display boot__display" role="status">
-          <span class="boot__lamps" aria-hidden="true"><span class="lamp"></span><span class="lamp"></span><span class="lamp"></span></span>
-          <span class="label">Loading configuration</span>
-        </p>
+        <p class="boot__wait" role="status">Loading configuration</p>
         <!-- After discovery fails, the same screen says why. -->
         <p class="alert alert--danger boot__error" role="alert">
           <svg class="icon" aria-hidden="true"><use href="#i-error"/></svg>
-          <span><strong class="label alert__word">If it fails</strong>Configuration error: the configuration endpoint answered <code>503</code>.</span>
+          <span><strong class="alert__word">If it fails</strong>Configuration error: the configuration endpoint answered <code>503</code>.</span>
         </p>
       </div>
     </div>
@@ -73,12 +70,12 @@
   <!-- ============================================================ empty -->
   <section class="state state--empty" aria-labelledby="state-empty">
     <header class="state__caption">
-      <p class="label">02</p>
+      <p class="state__number">02</p>
       <h2 class="h4" id="state-empty">Empty: a table and its first action</h2>
       <p>The first action sits where the first row would. The register below it stays ruled and empty.</p>
     </header>
     <div class="state__stage">
-      <div class="console__main plate brace" data-scope="tenant">
+      <div class="console__main brace" data-scope="tenant">
         <div class="pagehead">
           <div class="pagehead__intro">
             <h3 class="pagehead__title">Clients</h3>
@@ -89,11 +86,11 @@
           <table class="table datatable" role="table" aria-label="Clients">
             <thead role="rowgroup">
               <tr role="row">
-                <th class="label" role="columnheader" scope="col">Client ID</th>
-                <th class="label" role="columnheader" scope="col">Type</th>
-                <th class="label" role="columnheader" scope="col">Status</th>
-                <th class="label" role="columnheader" scope="col">Created</th>
-                <th class="label end" role="columnheader" scope="col">Actions</th>
+                <th role="columnheader" scope="col">Client ID</th>
+                <th role="columnheader" scope="col">Type</th>
+                <th role="columnheader" scope="col">Status</th>
+                <th role="columnheader" scope="col">Created</th>
+                <th class="end" role="columnheader" scope="col">Actions</th>
               </tr>
             </thead>
           </table>
@@ -117,14 +114,14 @@
   <!-- ============================================================ authorization error -->
   <section class="state state--error" aria-labelledby="state-error">
     <header class="state__caption">
-      <p class="label">03</p>
+      <p class="state__number">03</p>
       <h2 class="h4" id="state-error">Authorization error</h2>
       <p>A request the provider cannot send back to its application. The page names the error by its code, a value, then says it in words.</p>
     </header>
     <div class="state__stage">
       <div class="auth__unit">
         <div class="auth__frame brace" data-scope="tenant">
-          <div class="plate plate--raised auth__card">
+          <div class="auth__card">
             <div class="auth__nameplate">
               <svg class="logo logo--identity" viewBox="0 0 371 64" role="img" aria-label="NCode Identity"><use href="#logo-identity"/></svg>
             </div>
@@ -151,15 +148,15 @@
   <!-- ============================================================ not found -->
   <section class="state state--notfound" aria-labelledby="state-notfound">
     <header class="state__caption">
-      <p class="label">04</p>
+      <p class="state__number">04</p>
       <h2 class="h4" id="state-notfound">Not found</h2>
-      <p>On a documentation or product site. The address that was asked for is a value, so it is shown on a screen.</p>
+      <p>On a documentation or product site. The address that was asked for is a value, so it is shown as a quiet listing.</p>
     </header>
     <div class="state__stage">
       <div class="notfound">
-        <div class="screen command notfound__request">
+        <div class="listing listing--command notfound__request">
           <code><span class="command__prompt" aria-hidden="true">GET </span>/docs/buffers/quik-start</code>
-          <span class="readout" aria-label="Status 404">404</span>
+          <span class="notfound__status"><span class="vh">Status </span>404</span>
         </div>
         <h3 class="h1">Page not found</h3>
         <p class="lead">Nothing is published at this address. The page may have moved, or the link may be mistyped.</p>
