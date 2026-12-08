@@ -57,6 +57,22 @@ data is one sheet, `--nc-color-sheet`, edged by a hairline, with the 14-pixel ra
 ([the decision](../docs/decisions/1024-the-consoles-workspace-is-one-sheet-between-the-boundarys-braces.md)). A table's
 unused rows keep the row rhythm, ruled but empty.
 
+## The Pages a Tenant's Users See
+
+Sign-in, consent and an authorization error are an application in the calm style, as the console is. The tenant's
+card is the page's one framed part: one sheet, `--nc-color-sheet`, edged by a hairline, with the 14-pixel radius
+`--nc-radius-module`, 30 rem wide, between the tenant's braces. The tenant's logo stands at its head with no fill and
+no rule under it, and space, not lines, separates the logo, the title, the fields and the keys. A consent screen names
+the application that asks in a hairline box, beside its icon, with its ID as a value. What NCode adds, "Secured by
+NCode Identity" and the links, stands on the page under the card, outside the braces. The pages of a tenant that is
+not in production open with the hazard band across the window.
+
+The states between screens are drawn the same way. A waiting state is a word that says what is awaited, in
+`--nc-color-text-secondary`, in a live region, and nothing loops
+([the decision](../docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md)). An
+empty table keeps its head in sentence case and puts its first action where its first row would be. A page that is
+not found shows the address that was asked for as a quiet listing, with its status as a literal.
+
 ## Breakpoints
 
 Media queries cannot read custom properties, so `css/base.css` repeats these numbers, and `tokens/tokens.mjs` and
