@@ -95,6 +95,10 @@ describe('the measures', () => {
     assert.equal(mui.spacing, 8);
   });
 
+  test('the line widths are the border tokens in pixels: hair and bold (docs/decisions/1023)', () => {
+    assert.deepEqual(mui.border, Object.fromEntries(Object.entries(tokens.border).map(([name, css]) => [name, px(css)])));
+  });
+
   test('each duration is its token in milliseconds, and each easing is the token', () => {
     for (const [name, value] of Object.entries(tokens.duration)) assert.equal(mui.transitions.duration[name], Number.parseFloat(value), name);
     assert.deepEqual(mui.transitions.easing, tokens.easing);
@@ -167,7 +171,7 @@ describe('the secondary color', () => {
 
 describe('the description', () => {
   test('says what the file holds: the neutral secondary, the variants and the flat shadows', () => {
-    const phrases = ['"secondary" is the neutral text in both themes', 'overline in sentence case', 'onto flat depth', 'the one soft shadow, overlay'];
+    const phrases = ['"secondary" is the neutral text in both themes', 'overline in sentence case', 'onto flat depth', 'the one soft shadow, overlay', '"border" holds the two line widths'];
     for (const phrase of phrases) assert.ok(mui.$description.includes(phrase), phrase);
   });
 });
