@@ -1069,7 +1069,7 @@
                 "value": 2,
                 "unit": "px"
               },
-              "$description": "the depth of the shade under a screen's top edge, which the pages not yet redrawn draw; a key has no travel"
+              "$description": "the depth of the shade under a screen's top edge, which no screen draws; a key has no travel"
             },
             "focus-width": {
               "$value": {
@@ -2385,7 +2385,7 @@
                       "css": "--nc-color-screen-shade"
                     }
                   },
-                  "$description": "the shadow inside a screen's top edge on a page not yet redrawn, the same in both themes: a screen in the calm style is flat"
+                  "$description": "the shadow inside a screen's top edge, the same in both themes, which no screen draws: a screen is flat"
                 },
                 "glint": {
                   "$value": "{color.stone.0}",
@@ -3607,7 +3607,7 @@
                       "css": "--nc-color-screen-shade"
                     }
                   },
-                  "$description": "the shadow inside a screen's top edge on a page not yet redrawn, the same in both themes: a screen in the calm style is flat"
+                  "$description": "the shadow inside a screen's top edge, the same in both themes, which no screen draws: a screen is flat"
                 },
                 "glint": {
                   "$value": {
