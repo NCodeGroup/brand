@@ -121,6 +121,8 @@ in the documentation scene, `.docs__frame`, and [specimens/docs.html](../specime
 - *Rule.* A key is flat on a page that is read: it keeps its face and edge and does not move. A table has no frame,
   and its head is in sentence case.
 - *Don't.* Don't put a lamp, a plate, a screen or an engraved name on a page that is read, except the index's name.
+  A product page keeps the screen of its lattice and the engraved kind of its boundaries
+  ([Landing and Product Pages](05-layout.md#landing-and-product-pages)).
 
 ## The Rest of the Kit
 

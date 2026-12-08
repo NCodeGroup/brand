@@ -40,13 +40,13 @@ is left out. At 960 pixels and below the navigation is a sheet over the page, an
 
 ## Landing and Product Pages
 
-A landing page stands in the frame of a documentation page: the site bar, then one sheet with no navigation and no
-index. The sheet holds the package's ID, the headline, one line under it, two keys and the install command, then the
-page's sections in their order, each under a heading of 28 pixels. No picture stands beside the copy and no badge is
-in the first screen: the first screen says what the package is and how to get it. The headline is 52 pixels, the
-`headline` role, 48 at 1088 pixels and below and 40 on a phone. The line under it is 18 pixels on a measure of 36 rem.
-The keys are the interface's, 36 pixels, and 44 on a phone: a landing page is read at a desk like the documentation it
-leads to.
+A package's landing page stands in the frame of a documentation page: the site bar, then one sheet with no navigation
+and no index. The sheet holds the package's ID, the headline, one line under it, two keys and the install command,
+then the page's sections in their order, each under a heading of 28 pixels. No picture stands beside the copy and no
+badge is in the first screen: the first screen says what the package is and how to get it. The headline is 52 pixels,
+the `headline` role, 48 at 1088 pixels and below and 40 on a phone. The line under it is 18 pixels on a measure of 36
+rem. The keys are the interface's, 36 pixels, and 44 on a phone: a landing page is read at a desk like the
+documentation it leads to.
 
 A product page stands in the same frame, under the hazard band while the product is not released. Its copy is on the
 left: the protocols it implements and its license as words in `--nc-color-text-secondary`, the headline, one line, two
