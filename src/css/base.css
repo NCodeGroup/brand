@@ -899,14 +899,15 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .listing.listing--json .line--member { padding-inline-start: 2.75rem; text-indent: -1rem; }
 .limits { display: flex; flex-wrap: wrap; gap: var(--nc-space-2) var(--nc-space-3); margin-top: var(--nc-space-3); }
 
-/* The save bar stays at the bottom of the window while the form scrolls under it. */
+/* The save bar stays at the bottom of the window, on the sheet, while the form scrolls under it. It says its state as a
+   status (docs/decisions/1023). */
 .savebar {
   position: sticky; bottom: 0; z-index: 10;
   display: flex; align-items: center; justify-content: space-between; gap: var(--nc-space-4) var(--nc-space-5); flex-wrap: wrap;
   padding: 0.75rem 1.25rem 0.75rem 1.5rem;
-  border-top: var(--nc-border-hair) solid var(--nc-color-border-strong);
+  border-top: var(--nc-border-hair) solid var(--nc-color-border);
   border-radius: 0 0 calc(var(--nc-radius-module) - 1px) calc(var(--nc-radius-module) - 1px);
-  background: var(--nc-color-surface-raised);
+  background: var(--nc-color-sheet);
 }
 .savebar__state { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nc-space-2) var(--nc-space-5); font-size: var(--nc-text-sm); }
 .savebar__keys { display: flex; gap: 0.625rem; margin-inline-start: auto; }
@@ -916,9 +917,15 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 :root[data-dialog="open"] .savebar__dirty { display: none; }
 :root[data-dialog="open"] .savebar__saved { display: inline-flex; }
 
-/* A secret shown once: a value on a screen, in the color of a sensitive value, with its copy key. */
-.secret { display: flex; align-items: center; gap: var(--nc-space-3); padding: 0.5rem 0.5rem 0.5rem 1rem; }
-.screen .secret__value { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: none; color: var(--nc-color-screen-hot); font-size: var(--nc-text-sm); line-height: 1.6; white-space: normal; word-break: break-all; }
+/* A secret shown once: a value in the literal's ink on the field of a listing, edged by its hairline, with its copy key
+   (docs/decisions/1026). */
+.secret {
+  display: flex; align-items: center; gap: var(--nc-space-3); padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border: var(--nc-border-hair) solid var(--nc-color-code-border); border-radius: var(--nc-radius-panel);
+  background: var(--nc-color-code-surface);
+}
+.secret .secret__value { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: none; color: var(--nc-color-code-literal); font-size: var(--nc-text-sm); line-height: 1.6; white-space: normal; word-break: break-all; }
+.secret .key--ghost { --nc-key-ink: var(--nc-color-code-text); margin-block-end: 0; }
 
 /* ---- the console at 1088px and below: the selector, the way out and the session move into a sheet */
 
