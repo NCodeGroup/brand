@@ -97,9 +97,10 @@
   --sl-line-height: var(--nc-leading-reading);
   --sl-line-height-headings: 1.25;
 
-  /* Depth is drawn with hard edges; the one soft shadow is the overlay's. */
-  --sl-shadow-sm: var(--nc-elevation-flush);
-  --sl-shadow-md: var(--nc-elevation-raised);
+  /* A part is flat: Starlight's small and medium shadows are none, and its large one is the one soft shadow, the
+     overlay's. */
+  --sl-shadow-sm: none;
+  --sl-shadow-md: none;
   --sl-shadow-lg: var(--nc-elevation-overlay);
 
   /* The site bar is 4rem high; the sidebar is the navigation with its gutters. The content column holds a listing

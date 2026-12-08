@@ -36,16 +36,16 @@
       "sha256": "bd3a476a7459b435f8e0b2a799a16b485c3572deb987aa9afcd69fa73af662dd"
     },
     "css/base.css": {
-      "bytes": 104159,
-      "sha256": "f961508a61e4458b2ab618cdaa764c077857090c76de00cd88288be2fa2de944"
+      "bytes": 104158,
+      "sha256": "55098cc92a4f71c646a95ac271cb4e1f82f25f29dc73534928243a0424f1bb5e"
     },
     "css/fonts.css": {
       "bytes": 3511,
       "sha256": "f5c541d9b04a55e1d2bfe470e3090f5fc0a38133075dd54298232120467521a8"
     },
     "css/starlight.css": {
-      "bytes": 6663,
-      "sha256": "ce3fe4fb71406f162689e8c5061196e3a3e4be529cd3fa94c9a97322333b2563"
+      "bytes": 6675,
+      "sha256": "386e1f07706cb4352e44a5f5496b19fd8e1c891aa0052598629873a6ad2357d1"
     },
     "email/instrument.html": {
       "bytes": 3995,
