@@ -52,7 +52,6 @@ Public.
 | `--nc-color-ghost-pressed` | `rgb(23 23 20 / 0.15)` | `rgb(240 240 237 / 0.18)` |  |
 | `--nc-color-border` | `#D9D9D4` | `#343430` | a hairline between parts: decoration, it carries no meaning alone |
 | `--nc-color-border-strong` | `#797972` | `#797972` | the edge of a control: 3 to 1 against every surface in both themes |
-| `--nc-color-lamp-unlit` | `#BEBEB8` | `#4B4B45` | an unlit lamp: decoration, and the word carries the state; an application draws no lamp |
 | `--nc-color-text` | `#171714` | `#F0F0ED` |  |
 | `--nc-color-text-secondary` | `#4B4B45` | `#BEBEB8` |  |
 | `--nc-color-text-muted` | `#5E5E58` | `#93938C` | engraved labels, placeholders |
@@ -77,7 +76,6 @@ Public.
 | `--nc-color-danger-subtle` | `#FFF2F0` | `#31100D` |  |
 | `--nc-color-danger-border` | `#FF958D` | `#711612` |  |
 | `--nc-color-danger-hover` | `#9C1B18` | `#FFADA6` |  |
-| `--nc-color-danger-lip` | `#711612` | `#9C1B18` |  |
 | `--nc-color-info` | `#0033CC` | `#809FFF` |  |
 | `--nc-color-on-info` | `#FFFFFF` | `#071339` |  |
 | `--nc-color-info-mark` | `#0033CC` | `#809FFF` |  |
@@ -87,10 +85,6 @@ Public.
 | `--nc-color-hazard` | `#F4AD1D` | `#F4AD1D` |  |
 | `--nc-color-on-hazard` | `#171714` | `#171714` |  |
 | `--nc-color-logo` | `#0033CC` | `#809FFF` |  |
-| `--nc-color-lip` | `#BEBEB8` | `#000000` | the side of a raised part, which no part of an application has |
-| `--nc-color-shade` | `rgb(23 23 20 / 0.08)` | `rgb(0 0 0 / 0.55)` | the shadow inside a recess, which no part of an application has |
-| `--nc-color-screen-shade` | `rgb(0 0 0 / 0.3)` | `rgb(0 0 0 / 0.3)` | the shadow inside a screen's top edge, the same in both themes, which no screen draws: a screen is flat |
-| `--nc-color-glint` | `#FFFFFF` | `rgb(255 255 255 / 0.06)` | light on a top edge, which no part of an application has |
 | `--nc-color-shadow` | `rgb(23 23 20 / 0.2)` | `rgb(0 0 0 / 0.7)` | the only soft shadow, under overlays |
 | `--nc-color-scrim` | `rgb(23 23 20 / 0.5)` | `rgb(0 0 0 / 0.68)` |  |
 | `--nc-color-primary` | `#0033CC` | `#809FFF` | NCode Blue becomes exactly NCode Blue Light in the dark theme |
@@ -99,7 +93,6 @@ Public.
 | `--nc-color-primary-hover` | `#0029A9` | `#9BB5FF` |  |
 | `--nc-color-primary-pressed` | `#002292` | `#6E8ADE` |  |
 | `--nc-color-primary-edge` | `#002292` | `#6E8ADE` | the outline of a primary key: darker than its face, and never lighter than OKLCH lightness 0.55, so it reaches 3 to 1 against a light plate whatever the tenant's color |
-| `--nc-color-primary-lip` | `#001465` | `#313E69` |  |
 | `--nc-color-primary-text` | `#0033CC` | `#809FFF` | the brand as text, line or lamp: at most OKLCH lightness 0.48 in the light theme, 4.5 to 1 on every surface for all but the brightest greens, which tokens/derive.mjs darkens further |
 | `--nc-color-primary-subtle` | `#E9F0FD` | `#262A34` | the wash behind a selected option |
 | `--nc-color-primary-subtle-border` | `#AFC7F5` | `#404C6D` |  |
@@ -210,10 +203,6 @@ Public.
 
 | Custom property | Light | Dark | What it is |
 |---|---|---|---|
-| `--nc-elevation-recessed` | `inset 0 2px 0 rgb(23 23 20 / 0.08)` | `inset 0 2px 0 rgb(0 0 0 / 0.55)` |  |
-| `--nc-elevation-flush` | `inset 0 1px 0 #FFFFFF, 0 1px 0 #BEBEB8` | `inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 0 #000000` |  |
-| `--nc-elevation-raised` | `inset 0 1px 0 #FFFFFF, 0 2px 0 #BEBEB8` | `inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 0 #000000` |  |
-| `--nc-elevation-floating` | `0 1px 0 #BEBEB8, 0 10px 24px -8px rgb(23 23 20 / 0.2)` | `0 1px 0 #000000, 0 10px 24px -8px rgb(0 0 0 / 0.7)` |  |
 | `--nc-elevation-overlay` | `0 28px 64px -16px rgb(23 23 20 / 0.2)` | `0 28px 64px -16px rgb(0 0 0 / 0.7)` |  |
 
 ### Space
@@ -262,7 +251,6 @@ Public.
 
 | Custom property | Value | What it is |
 |---|---|---|
-| `--nc-travel` | `2px` | the depth of the shade under a screen's top edge, which no screen draws; a key has no travel |
 | `--nc-focus-width` | `2px` |  |
 | `--nc-focus-gap` | `2px` |  |
 | `--nc-control-sm` | `1.75rem` | 28px |
@@ -287,7 +275,6 @@ Public.
 
 | Custom property | Value | What it is |
 |---|---|---|
-| `--nc-dur-press` | `70ms` | a press, which no part reads |
 | `--nc-dur-quick` | `120ms` | hover, a change of color |
 | `--nc-dur-move` | `200ms` | a switch sliding |
 | `--nc-dur-enter` | `280ms` | a dialog arriving |
@@ -374,7 +361,6 @@ Private: read a semantic token instead.
 | Custom property | Value | What it is |
 |---|---|---|
 | `--nc-width-label` | `82%` |  |
-| `--nc-width-display` | `86%` |  |
 | `--nc-width-text` | `100%` |  |
 | `--nc-width-code` | `75%` | Martian Mono at 75% has a 0.6em advance, the usual width of a code face |
 | `--nc-width-readout` | `100%` | a short value on a screen is set wide, like a display |

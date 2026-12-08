@@ -31,8 +31,6 @@ export declare const color: {
     readonly border: string;
     /** the edge of a control: 3 to 1 against every surface in both themes */
     readonly "border-strong": string;
-    /** an unlit lamp: decoration, and the word carries the state; an application draws no lamp */
-    readonly "lamp-unlit": string;
     readonly text: string;
     readonly "text-secondary": string;
     /** engraved labels, placeholders */
@@ -59,7 +57,6 @@ export declare const color: {
     readonly "danger-subtle": string;
     readonly "danger-border": string;
     readonly "danger-hover": string;
-    readonly "danger-lip": string;
     readonly info: string;
     readonly "on-info": string;
     readonly "info-mark": string;
@@ -69,14 +66,6 @@ export declare const color: {
     readonly hazard: string;
     readonly "on-hazard": string;
     readonly logo: string;
-    /** the side of a raised part, which no part of an application has */
-    readonly lip: string;
-    /** the shadow inside a recess, which no part of an application has */
-    readonly shade: string;
-    /** the shadow inside a screen's top edge, the same in both themes, which no screen draws: a screen is flat */
-    readonly "screen-shade": string;
-    /** light on a top edge, which no part of an application has */
-    readonly glint: string;
     /** the only soft shadow, under overlays */
     readonly shadow: string;
     readonly scrim: string;
@@ -90,7 +79,6 @@ export declare const color: {
     readonly "primary-pressed": string;
     /** the outline of a primary key: darker than its face, and never lighter than OKLCH lightness 0.55, so it reaches 3 to 1 against a light plate whatever the tenant's color */
     readonly "primary-edge": string;
-    readonly "primary-lip": string;
     /** the brand as text, line or lamp: at most OKLCH lightness 0.48 in the light theme, 4.5 to 1 on every surface for all but the brightest greens, which tokens/derive.mjs darkens further */
     readonly "primary-text": string;
     /** the wash behind a selected option */
@@ -158,8 +146,6 @@ export declare const color: {
     readonly border: string;
     /** the edge of a control: 3 to 1 against every surface in both themes */
     readonly "border-strong": string;
-    /** an unlit lamp: decoration, and the word carries the state; an application draws no lamp */
-    readonly "lamp-unlit": string;
     readonly text: string;
     readonly "text-secondary": string;
     /** engraved labels, placeholders */
@@ -186,7 +172,6 @@ export declare const color: {
     readonly "danger-subtle": string;
     readonly "danger-border": string;
     readonly "danger-hover": string;
-    readonly "danger-lip": string;
     readonly info: string;
     readonly "on-info": string;
     readonly "info-mark": string;
@@ -196,14 +181,6 @@ export declare const color: {
     readonly hazard: string;
     readonly "on-hazard": string;
     readonly logo: string;
-    /** the side of a raised part, which no part of an application has */
-    readonly lip: string;
-    /** the shadow inside a recess, which no part of an application has */
-    readonly shade: string;
-    /** the shadow inside a screen's top edge, the same in both themes, which no screen draws: a screen is flat */
-    readonly "screen-shade": string;
-    /** light on a top edge, which no part of an application has */
-    readonly glint: string;
     /** the only soft shadow, under overlays */
     readonly shadow: string;
     readonly scrim: string;
@@ -217,7 +194,6 @@ export declare const color: {
     readonly "primary-pressed": string;
     /** the outline of a primary key: darker than its face, and never lighter than OKLCH lightness 0.55, so it reaches 3 to 1 against a light plate whatever the tenant's color */
     readonly "primary-edge": string;
-    readonly "primary-lip": string;
     /** the brand as text, line or lamp: at most OKLCH lightness 0.48 in the light theme, 4.5 to 1 on every surface for all but the brightest greens, which tokens/derive.mjs darkens further */
     readonly "primary-text": string;
     /** the wash behind a selected option */
@@ -264,17 +240,9 @@ export declare const color: {
 /** The five depths, as box-shadow values with their colors resolved. */
 export declare const elevation: {
   readonly light: {
-    readonly recessed: string;
-    readonly flush: string;
-    readonly raised: string;
-    readonly floating: string;
     readonly overlay: string;
   };
   readonly dark: {
-    readonly recessed: string;
-    readonly flush: string;
-    readonly raised: string;
-    readonly floating: string;
     readonly overlay: string;
   };
 };
@@ -538,8 +506,6 @@ export declare const border: {
 
 /** The measures two parts must agree on. */
 export declare const size: {
-  /** the depth of the shade under a screen's top edge, which no screen draws; a key has no travel */
-  readonly travel: string;
   readonly "focus-width": string;
   readonly "focus-gap": string;
   /** 28px */
@@ -566,8 +532,6 @@ export declare const breakpoint: {
 
 /** How long each kind of motion takes. */
 export declare const duration: {
-  /** a press, which no part reads */
-  readonly press: string;
   /** hover, a change of color */
   readonly quick: string;
   /** a switch sliding */
@@ -626,7 +590,6 @@ export declare const property: {
   readonly "nc-radius-round": string;
   readonly "nc-border-hair": string;
   readonly "nc-border-bold": string;
-  readonly "nc-travel": string;
   readonly "nc-focus-width": string;
   readonly "nc-focus-gap": string;
   readonly "nc-control-sm": string;
@@ -637,7 +600,6 @@ export declare const property: {
   readonly "nc-breakpoint-phone": string;
   readonly "nc-breakpoint-tablet": string;
   readonly "nc-breakpoint-desk": string;
-  readonly "nc-dur-press": string;
   readonly "nc-dur-quick": string;
   readonly "nc-dur-move": string;
   readonly "nc-dur-enter": string;
@@ -727,7 +689,6 @@ export declare const property: {
   readonly "nc-color-ghost-pressed": string;
   readonly "nc-color-border": string;
   readonly "nc-color-border-strong": string;
-  readonly "nc-color-lamp-unlit": string;
   readonly "nc-color-text": string;
   readonly "nc-color-text-secondary": string;
   readonly "nc-color-text-muted": string;
@@ -752,7 +713,6 @@ export declare const property: {
   readonly "nc-color-danger-subtle": string;
   readonly "nc-color-danger-border": string;
   readonly "nc-color-danger-hover": string;
-  readonly "nc-color-danger-lip": string;
   readonly "nc-color-info": string;
   readonly "nc-color-on-info": string;
   readonly "nc-color-info-mark": string;
@@ -762,10 +722,6 @@ export declare const property: {
   readonly "nc-color-hazard": string;
   readonly "nc-color-on-hazard": string;
   readonly "nc-color-logo": string;
-  readonly "nc-color-lip": string;
-  readonly "nc-color-shade": string;
-  readonly "nc-color-screen-shade": string;
-  readonly "nc-color-glint": string;
   readonly "nc-color-shadow": string;
   readonly "nc-color-scrim": string;
   readonly "nc-color-primary": string;
@@ -774,7 +730,6 @@ export declare const property: {
   readonly "nc-color-primary-hover": string;
   readonly "nc-color-primary-pressed": string;
   readonly "nc-color-primary-edge": string;
-  readonly "nc-color-primary-lip": string;
   readonly "nc-color-primary-text": string;
   readonly "nc-color-primary-subtle": string;
   readonly "nc-color-primary-subtle-border": string;
@@ -798,9 +753,5 @@ export declare const property: {
   readonly "nc-color-scope-tenant": string;
   readonly "nc-color-scope-team": string;
   readonly "nc-color-scope-platform": string;
-  readonly "nc-elevation-recessed": string;
-  readonly "nc-elevation-flush": string;
-  readonly "nc-elevation-raised": string;
-  readonly "nc-elevation-floating": string;
   readonly "nc-elevation-overlay": string;
 };

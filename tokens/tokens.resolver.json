@@ -688,9 +688,6 @@
               "label": {
                 "$value": 82
               },
-              "display": {
-                "$value": 86
-              },
               "text": {
                 "$value": 100
               },
@@ -1064,13 +1061,6 @@
                 "tier": "semantic"
               }
             },
-            "travel": {
-              "$value": {
-                "value": 2,
-                "unit": "px"
-              },
-              "$description": "the depth of the shade under a screen's top edge, which no screen draws; a key has no travel"
-            },
             "focus-width": {
               "$value": {
                 "value": 2,
@@ -1155,13 +1145,6 @@
               "org.ncode.instrument": {
                 "tier": "semantic"
               }
-            },
-            "press": {
-              "$value": {
-                "value": 70,
-                "unit": "ms"
-              },
-              "$description": "a press, which no part reads"
             },
             "quick": {
               "$value": {
@@ -2050,15 +2033,6 @@
                   },
                   "$description": "the edge of a control: 3 to 1 against every surface in both themes"
                 },
-                "lamp-unlit": {
-                  "$value": "{color.stone.400}",
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-lamp-unlit"
-                    }
-                  },
-                  "$description": "an unlit lamp: decoration, and the word carries the state; an application draws no lamp"
-                },
                 "text": {
                   "$value": "{color.stone.925}",
                   "$extensions": {
@@ -2262,14 +2236,6 @@
                     }
                   }
                 },
-                "danger-lip": {
-                  "$value": "{color.red.800}",
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-danger-lip"
-                    }
-                  }
-                },
                 "info": {
                   "$value": "{color.blue.600}",
                   "$extensions": {
@@ -2341,60 +2307,6 @@
                       "css": "--nc-color-logo"
                     }
                   }
-                },
-                "lip": {
-                  "$value": "{color.stone.400}",
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-lip"
-                    }
-                  },
-                  "$description": "the side of a raised part, which no part of an application has"
-                },
-                "shade": {
-                  "$value": {
-                    "colorSpace": "srgb",
-                    "components": [
-                      0.0902,
-                      0.0902,
-                      0.0784
-                    ],
-                    "alpha": 0.08,
-                    "hex": "#171714"
-                  },
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-shade"
-                    }
-                  },
-                  "$description": "the shadow inside a recess, which no part of an application has"
-                },
-                "screen-shade": {
-                  "$value": {
-                    "colorSpace": "srgb",
-                    "components": [
-                      0,
-                      0,
-                      0
-                    ],
-                    "alpha": 0.3,
-                    "hex": "#000000"
-                  },
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-screen-shade"
-                    }
-                  },
-                  "$description": "the shadow inside a screen's top edge, the same in both themes, which no screen draws: a screen is flat"
-                },
-                "glint": {
-                  "$value": "{color.stone.0}",
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-glint"
-                    }
-                  },
-                  "$description": "light on a top edge, which no part of an application has"
                 },
                 "shadow": {
                   "$value": {
@@ -2542,24 +2454,6 @@
                     }
                   },
                   "$description": "the outline of a primary key: darker than its face, and never lighter than OKLCH lightness 0.55, so it reaches 3 to 1 against a light plate whatever the tenant's color"
-                },
-                "primary-lip": {
-                  "$value": {
-                    "colorSpace": "srgb",
-                    "components": [
-                      0,
-                      0.0784,
-                      0.3961
-                    ],
-                    "hex": "#001465"
-                  },
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-primary-lip",
-                      "derivedFrom": "--nc-brand",
-                      "rule": "light-dark(color-mix(in oklab, var(--nc-color-primary), #000000 40%), color-mix(in oklab, var(--nc-color-primary), #000000 48%))"
-                    }
-                  }
                 },
                 "primary-text": {
                   "$value": {
@@ -2891,179 +2785,7 @@
               },
               "shadow": {
                 "$type": "shadow",
-                "$description": "Box shadows. Offsets and blurs in pixels; a color is a semantic color.",
-                "recessed": {
-                  "$value": [
-                    {
-                      "color": "{theme.color.shade}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 2,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "inset": true
-                    }
-                  ],
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-elevation-recessed"
-                    }
-                  }
-                },
-                "flush": {
-                  "$value": [
-                    {
-                      "color": "{theme.color.glint}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "inset": true
-                    },
-                    {
-                      "color": "{theme.color.lip}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      }
-                    }
-                  ],
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-elevation-flush"
-                    }
-                  }
-                },
-                "raised": {
-                  "$value": [
-                    {
-                      "color": "{theme.color.glint}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "inset": true
-                    },
-                    {
-                      "color": "{theme.color.lip}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 2,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      }
-                    }
-                  ],
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-elevation-raised"
-                    }
-                  }
-                },
-                "floating": {
-                  "$value": [
-                    {
-                      "color": "{theme.color.lip}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      }
-                    },
-                    {
-                      "color": "{theme.color.shadow}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 10,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 24,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": -8,
-                        "unit": "px"
-                      }
-                    }
-                  ],
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-elevation-floating"
-                    }
-                  }
-                },
+                "$description": "The one soft shadow, under an overlay. Offsets and blurs in pixels; a color is a semantic color.",
                 "overlay": {
                   "$value": [
                     {
@@ -3255,15 +2977,6 @@
                     }
                   },
                   "$description": "the edge of a control: 3 to 1 against every surface in both themes"
-                },
-                "lamp-unlit": {
-                  "$value": "{color.stone.700}",
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-lamp-unlit"
-                    }
-                  },
-                  "$description": "an unlit lamp: decoration, and the word carries the state; an application draws no lamp"
                 },
                 "text": {
                   "$value": "{color.stone.100}",
@@ -3476,14 +3189,6 @@
                     }
                   }
                 },
-                "danger-lip": {
-                  "$value": "{color.red.700}",
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-danger-lip"
-                    }
-                  }
-                },
                 "info": {
                   "$value": "{color.blue.300}",
                   "$extensions": {
@@ -3555,77 +3260,6 @@
                       "css": "--nc-color-logo"
                     }
                   }
-                },
-                "lip": {
-                  "$value": {
-                    "colorSpace": "srgb",
-                    "components": [
-                      0,
-                      0,
-                      0
-                    ],
-                    "hex": "#000000"
-                  },
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-lip"
-                    }
-                  },
-                  "$description": "the side of a raised part, which no part of an application has"
-                },
-                "shade": {
-                  "$value": {
-                    "colorSpace": "srgb",
-                    "components": [
-                      0,
-                      0,
-                      0
-                    ],
-                    "alpha": 0.55,
-                    "hex": "#000000"
-                  },
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-shade"
-                    }
-                  },
-                  "$description": "the shadow inside a recess, which no part of an application has"
-                },
-                "screen-shade": {
-                  "$value": {
-                    "colorSpace": "srgb",
-                    "components": [
-                      0,
-                      0,
-                      0
-                    ],
-                    "alpha": 0.3,
-                    "hex": "#000000"
-                  },
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-screen-shade"
-                    }
-                  },
-                  "$description": "the shadow inside a screen's top edge, the same in both themes, which no screen draws: a screen is flat"
-                },
-                "glint": {
-                  "$value": {
-                    "colorSpace": "srgb",
-                    "components": [
-                      1,
-                      1,
-                      1
-                    ],
-                    "alpha": 0.06,
-                    "hex": "#ffffff"
-                  },
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-glint"
-                    }
-                  },
-                  "$description": "light on a top edge, which no part of an application has"
                 },
                 "shadow": {
                   "$value": {
@@ -3773,24 +3407,6 @@
                     }
                   },
                   "$description": "the outline of a primary key: darker than its face, and never lighter than OKLCH lightness 0.55, so it reaches 3 to 1 against a light plate whatever the tenant's color"
-                },
-                "primary-lip": {
-                  "$value": {
-                    "colorSpace": "srgb",
-                    "components": [
-                      0.1922,
-                      0.2431,
-                      0.4118
-                    ],
-                    "hex": "#313e69"
-                  },
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-color-primary-lip",
-                      "derivedFrom": "--nc-brand",
-                      "rule": "light-dark(color-mix(in oklab, var(--nc-color-primary), #000000 40%), color-mix(in oklab, var(--nc-color-primary), #000000 48%))"
-                    }
-                  }
                 },
                 "primary-text": {
                   "$value": "{theme.color.primary}",
@@ -4106,179 +3722,7 @@
               },
               "shadow": {
                 "$type": "shadow",
-                "$description": "Box shadows. Offsets and blurs in pixels; a color is a semantic color.",
-                "recessed": {
-                  "$value": [
-                    {
-                      "color": "{theme.color.shade}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 2,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "inset": true
-                    }
-                  ],
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-elevation-recessed"
-                    }
-                  }
-                },
-                "flush": {
-                  "$value": [
-                    {
-                      "color": "{theme.color.glint}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "inset": true
-                    },
-                    {
-                      "color": "{theme.color.lip}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      }
-                    }
-                  ],
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-elevation-flush"
-                    }
-                  }
-                },
-                "raised": {
-                  "$value": [
-                    {
-                      "color": "{theme.color.glint}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "inset": true
-                    },
-                    {
-                      "color": "{theme.color.lip}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 2,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      }
-                    }
-                  ],
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-elevation-raised"
-                    }
-                  }
-                },
-                "floating": {
-                  "$value": [
-                    {
-                      "color": "{theme.color.lip}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      }
-                    },
-                    {
-                      "color": "{theme.color.shadow}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 10,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 24,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": -8,
-                        "unit": "px"
-                      }
-                    }
-                  ],
-                  "$extensions": {
-                    "org.ncode.instrument": {
-                      "css": "--nc-elevation-floating"
-                    }
-                  }
-                },
+                "$description": "The one soft shadow, under an overlay. Offsets and blurs in pixels; a color is a semantic color.",
                 "overlay": {
                   "$value": [
                     {

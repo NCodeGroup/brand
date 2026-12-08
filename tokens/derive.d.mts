@@ -12,7 +12,6 @@ export interface DerivedColors {
   readonly "primary-pressed": string;
   /** the outline of a primary key: darker than its face, and never lighter than OKLCH lightness 0.55, so it reaches 3 to 1 against a light plate whatever the tenant's color */
   readonly "primary-edge": string;
-  readonly "primary-lip": string;
   /** the brand as text, line or lamp: at most OKLCH lightness 0.48 in the light theme, 4.5 to 1 on every surface for all but the brightest greens, which tokens/derive.mjs darkens further */
   readonly "primary-text": string;
   /** the wash behind a selected option */

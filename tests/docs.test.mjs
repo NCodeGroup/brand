@@ -36,11 +36,25 @@ describe('links', () => {
 describe('names in the guide', () => {
   const base = read('css/base.css');
   const declared = new Set([...`${read('tokens/tokens.css')}${base}`.matchAll(/(--nc-[\w-]+):/g)].map((m) => m[1]));
+  // A decision record keeps the names of its day: it may name a token that 1027 lists as going, which no file declares.
+  const record = read('docs/decisions/1027-the-tokens-only-the-instrument-grammar-used-are-retired.md');
+  const gone = record.slice(record.indexOf('These tokens go:'), record.indexOf('These tokens stay:'));
+  const retired = new Set([...gone.matchAll(/`(--nc-[a-z0-9-]+)`/g)].map((m) => m[1]));
 
-  test('every custom property the guide names exists', () => {
+  test('every token 1027 lists as going is gone', () => {
+    assert.equal(retired.size, 14);
+    assert.deepEqual([...retired].filter((name) => declared.has(name)), []);
+  });
+
+  test('every custom property the guide names exists, and a decision record names one or a token that is gone', () => {
     const named = new Set();
-    for (const file of markdown) for (const m of read(file).matchAll(/`(--nc-[a-z0-9-]+)`/g)) named.add(m[1]);
-    for (const file of markdown) for (const m of read(file).matchAll(/(--nc-[a-z0-9-]+)(?=[`,. ]|$)/gm)) if (!m[1].endsWith('-')) named.add(m[1]);
+    for (const file of markdown) {
+      const add = (name) => {
+        if (!(file.startsWith('docs/decisions/') && retired.has(name))) named.add(name);
+      };
+      for (const m of read(file).matchAll(/`(--nc-[a-z0-9-]+)`/g)) add(m[1]);
+      for (const m of read(file).matchAll(/(--nc-[a-z0-9-]+)(?=[`,. ]|$)/gm)) if (!m[1].endsWith('-')) add(m[1]);
+    }
     assert.ok(named.size > 20);
     assert.deepEqual([...named].filter((name) => !declared.has(name)), []);
   });

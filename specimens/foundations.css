@@ -294,7 +294,6 @@
 .rolesw-ghost-pressed { background: var(--nc-color-ghost-pressed); }
 .rolesw-border { background: var(--nc-color-border); }
 .rolesw-border-strong { background: var(--nc-color-border-strong); }
-.rolesw-lamp-unlit { background: var(--nc-color-lamp-unlit); }
 .rolesw-text { background: var(--nc-color-text); }
 .rolesw-text-secondary { background: var(--nc-color-text-secondary); }
 .rolesw-text-muted { background: var(--nc-color-text-muted); }
@@ -306,7 +305,6 @@
 .rolesw-primary-hover { background: var(--nc-color-primary-hover); }
 .rolesw-primary-pressed { background: var(--nc-color-primary-pressed); }
 .rolesw-primary-edge { background: var(--nc-color-primary-edge); }
-.rolesw-primary-lip { background: var(--nc-color-primary-lip); }
 .rolesw-primary-text { background: var(--nc-color-primary-text); }
 .rolesw-primary-subtle { background: var(--nc-color-primary-subtle); }
 .rolesw-primary-subtle-border { background: var(--nc-color-primary-subtle-border); }
@@ -330,10 +328,6 @@
 .rolesw-scope-tenant { background: var(--nc-color-scope-tenant); }
 .rolesw-scope-team { background: var(--nc-color-scope-team); }
 .rolesw-scope-platform { background: var(--nc-color-scope-platform); }
-.rolesw-lip { background: var(--nc-color-lip); }
-.rolesw-shade { background: var(--nc-color-shade); }
-.rolesw-screen-shade { background: var(--nc-color-screen-shade); }
-.rolesw-glint { background: var(--nc-color-glint); }
 .rolesw-shadow { background: var(--nc-color-shadow); }
 .rolesw-scrim { background: var(--nc-color-scrim); }
 .rolesw-success { background: var(--nc-color-success); }
@@ -355,7 +349,6 @@
 .rolesw-danger-subtle { background: var(--nc-color-danger-subtle); }
 .rolesw-danger-border { background: var(--nc-color-danger-border); }
 .rolesw-danger-hover { background: var(--nc-color-danger-hover); }
-.rolesw-danger-lip { background: var(--nc-color-danger-lip); }
 .rolesw-info { background: var(--nc-color-info); }
 .rolesw-on-info { background: var(--nc-color-on-info); }
 .rolesw-info-mark { background: var(--nc-color-info-mark); }
