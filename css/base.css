@@ -2,12 +2,12 @@
 /*
  * Instrument: NCode's element and component styles, built only from tokens/tokens.css.
  *
- * The grammar, used the same way everywhere:
- *   Plate    a flush part of the case: hairline edge, 1px lip.               (.plate)
- *   Key      anything you press. Raised on a lip, travels down when pressed. (.key)
- *   Well     anything you fill. Recessed: a shade under its top edge.        (.well)
- *   Lamp     state. Lit or unlit, always beside a word.                      (.lamp)
- *   Screen   values. A deep field of the secondary hue with lit type on it.  (.screen)
+ * The grammar, used the same way everywhere (docs/decisions/1022 to 1026):
+ *   Plate    a part on the page: a hairline edge, no depth.                  (.plate)
+ *   Key      anything you press: a hairline edge on a face that steps when touched. (.key)
+ *   Well     anything you fill: a hairline edge on the field's face.         (.well)
+ *   State    a word beside a line or an icon (.status; .lamp on pages not yet redrawn).
+ *   Screen   a drawing of memory or of a terminal: a deep field with lit type on it. (.screen)
  *   Brace    a scope. The mark's brace, drawn around what one boundary holds. (.brace, .boundary)
  *   Label    names are engraved (narrow capitals); values are displayed (monospace).
  *
@@ -758,9 +758,9 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 
 /* ================================================================== scene: console */
 /*
- * The console is a faceplate. Along the top: the brand, the way out of this boundary, and one display.
- * Below it the workspace, held between the braces of the security boundary you are acting in: the selector
- * and the data, each a plate. The bar stays in view, so the boundary is always on screen.
+ * The console (docs/decisions/1024): a sticky bar of the brand, the way out of this boundary and the display's
+ * words; below it the workspace between the braces of the boundary you act in, with the selector on the page
+ * and the page's data on one sheet.
  */
 
 .console { font-size: var(--nc-text-md); }
@@ -776,7 +776,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   min-height: 4.25rem; margin-inline: calc(var(--nc-gutter) * -1); padding: var(--nc-space-4) var(--nc-gutter);
   background: var(--nc-color-page);
 }
-.console__bar > .key { margin-block-end: 0; position: relative; top: -1px; }
+.console__bar > .key { margin-block-end: 0; }
 .console__brand { display: flex; align-items: center; width: 14.75rem; border-radius: 2px; }
 .console__brand .logo { height: 1.75rem; }
 .console__brand .logo--mark { display: none; }
@@ -791,13 +791,18 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .scope { flex: 1 1 auto; display: grid; grid-template-columns: 14.75rem minmax(0, 1fr); gap: var(--nc-space-4); min-height: 0; }
 
 .console__nav { padding: var(--nc-space-4) var(--nc-space-3); }
-/* The plate runs the height of the workspace; the selector on it stays in view under the bar. */
+/* The selector stays in view under the bar. */
 .console__nav > .console__selector { position: sticky; top: 5rem; }
 .console__nav-label { padding: var(--nc-space-2) 0.625rem 0.625rem; }
 .only-sheet { display: none; }
 .navscrim { display: none; }
 
-.console__main { min-width: 0; display: flex; flex-direction: column; }
+.console__main {
+  min-width: 0; display: flex; flex-direction: column;
+  border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-module);
+  background: var(--nc-color-sheet);
+}
+.console__main > .plate__foot { border-radius: 0 0 calc(var(--nc-radius-module) - 1px) calc(var(--nc-radius-module) - 1px); }
 .pagehead { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--nc-space-6); padding: 1.25rem 1.25rem 1.125rem 1.5rem; }
 .pagehead__title { font-size: var(--nc-text-3xl); line-height: 1.05; letter-spacing: var(--nc-tracking-display); }
 .pagehead__text { margin-top: 0.375rem; color: var(--nc-color-text-secondary); }
@@ -823,16 +828,13 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .kind .icon { color: var(--nc-color-text-muted); }
 .is-off .datatable__id, .is-off .kind { color: var(--nc-color-text-secondary); }
 .datatable tbody td { transition: background-color var(--nc-dur-quick) var(--nc-ease-out); }
-/* A row under the pointer lights up, and its keys come out of the plate. */
-.datatable tbody tr:hover td, .datatable tbody tr.is-hovered td { background: var(--nc-color-surface-raised); }
-.datatable tbody tr:hover td:first-child, .datatable tbody tr.is-hovered td:first-child { box-shadow: inset 3px 0 0 var(--nc-color-primary-text); }
+/* A row under the pointer takes a fill, and its keys their face and edge. */
+.datatable tbody tr:hover td, .datatable tbody tr.is-hovered td { background: var(--nc-color-surface-sunken); }
 .rowkeys { display: inline-flex; gap: var(--nc-space-2); vertical-align: middle; }
 .key--row { --nc-key-face: transparent; --nc-key-edge: transparent; --nc-key-ink: var(--nc-color-text-secondary); box-shadow: none; margin-block-end: 0; }
 .datatable tr:hover .key--row, .datatable tr.is-hovered .key--row {
   --nc-key-face: var(--nc-color-control); --nc-key-edge: var(--nc-color-border-strong); --nc-key-ink: var(--nc-color-text);
-  box-shadow: 0 var(--nc-travel) 0 var(--nc-color-lip); transform: translateY(-1px);
 }
-.datatable tr:hover .key--row:active { transform: translateY(1px); box-shadow: none; }
 .cell-label { display: none; }
 
 .datafoot { justify-content: space-between; min-height: 3rem; padding-block: var(--nc-space-3); padding-inline: 1.5rem 1.125rem; }
@@ -899,7 +901,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   display: flex; align-items: center; justify-content: space-between; gap: var(--nc-space-4) var(--nc-space-5); flex-wrap: wrap;
   padding: 0.75rem 1.25rem 0.75rem 1.5rem;
   border-top: var(--nc-border-hair) solid var(--nc-color-border-strong);
-  border-radius: 0 0 calc(var(--nc-radius-panel) - 1px) calc(var(--nc-radius-panel) - 1px);
+  border-radius: 0 0 calc(var(--nc-radius-module) - 1px) calc(var(--nc-radius-module) - 1px);
   background: var(--nc-color-surface-raised);
 }
 .savebar__state { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nc-space-2) var(--nc-space-5); font-size: var(--nc-text-sm); }
@@ -930,7 +932,8 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
     display: flex; flex-direction: column; gap: var(--nc-space-4);
     position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 60;
     width: min(21rem, calc(100vw - 3rem)); padding: var(--nc-space-4);
-    border-width: 0 var(--nc-border-hair) 0 0; border-radius: 0 var(--nc-radius-module) var(--nc-radius-module) 0;
+    border-inline-end: var(--nc-border-hair) solid var(--nc-color-border); background: var(--nc-color-surface-raised);
+    border-radius: 0 var(--nc-radius-module) var(--nc-radius-module) 0;
     box-shadow: var(--nc-elevation-overlay);
     overflow-y: auto;
   }
@@ -939,7 +942,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   .sheet__head { align-items: center; justify-content: space-between; gap: var(--nc-space-4); padding: 0 0 0 0.375rem; }
   .sheet__head .logo { height: 1.5rem; }
   .sheet__head .key, .sheet__foot .key, .sheet__where .key { margin-block-end: 0; }
-  .sheet__where { flex-direction: column; align-items: stretch; gap: var(--nc-space-4); padding: var(--nc-space-4); border-radius: var(--nc-radius-panel); background: var(--nc-color-screen); }
+  .sheet__where { flex-direction: column; align-items: stretch; gap: var(--nc-space-4); padding: var(--nc-space-4); border-radius: var(--nc-radius-panel); border: var(--nc-border-hair) solid var(--nc-color-border); }
   .sheet__where .boundary { align-self: flex-start; }
   .sheet__foot { flex-direction: column; align-items: stretch; gap: var(--nc-space-4); margin-top: auto; padding-top: var(--nc-space-4); border-top: var(--nc-border-hair) solid var(--nc-color-border); }
   .sheet__subject { display: flex; align-items: center; gap: var(--nc-space-3); padding-inline: 0.375rem; font-size: var(--nc-text-sm); color: var(--nc-color-text-secondary); overflow-wrap: anywhere; }
@@ -956,7 +959,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   .console__brand .logo--identity { display: none; }
   .console__brand .logo--mark { display: block; height: 2rem; }
   .console__menu { width: var(--nc-control-lg); min-height: var(--nc-control-lg); }
-  .console__display { min-height: var(--nc-control-lg); padding-inline: 0.5625rem 0.75rem; gap: 0.625rem; }
+  .console__display { min-height: var(--nc-control-lg); gap: 0.625rem; }
   .mode__step:not(.mode__step--active), .display__subject { display: none; }
   .mode__step--active { padding: 0; }
   .mode__step + .mode__step--active::before { content: none; }
@@ -988,8 +991,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   .datatable td:nth-child(4) { order: 4; }
   .datatable__id { font-size: var(--nc-text-md); overflow-wrap: anywhere; }
   .datatable tbody tr:hover td, .datatable tbody tr.is-hovered td { background: none; }
-  .datatable tbody tr:hover td:first-child, .datatable tbody tr.is-hovered td:first-child { box-shadow: none; }
-  .datatable tbody tr.is-hovered { background: var(--nc-color-surface-raised); box-shadow: inset 3px 0 0 var(--nc-color-primary-text); }
+  .datatable tbody tr.is-hovered { background: var(--nc-color-surface-sunken); }
   .datatable .key--row { width: var(--nc-control-md); min-height: var(--nc-control-md); }
   .cell-label { display: inline; margin-inline-end: 0.375rem; }
   .datapanel__rest { display: none; }
