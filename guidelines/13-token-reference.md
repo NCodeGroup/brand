@@ -287,7 +287,7 @@ Public.
 
 | Custom property | Value | What it is |
 |---|---|---|
-| `--nc-dur-press` | `70ms` | a key going down |
+| `--nc-dur-press` | `70ms` | a press: no part reads it, and docs/decisions/1027 lists it for retirement |
 | `--nc-dur-quick` | `120ms` | hover, a change of color |
 | `--nc-dur-move` | `200ms` | a switch sliding |
 | `--nc-dur-enter` | `280ms` | a dialog arriving |

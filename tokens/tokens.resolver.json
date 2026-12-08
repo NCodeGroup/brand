@@ -1161,7 +1161,7 @@
                 "value": 70,
                 "unit": "ms"
               },
-              "$description": "a key going down"
+              "$description": "a press: no part reads it, and docs/decisions/1027 lists it for retirement"
             },
             "quick": {
               "$value": {

@@ -159,7 +159,7 @@
   --nc-breakpoint-tablet: 68rem; /* at 1088px and below the console's navigation moves into a sheet */
   --nc-breakpoint-desk: 80rem; /* at 1280px and below documentation drops its page index */
 
-  --nc-dur-press: 70ms; /* a key going down */
+  --nc-dur-press: 70ms; /* a press: no part reads it, and docs/decisions/1027 lists it for retirement */
   --nc-dur-quick: 120ms; /* hover, a change of color */
   --nc-dur-move: 200ms; /* a switch sliding */
   --nc-dur-enter: 280ms; /* a dialog arriving */

@@ -206,7 +206,7 @@
       "$tier": "semantic",
       "duration": {
         "$css": "dur", "$type": "duration", "$unit": "ms",
-        "press": { "value": 70, "note": "a key going down" },
+        "press": { "value": 70, "note": "a press: no part reads it, and docs/decisions/1027 lists it for retirement" },
         "quick": { "value": 120, "note": "hover, a change of color" },
         "move": { "value": 200, "note": "a switch sliding" },
         "enter": { "value": 280, "note": "a dialog arriving" }

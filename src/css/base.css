@@ -269,7 +269,7 @@ kbd {
 .key--icon.key--sm { width: var(--nc-control-sm); }
 .key--icon.key--lg { width: var(--nc-control-lg); }
 .key--block { display: flex; width: 100%; }
-.key--flush { margin-block-end: 0; } /* inside a bar that already reserves the travel */
+.key--flush { margin-block-end: 0; } /* a key with no space below it */
 
 /* A set of latching keys: one is down. Tabs. */
 .keyset { display: inline-flex; }
@@ -562,7 +562,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 
 /*
  * The boundary plate: the kind and the name of a security boundary between the mark's own braces.
- * It is a lit plate on a screen, so it carries its own bezel when it stands outside the display.
+ * It is a lit plate with a bezel of its own, so it stands on the display's bar, in a dialog and on a page alike.
  * Each kind has its own icon, word and fill, so the boundary is never told by color alone.
  */
 .boundary {

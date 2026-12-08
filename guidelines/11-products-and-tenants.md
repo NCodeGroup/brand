@@ -19,8 +19,8 @@ every NCode product is NCode Blue on NCode's own surfaces, so the family reads a
 A tenant changes five things, the fields of NCode Identity's `BrandingConfig`: its name, its logo, its primary color,
 its secondary color and the theme.
 
-- *`primaryColor` colors what you press.* It becomes `--nc-brand`. Keys, links, the focus ring, selection and lit
-  lamps derive from it.
+- *`primaryColor` colors what you press.* It becomes `--nc-brand`. Keys, links, the focus ring, selection and the
+  ink and line of a chosen key derive from it.
 - *`secondaryColor` colors what you are shown.* It becomes `--nc-brand-secondary`. Screens, the lit boundary plate and
   the tenant's scope braces derive from it. It follows the primary until a tenant sets it.
 - *`mode`* pins the theme with `data-theme`. Without it the page follows the system setting.
