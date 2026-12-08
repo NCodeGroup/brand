@@ -32,7 +32,7 @@
   </a>
 
   <div class="sitebar__tools">
-    <span class="sitebar__version"><span class="vh">Version </span>v0.24.0</span>
+    <span class="sitebar__version"><span class="vh">Version </span>v0.25.0</span>
     <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
@@ -104,7 +104,7 @@ Material UI's (<code>--mui-</code>).</li>
 one value where they don't. A type role is <code>--nc-type-&lt;role&gt;</code>, with <code>-stretch</code> and <code>-tracking</code> beside it, and
 <code>-case</code> where it sets one. Elevation is <code>--nc-elevation-&lt;depth&gt;</code>.</li>
 <li>A scale is numbered where its steps are a ramp, such as <code>--nc-space-3</code>, and named where its parts are few and fixed,
-such as <code>--nc-radius-control</code> and <code>--nc-dur-press</code>.</li>
+such as <code>--nc-radius-control</code> and <code>--nc-dur-quick</code>.</li>
 </ul>
 <h2 id="the-two-tiers">The Two Tiers</h2>
 <p><em>Semantic tokens are public</em>: renaming or removing one, or changing what it is for, is a major version. <em>Primitives
@@ -129,7 +129,7 @@ repository's own stylesheets read primitives, because they release with them
 <tr><td><code>--nc-color-page</code></td><td><code>#E9E9E4</code></td><td><code>#0A0A08</code></td><td>the case</td></tr>
 <tr><td><code>--nc-color-page-sunken</code></td><td><code>#D9D9D4</code></td><td><code>#050504</code></td><td>a recess cut into the case</td></tr>
 <tr><td><code>--nc-color-surface</code></td><td><code>#F7F7F4</code></td><td><code>#171714</code></td><td>a plate</td></tr>
-<tr><td><code>--nc-color-surface-raised</code></td><td><code>#FFFFFF</code></td><td><code>#282824</code></td><td>the brightest sheet: a dialog, a menu, a page of documentation</td></tr>
+<tr><td><code>--nc-color-surface-raised</code></td><td><code>#FFFFFF</code></td><td><code>#282824</code></td><td>the brightest sheet: a dialog, a menu, a tooltip, a page of documentation</td></tr>
 <tr><td><code>--nc-color-surface-sunken</code></td><td><code>#F0F0ED</code></td><td><code>#11110F</code></td><td>a recess cut into a plate: a table head, a footer</td></tr>
 <tr><td><code>--nc-color-well</code></td><td><code>#FFFFFF</code></td><td><code>#0A0A08</code></td><td>a field</td></tr>
 <tr><td><code>--nc-color-sheet</code></td><td><code>#FFFFFF</code></td><td><code>#171714</code></td><td>the ground of a page that is read, in the calm style: documentation and landing pages</td></tr>
@@ -140,7 +140,6 @@ repository's own stylesheets read primitives, because they release with them
 <tr><td><code>--nc-color-ghost-pressed</code></td><td><code>rgb(23 23 20 / 0.15)</code></td><td><code>rgb(240 240 237 / 0.18)</code></td><td></td></tr>
 <tr><td><code>--nc-color-border</code></td><td><code>#D9D9D4</code></td><td><code>#343430</code></td><td>a hairline between parts: decoration, it carries no meaning alone</td></tr>
 <tr><td><code>--nc-color-border-strong</code></td><td><code>#797972</code></td><td><code>#797972</code></td><td>the edge of a control: 3 to 1 against every surface in both themes</td></tr>
-<tr><td><code>--nc-color-lamp-unlit</code></td><td><code>#BEBEB8</code></td><td><code>#4B4B45</code></td><td>an unlit lamp: decoration, and the word carries the state; an application draws no lamp</td></tr>
 <tr><td><code>--nc-color-text</code></td><td><code>#171714</code></td><td><code>#F0F0ED</code></td><td></td></tr>
 <tr><td><code>--nc-color-text-secondary</code></td><td><code>#4B4B45</code></td><td><code>#BEBEB8</code></td><td></td></tr>
 <tr><td><code>--nc-color-text-muted</code></td><td><code>#5E5E58</code></td><td><code>#93938C</code></td><td>engraved labels, placeholders</td></tr>
@@ -165,7 +164,6 @@ repository's own stylesheets read primitives, because they release with them
 <tr><td><code>--nc-color-danger-subtle</code></td><td><code>#FFF2F0</code></td><td><code>#31100D</code></td><td></td></tr>
 <tr><td><code>--nc-color-danger-border</code></td><td><code>#FF958D</code></td><td><code>#711612</code></td><td></td></tr>
 <tr><td><code>--nc-color-danger-hover</code></td><td><code>#9C1B18</code></td><td><code>#FFADA6</code></td><td></td></tr>
-<tr><td><code>--nc-color-danger-lip</code></td><td><code>#711612</code></td><td><code>#9C1B18</code></td><td></td></tr>
 <tr><td><code>--nc-color-info</code></td><td><code>#0033CC</code></td><td><code>#809FFF</code></td><td></td></tr>
 <tr><td><code>--nc-color-on-info</code></td><td><code>#FFFFFF</code></td><td><code>#071339</code></td><td></td></tr>
 <tr><td><code>--nc-color-info-mark</code></td><td><code>#0033CC</code></td><td><code>#809FFF</code></td><td></td></tr>
@@ -175,10 +173,6 @@ repository's own stylesheets read primitives, because they release with them
 <tr><td><code>--nc-color-hazard</code></td><td><code>#F4AD1D</code></td><td><code>#F4AD1D</code></td><td></td></tr>
 <tr><td><code>--nc-color-on-hazard</code></td><td><code>#171714</code></td><td><code>#171714</code></td><td></td></tr>
 <tr><td><code>--nc-color-logo</code></td><td><code>#0033CC</code></td><td><code>#809FFF</code></td><td></td></tr>
-<tr><td><code>--nc-color-lip</code></td><td><code>#BEBEB8</code></td><td><code>#000000</code></td><td>the side of a raised part, which no part of an application has</td></tr>
-<tr><td><code>--nc-color-shade</code></td><td><code>rgb(23 23 20 / 0.08)</code></td><td><code>rgb(0 0 0 / 0.55)</code></td><td>the shadow inside a recess, which no part of an application has</td></tr>
-<tr><td><code>--nc-color-screen-shade</code></td><td><code>rgb(0 0 0 / 0.3)</code></td><td><code>rgb(0 0 0 / 0.3)</code></td><td>the shadow inside a screen's top edge, the same in both themes, which no screen draws: a screen is flat</td></tr>
-<tr><td><code>--nc-color-glint</code></td><td><code>#FFFFFF</code></td><td><code>rgb(255 255 255 / 0.06)</code></td><td>light on a top edge, which no part of an application has</td></tr>
 <tr><td><code>--nc-color-shadow</code></td><td><code>rgb(23 23 20 / 0.2)</code></td><td><code>rgb(0 0 0 / 0.7)</code></td><td>the only soft shadow, under overlays</td></tr>
 <tr><td><code>--nc-color-scrim</code></td><td><code>rgb(23 23 20 / 0.5)</code></td><td><code>rgb(0 0 0 / 0.68)</code></td><td></td></tr>
 <tr><td><code>--nc-color-primary</code></td><td><code>#0033CC</code></td><td><code>#809FFF</code></td><td>NCode Blue becomes exactly NCode Blue Light in the dark theme</td></tr>
@@ -187,7 +181,6 @@ repository's own stylesheets read primitives, because they release with them
 <tr><td><code>--nc-color-primary-hover</code></td><td><code>#0029A9</code></td><td><code>#9BB5FF</code></td><td></td></tr>
 <tr><td><code>--nc-color-primary-pressed</code></td><td><code>#002292</code></td><td><code>#6E8ADE</code></td><td></td></tr>
 <tr><td><code>--nc-color-primary-edge</code></td><td><code>#002292</code></td><td><code>#6E8ADE</code></td><td>the outline of a primary key: darker than its face, and never lighter than OKLCH lightness 0.55, so it reaches 3 to 1 against a light plate whatever the tenant's color</td></tr>
-<tr><td><code>--nc-color-primary-lip</code></td><td><code>#001465</code></td><td><code>#313E69</code></td><td></td></tr>
 <tr><td><code>--nc-color-primary-text</code></td><td><code>#0033CC</code></td><td><code>#809FFF</code></td><td>the brand as text, line or lamp: at most OKLCH lightness 0.48 in the light theme, 4.5 to 1 on every surface for all but the brightest greens, which tokens/derive.mjs darkens further</td></tr>
 <tr><td><code>--nc-color-primary-subtle</code></td><td><code>#E9F0FD</code></td><td><code>#262A34</code></td><td>the wash behind a selected option</td></tr>
 <tr><td><code>--nc-color-primary-subtle-border</code></td><td><code>#AFC7F5</code></td><td><code>#404C6D</code></td><td></td></tr>
@@ -298,10 +291,6 @@ repository's own stylesheets read primitives, because they release with them
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">Custom property</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">What it is</th></tr></thead>
 <tbody>
-<tr><td><code>--nc-elevation-recessed</code></td><td><code>inset 0 2px 0 rgb(23 23 20 / 0.08)</code></td><td><code>inset 0 2px 0 rgb(0 0 0 / 0.55)</code></td><td></td></tr>
-<tr><td><code>--nc-elevation-flush</code></td><td><code>inset 0 1px 0 #FFFFFF, 0 1px 0 #BEBEB8</code></td><td><code>inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 0 #000000</code></td><td></td></tr>
-<tr><td><code>--nc-elevation-raised</code></td><td><code>inset 0 1px 0 #FFFFFF, 0 2px 0 #BEBEB8</code></td><td><code>inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 0 #000000</code></td><td></td></tr>
-<tr><td><code>--nc-elevation-floating</code></td><td><code>0 1px 0 #BEBEB8, 0 10px 24px -8px rgb(23 23 20 / 0.2)</code></td><td><code>0 1px 0 #000000, 0 10px 24px -8px rgb(0 0 0 / 0.7)</code></td><td></td></tr>
 <tr><td><code>--nc-elevation-overlay</code></td><td><code>0 28px 64px -16px rgb(23 23 20 / 0.2)</code></td><td><code>0 28px 64px -16px rgb(0 0 0 / 0.7)</code></td><td></td></tr>
 </tbody>
 </table></div>
@@ -350,7 +339,6 @@ repository's own stylesheets read primitives, because they release with them
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">Custom property</th><th scope="col">Value</th><th scope="col">What it is</th></tr></thead>
 <tbody>
-<tr><td><code>--nc-travel</code></td><td><code>2px</code></td><td>the depth of the shade under a screen's top edge, which no screen draws; a key has no travel</td></tr>
 <tr><td><code>--nc-focus-width</code></td><td><code>2px</code></td><td></td></tr>
 <tr><td><code>--nc-focus-gap</code></td><td><code>2px</code></td><td></td></tr>
 <tr><td><code>--nc-control-sm</code></td><td><code>1.75rem</code></td><td>28px</td></tr>
@@ -375,7 +363,6 @@ repository's own stylesheets read primitives, because they release with them
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">Custom property</th><th scope="col">Value</th><th scope="col">What it is</th></tr></thead>
 <tbody>
-<tr><td><code>--nc-dur-press</code></td><td><code>70ms</code></td><td>a press, which no part reads</td></tr>
 <tr><td><code>--nc-dur-quick</code></td><td><code>120ms</code></td><td>hover, a change of color</td></tr>
 <tr><td><code>--nc-dur-move</code></td><td><code>200ms</code></td><td>a switch sliding</td></tr>
 <tr><td><code>--nc-dur-enter</code></td><td><code>280ms</code></td><td>a dialog arriving</td></tr>
@@ -462,7 +449,6 @@ repository's own stylesheets read primitives, because they release with them
 <thead><tr><th scope="col">Custom property</th><th scope="col">Value</th><th scope="col">What it is</th></tr></thead>
 <tbody>
 <tr><td><code>--nc-width-label</code></td><td><code>82%</code></td><td></td></tr>
-<tr><td><code>--nc-width-display</code></td><td><code>86%</code></td><td></td></tr>
 <tr><td><code>--nc-width-text</code></td><td><code>100%</code></td><td></td></tr>
 <tr><td><code>--nc-width-code</code></td><td><code>75%</code></td><td>Martian Mono at 75% has a 0.6em advance, the usual width of a code face</td></tr>
 <tr><td><code>--nc-width-readout</code></td><td><code>100%</code></td><td>a short value on a screen is set wide, like a display</td></tr>

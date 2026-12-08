@@ -45,7 +45,8 @@ This record removes none.
    - Every type role's `-stretch` and `-tracking`, because that theme sets each role with them.
 3. A token goes once no file reads it. Each removal raises the minor version before 1.0.0
    ([1002](1002-custom-properties-take-the-nc-prefix-and-only-semantic-tokens-are-public.md),
-   [1004](1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md)), and the changelog names it.
+   [1004](1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md)). Before 1.0.0 the changelog
+   describes the token set as it is, as project-template ADR-0015 says, and this record names each token that goes.
 
 ## Options considered
 
@@ -57,9 +58,9 @@ This record removes none.
 
 ## Consequences
 
-- The tokens listed under "go" stay in `src/tokens.source.json` and in the generated files until their last reader is
-  redrawn. The calm style does not read them.
-- Removing a token raises the minor version before 1.0.0, and the changelog entry of that release names it.
+- No file declares or reads a token listed under "go"; the calm style draws without them.
+- Removing a token raises the minor version before 1.0.0. The release's changelog entry describes the token set as it
+  is, and this record names the tokens that go.
 - The tokens that stay are the ones a consumer reads, so a theme built on them keeps working.
 
 ## References

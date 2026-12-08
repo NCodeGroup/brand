@@ -13,7 +13,8 @@ glow or a lip
 - *Flat.* Nothing in an application or on a page that is read is raised, recessed or moved: no lip, no shade, no glint
   and no travel. A key, a well, a check box, a radio, a switch and a plate are a 1-pixel edge around a face, and a
   key's face steps on hover, `--nc-color-control-hover`, and when pressed, `--nc-color-control-pressed`.
-- *One soft shadow* exists, under an overlay, such as a dialog, a sheet or a menu: `--nc-elevation-overlay`.
+- *One soft shadow* exists, under an overlay, such as a dialog, a sheet, a menu or a tooltip:
+  `--nc-elevation-overlay`.
 - *Focus is one ring.* 2 pixels of `--nc-color-focus`, 2 pixels clear of the part, on everything. On a screen the
   ring is lit, `--nc-color-screen-lit`, and a listing that scrolls draws it just inside its own edge.
 

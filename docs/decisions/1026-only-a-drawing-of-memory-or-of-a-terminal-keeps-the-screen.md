@@ -46,9 +46,10 @@ drawn without it.**
 
 ## Consequences
 
-- The console's display, the secret, the document, the tooltip and Material UI's data take the drawing this record
-  gives as each surface is redrawn. A screen draws no shade under its top edge: `.screen` and `.readout` in
-  `css/base.css` are flat, and no rule there reads `screen-shade` or `travel`, which
+- The console's display, the secret, the document and Material UI's data take the drawing this record gives as each
+  surface is redrawn. The tooltip, `.tooltip` in `css/base.css`, is drawn as point 4 gives: `text` on
+  `surface-raised`, edged `border`, under `elevation-overlay`. A screen draws no shade under its top edge: `.screen`
+  and `.readout` in `css/base.css` are flat, and no rule there reads `screen-shade` or `travel`, which
   [1027](1027-the-tokens-only-the-instrument-grammar-used-are-retired.md) lists for retirement.
 - A tenant's `secondaryColor` drives screens, the lit boundary plate and the tenant's braces.
 - The gate measures the boundary plate (`screen` with `screen-lit`, `on-screen` and `hazard`) against the page

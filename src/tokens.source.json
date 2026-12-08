@@ -101,7 +101,6 @@
         "$tier": "primitive", "$css": "width", "$type": "number", "$unit": "%",
         "$note": "Width is part of the voice: labels are engraved narrow; headings and text are at full width.",
         "label": 82,
-        "display": 86,
         "text": 100,
         "code": { "value": 75, "note": "Martian Mono at 75% has a 0.6em advance, the usual width of a code face" },
         "readout": { "value": 100, "note": "a short value on a screen is set wide, like a display" }
@@ -184,7 +183,6 @@
 
     "size": {
       "$tier": "semantic", "$css": "", "$type": "dimension",
-      "travel": { "value": 2, "unit": "px", "note": "the depth of the shade under a screen's top edge, which no screen draws; a key has no travel" },
       "focus-width": { "value": 2, "unit": "px" },
       "focus-gap": { "value": 2, "unit": "px" },
       "control-sm": { "value": 1.75, "unit": "rem", "note": "28px" },
@@ -206,7 +204,6 @@
       "$tier": "semantic",
       "duration": {
         "$css": "dur", "$type": "duration", "$unit": "ms",
-        "press": { "value": 70, "note": "a press, which no part reads" },
         "quick": { "value": 120, "note": "hover, a change of color" },
         "move": { "value": 200, "note": "a switch sliding" },
         "enter": { "value": 280, "note": "a dialog arriving" }
@@ -244,7 +241,7 @@
         "page": { "value": { "light": "{stone.200}", "dark": "{stone.975}" }, "note": "the case" },
         "page-sunken": { "value": { "light": "{stone.300}", "dark": "#050504" }, "note": "a recess cut into the case" },
         "surface": { "value": { "light": "{stone.50}", "dark": "{stone.925}" }, "note": "a plate" },
-        "surface-raised": { "value": { "light": "{stone.0}", "dark": "{stone.850}" }, "note": "the brightest sheet: a dialog, a menu, a page of documentation" },
+        "surface-raised": { "value": { "light": "{stone.0}", "dark": "{stone.850}" }, "note": "the brightest sheet: a dialog, a menu, a tooltip, a page of documentation" },
         "surface-sunken": { "value": { "light": "{stone.100}", "dark": "{stone.950}" }, "note": "a recess cut into a plate: a table head, a footer" },
         "well": { "value": { "light": "{stone.0}", "dark": "{stone.975}" }, "note": "a field" },
         "sheet": { "value": { "light": "{stone.0}", "dark": "{stone.925}" }, "note": "the ground of a page that is read, in the calm style: documentation and landing pages" }
@@ -260,8 +257,7 @@
       "line": {
         "$note": "Lines.",
         "border": { "value": { "light": "{stone.300}", "dark": "{stone.800}" }, "note": "a hairline between parts: decoration, it carries no meaning alone" },
-        "border-strong": { "value": "{stone.500}", "note": "the edge of a control: 3 to 1 against every surface in both themes" },
-        "lamp-unlit": { "value": { "light": "{stone.400}", "dark": "{stone.700}" }, "note": "an unlit lamp: decoration, and the word carries the state; an application draws no lamp" }
+        "border-strong": { "value": "{stone.500}", "note": "the edge of a control: 3 to 1 against every surface in both themes" }
       },
       "text": {
         "$note": "Type.",
@@ -295,8 +291,7 @@
         "danger-text": { "light": "{red.700}", "dark": "{red.300}" },
         "danger-subtle": { "light": "{red.50}", "dark": "{red.950}" },
         "danger-border": { "light": "{red.300}", "dark": "{red.800}" },
-        "danger-hover": { "light": "{red.700}", "dark": { "mix": ["{red.300}", "#FFFFFF"], "share": 22 } },
-        "danger-lip": { "light": "{red.800}", "dark": "{red.700}" }
+        "danger-hover": { "light": "{red.700}", "dark": { "mix": ["{red.300}", "#FFFFFF"], "share": 22 } }
       },
       "info": {
         "info": { "light": "{blue.600}", "dark": "{blue.300}" },
@@ -316,11 +311,7 @@
         "logo": { "light": "{blue.600}", "dark": "{blue.300}" }
       },
       "depth": {
-        "$note": "A part is flat, and the one soft shadow is under an overlay. The lip, the shade and the glint are drawn by no part of an application: docs/decisions/1027 lists them for retirement.",
-        "lip": { "value": { "light": "{stone.400}", "dark": "#000000" }, "note": "the side of a raised part, which no part of an application has" },
-        "shade": { "value": { "light": { "alpha": ["{stone.925}", 0.08] }, "dark": { "alpha": ["#000000", 0.55] } }, "note": "the shadow inside a recess, which no part of an application has" },
-        "screen-shade": { "value": { "alpha": ["#000000", 0.3] }, "note": "the shadow inside a screen's top edge, the same in both themes, which no screen draws: a screen is flat" },
-        "glint": { "value": { "light": "{stone.0}", "dark": { "alpha": ["#FFFFFF", 0.06] } }, "note": "light on a top edge, which no part of an application has" },
+        "$note": "A part is flat. The one soft shadow is under an overlay, and the scrim lies behind a dialog.",
         "shadow": { "value": { "light": { "alpha": ["{stone.925}", 0.2] }, "dark": { "alpha": ["#000000", 0.7] } }, "note": "the only soft shadow, under overlays" },
         "scrim": { "light": { "alpha": ["{stone.925}", 0.5] }, "dark": { "alpha": ["#000000", 0.68] } }
       },
@@ -333,7 +324,6 @@
         "primary-hover": { "light": { "mix": ["{color.primary}", "{color.primary-shade}"], "share": 13 }, "dark": { "mix": ["{color.primary}", "{color.primary-shade}"], "share": 22 } },
         "primary-pressed": { "light": { "mix": ["{color.primary}", "{color.primary-shade}"], "share": 22 }, "dark": { "mix": ["{color.primary}", "#000000"], "share": 10 } },
         "primary-edge": { "value": { "light": { "from": "{color.primary}", "l": "min(l * 0.78, 0.55)", "c": "c * 0.78", "h": "h" }, "dark": { "mix": ["{color.primary}", "#000000"], "share": 10 } }, "note": "the outline of a primary key: darker than its face, and never lighter than OKLCH lightness 0.55, so it reaches 3 to 1 against a light plate whatever the tenant's color" },
-        "primary-lip": { "light": { "mix": ["{color.primary}", "#000000"], "share": 40 }, "dark": { "mix": ["{color.primary}", "#000000"], "share": 48 } },
         "primary-text": { "value": { "light": { "from": "{brand}", "l": "min(l, 0.48)", "c": "c", "h": "h" }, "dark": "{color.primary}" }, "note": "the brand as text, line or lamp: at most OKLCH lightness 0.48 in the light theme, 4.5 to 1 on every surface for all but the brightest greens, which tokens/derive.mjs darkens further" },
         "primary-subtle": { "value": { "light": { "mix": ["{stone.0}", "{color.primary}"], "share": 8 }, "dark": { "mix": ["{stone.925}", "{color.primary}"], "share": 16 } }, "note": "the wash behind a selected option" },
         "primary-subtle-border": { "light": { "mix": ["{stone.0}", "{color.primary}"], "share": 30 }, "dark": { "mix": ["{stone.925}", "{color.primary}"], "share": 42 } },
@@ -400,20 +390,7 @@
 
     "elevation": {
       "$tier": "semantic",
-      "$note": "Box shadows. Offsets and blurs in pixels; a color is a semantic color.",
-      "recessed": [{ "inset": true, "x": 0, "y": "{travel}", "blur": 0, "spread": 0, "color": "{color.shade}" }],
-      "flush": [
-        { "inset": true, "x": 0, "y": 1, "blur": 0, "spread": 0, "color": "{color.glint}" },
-        { "x": 0, "y": 1, "blur": 0, "spread": 0, "color": "{color.lip}" }
-      ],
-      "raised": [
-        { "inset": true, "x": 0, "y": 1, "blur": 0, "spread": 0, "color": "{color.glint}" },
-        { "x": 0, "y": "{travel}", "blur": 0, "spread": 0, "color": "{color.lip}" }
-      ],
-      "floating": [
-        { "x": 0, "y": 1, "blur": 0, "spread": 0, "color": "{color.lip}" },
-        { "x": 0, "y": 10, "blur": 24, "spread": -8, "color": "{color.shadow}" }
-      ],
+      "$note": "The one soft shadow, under an overlay. Offsets and blurs in pixels; a color is a semantic color.",
       "overlay": [{ "x": 0, "y": 28, "blur": 64, "spread": -16, "color": "{color.shadow}" }]
     }
   }

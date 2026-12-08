@@ -265,7 +265,8 @@ describe('a read page is flat', () => {
 
 describe('an application is flat', () => {
   const css = read('css/base.css');
-  const DEPTH = /var\(--nc-(travel|color-(lip|glint|shade|screen-shade|primary-lip|danger-lip|lamp-unlit)|elevation-(recessed|flush|raised|floating))\)/;
+  // No token holds a lip, a glint, a shade or travel (docs/decisions/1027), and tests/tokens.test.mjs fails a var()
+  // that names no token: a part drawn with depth is drawn with a stray shadow or a key that moves.
   const section = (from, to) => {
     const start = css.lastIndexOf('/*', css.indexOf(from));
     const end = css.lastIndexOf('/*', css.indexOf(to));
@@ -275,7 +276,6 @@ describe('an application is flat', () => {
   const flat = (scope) => {
     assert.ok(scope.length > 3, `${scope.length} rules`);
     for (const { selector, declarations } of scope) {
-      for (const [property, value] of Object.entries(declarations)) assert.ok(!DEPTH.test(value), `${selector} { ${property} }`);
       const shadow = declarations['box-shadow'];
       if (shadow) assert.ok(shadow === 'none' || shadow === 'var(--nc-elevation-overlay)', `${selector}: ${shadow}`);
       if (selector.includes('.key') && declarations.transform) assert.equal(declarations.transform, 'none', selector);
@@ -307,11 +307,24 @@ describe('an application is flat', () => {
     assert.equal(tag.declarations['text-transform'], 'none');
   });
 
+  test('its tooltip is an overlay: text on a raised surface, edged by a hairline, under the one soft shadow', () => {
+    const tip = find(rules(css), '.tooltip').find((r) => !r.at.length);
+    assert.equal(tip.declarations.background, 'var(--nc-color-surface-raised)');
+    assert.equal(tip.declarations.color, 'var(--nc-color-text)');
+    assert.equal(tip.declarations.border, 'var(--nc-border-hair) solid var(--nc-color-border)');
+    assert.equal(tip.declarations['box-shadow'], 'var(--nc-elevation-overlay)');
+    const tooltip = rules(css).filter((r) => r.selector.startsWith('.tooltip'));
+    assert.equal(tooltip.length, 2);
+    for (const { selector, declarations } of tooltip) {
+      for (const [property, value] of Object.entries(declarations)) assert.doesNotMatch(value, /--nc-color-(on-)?screen/, `${selector} { ${property} }`);
+    }
+  });
+
   test('its check fails on a rule drawn with depth, a stray shadow or a key that moves, and names the rule', () => {
     const calm = '.a { color: red; } .b { color: red; } .c { color: red; }';
     for (const [rule, selector] of [
-      ['.well { box-shadow: inset 0 var(--nc-travel) 0 var(--nc-color-shade); }', '.well'],
-      ['.key { border-block-end: 2px solid var(--nc-color-lip); }', '.key'],
+      ['.well { box-shadow: inset 0 2px 0 var(--nc-color-border); }', '.well'],
+      ['.key { box-shadow: 0 2px 0 var(--nc-color-border-strong); }', '.key'],
       ['.plate { box-shadow: 0 1px 2px black; }', '.plate'],
       ['.key:active { transform: translateY(2px); }', '.key:active'],
     ]) {
@@ -354,9 +367,7 @@ describe('the product page', () => {
     assert.ok(start > 0 && end > start, 'the scene: landing and product, before the scene: states');
     const scope = rules(css.slice(start, end));
     assert.ok(scope.length > 40, `${scope.length} rules`);
-    const depth = /var\(--nc-(travel|color-(lip|glint|shade|screen-shade|primary-lip|danger-lip|lamp-unlit)|elevation-(recessed|flush|raised|floating))\)/;
     for (const { selector, declarations } of scope) {
-      for (const [property, value] of Object.entries(declarations)) assert.ok(!depth.test(value), `${selector} { ${property} }`);
       assert.ok(!('box-shadow' in declarations), `${selector} { box-shadow: ${declarations['box-shadow']} }`);
       if (declarations.transform) assert.equal(declarations.transform, 'none', selector);
     }

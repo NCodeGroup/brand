@@ -1,4 +1,4 @@
-/* NCode Brand 0.24.0: css/base.css, copied by build.mjs from src/css/base.css; edit that file. Apache-2.0. */
+/* NCode Brand 0.25.0: css/base.css, copied by build.mjs from src/css/base.css; edit that file. Apache-2.0. */
 /*
  * Instrument: NCode's element and component styles, built only from tokens/tokens.css.
  *
@@ -505,14 +505,17 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .tooltip {
   position: relative; display: inline-block;
   padding: 0.3125rem 0.5rem;
+  border: var(--nc-border-hair) solid var(--nc-color-border);
   border-radius: var(--nc-radius-plate);
-  background: var(--nc-color-screen); color: var(--nc-color-on-screen);
-  box-shadow: var(--nc-elevation-floating);
+  background: var(--nc-color-surface-raised); color: var(--nc-color-text);
+  box-shadow: var(--nc-elevation-overlay);
   font-size: var(--nc-text-xs); font-weight: var(--nc-weight-medium); line-height: 1.3; white-space: nowrap;
 }
 .tooltip::after {
   content: ""; position: absolute; top: 100%; left: 50%; transform: translate(-50%, -50%) rotate(45deg);
-  width: 0.5rem; height: 0.5rem; background: var(--nc-color-screen);
+  width: 0.5rem; height: 0.5rem;
+  border: solid var(--nc-color-border); border-width: 0 var(--nc-border-hair) var(--nc-border-hair) 0;
+  background: var(--nc-color-surface-raised);
 }
 
 /* ------------------------------------------------------------------ brace */

@@ -1,5 +1,5 @@
 /*
- * The tenant derivation of NCode Brand 0.24.0: a tenant's primary and secondary color -> every color they touch,
+ * The tenant derivation of NCode Brand 0.25.0: a tenant's primary and secondary color -> every color they touch,
  * light and dark, with each pairing held at its contrast floor. It computes what tokens/tokens.css derives in CSS,
  * then moves a color whose pairing is below its floor (4.5 to 1 for text, 3 to 1 for a part) until it reaches it.
  * For NCode Blue and the proof colors it changes nothing, so it agrees with tokens.css.
@@ -389,7 +389,6 @@ const DATA = {
     "primary-hover",
     "primary-pressed",
     "primary-edge",
-    "primary-lip",
     "primary-text",
     "primary-subtle",
     "primary-subtle-border",
@@ -458,13 +457,6 @@ const DATA = {
           "l": "min(l * 0.78, 0.55)",
           "c": "c * 0.78",
           "h": "h"
-        },
-        "primary-lip": {
-          "mix": [
-            "{color.primary}",
-            "#000000"
-          ],
-          "share": 40
         },
         "primary-text": {
           "from": "{brand}",
@@ -557,7 +549,6 @@ const DATA = {
         "ghost-pressed": "rgb(23 23 20 / 0.15)",
         "border": "#D9D9D4",
         "border-strong": "#797972",
-        "lamp-unlit": "#BEBEB8",
         "text": "#171714",
         "text-secondary": "#4B4B45",
         "text-muted": "#5E5E58",
@@ -582,7 +573,6 @@ const DATA = {
         "danger-subtle": "#FFF2F0",
         "danger-border": "#FF958D",
         "danger-hover": "#9C1B18",
-        "danger-lip": "#711612",
         "info": "#0033CC",
         "on-info": "#FFFFFF",
         "info-mark": "#0033CC",
@@ -592,10 +582,6 @@ const DATA = {
         "hazard": "#F4AD1D",
         "on-hazard": "#171714",
         "logo": "#0033CC",
-        "lip": "#BEBEB8",
-        "shade": "rgb(23 23 20 / 0.08)",
-        "screen-shade": "rgb(0 0 0 / 0.3)",
-        "glint": "#FFFFFF",
         "shadow": "rgb(23 23 20 / 0.2)",
         "scrim": "rgb(23 23 20 / 0.5)"
       }
@@ -635,13 +621,6 @@ const DATA = {
             "#000000"
           ],
           "share": 10
-        },
-        "primary-lip": {
-          "mix": [
-            "{color.primary}",
-            "#000000"
-          ],
-          "share": 48
         },
         "primary-text": "{color.primary}",
         "primary-subtle": {
@@ -724,7 +703,6 @@ const DATA = {
         "ghost-pressed": "rgb(240 240 237 / 0.18)",
         "border": "#343430",
         "border-strong": "#797972",
-        "lamp-unlit": "#4B4B45",
         "text": "#F0F0ED",
         "text-secondary": "#BEBEB8",
         "text-muted": "#93938C",
@@ -749,7 +727,6 @@ const DATA = {
         "danger-subtle": "#31100D",
         "danger-border": "#711612",
         "danger-hover": "#FFADA6",
-        "danger-lip": "#9C1B18",
         "info": "#809FFF",
         "on-info": "#071339",
         "info-mark": "#809FFF",
@@ -759,10 +736,6 @@ const DATA = {
         "hazard": "#F4AD1D",
         "on-hazard": "#171714",
         "logo": "#809FFF",
-        "lip": "#000000",
-        "shade": "rgb(0 0 0 / 0.55)",
-        "screen-shade": "rgb(0 0 0 / 0.3)",
-        "glint": "rgb(255 255 255 / 0.06)",
         "shadow": "rgb(0 0 0 / 0.7)",
         "scrim": "rgb(0 0 0 / 0.68)"
       }
@@ -1261,7 +1234,6 @@ const DATA = {
     "primary-hover": "--nc-color-primary-hover",
     "primary-pressed": "--nc-color-primary-pressed",
     "primary-edge": "--nc-color-primary-edge",
-    "primary-lip": "--nc-color-primary-lip",
     "primary-text": "--nc-color-primary-text",
     "primary-subtle": "--nc-color-primary-subtle",
     "primary-subtle-border": "--nc-color-primary-subtle-border",
@@ -1292,7 +1264,7 @@ const DATA = {
 const derive = createDerive(DATA);
 
 /** The NCode Brand release this module came from. */
-export const version = "0.24.0";
+export const version = "0.25.0";
 export const deriveBrand = derive.deriveBrand;
 export const customProperties = derive.customProperties;
 export const derivedColors = derive.derivedColors;

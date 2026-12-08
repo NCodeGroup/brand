@@ -15,25 +15,9 @@ const light = resolveColors(m, 'light');
 const dark = resolveColors(m, 'dark');
 const version = readJson('package.json').version;
 
-// The Instrument grammar's depth, which the calm style never draws (docs/decisions/1022, 1027): the colors of a lip, a
-// glint and a shade. A placeholder or a slot that names one writes its value; travel and the shadows have no kind.
-const DEPTH = ['lip', 'glint', 'shade', 'screen-shade', 'primary-lip', 'danger-lip'];
-// A shadow, an inset edge or a part that moves, written by hand.
+// The calm style draws no lip, glint, shade or travel (docs/decisions/1022, 1027): no token holds their colors, so a
+// file that writes only the theme's colors draws none, unless it draws a shadow, an inset edge or a part that moves.
 const MOVES = /box-shadow|\binset\b|(?<!text-)transform|translate/;
-
-/** Each color a source's placeholders and slots name that is a depth color, a slot's `_` read as `-`. */
-function depthNames(source) {
-  const placeholders = [...source.matchAll(/\[\[(?:color|dark):([\w-]+)\]\]/g)].map((match) => match[1]);
-  const slots = [...source.matchAll(/\{\{ ([a-z_]+) \}\}/g)].map((match) => match[1].replaceAll('_', '-'));
-  return [...placeholders, ...slots].filter((name) => DEPTH.includes(name));
-}
-
-/** The values the depth colors take in `themes` that no other color role there shares, so finding one finds a depth. */
-function depthValues(...themes) {
-  const values = new Set(themes.flatMap((theme) => DEPTH.map((name) => theme[name])));
-  for (const theme of themes) for (const [name, value] of Object.entries(theme)) if (!DEPTH.includes(name)) values.delete(value);
-  return [...values];
-}
 
 describe('lib/templates.mjs', () => {
   test('fills a color role with its light value, and a dark one with its dark value', () => {
@@ -135,8 +119,6 @@ describe('email/instrument.html', () => {
   });
 
   test('draws no lip, glint, shade or travel', () => {
-    assert.deepEqual(depthNames(read('src/email/instrument.html')), []);
-    for (const value of depthValues(light)) assert.ok(!html.includes(value), `holds ${value}`);
     assert.doesNotMatch(html, MOVES);
   });
 
@@ -201,8 +183,6 @@ describe('slides/instrument.css', () => {
   });
 
   test('draws no lip, glint, shade or travel', () => {
-    assert.deepEqual(depthNames(read('src/slides/instrument.css')), []);
-    for (const value of depthValues(light, dark)) assert.ok(!text.includes(value), `holds ${value}`);
     assert.doesNotMatch(text, MOVES);
   });
 
