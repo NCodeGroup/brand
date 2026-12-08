@@ -243,7 +243,7 @@
   --nc-brand-secondary: #0033CC; /* secondaryColor: what you are shown. Screens and the tenant's scope braces. It follows the primary until a tenant sets it. */
 
   /* ---- elevation */
-  /* Depth is drawn with hard edges: a lip below means raised, a shade above means recessed. Blur appears only under overlays. */
+  /* A part is flat, and blur appears only under overlays. The recessed, flush, raised and floating shadows are drawn by the pages not yet redrawn, and docs/decisions/1027 lists them for retirement. */
   --nc-elevation-recessed: inset 0 var(--nc-travel) 0 var(--nc-color-shade);
   --nc-elevation-flush: inset 0 1px 0 var(--nc-color-glint), 0 1px 0 var(--nc-color-lip);
   --nc-elevation-raised: inset 0 1px 0 var(--nc-color-glint), 0 var(--nc-travel) 0 var(--nc-color-lip);
