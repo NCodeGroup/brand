@@ -138,6 +138,17 @@ describe('a quiet listing', () => {
   });
 });
 
+describe("a client's settings", () => {
+  test('each status text, the text of a field in error included, is measured on sheet at 4.5 to 1 in both themes', () => {
+    for (const s of ['success', 'warning', 'danger', 'info']) {
+      const p = PAIRINGS.find((x) => x.fg === `${s}-text` && x.bg === 'sheet');
+      assert.ok(p, `the gate measures ${s}-text on sheet`);
+      assert.equal(p.need, TEXT, s);
+      assert.deepEqual(p.themes, ['light', 'dark'], s);
+    }
+  });
+});
+
 describe('the static palette', () => {
   /** The first block that opens with `open` and declares a color role: the palette, not the primitives. */
   const block = (css, open) => {
