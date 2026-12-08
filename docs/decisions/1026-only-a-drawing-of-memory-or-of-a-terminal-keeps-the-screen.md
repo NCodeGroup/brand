@@ -47,7 +47,11 @@ drawn without it.**
 ## Consequences
 
 - The console's display, the secret, the document, the tooltip and Material UI's data take the drawing this record
-  gives as each surface is redrawn.
+  gives as each surface is redrawn. The screens of the pages not yet redrawn, `.screen`, `.readout` and the consent
+  page's `.party__icon` in `css/base.css`, keep the shade under their top edge, `screen-shade` at the depth `travel`,
+  until each page is redrawn ([1022](1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md), point 7),
+  and those two tokens then have no reader
+  ([1027](1027-the-tokens-only-the-instrument-grammar-used-are-retired.md)).
 - A tenant's `secondaryColor` drives screens, the lit boundary plate and the tenant's braces.
 - The gate measures the boundary plate (`screen` with `screen-lit`, `on-screen` and `hazard`) against the page
   ([1006](1006-contrast-is-computed-in-node-and-the-tenant-derivation-guards-it.md)).

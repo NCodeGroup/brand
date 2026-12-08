@@ -73,7 +73,7 @@ export declare const color: {
     readonly lip: string;
     /** the shadow inside a recess, which no part of an application has */
     readonly shade: string;
-    /** the shadow inside a screen's top edge, the same in both themes */
+    /** the shadow inside a screen's top edge on a page not yet redrawn, the same in both themes: a screen in the calm style is flat */
     readonly "screen-shade": string;
     /** light on a top edge, which no part of an application has */
     readonly glint: string;
@@ -200,7 +200,7 @@ export declare const color: {
     readonly lip: string;
     /** the shadow inside a recess, which no part of an application has */
     readonly shade: string;
-    /** the shadow inside a screen's top edge, the same in both themes */
+    /** the shadow inside a screen's top edge on a page not yet redrawn, the same in both themes: a screen in the calm style is flat */
     readonly "screen-shade": string;
     /** light on a top edge, which no part of an application has */
     readonly glint: string;
@@ -538,7 +538,7 @@ export declare const border: {
 
 /** The measures two parts must agree on. */
 export declare const size: {
-  /** the depth of a screen's top shade; a key has no travel */
+  /** the depth of the shade under a screen's top edge, which the pages not yet redrawn draw; a key has no travel */
   readonly travel: string;
   readonly "focus-width": string;
   readonly "focus-gap": string;
