@@ -291,7 +291,6 @@ kbd {
   border: var(--nc-border-hair) solid var(--nc-color-border-strong);
   border-radius: var(--nc-radius-control);
   background: var(--nc-color-well);
-  box-shadow: var(--nc-elevation-recessed);
   color: var(--nc-color-text);
   font-size: var(--nc-text-md); line-height: 1.3;
   -webkit-appearance: none; appearance: none;
@@ -300,7 +299,7 @@ kbd {
 .well::placeholder { color: var(--nc-color-text-muted); opacity: 1; }
 .well:hover { border-color: var(--nc-color-text-secondary); }
 .well:focus, .well.is-focused { outline-offset: 1px; border-color: var(--nc-color-focus); }
-.well[aria-invalid="true"], .well--error { border-color: var(--nc-color-danger-mark); box-shadow: var(--nc-elevation-recessed), inset 0 0 0 1px var(--nc-color-danger-mark); }
+.well[aria-invalid="true"], .well--error { border-color: var(--nc-color-danger-mark); }
 .well:disabled, .well[readonly] { background: var(--nc-color-surface-sunken); border-color: var(--nc-color-border); box-shadow: none; }
 .well:disabled { color: var(--nc-color-text-disabled); cursor: not-allowed; }
 .well--lg { min-height: var(--nc-control-lg); padding: 0 0.875rem; font-size: var(--nc-text-base); }
@@ -335,7 +334,6 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   width: 1.125rem; height: 1.125rem; margin: 0;
   border: var(--nc-border-hair) solid var(--nc-color-border-strong);
   background: var(--nc-color-well);
-  box-shadow: var(--nc-elevation-recessed);
   cursor: pointer;
 }
 .check { border-radius: 3px; }
@@ -344,9 +342,9 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   content: ""; width: 0.625rem; height: 0.375rem; transform: translateY(-1px) rotate(-45deg);
   border: solid var(--nc-color-on-primary); border-width: 0 0 2px 2px;
 }
-/* A radio is a lamp in a ring: the chosen one is lit. */
+/* A radio is a dot in a ring: the chosen one is filled. */
 .radio { border-radius: var(--nc-radius-round); }
-.radio:checked { border-color: var(--nc-color-primary-text); box-shadow: inset 0 0 0 1px var(--nc-color-primary-text); }
+.radio:checked { border: var(--nc-border-bold) solid var(--nc-color-primary-text); }
 .radio:checked::after { content: ""; width: 0.5rem; height: 0.5rem; border-radius: var(--nc-radius-round); background: var(--nc-color-primary-text); }
 .check:disabled, .radio:disabled { background: var(--nc-color-surface-sunken); border-color: var(--nc-color-border); box-shadow: none; cursor: not-allowed; }
 .check:disabled:checked { background: var(--nc-color-text-disabled); }
@@ -357,15 +355,14 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   width: 2.75rem; height: 1.5rem; margin: 0;
   border: var(--nc-border-hair) solid var(--nc-color-border-strong);
   border-radius: var(--nc-radius-control);
-  background: var(--nc-color-page-sunken);
-  box-shadow: var(--nc-elevation-recessed);
+  background: var(--nc-color-well);
   cursor: pointer;
   transition: background-color var(--nc-dur-move) var(--nc-ease-out), border-color var(--nc-dur-move) var(--nc-ease-out);
 }
 .switch::before { /* the O, uncovered when off */
   content: ""; position: absolute; inset-inline-end: 0.3125rem; top: 50%; transform: translateY(-50%);
   width: 0.5rem; height: 0.5rem; border-radius: var(--nc-radius-round);
-  box-shadow: inset 0 0 0 1.5px var(--nc-color-text-muted);
+  border: 1.5px solid var(--nc-color-text-muted);
 }
 .switch::after { /* the slider */
   content: ""; position: absolute; inset-inline-start: 2px; top: 2px;
@@ -373,15 +370,14 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   border: var(--nc-border-hair) solid var(--nc-color-border-strong);
   border-radius: var(--nc-radius-plate);
   background: var(--nc-color-control);
-  box-shadow: 0 1px 0 var(--nc-color-lip);
   transition: transform var(--nc-dur-move) var(--nc-ease-out);
 }
 .switch:checked { background: var(--nc-color-primary); border-color: var(--nc-color-primary-edge); }
 .switch:checked::before { /* the I, uncovered when on */
   inset-inline: 0.5625rem auto; width: 2px; height: 0.5rem; border-radius: 0;
-  background: var(--nc-color-on-primary); box-shadow: none;
+  background: var(--nc-color-on-primary); border: 0;
 }
-.switch:checked::after { transform: translateX(1.25rem); border-color: var(--nc-color-primary-lip); box-shadow: 0 1px 0 var(--nc-color-primary-lip); background: var(--nc-color-on-primary); }
+.switch:checked::after { transform: translateX(1.25rem); border-color: var(--nc-color-primary-edge); background: var(--nc-color-on-primary); }
 .switch:disabled { background: var(--nc-color-surface-sunken); border-color: var(--nc-color-border); box-shadow: none; cursor: not-allowed; }
 .switch:disabled::after { border-color: var(--nc-color-border); box-shadow: none; background: var(--nc-color-surface); }
 /* A switch that is on and cannot be changed keeps its position and its I; only the color steps back. */
