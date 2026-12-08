@@ -113,12 +113,18 @@ stays in the application, under its own type check and tests.
 
 ## An Email
 
-Take `email/instrument.html`: an HTML email in the light theme with every value written inline, its key and its
-screen in NCode's colors or a tenant's. It has no `<style>` element, no custom property and no web font, because most
-email clients drop all three: its type falls back from Instrument Sans and Martian Mono to the reader's system faces.
-It lays out one column, 600 pixels wide, in tables, which Outlook on Windows needs. It asks the client for the light
-scheme alone, and a client that forces a dark scheme still inverts it
+Take `email/instrument.html`: an HTML email in the light theme with every value written inline, its key in NCode's
+colors or a tenant's. It has no `<style>` element, no custom property and no web font, because most email clients drop
+all three: its type falls back from Instrument Sans and Martian Mono to the reader's system faces. It lays out one
+column, 600 pixels wide, in tables, which Outlook on Windows needs. It asks the client for the light scheme alone, and
+a client that forces a dark scheme still inverts it
 ([the decision](../docs/decisions/1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md)).
+
+It is drawn in the calm style. The message is one sheet on the page, edged by a hairline, with the lockup above it
+and the footer under it. Its heading is set in the `heading` role, and its key is flat: `primary`, edged by a hairline
+of `primary-edge`, with no lip. Its code is a value read off the system, such as a one-time code, drawn as a secret
+shown once: `code-literal` on `code-surface`, edged by a hairline of `code-border`, the same for every tenant
+([the decision](../docs/decisions/1030-the-email-and-the-slides-take-the-calm-style.md)).
 
 Fill each slot, a name in double braces such as `{{ heading }}`, with your template engine, and escape each value as
 HTML. Mustache, Handlebars, Liquid, Scriban and Fluid read the slots as variables: Mustache and Handlebars escape a
@@ -134,15 +140,15 @@ value, and the others need their escape filter.
 | `heading` | What the message is about, in the `heading` role |
 | `message` | One paragraph, in the `body` role |
 | `action_label`, `action_url` | The key: what it does, such as "Verify email address", and the `https` address it opens |
-| `code` | A value read off the system, such as a one-time code, on a screen |
+| `code` | A value read off the system, such as a one-time code, on the field of a listing |
 | `footer` | Why the reader got the message, in the `ui` role, muted |
-| `primary`, `primary_edge`, `primary_lip`, `on_primary`, `screen`, `on_screen` | The key's, its edge's and the screen's colors: the same names, with `-` for `_`, in `deriveBrand(primary, secondary).light` of `tokens/derive.mjs`, which gives NCode's own colors without a tenant's |
+| `primary`, `primary_edge`, `on_primary` | The key's colors, its face, its edge and its label: the same names, with `-` for `_`, in `deriveBrand(primary, secondary).light` of `tokens/derive.mjs`, which gives NCode's own colors without a tenant's |
 
 Fill the color slots only from `deriveBrand()`, never from a tenant's color as it was typed. Each slot sits
 inside a `style` attribute, where escaping as HTML doesn't stop a value such as `red;display:none` from adding a
 declaration: `deriveBrand()` writes every color as `#RRGGBB`, and gives NCode Blue for any input that isn't a
-hexadecimal color. Its guards keep the key's label and the code readable on their colors, and the key's edge reaches 3
-to 1 against the card whatever the tenant's color.
+hexadecimal color. Its guards keep the key's label readable on its face, and the key's edge reaches 3 to 1 against
+the sheet whatever the tenant's color.
 
 Delete the key's table or the code's table when the message has neither: a comment above each marks it.
 
@@ -168,13 +174,16 @@ paginate: true
 ---
 ```
 
-A slide is 1280 by 720 pixels on the light theme's surface, and every type role is 1.75 times its size on a screen:
-`#` is the `title` role, `##` `heading`, `###` `subheading`, running text `body`, the header, the footer and a table's
-head `label`, and the page number a `readout`. A code block is a screen. `<!-- _class: lead -->` makes a title slide,
-its `#` in the `headline` role, and `<!-- _class: invert -->` sets a slide on the dark theme's surface. The theme colors
-no syntax: Marp Core 4 highlights code with highlight.js and Marp Core 5 with Shiki, so a deck that wants colored code
-styles it in its own `<style>`. Put a mark on a slide as an image from `logo/`, as [Marks](01-marks.md) says
-([the decision](../docs/decisions/1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md)).
+A slide is 1280 by 720 pixels on the light theme's sheet, and every type role is 1.75 times its size on a screen:
+`#` is the `title` role, `##` `heading`, `###` `subheading`, each at width 100%, running text `body`, the header and
+the footer `ui`, a table's head `field` at weight 600 in `text`, and the page number a `readout`. The theme is drawn
+in the calm style: its names are in sentence case, and a code block is a quiet listing, `code-text` on
+`code-surface`, edged by a hairline of `code-border`. `<!-- _class: lead -->` makes a title slide, its `#` in the
+`headline` role, and `<!-- _class: invert -->` sets a slide on the dark theme's sheet. The theme colors no syntax:
+Marp Core 4 highlights code with highlight.js and Marp Core 5 with Shiki, so a deck that wants colored code styles it
+in its own `<style>`. Put a mark on a slide as an image from `logo/`, as [Marks](01-marks.md) says
+([the decision](../docs/decisions/1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md),
+[the calm style](../docs/decisions/1030-the-email-and-the-slides-take-the-calm-style.md)).
 
 ## A Tool That Reads Design Tokens
 
@@ -220,7 +229,7 @@ Take files from one tagged release, and prove in your own gate that they did not
 
    ```json
    {
-     "version": "0.23.0",
+     "version": "0.24.0",
      "files": {
        "vendor-brand.mjs": { "source": "vendoring/vendor-brand.mjs", "sha256": "" },
        "src/brand/tokens/tokens.css": { "source": "tokens/tokens.css", "sha256": "" },
@@ -237,10 +246,10 @@ Take files from one tagged release, and prove in your own gate that they did not
    }
    ```
 
-3. Run `node vendor-brand.mjs --update 0.23.0`. It needs the [GitHub CLI](https://cli.github.com), `gh`, signed in
-   with `gh auth login`, or with `GH_TOKEN` in CI. It downloads the release's archive, `brand-0.23.0.tar.gz`, from
-   the GitHub release `v0.23.0`, and has `gh attestation verify` prove its build provenance: signed by
-   [publish.yml](../.github/workflows/publish.yml) for the tag `v0.23.0` on a GitHub-hosted runner. It refuses the
+3. Run `node vendor-brand.mjs --update 0.24.0`. It needs the [GitHub CLI](https://cli.github.com), `gh`, signed in
+   with `gh auth login`, or with `GH_TOKEN` in CI. It downloads the release's archive, `brand-0.24.0.tar.gz`, from
+   the GitHub release `v0.24.0`, and has `gh attestation verify` prove its build provenance: signed by
+   [publish.yml](../.github/workflows/publish.yml) for the tag `v0.24.0` on a GitHub-hosted runner. It refuses the
    archive unless the attestation names its SHA-256, its `manifest.json` is that version, and it holds every file
    the manifest lists, at the manifest's size and SHA-256, and nothing else. Only then does it write the files and
    pin each hash in the lock. A release never changes, so once the lock pins a version, it refuses a file of that
@@ -254,4 +263,4 @@ request: a value change shows there, line by line. [Versions and license](14-ver
 kind of version number means.
 
 To check an archive yourself, run
-`gh attestation verify brand-0.23.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml`.
+`gh attestation verify brand-0.24.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml`.

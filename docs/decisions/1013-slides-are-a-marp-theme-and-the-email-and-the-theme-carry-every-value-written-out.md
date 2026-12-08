@@ -1,6 +1,6 @@
 # 1013. Slides are a Marp theme, and the email and the theme carry every value written out
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 1030: the email and the slides take the calm style)
 - **Date:** 2026-11-16
 - **Deciders:** NCode Group
 

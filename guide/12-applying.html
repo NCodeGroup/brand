@@ -32,7 +32,7 @@
   </a>
 
   <div class="sitebar__tools">
-    <span class="sitebar__version"><span class="vh">Version </span>v0.23.0</span>
+    <span class="sitebar__version"><span class="vh">Version </span>v0.24.0</span>
     <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
@@ -188,12 +188,17 @@ served under <code>font-src 'self'</code> loads them. Vendor each family's licen
 <code>fonts/OFL-Martian-Mono.txt</code>, with its font files: the SIL Open Font License asks every copy of a font to carry it.</li>
 </ul>
 <h2 id="an-email">An Email</h2>
-<p>Take <code>email/instrument.html</code>: an HTML email in the light theme with every value written inline, its key and its
-screen in NCode's colors or a tenant's. It has no <code>&lt;style&gt;</code> element, no custom property and no web font, because most
-email clients drop all three: its type falls back from Instrument Sans and Martian Mono to the reader's system faces.
-It lays out one column, 600 pixels wide, in tables, which Outlook on Windows needs. It asks the client for the light
-scheme alone, and a client that forces a dark scheme still inverts it
+<p>Take <code>email/instrument.html</code>: an HTML email in the light theme with every value written inline, its key in NCode's
+colors or a tenant's. It has no <code>&lt;style&gt;</code> element, no custom property and no web font, because most email clients drop
+all three: its type falls back from Instrument Sans and Martian Mono to the reader's system faces. It lays out one
+column, 600 pixels wide, in tables, which Outlook on Windows needs. It asks the client for the light scheme alone, and
+a client that forces a dark scheme still inverts it
 (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md">the decision</a>).</p>
+<p>It is drawn in the calm style. The message is one sheet on the page, edged by a hairline, with the lockup above it
+and the footer under it. Its heading is set in the <code>heading</code> role, and its key is flat: <code>primary</code>, edged by a hairline
+of <code>primary-edge</code>, with no lip. Its code is a value read off the system, such as a one-time code, drawn as a secret
+shown once: <code>code-literal</code> on <code>code-surface</code>, edged by a hairline of <code>code-border</code>, the same for every tenant
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1030-the-email-and-the-slides-take-the-calm-style.md">the decision</a>).</p>
 <p>Fill each slot, a name in double braces such as <code>{{ heading }}</code>, with your template engine, and escape each value as
 HTML. Mustache, Handlebars, Liquid, Scriban and Fluid read the slots as variables: Mustache and Handlebars escape a
 value, and the others need their escape filter.</p>
@@ -208,16 +213,16 @@ value, and the others need their escape filter.</p>
 <tr><td><code>heading</code></td><td>What the message is about, in the <code>heading</code> role</td></tr>
 <tr><td><code>message</code></td><td>One paragraph, in the <code>body</code> role</td></tr>
 <tr><td><code>action_label</code>, <code>action_url</code></td><td>The key: what it does, such as "Verify email address", and the <code>https</code> address it opens</td></tr>
-<tr><td><code>code</code></td><td>A value read off the system, such as a one-time code, on a screen</td></tr>
+<tr><td><code>code</code></td><td>A value read off the system, such as a one-time code, on the field of a listing</td></tr>
 <tr><td><code>footer</code></td><td>Why the reader got the message, in the <code>ui</code> role, muted</td></tr>
-<tr><td><code>primary</code>, <code>primary_edge</code>, <code>primary_lip</code>, <code>on_primary</code>, <code>screen</code>, <code>on_screen</code></td><td>The key's, its edge's and the screen's colors: the same names, with <code>-</code> for <code>_</code>, in <code>deriveBrand(primary, secondary).light</code> of <code>tokens/derive.mjs</code>, which gives NCode's own colors without a tenant's</td></tr>
+<tr><td><code>primary</code>, <code>primary_edge</code>, <code>on_primary</code></td><td>The key's colors, its face, its edge and its label: the same names, with <code>-</code> for <code>_</code>, in <code>deriveBrand(primary, secondary).light</code> of <code>tokens/derive.mjs</code>, which gives NCode's own colors without a tenant's</td></tr>
 </tbody>
 </table></div>
 <p>Fill the color slots only from <code>deriveBrand()</code>, never from a tenant's color as it was typed. Each slot sits
 inside a <code>style</code> attribute, where escaping as HTML doesn't stop a value such as <code>red;display:none</code> from adding a
 declaration: <code>deriveBrand()</code> writes every color as <code>#RRGGBB</code>, and gives NCode Blue for any input that isn't a
-hexadecimal color. Its guards keep the key's label and the code readable on their colors, and the key's edge reaches 3
-to 1 against the card whatever the tenant's color.</p>
+hexadecimal color. Its guards keep the key's label readable on its face, and the key's edge reaches 3 to 1 against
+the sheet whatever the tenant's color.</p>
 <p>Delete the key's table or the code's table when the message has neither: a comment above each marks it.</p>
 <h2 id="a-page-without-2024-css">A Page Without 2024 CSS</h2>
 <p>Take <code>tokens/tokens.static.css</code>: every token with its color written out, light at the root and dark by the theme, and
@@ -234,13 +239,16 @@ deck's front matter:</p>
 <span class="line">theme: instrument</span>
 <span class="line">paginate: true</span>
 <span class="line">---</span></code></pre></div>
-<p>A slide is 1280 by 720 pixels on the light theme's surface, and every type role is 1.75 times its size on a screen:
-<code>#</code> is the <code>title</code> role, <code>##</code> <code>heading</code>, <code>###</code> <code>subheading</code>, running text <code>body</code>, the header, the footer and a table's
-head <code>label</code>, and the page number a <code>readout</code>. A code block is a screen. <code>&lt;!-- _class: lead --&gt;</code> makes a title slide,
-its <code>#</code> in the <code>headline</code> role, and <code>&lt;!-- _class: invert --&gt;</code> sets a slide on the dark theme's surface. The theme colors
-no syntax: Marp Core 4 highlights code with highlight.js and Marp Core 5 with Shiki, so a deck that wants colored code
-styles it in its own <code>&lt;style&gt;</code>. Put a mark on a slide as an image from <code>logo/</code>, as <a class="link" href="01-marks.html">Marks</a> says
-(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md">the decision</a>).</p>
+<p>A slide is 1280 by 720 pixels on the light theme's sheet, and every type role is 1.75 times its size on a screen:
+<code>#</code> is the <code>title</code> role, <code>##</code> <code>heading</code>, <code>###</code> <code>subheading</code>, each at width 100%, running text <code>body</code>, the header and
+the footer <code>ui</code>, a table's head <code>field</code> at weight 600 in <code>text</code>, and the page number a <code>readout</code>. The theme is drawn
+in the calm style: its names are in sentence case, and a code block is a quiet listing, <code>code-text</code> on
+<code>code-surface</code>, edged by a hairline of <code>code-border</code>. <code>&lt;!-- _class: lead --&gt;</code> makes a title slide, its <code>#</code> in the
+<code>headline</code> role, and <code>&lt;!-- _class: invert --&gt;</code> sets a slide on the dark theme's sheet. The theme colors no syntax:
+Marp Core 4 highlights code with highlight.js and Marp Core 5 with Shiki, so a deck that wants colored code styles it
+in its own <code>&lt;style&gt;</code>. Put a mark on a slide as an image from <code>logo/</code>, as <a class="link" href="01-marks.html">Marks</a> says
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md">the decision</a>,
+<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1030-the-email-and-the-slides-take-the-calm-style.md">the calm style</a>).</p>
 <h2 id="a-tool-that-reads-design-tokens">A Tool That Reads Design Tokens</h2>
 <p>Take <code>tokens/tokens.json</code>, in the Design Tokens Community Group format 2025.10. Primitives are at the top level, and the
 semantic colors and shadows under <code>light</code> and <code>dark</code>. A token a tenant's colors change carries its CSS rule in
@@ -271,7 +279,7 @@ release. Name the script itself too, so <code>--update</code> keeps it at the re
 there. Take every file a stylesheet loads, here the six fonts <code>css/fonts.css</code> names, and each font family's
 license with its fonts:</p>
 <div class="listing wide"><pre><code><span class="line">{</span>
-<span class="line">  "version": "0.23.0",</span>
+<span class="line">  "version": "0.24.0",</span>
 <span class="line">  "files": {</span>
 <span class="line">    "vendor-brand.mjs": { "source": "vendoring/vendor-brand.mjs", "sha256": "" },</span>
 <span class="line">    "src/brand/tokens/tokens.css": { "source": "tokens/tokens.css", "sha256": "" },</span>
@@ -286,10 +294,10 @@ license with its fonts:</p>
 <span class="line">    "src/brand/fonts/OFL-Martian-Mono.txt": { "source": "fonts/OFL-Martian-Mono.txt", "sha256": "" }</span>
 <span class="line">  }</span>
 <span class="line">}</span></code></pre></div></li>
-<li>Run <code>node vendor-brand.mjs --update 0.23.0</code>. It needs the <a class="link" href="https://cli.github.com">GitHub CLI</a>, <code>gh</code>, signed in
-with <code>gh auth login</code>, or with <code>GH_TOKEN</code> in CI. It downloads the release's archive, <code>brand-0.23.0.tar.gz</code>, from
-the GitHub release <code>v0.23.0</code>, and has <code>gh attestation verify</code> prove its build provenance: signed by
-<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/.github/workflows/publish.yml">publish.yml</a> for the tag <code>v0.23.0</code> on a GitHub-hosted runner. It refuses the
+<li>Run <code>node vendor-brand.mjs --update 0.24.0</code>. It needs the <a class="link" href="https://cli.github.com">GitHub CLI</a>, <code>gh</code>, signed in
+with <code>gh auth login</code>, or with <code>GH_TOKEN</code> in CI. It downloads the release's archive, <code>brand-0.24.0.tar.gz</code>, from
+the GitHub release <code>v0.24.0</code>, and has <code>gh attestation verify</code> prove its build provenance: signed by
+<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/.github/workflows/publish.yml">publish.yml</a> for the tag <code>v0.24.0</code> on a GitHub-hosted runner. It refuses the
 archive unless the attestation names its SHA-256, its <code>manifest.json</code> is that version, and it holds every file
 the manifest lists, at the manifest's size and SHA-256, and nothing else. Only then does it write the files and
 pin each hash in the lock. A release never changes, so once the lock pins a version, it refuses a file of that
@@ -302,7 +310,7 @@ naming the file, when a vendored file is missing or differs from the lock.</li>
 request: a value change shows there, line by line. <a class="link" href="14-versions-and-license.html">Versions and license</a> says what each
 kind of version number means.</p>
 <p>To check an archive yourself, run
-<code>gh attestation verify brand-0.23.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml</code>.</p>
+<code>gh attestation verify brand-0.24.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml</code>.</p>
     </article>
     <aside class="docs__toc" aria-labelledby="toc-title">
       <h2 class="label" id="toc-title">On this page</h2>

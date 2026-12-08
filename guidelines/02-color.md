@@ -77,7 +77,9 @@ colors code on a screen. An application takes the calm style too, the console fi
 ([the decision](../docs/decisions/1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md)), and keeps
 the screen for a drawing of memory or of a terminal
 ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)). The sign-in
-pages and the states draw no screen. Email and slides keep the screen until each is redrawn.
+pages, the states, the email and the slides draw no screen: an email's code and a slide's code block stand on
+`code-surface`, edged by `code-border`
+([the decision](../docs/decisions/1030-the-email-and-the-slides-take-the-calm-style.md)).
 
 ## Computed Contrast
 
