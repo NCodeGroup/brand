@@ -301,6 +301,10 @@ describe('an application is flat', () => {
     assert.doesNotThrow(() => flat(rules(calm + ' .d { box-shadow: var(--nc-elevation-overlay); }')));
     assert.throws(() => section('no such section', 'scene: console'));
   });
+
+  test("the console's markup draws no lamp", () => {
+    assert.doesNotMatch(read('specimens/console.html'), /class="[^"]*\blamp/);
+  });
 });
 
 describe('the foundations page', () => {
