@@ -175,9 +175,18 @@ kbd {
 .lamp--screen { color: var(--nc-color-screen-lit); }
 .lamp--hot { color: var(--nc-color-screen-hot); }
 
-/* A status: a lamp and a word. The lamp's shape changes with the state, so color never works alone. */
-.status { display: inline-flex; align-items: center; gap: var(--nc-space-3); white-space: nowrap; }
+/* A status: a word beside the icon of its kind (docs/decisions/1023). The word says the state, so color never works
+   alone. */
+.status {
+  display: inline-flex; align-items: center; gap: var(--nc-space-3); white-space: nowrap;
+  font-weight: var(--nc-weight-medium);
+}
+.status--success > .icon { color: var(--nc-color-success-mark); }
+.status--warning > .icon { color: var(--nc-color-warning-mark); }
+.status--danger > .icon { color: var(--nc-color-danger-mark); }
+.status--info > .icon { color: var(--nc-color-info-mark); }
 .status--off { color: var(--nc-color-text-secondary); }
+.status--off > .icon { color: var(--nc-color-text-muted); }
 
 /* ------------------------------------------------------------------ key (button) */
 
@@ -421,10 +430,9 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   border: var(--nc-border-hair) solid var(--nc-color-border);
   border-radius: var(--nc-radius-panel);
   background: var(--nc-color-surface);
-  box-shadow: var(--nc-elevation-flush);
 }
-/* A plate that stands as proud of the case as a key does: a sign-in card, a featured panel. */
-.plate--raised { box-shadow: var(--nc-elevation-raised); }
+/* A raised plate is drawn as a plate: an application is flat (docs/decisions/1022). */
+.plate--raised { box-shadow: none; }
 .plate__head {
   display: flex; align-items: center; justify-content: space-between; gap: var(--nc-space-4);
   min-height: 2.5rem; padding: 0 var(--nc-space-5);
