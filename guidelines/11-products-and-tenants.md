@@ -24,11 +24,17 @@ its secondary color and the theme.
 - *`secondaryColor` colors what you are shown.* It becomes `--nc-brand-secondary`. Screens, the lit boundary plate and
   the tenant's scope braces derive from it. It follows the primary until a tenant sets it.
 - *`mode`* pins the theme with `data-theme`. Without it the page follows the system setting.
-- *`logoUrl`* fills the nameplate of the tenant's card.
+- *`logoUrl`* fills the head of the tenant's card.
 
 A tenant cannot change the typefaces, the shapes, the neutral, the status colors, hazard tape or the brace. NCode's own
 marks go one color, the text color, under a tenant's colors: set `data-brand="tenant"` on the root, and they never
 take the tenant's hue.
+
+On the pages a tenant's users see, sign-in, consent and an authorization error, the card is the neutral sheet, so the
+tenant's colors reach only what they color everywhere: the primary its primary key, its checked boxes and the focus
+ring, and the secondary the braces around the card. The contrast gate measures each of them, the key and the ring on
+`--nc-color-sheet` and the braces on the page, and `tokens/derive.mjs` guards them within the limit below
+([the decision](../docs/decisions/1006-contrast-is-computed-in-node-and-the-tenant-derivation-guards-it.md)).
 
 One part of a page can run under other inputs: mark an element `data-brand-scope` and set `--nc-brand` on it, as a
 branding preview does. Inside it the secondary follows that element's own primary until it sets one.

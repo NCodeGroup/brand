@@ -11,7 +11,7 @@ It never decorates, and it never delays.
 | A dialog or a menu | Arrives in 280 ms, and leaves faster than it arrives, or at once | `--nc-dur-enter` |
 | A readout: a count, a status, a memory cell, a lamp | Changes in one step: it never fades, slides or counts up | `--nc-ease-tick` |
 
-- Nothing moves on its own except a readout that is live, such as a boot sequence's lamps.
+- Nothing moves on its own. A readout that is live changes in one step when its value changes.
 - A key does not travel and a chosen key does not stay down, in an application as on a page that is read: it changes
   color and takes a line ([Shape, depth and the brace](04-shape-and-depth.md#shape-and-depth)).
 - No part reads `--nc-dur-press`: a key changes its face in `--nc-dur-quick`

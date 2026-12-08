@@ -77,7 +77,7 @@ colors code on a screen. An application takes the calm style too, the console fi
 ([the decision](../docs/decisions/1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md)), and keeps
 the screen for a drawing of memory or of a terminal
 ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)). The sign-in
-pages, email and slides keep the screen until each is redrawn.
+pages and the states draw no screen. Email and slides keep the screen until each is redrawn.
 
 ## Computed Contrast
 
@@ -96,7 +96,7 @@ requirement; [Accessibility](10-accessibility.md) says what is measured and why.
 | Engraved labels, setting keys, placeholders | 5 | 4.5 | 5.35 / 4.78 |  |  |
 | Inline code | 5 | 4.5 | 13.06 / 10.31 |  |  |
 | Edge of a control | 7 | 3 | 3.09 / 3.37 |  |  |
-| NCode's mark | 4 | 3 | 7.35 / 5.86 |  |  |
+| NCode's mark | 5 | 3 | 7.35 / 5.86 |  |  |
 | Brand as text, lamp, focus ring | 6 | 4.5 | 7.35 / 5.68 | 5.10 / 5.52 | 4.84 / 5.50 |
 | Primary key: label | 1 | 4.5 | 8.95 / 7.16 | 5.17 / 6.97 | 4.82 / 6.91 |
 | Primary key, hover | 1 | 4.5 | 11.11 / 8.99 | 6.97 / 8.82 | 6.52 / 8.73 |
@@ -151,5 +151,5 @@ requirement; [Accessibility](10-accessibility.md) says what is measured and why.
 | Info: alert text | 1 | 4.5 | 16.49 / 15.83 |  |  |
 | Danger: key, hover | 1 | 4.5 | 8.12 / 9.73 |  |  |
 
-1396 measurements of 165 pairings: 0 below the requirement.
+1398 measurements of 166 pairings: 0 below the requirement.
 <!-- /generated:contrast -->

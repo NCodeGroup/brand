@@ -3,9 +3,9 @@
 // web font loads, or a page scrolls sideways. On the documentation and landing specimens it also fails a part drawn
 // with a shadow or moved, capitals other than "On this page", a listing off --nc-color-code-surface and, at 1440
 // pixels, a frame that is not the navigation and then the sheet with the index inside it, or a listing too narrow
-// for a line of 95 characters (docs/decisions/1020). On the console and a client's settings it fails a part drawn
-// with a lip, a glint, an inset shade or a key that moves (docs/decisions/1022). Run it by hand: it needs Playwright
-// (tools/browser.mjs), and nothing else runs it.
+// for a line of 95 characters (docs/decisions/1020). On the console, a client's settings, the sign-in and consent pages
+// and the states it fails a part drawn with a lip, a glint, an inset shade or a key that moves (docs/decisions/1022).
+// Run it by hand: it needs Playwright (tools/browser.mjs), and nothing else runs it.
 //   node tools/shoot.mjs --out=<folder>                 every shot
 //   node tools/shoot.mjs --out=<folder> console docs    only the shots of those scenes
 // A name is <scene>-<theme>-<width>[-<suffix>]. "-full" is the whole page, taken by making the window as tall as the
@@ -101,6 +101,7 @@ for (const scene of ['signin', 'consent', 'console']) {
 jobs.push({ scene: 'console', theme: 'light', size: desktop, query: 'primary=0F766E&secondary=7C2D12', suffix: '0F766E-7C2D12' });
 jobs.push({ scene: 'signin', theme: 'light', size: desktop, query: 'primary=C2410C&secondary=1E3A5F', suffix: 'C2410C-1E3A5F' });
 jobs.push({ scene: 'console', theme: 'dark', size: desktop, query: 'primary=0F766E', suffix: '0F766E' });
+jobs.push({ scene: 'states', theme: 'light', size: desktop, query: 'primary=0F766E', suffix: '0F766E' });
 // Each state of states.html alone, as the page it is.
 for (const state of ['loading', 'empty', 'error', 'notfound']) jobs.push({ scene: 'states', theme: 'light', size: desktop, query: `state=${state}`, suffix: state });
 // Pages that are not designed for a phone are still checked there for sideways scrolling.
@@ -129,7 +130,7 @@ const problems = [];
 const taken = [];
 mkdirSync(outDir, { recursive: true });
 for (const job of selected) {
-  // Reduced motion pins the animated parts (the loading lamps) to their designed still state.
+  // Reduced motion pins every transition to its designed still state.
   const context = await browser.newContext({ viewport: job.size, deviceScaleFactor: 1, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const name = [job.scene, job.theme, job.size.width, job.suffix].filter(Boolean).join('-');
@@ -146,7 +147,7 @@ for (const job of selected) {
   const { overflow, height } = await page.evaluate(() => ({ overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, height: document.documentElement.scrollHeight }));
   if (overflow > 0) problems.push(`${name}: the page scrolls sideways by ${overflow}px`);
   if (['docs', 'hero'].includes(job.scene) && !job.query) for (const p of await page.evaluate(calmProblems, job.scene === 'docs' && job.size.width === desktop.width)) problems.push(`${name}: ${p}`);
-  if (['console', 'settings'].includes(job.scene)) for (const p of await page.evaluate(flatProblems)) problems.push(`${name}: ${p}`);
+  if (['console', 'settings', 'signin', 'consent', 'states'].includes(job.scene)) for (const p of await page.evaluate(flatProblems)) problems.push(`${name}: ${p}`);
   if (!job.onlyFull) {
     await page.screenshot({ path: path.join(outDir, `${name}.png`) });
     taken.push({ name, width: job.size.width, height: job.size.height, overflow });
