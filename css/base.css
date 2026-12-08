@@ -739,7 +739,8 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 }
 .display .label { color: var(--nc-color-text-muted); }
 
-/* The mode indicator: the three security boundaries in order, with the one you are acting in shown as its boundary plate (docs/decisions/1026). */
+/* The mode indicator: the three security boundaries in order, with the one you are acting in
+   shown as its boundary plate (docs/decisions/1026). */
 .mode { display: inline-flex; align-items: center; gap: 0.125rem; }
 .mode__step { display: inline-flex; align-items: center; gap: 0.4375rem; height: 1.625rem; padding: 0 0.5rem; }
 .mode__step + .mode__step::before { /* a chevron between steps, drawn with two borders */
