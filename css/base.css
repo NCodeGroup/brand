@@ -1162,7 +1162,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .navgroup__link[aria-current="page"] { border-inline-start-color: var(--nc-color-primary-text); font: var(--nc-type-nav-current); font-stretch: var(--nc-type-nav-current-stretch); letter-spacing: var(--nc-type-nav-current-tracking); color: var(--nc-color-primary-text); }
 
 .docs__sheet {
-  display: grid; grid-template-columns: minmax(0, 53rem) 11rem; column-gap: 2.5rem; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 50rem) 11rem; column-gap: 2.5rem; align-items: start;
   min-width: 0; padding: 2.5rem;
   border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-module);
   background: var(--nc-color-sheet);

@@ -170,7 +170,7 @@ describe('long-form density', () => {
     const sheet = find(base, '.docs__sheet').filter((r) => !r.at.length && r.declarations.background)[0];
     assert.equal(sheet.declarations.background, 'var(--nc-color-sheet)');
     assert.equal(sheet.declarations['border-radius'], 'var(--nc-radius-module)');
-    assert.equal(sheet.declarations['grid-template-columns'], 'minmax(0, 53rem) 11rem');
+    assert.equal(sheet.declarations['grid-template-columns'], 'minmax(0, 50rem) 11rem');
     for (const [selector, role] of [['.navgroup__link', 'nav'], ['.navgroup__link[aria-current="page"]', 'nav-current'], ['.navgroup__label', 'nav-group'], ['.toc__link', 'index']]) {
       assert.ok(find(base, selector).some((r) => !r.at.length && r.declarations.font === `var(--nc-type-${role})`), selector);
     }
@@ -199,10 +199,10 @@ describe('long-form density', () => {
     assert.equal(fontSize('.listing pre'), 'var(--nc-text-sm)');
   });
 
-  test("the guide states the widths css/starlight.css gives Starlight's content panel and sidebar, and the measure", () => {
+  test("the guide states the widths css/starlight.css gives Starlight's content panel, sidebar and site bar, and the measure", () => {
     const at = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations));
     const applying = read('guidelines/12-applying.md').replace(/\s+/g, ' ');
-    for (const [name, width] of [['--sl-content-width', '53'], ['--sl-sidebar-width', '17'], ['--sl-nav-height', '4']]) {
+    for (const [name, width] of [['--sl-content-width', '50'], ['--sl-sidebar-width', '16'], ['--sl-nav-height', '3.5']]) {
       assert.equal(at[name], `${width}rem`, name);
       assert.ok(applying.includes(`\`${name}\`, ${width} rem`), `the guide states ${name} as ${width} rem`);
     }

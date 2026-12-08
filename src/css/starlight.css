@@ -104,15 +104,16 @@
   --sl-shadow-md: none;
   --sl-shadow-lg: var(--nc-elevation-overlay);
 
-  /* The site bar is 4rem high; the sidebar is the navigation with its gutters. The content column holds a listing
-     line of 95 characters at 14 pixels inside its padding; running text keeps to the measure inside it. */
-  --sl-nav-height: 4rem;
+  /* The site bar is 3.5rem high; the sidebar is the navigation's rail, and the rail of the page's index is as wide.
+     The content column holds a listing line of 95 characters at 13 pixels inside its padding; running text keeps to
+     the measure inside it. */
+  --sl-nav-height: 3.5rem;
   --sl-nav-pad-x: 1.5rem;
   --sl-nav-pad-y: var(--nc-space-3);
   --sl-nav-gap: var(--nc-space-5);
-  --sl-sidebar-width: 17rem;
+  --sl-sidebar-width: 16rem;
   --sl-sidebar-pad-x: var(--nc-space-3);
-  --sl-content-width: 53rem;
+  --sl-content-width: 50rem;
   --sl-content-pad-x: var(--nc-bleed);
   --sl-menu-button-size: var(--nc-control-md);
 }

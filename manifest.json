@@ -37,15 +37,15 @@
     },
     "css/base.css": {
       "bytes": 104336,
-      "sha256": "9f9ef42719b81e4a513d99c19d9b45e3e6982ecd26a84347266fc4ad0d7a0879"
+      "sha256": "a44ed5c4950fc05205208701132f148266e1fcedbdba16c2c33fee9a62c58f5f"
     },
     "css/fonts.css": {
       "bytes": 3511,
       "sha256": "bbc84797bade33ffad94f5ce9cef46408dbe4b123904180a2c76754f5c399834"
     },
     "css/starlight.css": {
-      "bytes": 6455,
-      "sha256": "71871929973cb796ac8c948d59194486f927daaaa6be2fe094f3d1b1b333a82f"
+      "bytes": 6499,
+      "sha256": "7c88592e88164fe7f58304b28ba4125eb3904086724c6f014a6d928a75af588d"
     },
     "email/instrument.html": {
       "bytes": 3995,
