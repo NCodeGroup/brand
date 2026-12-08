@@ -275,7 +275,7 @@
     --nc-color-page: light-dark(var(--nc-stone-200), var(--nc-stone-975)); /* the case */
     --nc-color-page-sunken: light-dark(var(--nc-stone-300), #050504); /* a recess cut into the case */
     --nc-color-surface: light-dark(var(--nc-stone-50), var(--nc-stone-925)); /* a plate */
-    --nc-color-surface-raised: light-dark(var(--nc-stone-0), var(--nc-stone-850)); /* the brightest sheet: a dialog, a menu, a page of documentation */
+    --nc-color-surface-raised: light-dark(var(--nc-stone-0), var(--nc-stone-850)); /* the brightest sheet: a dialog, a menu, a tooltip, a page of documentation */
     --nc-color-surface-sunken: light-dark(var(--nc-stone-100), var(--nc-stone-950)); /* a recess cut into a plate: a table head, a footer */
     --nc-color-well: light-dark(var(--nc-stone-0), var(--nc-stone-975)); /* a field */
     --nc-color-sheet: light-dark(var(--nc-stone-0), var(--nc-stone-925)); /* the ground of a page that is read, in the calm style: documentation and landing pages */

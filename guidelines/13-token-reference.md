@@ -41,7 +41,7 @@ Public.
 | `--nc-color-page` | `#E9E9E4` | `#0A0A08` | the case |
 | `--nc-color-page-sunken` | `#D9D9D4` | `#050504` | a recess cut into the case |
 | `--nc-color-surface` | `#F7F7F4` | `#171714` | a plate |
-| `--nc-color-surface-raised` | `#FFFFFF` | `#282824` | the brightest sheet: a dialog, a menu, a page of documentation |
+| `--nc-color-surface-raised` | `#FFFFFF` | `#282824` | the brightest sheet: a dialog, a menu, a tooltip, a page of documentation |
 | `--nc-color-surface-sunken` | `#F0F0ED` | `#11110F` | a recess cut into a plate: a table head, a footer |
 | `--nc-color-well` | `#FFFFFF` | `#0A0A08` | a field |
 | `--nc-color-sheet` | `#FFFFFF` | `#171714` | the ground of a page that is read, in the calm style: documentation and landing pages |

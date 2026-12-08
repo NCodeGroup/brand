@@ -307,6 +307,19 @@ describe('an application is flat', () => {
     assert.equal(tag.declarations['text-transform'], 'none');
   });
 
+  test('its tooltip is an overlay: text on a raised surface, edged by a hairline, under the one soft shadow', () => {
+    const tip = find(rules(css), '.tooltip').find((r) => !r.at.length);
+    assert.equal(tip.declarations.background, 'var(--nc-color-surface-raised)');
+    assert.equal(tip.declarations.color, 'var(--nc-color-text)');
+    assert.equal(tip.declarations.border, 'var(--nc-border-hair) solid var(--nc-color-border)');
+    assert.equal(tip.declarations['box-shadow'], 'var(--nc-elevation-overlay)');
+    const tooltip = rules(css).filter((r) => r.selector.startsWith('.tooltip'));
+    assert.equal(tooltip.length, 2);
+    for (const { selector, declarations } of tooltip) {
+      for (const [property, value] of Object.entries(declarations)) assert.doesNotMatch(value, /--nc-color-(on-)?screen/, `${selector} { ${property} }`);
+    }
+  });
+
   test('its check fails on a rule drawn with depth, a stray shadow or a key that moves, and names the rule', () => {
     const calm = '.a { color: red; } .b { color: red; } .c { color: red; }';
     for (const [rule, selector] of [

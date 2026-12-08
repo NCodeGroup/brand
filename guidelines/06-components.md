@@ -134,4 +134,4 @@ in the documentation scene, `.docs__frame`, and [specimens/docs.html](../specime
 | Table | `.table` | Rows of values: a head in sentence case, values in the value voice |
 | Selector | `.navkey` | A column of names, the current one in the brand as text at weight 600, with a line at its start |
 | Dialog | `.dialog` | An overlay that restates its boundary with the plate beside its title; a sheet on a phone |
-| Tooltip | `.tooltip` | A short hint over a part: a small screen, the screen's field and its ink, under the one soft shadow, `--nc-elevation-overlay`, until it is redrawn as an overlay, its text on a raised surface ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)) |
+| Tooltip | `.tooltip` | A short hint over a part, drawn as an overlay: its text, `--nc-color-text`, on a raised surface, `--nc-color-surface-raised`, edged by a hairline, `--nc-color-border`, under the one soft shadow, `--nc-elevation-overlay` ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)) |

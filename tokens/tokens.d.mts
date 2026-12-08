@@ -12,7 +12,7 @@ export declare const color: {
     readonly "page-sunken": string;
     /** a plate */
     readonly surface: string;
-    /** the brightest sheet: a dialog, a menu, a page of documentation */
+    /** the brightest sheet: a dialog, a menu, a tooltip, a page of documentation */
     readonly "surface-raised": string;
     /** a recess cut into a plate: a table head, a footer */
     readonly "surface-sunken": string;
@@ -127,7 +127,7 @@ export declare const color: {
     readonly "page-sunken": string;
     /** a plate */
     readonly surface: string;
-    /** the brightest sheet: a dialog, a menu, a page of documentation */
+    /** the brightest sheet: a dialog, a menu, a tooltip, a page of documentation */
     readonly "surface-raised": string;
     /** a recess cut into a plate: a table head, a footer */
     readonly "surface-sunken": string;

@@ -241,7 +241,7 @@
         "page": { "value": { "light": "{stone.200}", "dark": "{stone.975}" }, "note": "the case" },
         "page-sunken": { "value": { "light": "{stone.300}", "dark": "#050504" }, "note": "a recess cut into the case" },
         "surface": { "value": { "light": "{stone.50}", "dark": "{stone.925}" }, "note": "a plate" },
-        "surface-raised": { "value": { "light": "{stone.0}", "dark": "{stone.850}" }, "note": "the brightest sheet: a dialog, a menu, a page of documentation" },
+        "surface-raised": { "value": { "light": "{stone.0}", "dark": "{stone.850}" }, "note": "the brightest sheet: a dialog, a menu, a tooltip, a page of documentation" },
         "surface-sunken": { "value": { "light": "{stone.100}", "dark": "{stone.950}" }, "note": "a recess cut into a plate: a table head, a footer" },
         "well": { "value": { "light": "{stone.0}", "dark": "{stone.975}" }, "note": "a field" },
         "sheet": { "value": { "light": "{stone.0}", "dark": "{stone.925}" }, "note": "the ground of a page that is read, in the calm style: documentation and landing pages" }
