@@ -5,10 +5,9 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { contrast } from '../lib/color.mjs';
 import { PAIRINGS, TEXT } from '../lib/contrast.mjs';
-import { heldPairings } from '../lib/derive.mjs';
 import { SECONDARY } from '../lib/mui.mjs';
 import * as tokens from '../tokens/tokens.mjs';
-import { readJson } from './helpers.mjs';
+import { model, readJson } from './helpers.mjs';
 
 const mui = readJson('mui/instrument.json');
 const SCHEMES = ['light', 'dark'];
@@ -121,8 +120,7 @@ describe('the palette', () => {
       assert.equal(palette.mode, scheme);
       assert.deepEqual(palette.instrument, c);
       assert.deepEqual(palette.primary, { main: c.primary, dark: c['primary-hover'], contrastText: c['on-primary'] });
-      const secondary = SECONDARY[scheme];
-      assert.deepEqual(palette.secondary, { main: c[secondary.main], dark: c[secondary.dark], contrastText: c[secondary.contrastText] });
+      assert.deepEqual(palette.secondary, { main: c.text, dark: c['text-secondary'], contrastText: c.page });
       assert.deepEqual(palette.error, { main: c.danger, dark: c['danger-hover'], contrastText: c['on-danger'] });
       for (const status of ['warning', 'info', 'success']) assert.deepEqual(palette[status], { main: c[status], contrastText: c[`on-${status}`] });
       assert.deepEqual(palette.background, { default: c.page, paper: c.surface });
@@ -138,6 +136,12 @@ describe('the secondary color', () => {
   // and PaginationItem put contrastText on main, and on dark when touched (read from its npm package).
   const plates = ['page', 'surface', 'surface-raised'];
 
+  test('is the neutral text in both themes, which no tenant color drives (docs/decisions/1026)', () => {
+    assert.deepEqual(SECONDARY, { main: 'text', dark: 'text-secondary', contrastText: 'page' });
+    const colors = model().colors;
+    for (const role of Object.values(SECONDARY)) assert.ok(!colors.find((c) => c.name === role).brand, role);
+  });
+
   for (const scheme of SCHEMES) {
     test(`${scheme}: main reaches 4.5 to 1 on the page and its sheets, and contrastText on main and on dark`, () => {
       const { secondary, background, instrument } = mui.palette[scheme];
@@ -152,16 +156,11 @@ describe('the secondary color', () => {
       }
     });
 
-    test(`${scheme}: the gate measures each of those pairings for every brand, and the derivation holds each for any color`, () => {
-      // So a tenant's palette, made of the same roles from tokens/derive.mjs, reads as well as NCode's own.
-      const roles = SECONDARY[scheme];
-      const pairs = [...plates.map((bg) => [roles.main, bg]), [roles.contrastText, roles.main], [roles.contrastText, roles.dark]];
-      for (const [a, b] of pairs) {
-        const either = (fg, bg) => (fg === a && bg === b) || (fg === b && bg === a);
-        const gate = PAIRINGS.filter((p) => either(p.fg, p.bg) && p.need >= TEXT && p.brand && p.anyColor && p.themes.includes(scheme));
-        assert.ok(gate.length, `the gate measures ${a} on ${b} in the ${scheme} theme for every brand`);
-        const held = heldPairings().filter((h) => h.fg.length === 1 && either(h.fg[0], h.bg) && h.floor >= TEXT && h.themes.includes(scheme));
-        assert.ok(held.length, `the derivation holds ${a} on ${b} in the ${scheme} theme`);
+    test(`${scheme}: the gate measures each of those pairings`, () => {
+      const pairs = [...plates.map((bg) => [SECONDARY.main, bg]), [SECONDARY.contrastText, SECONDARY.main], [SECONDARY.contrastText, SECONDARY.dark]];
+      for (const [fg, bg] of pairs) {
+        const gate = PAIRINGS.filter((p) => p.fg === fg && p.bg === bg && p.need >= TEXT && p.themes.includes(scheme));
+        assert.ok(gate.length, `the gate measures ${fg} on ${bg} in the ${scheme} theme`);
       }
     });
   }

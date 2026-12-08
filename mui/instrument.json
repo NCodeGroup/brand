@@ -10,9 +10,9 @@
         "contrastText": "#FFFFFF"
       },
       "secondary": {
-        "main": "#0A1F5C",
-        "dark": "#0E2C80",
-        "contrastText": "#FFFFFF"
+        "main": "#171714",
+        "dark": "#4B4B45",
+        "contrastText": "#E9E9E4"
       },
       "error": {
         "main": "#C01F1C",
@@ -137,9 +137,9 @@
         "contrastText": "#071339"
       },
       "secondary": {
-        "main": "#809FFF",
-        "dark": "#C2D2FF",
-        "contrastText": "#0A1F5C"
+        "main": "#F0F0ED",
+        "dark": "#BEBEB8",
+        "contrastText": "#0A0A08"
       },
       "error": {
         "main": "#FF958D",
