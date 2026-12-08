@@ -77,7 +77,7 @@ colors code on a screen. An application takes the calm style too, the console fi
 ([the decision](../docs/decisions/1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md)), and keeps
 the screen for a drawing of memory or of a terminal
 ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)). The sign-in
-pages, email and slides keep the screen until each is redrawn.
+pages and the states draw no screen. Email and slides keep the screen until each is redrawn.
 
 ## Computed Contrast
 
