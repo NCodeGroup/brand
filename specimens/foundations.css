@@ -109,10 +109,6 @@
 .fd-line--tape { background: repeating-linear-gradient(-45deg, var(--nc-color-on-hazard) 0 8px, var(--nc-color-hazard) 8px 16px); }
 .fd-depth { padding-block: var(--nc-space-6); gap: var(--nc-space-6); }
 .fd-depth__box { display: block; height: 4rem; border-radius: var(--nc-radius-control); border: var(--nc-border-hair) solid var(--nc-color-border-strong); background: var(--nc-color-surface-raised); }
-.fd-depth__box--recessed { background: var(--nc-color-well); box-shadow: var(--nc-elevation-recessed); }
-.fd-depth__box--flush { border-color: var(--nc-color-border); background: var(--nc-color-surface); box-shadow: var(--nc-elevation-flush); }
-.fd-depth__box--raised { box-shadow: var(--nc-elevation-raised); }
-.fd-depth__box--floating { border-color: var(--nc-color-border); box-shadow: var(--nc-elevation-floating); }
 .fd-depth__box--overlay { border-color: var(--nc-color-border); box-shadow: var(--nc-elevation-overlay); }
 .fd-space { display: grid; gap: 0.3125rem; }
 .fd-space p { display: grid; grid-template-columns: 6.5rem 5rem auto; gap: var(--nc-space-4); align-items: center; justify-content: start; }
