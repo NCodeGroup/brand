@@ -1,7 +1,8 @@
 # 4. Shape, Depth and the Brace
 
-Instrument is flat and hard-edged: depth is drawn with 1- and 2-pixel edges, never with gradients or glow. That is
-what keeps the instrument metaphor from turning into a picture of one.
+Instrument is flat and hard-edged: a part is told from the page by a 1-pixel edge and by space, never by a gradient, a
+glow or a lip
+([the decision](../docs/decisions/1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md)).
 
 ## Shape and Depth
 
@@ -9,10 +10,10 @@ what keeps the instrument metaphor from turning into a picture of one.
   round: `--nc-radius-cell`, `-plate`, `-control`, `-panel`, `-module` and `-round`.
 - *Two lines.* A 1-pixel hairline between parts is decoration, `--nc-color-border`. The 1-pixel edge of a control is
   `--nc-color-border-strong`, 3 to 1 against every surface.
-- *Depth is three hard-edged states.* Recessed: a 2-pixel shade inside the top edge, `--nc-elevation-recessed`.
-  Flush: a 1-pixel lip, `--nc-elevation-flush`. Raised: a 2-pixel lip, `--nc-elevation-raised`.
-- *One soft shadow* exists, under menus, dialogs and sheets: `--nc-elevation-floating` and `--nc-elevation-overlay`.
-- *Raise only what can be pressed.* A raised part says "press me"; a plate that cannot be pressed is flush.
+- *Flat.* Nothing in an application or on a page that is read is raised, recessed or moved: no lip, no shade, no glint
+  and no travel. A key, a well, a check box, a radio, a switch and a plate are a 1-pixel edge around a face, and a
+  key's face steps on hover, `--nc-color-control-hover`, and when pressed, `--nc-color-control-pressed`.
+- *One soft shadow* exists, under an overlay, such as a dialog, a sheet or a menu: `--nc-elevation-overlay`.
 - *Focus is one ring.* 2 pixels of `--nc-color-focus`, 2 pixels clear of the part, on everything. On a screen the
   ring is lit, `--nc-color-screen-lit`, and a listing that scrolls draws it just inside its own edge.
 

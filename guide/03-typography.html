@@ -113,9 +113,10 @@ back to the system's face.</p>
 <p>Read the families from <code>--nc-font-sans</code> and <code>--nc-font-mono</code>. Each stack ends in system faces, so text is set before
 the web font arrives, with <code>font-display: swap</code>.</p>
 <h2 id="width-is-part-of-the-voice">Width Is Part of the Voice</h2>
-<p>Instrument Sans is set at 82% for engraved labels, 86% for the interface's headings and 100% for text; on a page that is
-read, its headings are at 100% too. Martian Mono is set at 75% for values and code, where one character is 0.6 em wide:
-a listing line of 95 characters at 14 pixels is 798 pixels of code. On a readout it is set at 100%.</p>
+<p>Instrument Sans is set at 82% for engraved labels and at 100% for headings and text, in an application as on a page
+that is read (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1025-an-applications-headings-are-set-at-normal-width.md">the decision</a>). Martian
+Mono is set at 75% for values and code, where one character is 0.6 em wide: a listing line of 95 characters at 14
+pixels is 798 pixels of code. On a readout it is set at 100%.</p>
 <h2 id="roles">Roles</h2>
 <p>A role is a font shorthand, <code>--nc-type-&lt;role&gt;</code>, with its width and its letter spacing beside it as
 <code>--nc-type-&lt;role&gt;-stretch</code> and <code>--nc-type-&lt;role&gt;-tracking</code>. Set them together. The <code>label</code> role is the one
@@ -127,6 +128,7 @@ uppercase role, and it carries its case as <code>--nc-type-label-case</code>; a 
 <span class="line">  letter-spacing: var(--nc-type-label-tracking);</span>
 <span class="line">  text-transform: var(--nc-type-label-case);</span>
 <span class="line">}</span></code></pre></div>
+<p>Every heading role is at width 100%, and <code>label</code> is the one narrow role.</p>
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">Role</th><th scope="col">Family</th><th scope="col">Size / line</th><th scope="col">Weight</th><th scope="col">Width</th><th scope="col">Tracking</th><th scope="col">Use</th></tr></thead>
 <tbody>

@@ -23,9 +23,10 @@ the web font arrives, with `font-display: swap`.
 
 ## Width Is Part of the Voice
 
-Instrument Sans is set at 82% for engraved labels, 86% for the interface's headings and 100% for text; on a page that is
-read, its headings are at 100% too. Martian Mono is set at 75% for values and code, where one character is 0.6 em wide:
-a listing line of 95 characters at 14 pixels is 798 pixels of code. On a readout it is set at 100%.
+Instrument Sans is set at 82% for engraved labels and at 100% for headings and text, in an application as on a page
+that is read ([the decision](../docs/decisions/1025-an-applications-headings-are-set-at-normal-width.md)). Martian
+Mono is set at 75% for values and code, where one character is 0.6 em wide: a listing line of 95 characters at 14
+pixels is 798 pixels of code. On a readout it is set at 100%.
 
 ## Roles
 
@@ -42,6 +43,8 @@ uppercase role, and it carries its case as `--nc-type-label-case`; a mono role a
   text-transform: var(--nc-type-label-case);
 }
 ```
+
+Every heading role is at width 100%, and `label` is the one narrow role.
 
 <!-- generated:typeroles -->
 | Role | Family | Size / line | Weight | Width | Tracking | Use |
