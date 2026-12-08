@@ -177,7 +177,7 @@
 /* the brace */
 .fd-rule { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--nc-space-6); padding: 1.75rem 2rem; }
 .fd-rule__mark { display: flex; align-items: stretch; gap: 0.5rem; height: 4.5rem; color: var(--nc-color-primary-text); }
-.fd-rule__text { font: var(--nc-type-heading); font-stretch: var(--nc-width-display); letter-spacing: var(--nc-tracking-heading); max-width: 54rem; text-wrap: balance; }
+.fd-rule__text { font: var(--nc-type-heading); font-stretch: var(--nc-type-heading-stretch); letter-spacing: var(--nc-tracking-heading); max-width: 54rem; text-wrap: balance; }
 .fd-construct { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--nc-space-5); align-items: end; padding: var(--nc-space-6) var(--nc-space-5) var(--nc-space-5); }
 .fd-construct figure { display: grid; gap: var(--nc-space-4); justify-items: start; }
 .fd-construct figcaption { display: grid; gap: var(--nc-space-2); font-size: var(--nc-text-sm); line-height: 1.45; color: var(--nc-color-text-secondary); }

@@ -81,7 +81,7 @@
   --nc-font-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", "Roboto", "Helvetica Neue", "Arial", sans-serif; /* names, headings and reading */
   --nc-font-mono: "Martian Mono Variable", "Martian Mono", ui-monospace, "Cascadia Mono", "SF Mono", "Menlo", "Consolas", monospace; /* every value the system reports, and code */
 
-  /* Width is part of the voice: labels are engraved narrow, headings a little condensed, text at full width. */
+  /* Width is part of the voice: labels are engraved narrow; headings and text are at full width. */
   --nc-width-label: 82%;
   --nc-width-display: 86%;
   --nc-width-text: 100%;
@@ -177,19 +177,19 @@
   --nc-type-headline-stretch: var(--nc-width-text);
   --nc-type-headline-tracking: -0.03em;
   --nc-type-title: var(--nc-weight-semibold) var(--nc-text-4xl)/var(--nc-leading-tight) var(--nc-font-sans); /* the title of a page */
-  --nc-type-title-stretch: var(--nc-width-display);
+  --nc-type-title-stretch: var(--nc-width-text);
   --nc-type-title-tracking: var(--nc-tracking-display);
   --nc-type-title-long: var(--nc-weight-bold) var(--nc-text-title-long)/1.1944 var(--nc-font-sans); /* the title of a page that is read */
   --nc-type-title-long-stretch: var(--nc-width-text);
   --nc-type-title-long-tracking: -0.02em;
   --nc-type-heading: var(--nc-weight-semibold) var(--nc-text-2xl)/1.18 var(--nc-font-sans); /* a section */
-  --nc-type-heading-stretch: var(--nc-width-display);
+  --nc-type-heading-stretch: var(--nc-width-text);
   --nc-type-heading-tracking: var(--nc-tracking-heading);
   --nc-type-heading-long: var(--nc-weight-bold) var(--nc-text-heading-long)/1.25 var(--nc-font-sans); /* a section of a page that is read */
   --nc-type-heading-long-stretch: var(--nc-width-text);
   --nc-type-heading-long-tracking: -0.02em;
   --nc-type-subheading: var(--nc-weight-semibold) var(--nc-text-xl)/var(--nc-leading-snug) var(--nc-font-sans); /* a group within a section, the title of a dialog */
-  --nc-type-subheading-stretch: var(--nc-width-display);
+  --nc-type-subheading-stretch: var(--nc-width-text);
   --nc-type-subheading-tracking: var(--nc-tracking-heading);
   --nc-type-subheading-long: var(--nc-weight-bold) var(--nc-text-subheading-long)/1.3636 var(--nc-font-sans); /* the third heading level of a page that is read */
   --nc-type-subheading-long-stretch: var(--nc-width-text);
@@ -248,7 +248,7 @@
   --nc-elevation-flush: inset 0 1px 0 var(--nc-color-glint), 0 1px 0 var(--nc-color-lip);
   --nc-elevation-raised: inset 0 1px 0 var(--nc-color-glint), 0 var(--nc-travel) 0 var(--nc-color-lip);
   --nc-elevation-floating: 0 1px 0 var(--nc-color-lip), 0 10px 24px -8px var(--nc-color-shadow);
-  --nc-elevation-overlay: inset 0 1px 0 var(--nc-color-glint), 0 var(--nc-travel) 0 var(--nc-color-lip), 0 28px 64px -16px var(--nc-color-shadow);
+  --nc-elevation-overlay: 0 28px 64px -16px var(--nc-color-shadow);
 }
 
 :root[data-theme="light"] { color-scheme: light; }

@@ -47,11 +47,11 @@ uppercase role, and it carries its case as `--nc-type-label-case`; a mono role a
 | Role | Family | Size / line | Weight | Width | Tracking | Use |
 |---|---|---|---|---|---|---|
 | `headline` | Instrument Sans | 52 / 56 | 700 | 100% | -0.03em | The one headline of a landing page |
-| `title` | Instrument Sans | 40 / 43 | 600 | 86% | -0.022em | The title of a page |
+| `title` | Instrument Sans | 40 / 43 | 600 | 100% | -0.022em | The title of a page |
 | `title-long` | Instrument Sans | 36 / 43 | 700 | 100% | -0.02em | The title of a page that is read |
-| `heading` | Instrument Sans | 24 / 28 | 600 | 86% | -0.012em | A section |
+| `heading` | Instrument Sans | 24 / 28 | 600 | 100% | -0.012em | A section |
 | `heading-long` | Instrument Sans | 28 / 35 | 700 | 100% | -0.02em | A section of a page that is read |
-| `subheading` | Instrument Sans | 20 / 26 | 600 | 86% | -0.012em | A group within a section, the title of a dialog |
+| `subheading` | Instrument Sans | 20 / 26 | 600 | 100% | -0.012em | A group within a section, the title of a dialog |
 | `subheading-long` | Instrument Sans | 22 / 30 | 700 | 100% | -0.02em | The third heading level of a page that is read |
 | `minor` | Instrument Sans | 16 / 21 | 600 | 100% | 0 | The smallest heading |
 | `lead` | Instrument Sans | 18 / 29 | 400 | 100% | 0 | The first paragraph of a page that is read |

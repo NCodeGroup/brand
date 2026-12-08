@@ -193,14 +193,14 @@ export const elevation = {
     "flush": "inset 0 1px 0 #FFFFFF, 0 1px 0 #BEBEB8",
     "raised": "inset 0 1px 0 #FFFFFF, 0 2px 0 #BEBEB8",
     "floating": "0 1px 0 #BEBEB8, 0 10px 24px -8px rgb(23 23 20 / 0.2)",
-    "overlay": "inset 0 1px 0 #FFFFFF, 0 2px 0 #BEBEB8, 0 28px 64px -16px rgb(23 23 20 / 0.2)"
+    "overlay": "0 28px 64px -16px rgb(23 23 20 / 0.2)"
   },
   "dark": {
     "recessed": "inset 0 2px 0 rgb(0 0 0 / 0.55)",
     "flush": "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 0 #000000",
     "raised": "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 0 #000000",
     "floating": "0 1px 0 #000000, 0 10px 24px -8px rgb(0 0 0 / 0.7)",
-    "overlay": "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 0 #000000, 0 28px 64px -16px rgb(0 0 0 / 0.7)"
+    "overlay": "0 28px 64px -16px rgb(0 0 0 / 0.7)"
   }
 };
 
@@ -270,7 +270,7 @@ export const type = {
     "fontSize": "2.5rem",
     "fontWeight": 600,
     "lineHeight": 1.08,
-    "fontStretch": "86%",
+    "fontStretch": "100%",
     "letterSpacing": "-0.022em"
   },
   "title-long": {
@@ -306,7 +306,7 @@ export const type = {
     "fontSize": "1.5rem",
     "fontWeight": 600,
     "lineHeight": 1.18,
-    "fontStretch": "86%",
+    "fontStretch": "100%",
     "letterSpacing": "-0.012em"
   },
   "heading-long": {
@@ -342,7 +342,7 @@ export const type = {
     "fontSize": "1.25rem",
     "fontWeight": 600,
     "lineHeight": 1.3,
-    "fontStretch": "86%",
+    "fontStretch": "100%",
     "letterSpacing": "-0.012em"
   },
   "subheading-long": {

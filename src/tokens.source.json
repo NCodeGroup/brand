@@ -99,7 +99,7 @@
       },
       "width": {
         "$tier": "primitive", "$css": "width", "$type": "number", "$unit": "%",
-        "$note": "Width is part of the voice: labels are engraved narrow, headings a little condensed, text at full width.",
+        "$note": "Width is part of the voice: labels are engraved narrow; headings and text are at full width.",
         "label": 82,
         "display": 86,
         "text": 100,
@@ -376,11 +376,11 @@
       "$tier": "semantic",
       "$note": "Type roles. Each names a family, a size, a line height, a weight, a width and a tracking from the primitives (or gives a number). tokens.css carries each as a font shorthand, --nc-type-<role>; width and tracking are set beside it.",
       "headline": { "family": "sans", "size": "headline", "leading": 1.0769, "weight": "bold", "width": "text", "tracking": -0.03, "note": "the one headline of a landing page" },
-      "title": { "family": "sans", "size": "4xl", "leading": "tight", "weight": "semibold", "width": "display", "tracking": "display", "note": "the title of a page" },
+      "title": { "family": "sans", "size": "4xl", "leading": "tight", "weight": "semibold", "width": "text", "tracking": "display", "note": "the title of a page" },
       "title-long": { "family": "sans", "size": "title-long", "leading": 1.1944, "weight": "bold", "width": "text", "tracking": -0.02, "note": "the title of a page that is read" },
-      "heading": { "family": "sans", "size": "2xl", "leading": 1.18, "weight": "semibold", "width": "display", "tracking": "heading", "note": "a section" },
+      "heading": { "family": "sans", "size": "2xl", "leading": 1.18, "weight": "semibold", "width": "text", "tracking": "heading", "note": "a section" },
       "heading-long": { "family": "sans", "size": "heading-long", "leading": 1.25, "weight": "bold", "width": "text", "tracking": -0.02, "note": "a section of a page that is read" },
-      "subheading": { "family": "sans", "size": "xl", "leading": "snug", "weight": "semibold", "width": "display", "tracking": "heading", "note": "a group within a section, the title of a dialog" },
+      "subheading": { "family": "sans", "size": "xl", "leading": "snug", "weight": "semibold", "width": "text", "tracking": "heading", "note": "a group within a section, the title of a dialog" },
       "subheading-long": { "family": "sans", "size": "subheading-long", "leading": 1.3636, "weight": "bold", "width": "text", "tracking": -0.02, "note": "the third heading level of a page that is read" },
       "minor": { "family": "sans", "size": "base", "leading": "snug", "weight": "semibold", "width": "text", "tracking": "normal", "note": "the smallest heading" },
       "lead": { "family": "sans", "size": "lg", "leading": 1.6111, "weight": "regular", "width": "text", "tracking": "normal", "note": "the first paragraph of a page that is read" },
@@ -414,11 +414,7 @@
         { "x": 0, "y": 1, "blur": 0, "spread": 0, "color": "{color.lip}" },
         { "x": 0, "y": 10, "blur": 24, "spread": -8, "color": "{color.shadow}" }
       ],
-      "overlay": [
-        { "inset": true, "x": 0, "y": 1, "blur": 0, "spread": 0, "color": "{color.glint}" },
-        { "x": 0, "y": "{travel}", "blur": 0, "spread": 0, "color": "{color.lip}" },
-        { "x": 0, "y": 28, "blur": 64, "spread": -16, "color": "{color.shadow}" }
-      ]
+      "overlay": [{ "x": 0, "y": 28, "blur": 64, "spread": -16, "color": "{color.shadow}" }]
     }
   }
 }

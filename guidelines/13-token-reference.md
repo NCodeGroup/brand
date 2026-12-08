@@ -134,19 +134,19 @@ Public.
 | `--nc-type-headline-stretch` | `100%` | the width of headline |
 | `--nc-type-headline-tracking` | `-0.03em` | the letter spacing of headline |
 | `--nc-type-title` | `600 2.5rem/1.08 Instrument Sans Variable` | the title of a page |
-| `--nc-type-title-stretch` | `86%` | the width of title |
+| `--nc-type-title-stretch` | `100%` | the width of title |
 | `--nc-type-title-tracking` | `-0.022em` | the letter spacing of title |
 | `--nc-type-title-long` | `700 2.25rem/1.1944 Instrument Sans Variable` | the title of a page that is read |
 | `--nc-type-title-long-stretch` | `100%` | the width of title-long |
 | `--nc-type-title-long-tracking` | `-0.02em` | the letter spacing of title-long |
 | `--nc-type-heading` | `600 1.5rem/1.18 Instrument Sans Variable` | a section |
-| `--nc-type-heading-stretch` | `86%` | the width of heading |
+| `--nc-type-heading-stretch` | `100%` | the width of heading |
 | `--nc-type-heading-tracking` | `-0.012em` | the letter spacing of heading |
 | `--nc-type-heading-long` | `700 1.75rem/1.25 Instrument Sans Variable` | a section of a page that is read |
 | `--nc-type-heading-long-stretch` | `100%` | the width of heading-long |
 | `--nc-type-heading-long-tracking` | `-0.02em` | the letter spacing of heading-long |
 | `--nc-type-subheading` | `600 1.25rem/1.3 Instrument Sans Variable` | a group within a section, the title of a dialog |
-| `--nc-type-subheading-stretch` | `86%` | the width of subheading |
+| `--nc-type-subheading-stretch` | `100%` | the width of subheading |
 | `--nc-type-subheading-tracking` | `-0.012em` | the letter spacing of subheading |
 | `--nc-type-subheading-long` | `700 1.375rem/1.3636 Instrument Sans Variable` | the third heading level of a page that is read |
 | `--nc-type-subheading-long-stretch` | `100%` | the width of subheading-long |
@@ -214,7 +214,7 @@ Public.
 | `--nc-elevation-flush` | `inset 0 1px 0 #FFFFFF, 0 1px 0 #BEBEB8` | `inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 0 #000000` |  |
 | `--nc-elevation-raised` | `inset 0 1px 0 #FFFFFF, 0 2px 0 #BEBEB8` | `inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 0 #000000` |  |
 | `--nc-elevation-floating` | `0 1px 0 #BEBEB8, 0 10px 24px -8px rgb(23 23 20 / 0.2)` | `0 1px 0 #000000, 0 10px 24px -8px rgb(0 0 0 / 0.7)` |  |
-| `--nc-elevation-overlay` | `inset 0 1px 0 #FFFFFF, 0 2px 0 #BEBEB8, 0 28px 64px -16px rgb(23 23 20 / 0.2)` | `inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 0 #000000, 0 28px 64px -16px rgb(0 0 0 / 0.7)` |  |
+| `--nc-elevation-overlay` | `0 28px 64px -16px rgb(23 23 20 / 0.2)` | `0 28px 64px -16px rgb(0 0 0 / 0.7)` |  |
 
 ### Space
 

@@ -677,7 +677,7 @@
             },
             "width": {
               "$type": "number",
-              "$description": "Width is part of the voice: labels are engraved narrow, headings a little condensed, text at full width.",
+              "$description": "Width is part of the voice: labels are engraved narrow; headings and text are at full width.",
               "$extensions": {
                 "org.ncode.instrument": {
                   "unit": "%",
@@ -1321,12 +1321,12 @@
               },
               "$extensions": {
                 "org.ncode.instrument": {
-                  "fontStretch": "86%",
+                  "fontStretch": "100%",
                   "letterSpacing": "-0.022em",
                   "css": "--nc-type-title",
                   "cssStretch": {
                     "property": "--nc-type-title-stretch",
-                    "value": "var(--nc-width-display)"
+                    "value": "var(--nc-width-text)"
                   },
                   "cssTracking": {
                     "property": "--nc-type-title-tracking",
@@ -1377,12 +1377,12 @@
               },
               "$extensions": {
                 "org.ncode.instrument": {
-                  "fontStretch": "86%",
+                  "fontStretch": "100%",
                   "letterSpacing": "-0.012em",
                   "css": "--nc-type-heading",
                   "cssStretch": {
                     "property": "--nc-type-heading-stretch",
-                    "value": "var(--nc-width-display)"
+                    "value": "var(--nc-width-text)"
                   },
                   "cssTracking": {
                     "property": "--nc-type-heading-tracking",
@@ -1433,12 +1433,12 @@
               },
               "$extensions": {
                 "org.ncode.instrument": {
-                  "fontStretch": "86%",
+                  "fontStretch": "100%",
                   "letterSpacing": "-0.012em",
                   "css": "--nc-type-subheading",
                   "cssStretch": {
                     "property": "--nc-type-subheading-stretch",
-                    "value": "var(--nc-width-display)"
+                    "value": "var(--nc-width-text)"
                   },
                   "cssTracking": {
                     "property": "--nc-type-subheading-tracking",
@@ -3067,45 +3067,6 @@
                 "overlay": {
                   "$value": [
                     {
-                      "color": "{theme.color.glint}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "inset": true
-                    },
-                    {
-                      "color": "{theme.color.lip}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 2,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      }
-                    },
-                    {
                       "color": "{theme.color.shadow}",
                       "offsetX": {
                         "value": 0,
@@ -4320,45 +4281,6 @@
                 },
                 "overlay": {
                   "$value": [
-                    {
-                      "color": "{theme.color.glint}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 1,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "inset": true
-                    },
-                    {
-                      "color": "{theme.color.lip}",
-                      "offsetX": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "offsetY": {
-                        "value": 2,
-                        "unit": "px"
-                      },
-                      "blur": {
-                        "value": 0,
-                        "unit": "px"
-                      },
-                      "spread": {
-                        "value": 0,
-                        "unit": "px"
-                      }
-                    },
                     {
                       "color": "{theme.color.shadow}",
                       "offsetX": {
