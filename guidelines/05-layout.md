@@ -61,8 +61,8 @@ A client's page is the console's densest form. Its head is the key back to the l
 the value voice, and a line of its kind, its status and the day it was created, with the client's tabs at its end.
 Below the head the form's sections stand in a column, two fields to a row, and a rail 22.5 rem wide beside them holds
 what the system reads off: the settings in effect and their limits. The rail stands on the sheet with a hairline at
-its start, and at 1088 pixels and below it moves under the form. The save bar stays at the foot of the sheet, on the
-sheet, while the form scrolls under it.
+its start, and at 1088 pixels and below it moves under the form. The save bar stays at the foot of the sheet while the form scrolls
+under it.
 
 ## Breakpoints
 
