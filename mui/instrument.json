@@ -366,14 +366,14 @@
         "textTransform": "none"
       },
       "overline": {
-        "role": "label",
+        "role": "field",
         "fontFamily": "\"Instrument Sans Variable\", \"Instrument Sans\", system-ui, -apple-system, \"Segoe UI\", \"Roboto\", \"Helvetica Neue\", \"Arial\", sans-serif",
-        "fontSize": "0.6875rem",
+        "fontSize": "0.8125rem",
         "fontWeight": 600,
-        "lineHeight": 1.2,
-        "fontStretch": "82%",
-        "letterSpacing": "0.08em",
-        "textTransform": "uppercase"
+        "lineHeight": 1.3,
+        "fontStretch": "100%",
+        "letterSpacing": "0",
+        "textTransform": "none"
       },
       "label": {
         "role": "label",

@@ -37,12 +37,12 @@ describe('the typography', () => {
   const { variants } = mui.typography;
   const FIELDS = ['fontSize', 'fontWeight', 'lineHeight', 'fontStretch', 'letterSpacing'];
 
-  test('each variant carries every value of its type role, and the button differs only as a key label does', () => {
+  test('each variant carries every value of its type role, and the button and overline differ only as their records say', () => {
     for (const [name, variant] of Object.entries(variants)) {
       const role = tokens.type[variant.role];
       assert.ok(role, `${name} names no type role`);
       assert.equal(variant.fontFamily, family(role.fontFamily), name);
-      const own = name === 'button' ? { fontWeight: 600, lineHeight: 1, textTransform: 'none' } : {};
+      const own = { button: { fontWeight: 600, lineHeight: 1, textTransform: 'none' }, overline: { textTransform: 'none' } }[name] ?? {};
       for (const field of FIELDS) assert.equal(variant[field], own[field] ?? role[field], `${name}.${field}`);
       assert.equal(variant.textTransform, own.textTransform ?? role.textTransform, `${name}.textTransform`);
       const mono = role.fontFamily[0] === tokens.font.mono[0];
@@ -58,6 +58,17 @@ describe('the typography', () => {
       { h1: roles.h1, h2: roles.h2, h3: roles.h3, body1: roles.body1, body2: roles.body2, subtitle2: roles.subtitle2 },
       { h1: 'title', h2: 'heading', h3: 'subheading', body1: 'ui', body2: 'ui', subtitle2: 'field' },
     );
+  });
+
+  test('an application speaks in one voice: its headings at width 100%, and only label engraved (docs/decisions/1025, 1029)', () => {
+    const roles = Object.fromEntries(Object.entries(variants).map(([name, v]) => [name, v.role]));
+    assert.deepEqual(
+      { h1: roles.h1, h2: roles.h2, h3: roles.h3, h4: roles.h4, h5: roles.h5, overline: roles.overline, label: roles.label },
+      { h1: 'title', h2: 'heading', h3: 'subheading', h4: 'subheading', h5: 'subheading', overline: 'field', label: 'label' },
+    );
+    for (const h of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']) assert.equal(variants[h].fontStretch, '100%', h);
+    const engraved = Object.entries(variants).filter(([, v]) => v.textTransform === 'uppercase').map(([name]) => name);
+    assert.deepEqual(engraved, ['label']);
   });
 
   test('the headings run from the page title down, and none is larger than the one above it', () => {
