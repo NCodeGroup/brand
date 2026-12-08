@@ -271,7 +271,7 @@ kbd {
 .key--block { display: flex; width: 100%; }
 .key--flush { margin-block-end: 0; } /* a key with no space below it */
 
-/* A set of latching keys: one is down. Tabs. */
+/* A set of latching keys: one is chosen. Tabs. */
 .keyset { display: inline-flex; }
 .keyset > .key { border-radius: 0; margin-inline-start: -1px; font-weight: var(--nc-weight-medium); color: var(--nc-color-text-secondary); }
 .keyset > .key:first-child { border-start-start-radius: var(--nc-radius-control); border-end-start-radius: var(--nc-radius-control); margin-inline-start: 0; }
@@ -310,7 +310,7 @@ kbd {
 .well:hover { border-color: var(--nc-color-text-secondary); }
 .well:focus, .well.is-focused { outline-offset: 1px; border-color: var(--nc-color-focus); }
 .well[aria-invalid="true"], .well--error { border-color: var(--nc-color-danger-mark); }
-.well:disabled, .well[readonly] { background: var(--nc-color-surface-sunken); border-color: var(--nc-color-border); box-shadow: none; }
+.well:disabled, .well[readonly] { background: var(--nc-color-surface-sunken); border-color: var(--nc-color-border); }
 .well:disabled { color: var(--nc-color-text-disabled); cursor: not-allowed; }
 .well--lg { min-height: var(--nc-control-lg); padding: 0 0.875rem; font-size: var(--nc-text-base); }
 .well--sm { min-height: var(--nc-control-sm); padding: 0 var(--nc-space-3); font-size: var(--nc-text-sm); }
@@ -347,7 +347,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   cursor: pointer;
 }
 .check { border-radius: 3px; }
-.check:checked { background: var(--nc-color-primary); border-color: var(--nc-color-primary-edge); box-shadow: none; }
+.check:checked { background: var(--nc-color-primary); border-color: var(--nc-color-primary-edge); }
 .check:checked::after {
   content: ""; width: 0.625rem; height: 0.375rem; transform: translateY(-1px) rotate(-45deg);
   border: solid var(--nc-color-on-primary); border-width: 0 0 2px 2px;
@@ -356,7 +356,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .radio { border-radius: var(--nc-radius-round); }
 .radio:checked { border: var(--nc-border-bold) solid var(--nc-color-primary-text); }
 .radio:checked::after { content: ""; width: 0.5rem; height: 0.5rem; border-radius: var(--nc-radius-round); background: var(--nc-color-primary-text); }
-.check:disabled, .radio:disabled { background: var(--nc-color-surface-sunken); border-color: var(--nc-color-border); box-shadow: none; cursor: not-allowed; }
+.check:disabled, .radio:disabled { background: var(--nc-color-surface-sunken); border-color: var(--nc-color-border); cursor: not-allowed; }
 .check:disabled:checked { background: var(--nc-color-text-disabled); }
 
 /* A slide switch. Its position, and the I or O it uncovers, say the state; the color only agrees. */
@@ -388,8 +388,8 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   background: var(--nc-color-on-primary); border: 0;
 }
 .switch:checked::after { transform: translateX(1.25rem); border-color: var(--nc-color-primary-edge); background: var(--nc-color-on-primary); }
-.switch:disabled { background: var(--nc-color-surface-sunken); border-color: var(--nc-color-border); box-shadow: none; cursor: not-allowed; }
-.switch:disabled::after { border-color: var(--nc-color-border); box-shadow: none; background: var(--nc-color-surface); }
+.switch:disabled { background: var(--nc-color-surface-sunken); border-color: var(--nc-color-border); cursor: not-allowed; }
+.switch:disabled::after { border-color: var(--nc-color-border); background: var(--nc-color-surface); }
 /* A switch that is on and cannot be changed keeps its position and its I; only the color steps back. */
 .switch:disabled:checked { background: var(--nc-color-text-disabled); border-color: var(--nc-color-text-disabled); }
 .switch:disabled:checked::before { background: var(--nc-color-surface); }
@@ -428,13 +428,12 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 
 /* ------------------------------------------------------------------ plate (card) */
 
-.plate {
+/* A plate, and a raised plate drawn the same: an application is flat (docs/decisions/1022). */
+.plate, .plate--raised {
   border: var(--nc-border-hair) solid var(--nc-color-border);
   border-radius: var(--nc-radius-panel);
   background: var(--nc-color-surface);
 }
-/* A raised plate is drawn as a plate: an application is flat (docs/decisions/1022). */
-.plate--raised { box-shadow: none; }
 .plate__head {
   display: flex; align-items: center; justify-content: space-between; gap: var(--nc-space-4);
   min-height: 2.5rem; padding: 0 var(--nc-space-5);
@@ -681,9 +680,8 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
   --nc-key-face-pressed: rgb(255 255 255 / 0.22);
   --nc-key-ink: var(--nc-color-on-screen-secondary);
   --nc-key-edge: transparent;
-  box-shadow: none; margin-block-end: 0;
+  margin-block-end: 0;
 }
-.key--screen:active { box-shadow: none; }
 .key--screen:focus { outline-color: var(--nc-color-screen-lit); }
 /*
  * On a screen the ring is lit, as everything there is. A listing or a command that scrolls takes the focus itself, so
@@ -744,7 +742,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 }
 .display .label { color: var(--nc-color-text-muted); }
 
-/* The mode indicator: the three security boundaries in order, with the one you are acting in lit and braced. */
+/* The mode indicator: the three security boundaries in order, with the one you are acting in shown as its boundary plate (docs/decisions/1026). */
 .mode { display: inline-flex; align-items: center; gap: 0.125rem; }
 .mode__step { display: inline-flex; align-items: center; gap: 0.4375rem; height: 1.625rem; padding: 0 0.5rem; }
 .mode__step + .mode__step::before { /* a chevron between steps, drawn with two borders */
@@ -834,7 +832,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 /* A row under the pointer takes a fill, and its keys their face and edge. */
 .datatable tbody tr:hover td, .datatable tbody tr.is-hovered td { background: var(--nc-color-surface-sunken); }
 .rowkeys { display: inline-flex; gap: var(--nc-space-2); vertical-align: middle; }
-.key--row { --nc-key-face: transparent; --nc-key-edge: transparent; --nc-key-ink: var(--nc-color-text-secondary); box-shadow: none; margin-block-end: 0; }
+.key--row { --nc-key-face: transparent; --nc-key-edge: transparent; --nc-key-ink: var(--nc-color-text-secondary); margin-block-end: 0; }
 .datatable tr:hover .key--row, .datatable tr.is-hovered .key--row {
   --nc-key-face: var(--nc-color-control); --nc-key-edge: var(--nc-color-border-strong); --nc-key-ink: var(--nc-color-text);
 }
