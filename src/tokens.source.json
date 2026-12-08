@@ -184,7 +184,7 @@
 
     "size": {
       "$tier": "semantic", "$css": "", "$type": "dimension",
-      "travel": { "value": 2, "unit": "px", "note": "how far a key stands above its plate, and how far it moves when pressed" },
+      "travel": { "value": 2, "unit": "px", "note": "the depth of a screen's top shade; a key has no travel" },
       "focus-width": { "value": 2, "unit": "px" },
       "focus-gap": { "value": 2, "unit": "px" },
       "control-sm": { "value": 1.75, "unit": "rem", "note": "28px" },
@@ -261,7 +261,7 @@
         "$note": "Lines.",
         "border": { "value": { "light": "{stone.300}", "dark": "{stone.800}" }, "note": "a hairline between parts: decoration, it carries no meaning alone" },
         "border-strong": { "value": "{stone.500}", "note": "the edge of a control: 3 to 1 against every surface in both themes" },
-        "lamp-unlit": { "value": { "light": "{stone.400}", "dark": "{stone.700}" }, "note": "an unlit lamp in a selector: decoration, the word and the latched key carry the state" }
+        "lamp-unlit": { "value": { "light": "{stone.400}", "dark": "{stone.700}" }, "note": "an unlit lamp: decoration, and the word carries the state; an application draws no lamp" }
       },
       "text": {
         "$note": "Type.",
@@ -316,11 +316,11 @@
         "logo": { "light": "{blue.600}", "dark": "{blue.300}" }
       },
       "depth": {
-        "$note": "Depth is drawn with hard edges, never with blur: a lip below means raised, a shade above means recessed.",
-        "lip": { "value": { "light": "{stone.400}", "dark": "#000000" }, "note": "the side of a raised part" },
-        "shade": { "value": { "light": { "alpha": ["{stone.925}", 0.08] }, "dark": { "alpha": ["#000000", 0.55] } }, "note": "the shadow inside a recess" },
+        "$note": "A part is flat, and the one soft shadow is under an overlay. The lip, the shade and the glint are drawn by no part of an application: docs/decisions/1027 lists them for retirement.",
+        "lip": { "value": { "light": "{stone.400}", "dark": "#000000" }, "note": "the side of a raised part, which no part of an application has" },
+        "shade": { "value": { "light": { "alpha": ["{stone.925}", 0.08] }, "dark": { "alpha": ["#000000", 0.55] } }, "note": "the shadow inside a recess, which no part of an application has" },
         "screen-shade": { "value": { "alpha": ["#000000", 0.3] }, "note": "the shadow inside a screen's top edge, the same in both themes" },
-        "glint": { "value": { "light": "{stone.0}", "dark": { "alpha": ["#FFFFFF", 0.06] } }, "note": "light on a top edge" },
+        "glint": { "value": { "light": "{stone.0}", "dark": { "alpha": ["#FFFFFF", 0.06] } }, "note": "light on a top edge, which no part of an application has" },
         "shadow": { "value": { "light": { "alpha": ["{stone.925}", 0.2] }, "dark": { "alpha": ["#000000", 0.7] } }, "note": "the only soft shadow, under overlays" },
         "scrim": { "light": { "alpha": ["{stone.925}", 0.5] }, "dark": { "alpha": ["#000000", 0.68] } }
       },

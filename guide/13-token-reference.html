@@ -140,7 +140,7 @@ repository's own stylesheets read primitives, because they release with them
 <tr><td><code>--nc-color-ghost-pressed</code></td><td><code>rgb(23 23 20 / 0.15)</code></td><td><code>rgb(240 240 237 / 0.18)</code></td><td></td></tr>
 <tr><td><code>--nc-color-border</code></td><td><code>#D9D9D4</code></td><td><code>#343430</code></td><td>a hairline between parts: decoration, it carries no meaning alone</td></tr>
 <tr><td><code>--nc-color-border-strong</code></td><td><code>#797972</code></td><td><code>#797972</code></td><td>the edge of a control: 3 to 1 against every surface in both themes</td></tr>
-<tr><td><code>--nc-color-lamp-unlit</code></td><td><code>#BEBEB8</code></td><td><code>#4B4B45</code></td><td>an unlit lamp in a selector: decoration, the word and the latched key carry the state</td></tr>
+<tr><td><code>--nc-color-lamp-unlit</code></td><td><code>#BEBEB8</code></td><td><code>#4B4B45</code></td><td>an unlit lamp: decoration, and the word carries the state; an application draws no lamp</td></tr>
 <tr><td><code>--nc-color-text</code></td><td><code>#171714</code></td><td><code>#F0F0ED</code></td><td></td></tr>
 <tr><td><code>--nc-color-text-secondary</code></td><td><code>#4B4B45</code></td><td><code>#BEBEB8</code></td><td></td></tr>
 <tr><td><code>--nc-color-text-muted</code></td><td><code>#5E5E58</code></td><td><code>#93938C</code></td><td>engraved labels, placeholders</td></tr>
@@ -175,10 +175,10 @@ repository's own stylesheets read primitives, because they release with them
 <tr><td><code>--nc-color-hazard</code></td><td><code>#F4AD1D</code></td><td><code>#F4AD1D</code></td><td></td></tr>
 <tr><td><code>--nc-color-on-hazard</code></td><td><code>#171714</code></td><td><code>#171714</code></td><td></td></tr>
 <tr><td><code>--nc-color-logo</code></td><td><code>#0033CC</code></td><td><code>#809FFF</code></td><td></td></tr>
-<tr><td><code>--nc-color-lip</code></td><td><code>#BEBEB8</code></td><td><code>#000000</code></td><td>the side of a raised part</td></tr>
-<tr><td><code>--nc-color-shade</code></td><td><code>rgb(23 23 20 / 0.08)</code></td><td><code>rgb(0 0 0 / 0.55)</code></td><td>the shadow inside a recess</td></tr>
+<tr><td><code>--nc-color-lip</code></td><td><code>#BEBEB8</code></td><td><code>#000000</code></td><td>the side of a raised part, which no part of an application has</td></tr>
+<tr><td><code>--nc-color-shade</code></td><td><code>rgb(23 23 20 / 0.08)</code></td><td><code>rgb(0 0 0 / 0.55)</code></td><td>the shadow inside a recess, which no part of an application has</td></tr>
 <tr><td><code>--nc-color-screen-shade</code></td><td><code>rgb(0 0 0 / 0.3)</code></td><td><code>rgb(0 0 0 / 0.3)</code></td><td>the shadow inside a screen's top edge, the same in both themes</td></tr>
-<tr><td><code>--nc-color-glint</code></td><td><code>#FFFFFF</code></td><td><code>rgb(255 255 255 / 0.06)</code></td><td>light on a top edge</td></tr>
+<tr><td><code>--nc-color-glint</code></td><td><code>#FFFFFF</code></td><td><code>rgb(255 255 255 / 0.06)</code></td><td>light on a top edge, which no part of an application has</td></tr>
 <tr><td><code>--nc-color-shadow</code></td><td><code>rgb(23 23 20 / 0.2)</code></td><td><code>rgb(0 0 0 / 0.7)</code></td><td>the only soft shadow, under overlays</td></tr>
 <tr><td><code>--nc-color-scrim</code></td><td><code>rgb(23 23 20 / 0.5)</code></td><td><code>rgb(0 0 0 / 0.68)</code></td><td></td></tr>
 <tr><td><code>--nc-color-primary</code></td><td><code>#0033CC</code></td><td><code>#809FFF</code></td><td>NCode Blue becomes exactly NCode Blue Light in the dark theme</td></tr>
@@ -350,7 +350,7 @@ repository's own stylesheets read primitives, because they release with them
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">Custom property</th><th scope="col">Value</th><th scope="col">What it is</th></tr></thead>
 <tbody>
-<tr><td><code>--nc-travel</code></td><td><code>2px</code></td><td>how far a key stands above its plate, and how far it moves when pressed</td></tr>
+<tr><td><code>--nc-travel</code></td><td><code>2px</code></td><td>the depth of a screen's top shade; a key has no travel</td></tr>
 <tr><td><code>--nc-focus-width</code></td><td><code>2px</code></td><td></td></tr>
 <tr><td><code>--nc-focus-gap</code></td><td><code>2px</code></td><td></td></tr>
 <tr><td><code>--nc-control-sm</code></td><td><code>1.75rem</code></td><td>28px</td></tr>

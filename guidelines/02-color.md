@@ -42,9 +42,9 @@ Components read roles, never ramp steps. Each role is one custom property, `--nc
 | Screen | `screen`, `screen-raised`, `screen-border`, `screen-lit`, `on-screen`, `on-screen-secondary`, `on-screen-muted`, `screen-hot` | What you are shown, derived from `--nc-brand-secondary` |
 | Quiet listing | `code-surface`, `code-border`, `code-text`, `code-name`, `code-comment`, `code-keyword`, `code-literal`, `code-mark` | A listing on a page that is read: its field, its hairline, its inks, keywords from `--nc-brand`, literals and a marked line |
 | Scope | `scope-tenant`, `scope-team`, `scope-platform` | The ink of a brace, one per kind of boundary |
-| Status | `success`, `warning`, `danger`, `info`, each with `on-`, `-mark`, `-text`, `-subtle`, `-border`; and `danger-hover`, `danger-lip` | `-mark` is a lamp, icon or line (3 to 1). `-text` is running text (4.5 to 1). A danger key has a hover and a lip of its own |
+| Status | `success`, `warning`, `danger`, `info`, each with `on-`, `-mark`, `-text`, `-subtle`, `-border`; and `danger-hover`, `danger-lip` | `-mark` is a lamp, icon or line (3 to 1). `-text` is running text (4.5 to 1). A danger key's edge is `danger-hover`, and `danger-lip` is read by no part of an application ([the decision](../docs/decisions/1027-the-tokens-only-the-instrument-grammar-used-are-retired.md)) |
 | Hazard | `hazard`, `on-hazard` | Tape, the same in both themes |
-| Depth | `lip`, `shade`, `screen-shade`, `glint`, `shadow`, `scrim` | The side of a raised part, the shadow in a recess or under a screen's top edge, light on an edge |
+| Depth | `lip`, `shade`, `screen-shade`, `glint`, `shadow`, `scrim` | The one soft shadow, under an overlay, and the scrim behind it; the shadow under a screen's top edge; and the lip, shade and glint, which no part of an application draws ([the decision](../docs/decisions/1027-the-tokens-only-the-instrument-grammar-used-are-retired.md)) |
 | Marks | `logo` | NCode's marks: Blue, or Blue Light on dark |
 
 Reach for the role that names what the part is, not the one whose value looks right: `primary-text` for the brand as
@@ -73,7 +73,11 @@ Keywords take `code-keyword`, the brand as text, which follows a tenant's color 
 take `code-literal`, amber. A marked line stands on `code-mark`, the wash of a selected option.
 
 `syntax/instrument-code.json` colors code with these roles for Expressive Code, as `syntax/instrument-screen.json`
-colors code on a screen. The console, the sign-in pages, email and slides keep the case, the keys and the screen.
+colors code on a screen. An application takes the calm style too, the console first
+([the decision](../docs/decisions/1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md)), and keeps
+the screen for a drawing of memory or of a terminal
+([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)). The sign-in
+pages, email and slides keep the screen until each is redrawn.
 
 ## Computed Contrast
 

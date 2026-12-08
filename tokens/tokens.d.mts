@@ -31,7 +31,7 @@ export declare const color: {
     readonly border: string;
     /** the edge of a control: 3 to 1 against every surface in both themes */
     readonly "border-strong": string;
-    /** an unlit lamp in a selector: decoration, the word and the latched key carry the state */
+    /** an unlit lamp: decoration, and the word carries the state; an application draws no lamp */
     readonly "lamp-unlit": string;
     readonly text: string;
     readonly "text-secondary": string;
@@ -69,13 +69,13 @@ export declare const color: {
     readonly hazard: string;
     readonly "on-hazard": string;
     readonly logo: string;
-    /** the side of a raised part */
+    /** the side of a raised part, which no part of an application has */
     readonly lip: string;
-    /** the shadow inside a recess */
+    /** the shadow inside a recess, which no part of an application has */
     readonly shade: string;
     /** the shadow inside a screen's top edge, the same in both themes */
     readonly "screen-shade": string;
-    /** light on a top edge */
+    /** light on a top edge, which no part of an application has */
     readonly glint: string;
     /** the only soft shadow, under overlays */
     readonly shadow: string;
@@ -158,7 +158,7 @@ export declare const color: {
     readonly border: string;
     /** the edge of a control: 3 to 1 against every surface in both themes */
     readonly "border-strong": string;
-    /** an unlit lamp in a selector: decoration, the word and the latched key carry the state */
+    /** an unlit lamp: decoration, and the word carries the state; an application draws no lamp */
     readonly "lamp-unlit": string;
     readonly text: string;
     readonly "text-secondary": string;
@@ -196,13 +196,13 @@ export declare const color: {
     readonly hazard: string;
     readonly "on-hazard": string;
     readonly logo: string;
-    /** the side of a raised part */
+    /** the side of a raised part, which no part of an application has */
     readonly lip: string;
-    /** the shadow inside a recess */
+    /** the shadow inside a recess, which no part of an application has */
     readonly shade: string;
     /** the shadow inside a screen's top edge, the same in both themes */
     readonly "screen-shade": string;
-    /** light on a top edge */
+    /** light on a top edge, which no part of an application has */
     readonly glint: string;
     /** the only soft shadow, under overlays */
     readonly shadow: string;
@@ -538,7 +538,7 @@ export declare const border: {
 
 /** The measures two parts must agree on. */
 export declare const size: {
-  /** how far a key stands above its plate, and how far it moves when pressed */
+  /** the depth of a screen's top shade; a key has no travel */
   readonly travel: string;
   readonly "focus-width": string;
   readonly "focus-gap": string;

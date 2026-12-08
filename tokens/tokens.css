@@ -155,7 +155,7 @@
 
   --nc-border-hair: 1px;
   --nc-border-bold: 2px;
-  --nc-travel: 2px; /* how far a key stands above its plate, and how far it moves when pressed */
+  --nc-travel: 2px; /* the depth of a screen's top shade; a key has no travel */
   --nc-focus-width: 2px;
   --nc-focus-gap: 2px;
   --nc-control-sm: 1.75rem; /* 28px */
@@ -297,7 +297,7 @@
     /* Lines. */
     --nc-color-border: light-dark(var(--nc-stone-300), var(--nc-stone-800)); /* a hairline between parts: decoration, it carries no meaning alone */
     --nc-color-border-strong: var(--nc-stone-500); /* the edge of a control: 3 to 1 against every surface in both themes */
-    --nc-color-lamp-unlit: light-dark(var(--nc-stone-400), var(--nc-stone-700)); /* an unlit lamp in a selector: decoration, the word and the latched key carry the state */
+    --nc-color-lamp-unlit: light-dark(var(--nc-stone-400), var(--nc-stone-700)); /* an unlit lamp: decoration, and the word carries the state; an application draws no lamp */
 
     /* Type. */
     --nc-color-text: light-dark(var(--nc-stone-925), var(--nc-stone-100));
@@ -344,11 +344,11 @@
     /* NCode's own marks: blue, or light blue on dark. Under a tenant's color they go one color (the text color), as the logo kit allows; they never take the tenant's hue. */
     --nc-color-logo: light-dark(var(--nc-blue-600), var(--nc-blue-300));
 
-    /* Depth is drawn with hard edges, never with blur: a lip below means raised, a shade above means recessed. */
-    --nc-color-lip: light-dark(var(--nc-stone-400), #000000); /* the side of a raised part */
-    --nc-color-shade: light-dark(rgb(23 23 20 / 0.08), rgb(0 0 0 / 0.55)); /* the shadow inside a recess */
+    /* A part is flat, and the one soft shadow is under an overlay. The lip, the shade and the glint are drawn by no part of an application: docs/decisions/1027 lists them for retirement. */
+    --nc-color-lip: light-dark(var(--nc-stone-400), #000000); /* the side of a raised part, which no part of an application has */
+    --nc-color-shade: light-dark(rgb(23 23 20 / 0.08), rgb(0 0 0 / 0.55)); /* the shadow inside a recess, which no part of an application has */
     --nc-color-screen-shade: rgb(0 0 0 / 0.3); /* the shadow inside a screen's top edge, the same in both themes */
-    --nc-color-glint: light-dark(var(--nc-stone-0), rgb(255 255 255 / 0.06)); /* light on a top edge */
+    --nc-color-glint: light-dark(var(--nc-stone-0), rgb(255 255 255 / 0.06)); /* light on a top edge, which no part of an application has */
     --nc-color-shadow: light-dark(rgb(23 23 20 / 0.2), rgb(0 0 0 / 0.7)); /* the only soft shadow, under overlays */
     --nc-color-scrim: light-dark(rgb(23 23 20 / 0.5), rgb(0 0 0 / 0.68));
   }
@@ -472,7 +472,7 @@
     /* NCode's own marks: blue, or light blue on dark. Under a tenant's color they go one color (the text color), as the logo kit allows; they never take the tenant's hue. */
     --nc-color-logo: #0033CC;
 
-    /* Depth is drawn with hard edges, never with blur: a lip below means raised, a shade above means recessed. */
+    /* A part is flat, and the one soft shadow is under an overlay. The lip, the shade and the glint are drawn by no part of an application: docs/decisions/1027 lists them for retirement. */
     --nc-color-lip: #BEBEB8;
     --nc-color-shade: rgb(23 23 20 / 0.08);
     --nc-color-screen-shade: rgb(0 0 0 / 0.3);
@@ -582,7 +582,7 @@
       /* NCode's own marks: blue, or light blue on dark. Under a tenant's color they go one color (the text color), as the logo kit allows; they never take the tenant's hue. */
       --nc-color-logo: #809FFF;
 
-      /* Depth is drawn with hard edges, never with blur: a lip below means raised, a shade above means recessed. */
+      /* A part is flat, and the one soft shadow is under an overlay. The lip, the shade and the glint are drawn by no part of an application: docs/decisions/1027 lists them for retirement. */
       --nc-color-lip: #000000;
       --nc-color-shade: rgb(0 0 0 / 0.55);
       --nc-color-glint: rgb(255 255 255 / 0.06);
@@ -683,7 +683,7 @@
       /* NCode's own marks: blue, or light blue on dark. Under a tenant's color they go one color (the text color), as the logo kit allows; they never take the tenant's hue. */
       --nc-color-logo: #809FFF;
 
-      /* Depth is drawn with hard edges, never with blur: a lip below means raised, a shade above means recessed. */
+      /* A part is flat, and the one soft shadow is under an overlay. The lip, the shade and the glint are drawn by no part of an application: docs/decisions/1027 lists them for retirement. */
       --nc-color-lip: #000000;
       --nc-color-shade: rgb(0 0 0 / 0.55);
       --nc-color-glint: rgb(255 255 255 / 0.06);

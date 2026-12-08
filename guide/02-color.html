@@ -129,9 +129,9 @@ amber are stepped by lightness the same way. The ramps are primitives: component
 <tr><td>Screen</td><td><code>screen</code>, <code>screen-raised</code>, <code>screen-border</code>, <code>screen-lit</code>, <code>on-screen</code>, <code>on-screen-secondary</code>, <code>on-screen-muted</code>, <code>screen-hot</code></td><td>What you are shown, derived from <code>--nc-brand-secondary</code></td></tr>
 <tr><td>Quiet listing</td><td><code>code-surface</code>, <code>code-border</code>, <code>code-text</code>, <code>code-name</code>, <code>code-comment</code>, <code>code-keyword</code>, <code>code-literal</code>, <code>code-mark</code></td><td>A listing on a page that is read: its field, its hairline, its inks, keywords from <code>--nc-brand</code>, literals and a marked line</td></tr>
 <tr><td>Scope</td><td><code>scope-tenant</code>, <code>scope-team</code>, <code>scope-platform</code></td><td>The ink of a brace, one per kind of boundary</td></tr>
-<tr><td>Status</td><td><code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>, each with <code>on-</code>, <code>-mark</code>, <code>-text</code>, <code>-subtle</code>, <code>-border</code>; and <code>danger-hover</code>, <code>danger-lip</code></td><td><code>-mark</code> is a lamp, icon or line (3 to 1). <code>-text</code> is running text (4.5 to 1). A danger key has a hover and a lip of its own</td></tr>
+<tr><td>Status</td><td><code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>, each with <code>on-</code>, <code>-mark</code>, <code>-text</code>, <code>-subtle</code>, <code>-border</code>; and <code>danger-hover</code>, <code>danger-lip</code></td><td><code>-mark</code> is a lamp, icon or line (3 to 1). <code>-text</code> is running text (4.5 to 1). A danger key's edge is <code>danger-hover</code>, and <code>danger-lip</code> is read by no part of an application (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1027-the-tokens-only-the-instrument-grammar-used-are-retired.md">the decision</a>)</td></tr>
 <tr><td>Hazard</td><td><code>hazard</code>, <code>on-hazard</code></td><td>Tape, the same in both themes</td></tr>
-<tr><td>Depth</td><td><code>lip</code>, <code>shade</code>, <code>screen-shade</code>, <code>glint</code>, <code>shadow</code>, <code>scrim</code></td><td>The side of a raised part, the shadow in a recess or under a screen's top edge, light on an edge</td></tr>
+<tr><td>Depth</td><td><code>lip</code>, <code>shade</code>, <code>screen-shade</code>, <code>glint</code>, <code>shadow</code>, <code>scrim</code></td><td>The one soft shadow, under an overlay, and the scrim behind it; the shadow under a screen's top edge; and the lip, shade and glint, which no part of an application draws (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1027-the-tokens-only-the-instrument-grammar-used-are-retired.md">the decision</a>)</td></tr>
 <tr><td>Marks</td><td><code>logo</code></td><td>NCode's marks: Blue, or Blue Light on dark</td></tr>
 </tbody>
 </table></div>
@@ -154,7 +154,11 @@ darker than the sheet in both themes, edged by the hairline <code>code-border</c
 Keywords take <code>code-keyword</code>, the brand as text, which follows a tenant's color as <code>primary-text</code> does. Literals
 take <code>code-literal</code>, amber. A marked line stands on <code>code-mark</code>, the wash of a selected option.</p>
 <p><code>syntax/instrument-code.json</code> colors code with these roles for Expressive Code, as <code>syntax/instrument-screen.json</code>
-colors code on a screen. The console, the sign-in pages, email and slides keep the case, the keys and the screen.</p>
+colors code on a screen. An application takes the calm style too, the console first
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md">the decision</a>), and keeps
+the screen for a drawing of memory or of a terminal
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md">the decision</a>). The sign-in
+pages, email and slides keep the screen until each is redrawn.</p>
 <h2 id="computed-contrast">Computed Contrast</h2>
 <p>The lowest ratio of each use, light then dark. "Tenants" is the lowest of the four tenant combinations: teal
 <code>#0F766E</code>, orange <code>#C2410C</code>, teal with rust <code>#7C2D12</code> and orange with navy <code>#1E3A5F</code>. "Stress" is the lowest of six

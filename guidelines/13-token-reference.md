@@ -52,7 +52,7 @@ Public.
 | `--nc-color-ghost-pressed` | `rgb(23 23 20 / 0.15)` | `rgb(240 240 237 / 0.18)` |  |
 | `--nc-color-border` | `#D9D9D4` | `#343430` | a hairline between parts: decoration, it carries no meaning alone |
 | `--nc-color-border-strong` | `#797972` | `#797972` | the edge of a control: 3 to 1 against every surface in both themes |
-| `--nc-color-lamp-unlit` | `#BEBEB8` | `#4B4B45` | an unlit lamp in a selector: decoration, the word and the latched key carry the state |
+| `--nc-color-lamp-unlit` | `#BEBEB8` | `#4B4B45` | an unlit lamp: decoration, and the word carries the state; an application draws no lamp |
 | `--nc-color-text` | `#171714` | `#F0F0ED` |  |
 | `--nc-color-text-secondary` | `#4B4B45` | `#BEBEB8` |  |
 | `--nc-color-text-muted` | `#5E5E58` | `#93938C` | engraved labels, placeholders |
@@ -87,10 +87,10 @@ Public.
 | `--nc-color-hazard` | `#F4AD1D` | `#F4AD1D` |  |
 | `--nc-color-on-hazard` | `#171714` | `#171714` |  |
 | `--nc-color-logo` | `#0033CC` | `#809FFF` |  |
-| `--nc-color-lip` | `#BEBEB8` | `#000000` | the side of a raised part |
-| `--nc-color-shade` | `rgb(23 23 20 / 0.08)` | `rgb(0 0 0 / 0.55)` | the shadow inside a recess |
+| `--nc-color-lip` | `#BEBEB8` | `#000000` | the side of a raised part, which no part of an application has |
+| `--nc-color-shade` | `rgb(23 23 20 / 0.08)` | `rgb(0 0 0 / 0.55)` | the shadow inside a recess, which no part of an application has |
 | `--nc-color-screen-shade` | `rgb(0 0 0 / 0.3)` | `rgb(0 0 0 / 0.3)` | the shadow inside a screen's top edge, the same in both themes |
-| `--nc-color-glint` | `#FFFFFF` | `rgb(255 255 255 / 0.06)` | light on a top edge |
+| `--nc-color-glint` | `#FFFFFF` | `rgb(255 255 255 / 0.06)` | light on a top edge, which no part of an application has |
 | `--nc-color-shadow` | `rgb(23 23 20 / 0.2)` | `rgb(0 0 0 / 0.7)` | the only soft shadow, under overlays |
 | `--nc-color-scrim` | `rgb(23 23 20 / 0.5)` | `rgb(0 0 0 / 0.68)` |  |
 | `--nc-color-primary` | `#0033CC` | `#809FFF` | NCode Blue becomes exactly NCode Blue Light in the dark theme |
@@ -262,7 +262,7 @@ Public.
 
 | Custom property | Value | What it is |
 |---|---|---|
-| `--nc-travel` | `2px` | how far a key stands above its plate, and how far it moves when pressed |
+| `--nc-travel` | `2px` | the depth of a screen's top shade; a key has no travel |
 | `--nc-focus-width` | `2px` |  |
 | `--nc-focus-gap` | `2px` |  |
 | `--nc-control-sm` | `1.75rem` | 28px |

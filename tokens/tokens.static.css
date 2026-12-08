@@ -145,7 +145,7 @@
 
   --nc-border-hair: 1px;
   --nc-border-bold: 2px;
-  --nc-travel: 2px; /* how far a key stands above its plate, and how far it moves when pressed */
+  --nc-travel: 2px; /* the depth of a screen's top shade; a key has no travel */
   --nc-focus-width: 2px;
   --nc-focus-gap: 2px;
   --nc-control-sm: 1.75rem; /* 28px */
@@ -326,7 +326,7 @@
   /* NCode's own marks: blue, or light blue on dark. Under a tenant's color they go one color (the text color), as the logo kit allows; they never take the tenant's hue. */
   --nc-color-logo: #0033CC;
 
-  /* Depth is drawn with hard edges, never with blur: a lip below means raised, a shade above means recessed. */
+  /* A part is flat, and the one soft shadow is under an overlay. The lip, the shade and the glint are drawn by no part of an application: docs/decisions/1027 lists them for retirement. */
   --nc-color-lip: #BEBEB8;
   --nc-color-shade: rgb(23 23 20 / 0.08);
   --nc-color-screen-shade: rgb(0 0 0 / 0.3);
@@ -436,7 +436,7 @@
     /* NCode's own marks: blue, or light blue on dark. Under a tenant's color they go one color (the text color), as the logo kit allows; they never take the tenant's hue. */
     --nc-color-logo: #809FFF;
 
-    /* Depth is drawn with hard edges, never with blur: a lip below means raised, a shade above means recessed. */
+    /* A part is flat, and the one soft shadow is under an overlay. The lip, the shade and the glint are drawn by no part of an application: docs/decisions/1027 lists them for retirement. */
     --nc-color-lip: #000000;
     --nc-color-shade: rgb(0 0 0 / 0.55);
     --nc-color-glint: rgb(255 255 255 / 0.06);
@@ -537,7 +537,7 @@
     /* NCode's own marks: blue, or light blue on dark. Under a tenant's color they go one color (the text color), as the logo kit allows; they never take the tenant's hue. */
     --nc-color-logo: #809FFF;
 
-    /* Depth is drawn with hard edges, never with blur: a lip below means raised, a shade above means recessed. */
+    /* A part is flat, and the one soft shadow is under an overlay. The lip, the shade and the glint are drawn by no part of an application: docs/decisions/1027 lists them for retirement. */
     --nc-color-lip: #000000;
     --nc-color-shade: rgb(0 0 0 / 0.55);
     --nc-color-glint: rgb(255 255 255 / 0.06);
