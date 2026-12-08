@@ -34,8 +34,8 @@ sections 2 and 4).
 6. The contrast gate holds every edge at 3 to 1 and every label at 4.5 to 1 in both themes through its pairings
    ([1006](1006-contrast-is-computed-in-node-and-the-tenant-derivation-guards-it.md)), and it measures the edge of a
    control on `sheet` too. A tenant's color drives only the primary key, which the derivation guards.
-7. The console takes the calm style, as 1022 to 1026 say. The sign-in pages, consent, settings, states, the product
-   page, email and slides keep the Instrument grammar until each is redrawn as work of its own.
+7. The console takes the calm style, as 1022 to 1026 and 1029 say. The sign-in pages, consent, settings, states, the
+   product page, email and slides keep the Instrument grammar until each is redrawn as work of its own.
 
 ## Options considered
 

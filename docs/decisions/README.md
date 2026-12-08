@@ -94,3 +94,4 @@ records are indexed in [project-template/](project-template/README.md).
 | [1026](1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md) | Only a drawing of memory or of a terminal keeps the screen | Accepted |
 | [1027](1027-the-tokens-only-the-instrument-grammar-used-are-retired.md) | The tokens only the Instrument grammar used are retired | Accepted |
 | [1028](1028-the-system-keeps-the-name-instrument-and-its-file-names.md) | The system keeps the name Instrument and its file names | Accepted |
+| [1029](1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md) | An application's names are in sentence case, and only a boundary's kind is engraved | Accepted |
