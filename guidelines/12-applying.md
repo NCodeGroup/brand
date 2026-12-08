@@ -89,7 +89,8 @@ stays in the application, under its own type check and tests.
 - `mui/instrument.json` holds the palette of each scheme for NCode's own brand, with every color role under
   `instrument`; the typography variants, each set in the type role that names its use, while one it does not name,
   such as `caption`, keeps Material UI's size; the radius, the space scale and Material UI's spacing unit of 8; the
-  25 elevations; the durations, the easings and the breakpoints.
+  two line widths, `border.hair` and `border.bold`, the line of a current entry or a latched key; the 25 elevations;
+  the durations, the easings and the breakpoints.
 - The variants take an application's one voice. The headings `h1` to `h5` take `title`, `heading` and `subheading`,
   at width 100%. `overline` takes `field`, in sentence case. `label` is the one engraved label, the kind of a boundary
   ([the decision](../docs/decisions/1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md)).
