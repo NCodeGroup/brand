@@ -288,6 +288,7 @@ describe('an application is flat', () => {
   test('its selector and its display are flat', () => flat(section('selector (navigation)', 'scene: console')));
   test('the console scene is flat', () => flat(section('scene: console', 'shared: skip link')));
   test("the pages a tenant's users see are flat", () => flat(section("scene: the pages a tenant's users see", 'shared: the site bar')));
+  test('the states scene is flat', () => flat(rules(css.slice(css.lastIndexOf('/*', css.indexOf('scene: states'))))));
 
   test("the tenant's card is one sheet, edged by a hairline, and a tag on it is in sentence case", () => {
     const card = find(rules(css), '.auth__card').find((r) => !r.at.length);
