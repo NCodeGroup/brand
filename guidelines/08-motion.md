@@ -14,6 +14,8 @@ It never decorates, and it never delays.
 - Nothing moves on its own except a readout that is live, such as a boot sequence's lamps.
 - A key does not travel and a chosen key does not stay down, in an application as on a page that is read: it changes
   color and takes a line ([Shape, depth and the brace](04-shape-and-depth.md#shape-and-depth)).
+- No part reads `--nc-dur-press`: a key changes its face in `--nc-dur-quick`
+  ([the decision](../docs/decisions/1027-the-tokens-only-the-instrument-grammar-used-are-retired.md)).
 - Nothing loops in an application. A waiting state is a word that says what is awaited, where the result will appear,
   and a wait whose steps are known counts them, a count that changes in one step
   ([the decision](../docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md)).

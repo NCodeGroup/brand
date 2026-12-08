@@ -566,7 +566,7 @@ export declare const breakpoint: {
 
 /** How long each kind of motion takes. */
 export declare const duration: {
-  /** a press: no part reads it, and docs/decisions/1027 lists it for retirement */
+  /** a press, which no part reads */
   readonly press: string;
   /** hover, a change of color */
   readonly quick: string;
