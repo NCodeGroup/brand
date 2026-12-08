@@ -89,7 +89,8 @@ stays in the application, under its own type check and tests.
 - `mui/instrument.json` holds the palette of each scheme for NCode's own brand, with every color role under
   `instrument`; the typography variants, each set in the type role that names its use, while one it does not name,
   such as `caption`, keeps Material UI's size; the radius, the space scale and Material UI's spacing unit of 8; the
-  25 elevations; the durations, the easings and the breakpoints.
+  two line widths, `border.hair` and `border.bold`, the line of a current entry or a latched key; the 25 elevations;
+  the durations, the easings and the breakpoints.
 - The variants take an application's one voice. The headings `h1` to `h5` take `title`, `heading` and `subheading`,
   at width 100%. `overline` takes `field`, in sentence case. `label` is the one engraved label, the kind of a boundary
   ([the decision](../docs/decisions/1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md)).
@@ -229,7 +230,7 @@ Take files from one tagged release, and prove in your own gate that they did not
 
    ```json
    {
-     "version": "0.25.0",
+     "version": "0.26.0",
      "files": {
        "vendor-brand.mjs": { "source": "vendoring/vendor-brand.mjs", "sha256": "" },
        "src/brand/tokens/tokens.css": { "source": "tokens/tokens.css", "sha256": "" },
@@ -246,10 +247,10 @@ Take files from one tagged release, and prove in your own gate that they did not
    }
    ```
 
-3. Run `node vendor-brand.mjs --update 0.25.0`. It needs the [GitHub CLI](https://cli.github.com), `gh`, signed in
-   with `gh auth login`, or with `GH_TOKEN` in CI. It downloads the release's archive, `brand-0.25.0.tar.gz`, from
-   the GitHub release `v0.25.0`, and has `gh attestation verify` prove its build provenance: signed by
-   [publish.yml](../.github/workflows/publish.yml) for the tag `v0.25.0` on a GitHub-hosted runner. It refuses the
+3. Run `node vendor-brand.mjs --update 0.26.0`. It needs the [GitHub CLI](https://cli.github.com), `gh`, signed in
+   with `gh auth login`, or with `GH_TOKEN` in CI. It downloads the release's archive, `brand-0.26.0.tar.gz`, from
+   the GitHub release `v0.26.0`, and has `gh attestation verify` prove its build provenance: signed by
+   [publish.yml](../.github/workflows/publish.yml) for the tag `v0.26.0` on a GitHub-hosted runner. It refuses the
    archive unless the attestation names its SHA-256, its `manifest.json` is that version, and it holds every file
    the manifest lists, at the manifest's size and SHA-256, and nothing else. Only then does it write the files and
    pin each hash in the lock. A release never changes, so once the lock pins a version, it refuses a file of that
@@ -263,4 +264,4 @@ request: a value change shows there, line by line. [Versions and license](14-ver
 kind of version number means.
 
 To check an archive yourself, run
-`gh attestation verify brand-0.25.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml`.
+`gh attestation verify brand-0.26.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml`.

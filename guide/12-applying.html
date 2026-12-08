@@ -32,7 +32,7 @@
   </a>
 
   <div class="sitebar__tools">
-    <span class="sitebar__version"><span class="vh">Version </span>v0.25.0</span>
+    <span class="sitebar__version"><span class="vh">Version </span>v0.26.0</span>
     <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
@@ -165,7 +165,8 @@ stays in the application, under its own type check and tests.</p>
 <li><code>mui/instrument.json</code> holds the palette of each scheme for NCode's own brand, with every color role under
 <code>instrument</code>; the typography variants, each set in the type role that names its use, while one it does not name,
 such as <code>caption</code>, keeps Material UI's size; the radius, the space scale and Material UI's spacing unit of 8; the
-25 elevations; the durations, the easings and the breakpoints.</li>
+two line widths, <code>border.hair</code> and <code>border.bold</code>, the line of a current entry or a latched key; the 25 elevations;
+the durations, the easings and the breakpoints.</li>
 <li>The variants take an application's one voice. The headings <code>h1</code> to <code>h5</code> take <code>title</code>, <code>heading</code> and <code>subheading</code>,
 at width 100%. <code>overline</code> takes <code>field</code>, in sentence case. <code>label</code> is the one engraved label, the kind of a boundary
 (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md">the decision</a>).</li>
@@ -279,7 +280,7 @@ release. Name the script itself too, so <code>--update</code> keeps it at the re
 there. Take every file a stylesheet loads, here the six fonts <code>css/fonts.css</code> names, and each font family's
 license with its fonts:</p>
 <div class="listing wide"><pre><code><span class="line">{</span>
-<span class="line">  "version": "0.25.0",</span>
+<span class="line">  "version": "0.26.0",</span>
 <span class="line">  "files": {</span>
 <span class="line">    "vendor-brand.mjs": { "source": "vendoring/vendor-brand.mjs", "sha256": "" },</span>
 <span class="line">    "src/brand/tokens/tokens.css": { "source": "tokens/tokens.css", "sha256": "" },</span>
@@ -294,10 +295,10 @@ license with its fonts:</p>
 <span class="line">    "src/brand/fonts/OFL-Martian-Mono.txt": { "source": "fonts/OFL-Martian-Mono.txt", "sha256": "" }</span>
 <span class="line">  }</span>
 <span class="line">}</span></code></pre></div></li>
-<li>Run <code>node vendor-brand.mjs --update 0.25.0</code>. It needs the <a class="link" href="https://cli.github.com">GitHub CLI</a>, <code>gh</code>, signed in
-with <code>gh auth login</code>, or with <code>GH_TOKEN</code> in CI. It downloads the release's archive, <code>brand-0.25.0.tar.gz</code>, from
-the GitHub release <code>v0.25.0</code>, and has <code>gh attestation verify</code> prove its build provenance: signed by
-<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/.github/workflows/publish.yml">publish.yml</a> for the tag <code>v0.25.0</code> on a GitHub-hosted runner. It refuses the
+<li>Run <code>node vendor-brand.mjs --update 0.26.0</code>. It needs the <a class="link" href="https://cli.github.com">GitHub CLI</a>, <code>gh</code>, signed in
+with <code>gh auth login</code>, or with <code>GH_TOKEN</code> in CI. It downloads the release's archive, <code>brand-0.26.0.tar.gz</code>, from
+the GitHub release <code>v0.26.0</code>, and has <code>gh attestation verify</code> prove its build provenance: signed by
+<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/.github/workflows/publish.yml">publish.yml</a> for the tag <code>v0.26.0</code> on a GitHub-hosted runner. It refuses the
 archive unless the attestation names its SHA-256, its <code>manifest.json</code> is that version, and it holds every file
 the manifest lists, at the manifest's size and SHA-256, and nothing else. Only then does it write the files and
 pin each hash in the lock. A release never changes, so once the lock pins a version, it refuses a file of that
@@ -310,7 +311,7 @@ naming the file, when a vendored file is missing or differs from the lock.</li>
 request: a value change shows there, line by line. <a class="link" href="14-versions-and-license.html">Versions and license</a> says what each
 kind of version number means.</p>
 <p>To check an archive yourself, run
-<code>gh attestation verify brand-0.25.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml</code>.</p>
+<code>gh attestation verify brand-0.26.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml</code>.</p>
     </article>
     <aside class="docs__toc" aria-labelledby="toc-title">
       <h2 class="label" id="toc-title">On this page</h2>
