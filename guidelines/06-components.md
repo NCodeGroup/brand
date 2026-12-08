@@ -115,4 +115,4 @@ in the documentation scene, `.docs__frame`, and [specimens/docs.html](../specime
 | Table | `.table` | Rows of values: a head in sentence case, values in the value voice |
 | Selector | `.navkey` | A column of names, the current one in the brand as text at weight 600, with a line at its start |
 | Dialog | `.dialog` | An overlay that restates its boundary with the plate beside its title; a sheet on a phone |
-| Tooltip | `.tooltip` | A small screen: the screen's field and its ink |
+| Tooltip | `.tooltip` | A short hint over a part: a small screen, the screen's field and its ink, until it is redrawn as an overlay, its text on a raised surface under the one soft shadow ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)) |
