@@ -91,7 +91,7 @@ requirement; [Accessibility](10-accessibility.md) says what is measured and why.
 | Secondary text | 7 | 4.5 | 6.19 / 7.92 |  |  |
 | Engraved labels, setting keys, placeholders | 5 | 4.5 | 5.35 / 4.78 |  |  |
 | Inline code | 5 | 4.5 | 13.06 / 10.31 |  |  |
-| Edge of a control | 6 | 3 | 3.09 / 3.37 |  |  |
+| Edge of a control | 7 | 3 | 3.09 / 3.37 |  |  |
 | NCode's mark | 4 | 3 | 7.35 / 5.86 |  |  |
 | Brand as text, lamp, focus ring | 6 | 4.5 | 7.35 / 5.68 | 5.10 / 5.52 | 4.84 / 5.50 |
 | Primary key: label | 1 | 4.5 | 8.95 / 7.16 | 5.17 / 6.97 | 4.82 / 6.91 |
@@ -123,29 +123,29 @@ requirement; [Accessibility](10-accessibility.md) says what is measured and why.
 | Boundary plate: tenant | 1 | 4.5 | 6.10 / 6.10 | 5.95 / 5.95 | 5.95 / 5.95 |
 | Boundary plate: team | 1 | 4.5 | 15.40 / 15.40 | 14.79 / 14.79 | 14.52 / 14.52 |
 | Boundary plate: platform; hazard band | 1 | 4.5 | 9.27 / 9.27 |  |  |
-| Boundary plate against its plate: tenant (bezel or fill) | 3 | 3 | 13.48 / 5.86 | 12.96 / 5.68 | 12.71 / 5.61 |
-| Boundary plate against its plate: team (bezel or fill) | 3 | 3 | 13.48 / 14.79 | 12.96 / 14.79 | 12.71 / 14.79 |
-| Boundary plate against its plate: platform (bezel or fill) | 3 | 3 | 13.48 / 7.63 | 12.96 / 7.63 | 12.71 / 7.63 |
+| Boundary plate against its plate: tenant (bezel or fill) | 4 | 3 | 12.64 / 5.86 | 12.14 / 5.68 | 11.92 / 5.61 |
+| Boundary plate against its plate: team (bezel or fill) | 4 | 3 | 12.64 / 14.79 | 12.14 / 14.79 | 11.92 / 14.79 |
+| Boundary plate against its plate: platform (bezel or fill) | 4 | 3 | 12.64 / 7.63 | 12.14 / 7.63 | 11.92 / 7.63 |
 | Scope brace: tenant | 2 | 3 | 7.35 / 7.11 | 5.10 / 6.90 | 4.84 / 6.82 |
 | Scope brace: team | 2 | 3 | 14.74 / 15.73 |  |  |
 | Scope brace: platform (the stronger stripe of the tape) | 2 | 3 | 14.74 / 9.27 |  |  |
 | Success: text | 4 | 4.5 | 5.80 / 8.95 |  |  |
-| Success: lamp, icon, bar | 5 | 3 | 4.07 / 8.95 |  |  |
+| Success: lamp, icon, bar | 6 | 3 | 4.07 / 8.95 |  |  |
 | Success: label on fill | 1 | 4.5 | 4.96 / 10.18 |  |  |
 | Success: alert text | 1 | 4.5 | 16.66 / 14.73 |  |  |
 | Warning: text | 4 | 4.5 | 5.33 / 8.98 |  |  |
-| Warning: lamp, icon, bar | 5 | 3 | 3.36 / 8.98 |  |  |
+| Warning: lamp, icon, bar | 6 | 3 | 3.36 / 8.98 |  |  |
 | Warning: label on fill | 1 | 4.5 | 9.27 / 9.27 |  |  |
 | Warning: alert text | 1 | 4.5 | 16.69 / 14.82 |  |  |
 | Danger: text | 5 | 4.5 | 6.67 / 7.00 |  |  |
-| Danger: lamp, icon, bar | 5 | 3 | 4.99 / 7.00 |  |  |
+| Danger: lamp, icon, bar | 6 | 3 | 4.99 / 7.00 |  |  |
 | Danger: label on fill | 1 | 4.5 | 6.07 / 8.20 |  |  |
 | Danger: alert text | 1 | 4.5 | 16.43 / 15.19 |  |  |
 | Info: text | 4 | 4.5 | 9.10 / 5.86 |  |  |
-| Info: lamp, icon, bar | 5 | 3 | 7.35 / 5.86 |  |  |
+| Info: lamp, icon, bar | 6 | 3 | 7.35 / 5.86 |  |  |
 | Info: label on fill | 1 | 4.5 | 8.95 / 7.16 |  |  |
 | Info: alert text | 1 | 4.5 | 16.49 / 15.83 |  |  |
 | Danger: key, hover | 1 | 4.5 | 8.12 / 9.73 |  |  |
 
-1312 measurements of 153 pairings: 0 below the requirement.
+1388 measurements of 161 pairings: 0 below the requirement.
 <!-- /generated:contrast -->
