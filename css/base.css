@@ -135,7 +135,6 @@ kbd {
   border: var(--nc-border-hair) solid var(--nc-color-border-strong);
   border-radius: var(--nc-radius-plate);
   background: var(--nc-color-control);
-  box-shadow: 0 1px 0 var(--nc-color-lip);
   color: var(--nc-color-text-secondary);
   font-size: 0.625rem; font-weight: var(--nc-weight-medium); line-height: 1;
 }
@@ -189,62 +188,62 @@ kbd {
   --nc-key-face-pressed: var(--nc-color-control-pressed);
   --nc-key-ink: var(--nc-color-text);
   --nc-key-edge: var(--nc-color-border-strong);
-  --nc-key-lip: var(--nc-color-lip);
-  --nc-key-glint: var(--nc-color-glint);
 
   display: inline-flex; align-items: center; justify-content: center; gap: var(--nc-space-3);
+  position: relative;
   min-height: var(--nc-control-md); padding: 0 var(--nc-space-5);
-  margin-block-end: var(--nc-travel);
   border: var(--nc-border-hair) solid var(--nc-key-edge);
   border-radius: var(--nc-radius-control);
   background: var(--nc-key-face);
   color: var(--nc-key-ink);
-  box-shadow: inset 0 1px 0 var(--nc-key-glint), 0 var(--nc-travel) 0 var(--nc-key-lip);
   font-size: var(--nc-text-md); font-weight: var(--nc-weight-semibold); line-height: 1; white-space: nowrap;
   cursor: pointer; user-select: none; -webkit-user-select: none;
-  transition: transform var(--nc-dur-press) var(--nc-ease-out), box-shadow var(--nc-dur-press) var(--nc-ease-out), background-color var(--nc-dur-quick) var(--nc-ease-out);
+  transition: background-color var(--nc-dur-quick) var(--nc-ease-out), border-color var(--nc-dur-quick) var(--nc-ease-out), color var(--nc-dur-quick) var(--nc-ease-out);
 }
 .key:hover, .key.is-hovered { background: var(--nc-key-face-hover); }
-.key:active, .key.is-pressed {
-  transform: translateY(var(--nc-travel));
-  background: var(--nc-key-face-pressed);
-  box-shadow: inset 0 1px 0 transparent, 0 0 0 var(--nc-key-lip);
-}
-/* Latched: a key that stays down, with its lamp lit. Tabs and navigation use it for "this one". */
+.key:active, .key.is-pressed { background: var(--nc-key-face-pressed); }
+/* Latched: a key that stays chosen, told by its ink and a line along its foot (docs/decisions/1023). */
 .key[aria-pressed="true"], .key[aria-selected="true"], .key[aria-current], .key.is-latched,
 :root[data-theme="light"] .themeswitch__light, :root[data-theme="dark"] .themeswitch__dark {
-  transform: translateY(var(--nc-travel));
-  background: var(--nc-color-control-pressed);
-  box-shadow: inset 0 var(--nc-travel) 0 var(--nc-color-shade);
-  color: var(--nc-color-text);
+  background: var(--nc-color-primary-subtle);
+  color: var(--nc-color-primary-text);
+}
+.key[aria-pressed="true"]::after, .key[aria-selected="true"]::after, .key[aria-current]::after, .key.is-latched::after,
+:root[data-theme="light"] .themeswitch__light::after, :root[data-theme="dark"] .themeswitch__dark::after {
+  content: ""; position: absolute; inset-inline: var(--nc-space-3); inset-block-end: var(--nc-space-1);
+  height: var(--nc-border-bold); border-radius: var(--nc-radius-round); background: currentColor;
 }
 /* With no data-theme the page follows the system, and so does the theme switch. */
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .themeswitch__light { transform: translateY(var(--nc-travel)); background: var(--nc-color-control-pressed); box-shadow: inset 0 var(--nc-travel) 0 var(--nc-color-shade); color: var(--nc-color-text); }
+  :root:not([data-theme]) .themeswitch__light { background: var(--nc-color-primary-subtle); color: var(--nc-color-primary-text); }
+  :root:not([data-theme]) .themeswitch__light::after {
+    content: ""; position: absolute; inset-inline: var(--nc-space-3); inset-block-end: var(--nc-space-1);
+    height: var(--nc-border-bold); border-radius: var(--nc-radius-round); background: currentColor;
+  }
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .themeswitch__dark { transform: translateY(var(--nc-travel)); background: var(--nc-color-control-pressed); box-shadow: inset 0 var(--nc-travel) 0 var(--nc-color-shade); color: var(--nc-color-text); }
+  :root:not([data-theme]) .themeswitch__dark { background: var(--nc-color-primary-subtle); color: var(--nc-color-primary-text); }
+  :root:not([data-theme]) .themeswitch__dark::after {
+    content: ""; position: absolute; inset-inline: var(--nc-space-3); inset-block-end: var(--nc-space-1);
+    height: var(--nc-border-bold); border-radius: var(--nc-radius-round); background: currentColor;
+  }
 }
 .key:disabled, .key[aria-disabled="true"], .key.is-disabled {
   --nc-key-face: var(--nc-color-surface-sunken); --nc-key-face-hover: var(--nc-color-surface-sunken); --nc-key-face-pressed: var(--nc-color-surface-sunken);
   --nc-key-ink: var(--nc-color-text-disabled);
   --nc-key-edge: var(--nc-color-border);
-  box-shadow: none; transform: none; cursor: not-allowed;
+  cursor: not-allowed;
 }
 
 .key--primary {
   --nc-key-face: var(--nc-color-primary); --nc-key-face-hover: var(--nc-color-primary-hover); --nc-key-face-pressed: var(--nc-color-primary-pressed);
   --nc-key-ink: var(--nc-color-on-primary);
   --nc-key-edge: var(--nc-color-primary-edge);
-  --nc-key-lip: var(--nc-color-primary-lip);
-  --nc-key-glint: rgb(255 255 255 / 0.2);
 }
 .key--danger {
   --nc-key-face: var(--nc-color-danger); --nc-key-face-hover: var(--nc-color-danger-hover); --nc-key-face-pressed: var(--nc-color-danger-hover);
   --nc-key-ink: var(--nc-color-on-danger);
   --nc-key-edge: var(--nc-color-danger-hover);
-  --nc-key-lip: var(--nc-color-danger-lip);
-  --nc-key-glint: rgb(255 255 255 / 0.2);
 }
 /* A ghost key has no face until it is touched: for actions that repeat in every row. */
 .key--ghost {
@@ -252,9 +251,7 @@ kbd {
   --nc-key-face-hover: var(--nc-color-ghost-hover);
   --nc-key-face-pressed: var(--nc-color-ghost-pressed);
   --nc-key-edge: transparent;
-  box-shadow: none;
 }
-.key--ghost:active, .key--ghost.is-pressed { box-shadow: none; }
 
 .key--sm { min-height: var(--nc-control-sm); padding: 0 var(--nc-space-4); font-size: var(--nc-text-sm); gap: 0.375rem; }
 .key--lg { min-height: var(--nc-control-lg); padding: 0 1.25rem; font-size: var(--nc-text-base); }
@@ -269,7 +266,7 @@ kbd {
 .keyset > .key { border-radius: 0; margin-inline-start: -1px; font-weight: var(--nc-weight-medium); color: var(--nc-color-text-secondary); }
 .keyset > .key:first-child { border-start-start-radius: var(--nc-radius-control); border-end-start-radius: var(--nc-radius-control); margin-inline-start: 0; }
 .keyset > .key:last-child { border-start-end-radius: var(--nc-radius-control); border-end-end-radius: var(--nc-radius-control); }
-.keyset > .key[aria-selected="true"] { color: var(--nc-color-text); font-weight: var(--nc-weight-semibold); z-index: 1; }
+.keyset > .key[aria-selected="true"] { color: var(--nc-color-primary-text); font-weight: var(--nc-weight-semibold); z-index: 1; }
 .keyset > .key:focus-visible { z-index: 2; }
 
 /* ------------------------------------------------------------------ well (field) */
@@ -1129,6 +1126,8 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 }
 .docs .themeswitch { gap: var(--nc-space-1); }
 .docs .themeswitch > .key { margin-inline-start: 0; border-radius: var(--nc-radius-control); }
+/* A read page tells its chosen key by its ink alone. */
+:root .docs .key::after { content: none; }
 .docs .well, .docs kbd { box-shadow: none; }
 
 .docs__frame { display: grid; grid-template-columns: 17rem minmax(0, 1fr); align-items: start; padding: 0 1.5rem 1.5rem 0; }
