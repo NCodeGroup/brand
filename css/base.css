@@ -2,14 +2,15 @@
 /*
  * Instrument: NCode's element and component styles, built only from tokens/tokens.css.
  *
- * The grammar, used the same way everywhere (docs/decisions/1022 to 1026):
+ * The grammar, used the same way everywhere (docs/decisions/1022 to 1026 and 1029):
  *   Plate    a part on the page: a hairline edge, no depth.                  (.plate)
  *   Key      anything you press: a hairline edge on a face that steps when touched. (.key)
  *   Well     anything you fill: a hairline edge on the field's face.         (.well)
  *   State    a word beside a line or an icon (.status; .lamp on pages not yet redrawn).
  *   Screen   a drawing of memory or of a terminal: a deep field with lit type on it. (.screen)
  *   Brace    a scope. The mark's brace, drawn around what one boundary holds. (.brace, .boundary)
- *   Label    names are engraved (narrow capitals); values are displayed (monospace).
+ *   Label    a name is in sentence case, a boundary's kind is engraved (narrow capitals); a value is displayed
+ *            (monospace).                                                         (.label)
  *
  * No inline styles and no data: URIs anywhere, so every page runs under
  * Content-Security-Policy: default-src 'self'.
