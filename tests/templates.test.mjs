@@ -183,13 +183,27 @@ describe('slides/instrument.css', () => {
 
   test('writes only colors of the two themes, the light one on a slide and the dark one under invert', () => {
     for (const hex of text.match(/#[0-9A-Fa-f]{6}\b/g)) assert.ok(colors.has(hex), `${hex} is not a color of either theme`);
-    assert.match(text, new RegExp(`section \\{[^}]*background: ${light.surface};`));
-    assert.ok(text.includes(`section.invert { background: ${dark.surface}; color: ${dark.text}; }`));
+    assert.match(text, new RegExp(`section \\{[^}]*background: ${light.sheet};`));
+    assert.ok(text.includes(`section.invert { background: ${dark.sheet}; color: ${dark.text}; }`));
   });
 
-  test('sets a code block on the screen and colors no syntax', () => {
-    assert.match(text, new RegExp(`pre \\{[^}]*background: ${light.screen};[^}]*color: ${light['on-screen-secondary']};`));
+  test('sets a code block as a quiet listing in both themes and colors no syntax', () => {
+    const listing = `border: 1px solid ${light['code-border']};[^}]*background: ${light['code-surface']};[^}]*color: ${light['code-text']};`;
+    assert.match(text, new RegExp(`\\npre \\{[^}]*${listing}`));
+    assert.ok(text.includes(`section.invert pre { border-color: ${dark['code-border']}; background: ${dark['code-surface']}; color: ${dark['code-text']}; }`));
     assert.doesNotMatch(css, /hljs|shiki/i);
+  });
+
+  test('sets its headings at width 100%, and its header, footer and table head in sentence case', () => {
+    for (const selector of ['h1', 'h2', 'h3', 'section\\.lead h1']) assert.match(text, new RegExp(`\\n${selector} \\{[^}]*font-stretch: 100%;`), selector);
+    assert.doesNotMatch(text, /text-transform: uppercase/);
+    assert.match(text, new RegExp(`\\nth \\{[^}]*font-weight: 600;[^}]*color: ${light.text}; border-bottom: 1px solid ${light['border-strong']};`));
+  });
+
+  test('draws no lip, glint, shade or travel', () => {
+    assert.deepEqual(depthNames(read('src/slides/instrument.css')), []);
+    for (const value of depthValues(light, dark)) assert.ok(!text.includes(value), `holds ${value}`);
+    assert.doesNotMatch(text, MOVES);
   });
 
   test('names the release it comes from', () => {
