@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../css/base.css">
 <script src="params.js"></script>
 </head>
-<body class="landing product">
+<body class="docs product">
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
 <!-- generated:icons -->
   <symbol id="i-arrow-right" viewBox="0 0 16 16"><path d="M2.5 8H13M9 3.5 13.5 8 9 12.5" vector-effect="non-scaling-stroke"/></symbol>
@@ -43,36 +43,41 @@
   </span>
 </p>
 
-<header class="sitebar landing__bar">
+<header class="sitebar">
   <a class="sitebar__brand" href="product.html">
     <svg class="logo logo--ncode" viewBox="0 0 212 64" role="img" aria-label="NCode"><use href="#logo-ncode"/></svg>
     <span class="sitebar__product">Identity</span>
   </a>
-  <nav class="sitebar__links" aria-label="Site">
-    <a class="key key--sm key--ghost" href="product.html" aria-current="page">Product</a>
-    <a class="key key--sm key--ghost" href="docs.html">Documentation</a>
-    <a class="key key--sm key--ghost" href="https://github.com/NCodeGroup/identity">GitHub<svg class="icon icon--sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
-  </nav>
+
   <div class="sitebar__tools">
+    <nav class="sitebar__links" aria-label="Site">
+      <a class="key key--ghost" href="product.html" aria-current="page">Product</a>
+      <a class="key key--ghost" href="docs.html">Documentation</a>
+      <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/identity">
+        GitHub
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+      </a>
+    </nav>
     <span class="keyset themeswitch" role="group" aria-label="Theme">
-      <a class="key key--icon themeswitch__light" href="?theme=light" aria-label="Light theme"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></a>
-      <a class="key key--icon themeswitch__dark" href="?theme=dark" aria-label="Dark theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></a>
+      <a class="key key--icon key--ghost themeswitch__light" href="?theme=light" aria-label="Light theme"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></a>
+      <a class="key key--icon key--ghost themeswitch__dark" href="?theme=dark" aria-label="Dark theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></a>
     </span>
   </div>
 </header>
 
-<main class="landing__main" id="content">
+<div class="docs__frame docs__frame--landing">
+<main class="docs__sheet docs__sheet--landing" id="content">
 
   <section class="pitch" aria-labelledby="pitch-title">
     <div class="pitch__copy">
       <ul class="pitch__eyebrow" aria-label="About the product">
-        <li class="tag">OpenID Connect</li>
-        <li class="tag">OAuth 2.x</li>
-        <li class="tag">Apache-2.0</li>
+        <li>OpenID Connect</li>
+        <li>OAuth 2.x</li>
+        <li>Apache-2.0</li>
       </ul>
       <h1 class="headline" id="pitch-title">One identity provider, hosted or self-hosted.</h1>
-      <p class="pitch__sub">NCode Identity is an OpenID Connect and OAuth 2.x provider for .NET, with a management console. The hosted platform runs only the published artifacts it offers self-hosters, so both run the same thing.</p>
-      <div class="pitch__actions">
+      <p class="landing__line">NCode Identity is an OpenID Connect and OAuth 2.x provider for .NET, with a management console. The hosted platform runs only the published artifacts it offers self-hosters, so both run the same thing.</p>
+      <div class="landing__keys">
         <a class="key key--primary" href="#start">
           Create a tenant
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -85,28 +90,28 @@
       <p class="pitch__note">Sign-up for the hosted platform opens <span class="placeholder">[date]</span>. Until then the source, the decisions and the open issues are public.</p>
     </div>
 
-    <!-- The signature visual: a setting passing down through the boundaries, each drawn as the brace it is. -->
-    <figure class="plate plate--raised monitor" aria-label="An example. The platform sets a ceiling of 30 minutes on the access token lifetime, and requires PKCE. A team, a tenant and a client each shorten the lifetime. None can lengthen it or turn PKCE off.">
-      <figcaption class="monitor__lamps" aria-hidden="true">
-        <span class="status"><span class="lamp"></span><span class="label">Settings merge downward</span></span>
-        <span class="monitor__size"><span class="label">In force</span><span class="readout">00:05:00</span></span>
+    <!-- The drawing beside the copy: a setting passing down through the boundaries, each drawn as the brace it is, on a screen. -->
+    <figure class="pitch__figure" aria-label="An example. The platform sets a ceiling of 30 minutes on the access token lifetime, and requires PKCE. A team, a tenant and a client each shorten the lifetime. None can lengthen it or turn PKCE off.">
+      <figcaption class="pitch__caption" aria-hidden="true">
+        <span>Settings merge downward</span>
+        <span>In force <span class="value">00:05:00</span></span>
       </figcaption>
 
       <div class="screen lattice" aria-hidden="true">
         <div class="lattice__scope">
           <span class="boundary boundary--sm" data-scope="platform"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="label">Platform</span></span>
           <div class="lattice__body brace brace--md brace--left" data-scope="platform">
-            <p class="lattice__row"><span>require_pkce</span><span class="tk-n">true</span><span class="label">Floor</span></p>
-            <p class="lattice__row"><span>access_token_lifetime</span><span class="tk-n">00:30:00</span><span class="label">Ceiling</span></p>
+            <p class="lattice__row"><span>require_pkce</span><span class="tk-n">true</span><span class="lattice__note">Floor</span></p>
+            <p class="lattice__row"><span>access_token_lifetime</span><span class="tk-n">00:30:00</span><span class="lattice__note">Ceiling</span></p>
             <div class="lattice__scope">
               <span class="boundary boundary--sm" data-scope="team"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg><span class="label">Team<span class="vh">:</span></span><span class="boundary__name">Platform Engineering</span></span>
               <div class="lattice__body brace brace--md brace--left" data-scope="team">
-                <p class="lattice__row"><span>access_token_lifetime</span><span class="tk-n">00:15:00</span><span class="label">Shorter</span></p>
+                <p class="lattice__row"><span>access_token_lifetime</span><span class="tk-n">00:15:00</span><span class="lattice__note">Shorter</span></p>
                 <div class="lattice__scope">
                   <span class="boundary boundary--sm" data-scope="tenant"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg><span class="label">Tenant<span class="vh">:</span></span><span class="boundary__name">contoso</span></span>
                   <div class="lattice__body brace brace--md brace--left brace--lit">
-                    <p class="lattice__row"><span>access_token_lifetime</span><span class="tk-n">00:10:00</span><span class="label">Shorter</span></p>
-                    <p class="lattice__row lattice__row--live"><span class="lattice__client"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>web-portal</span><span class="tk-n">00:05:00</span><span class="label">In force</span></p>
+                    <p class="lattice__row"><span>access_token_lifetime</span><span class="tk-n">00:10:00</span><span class="lattice__note">Shorter</span></p>
+                    <p class="lattice__row lattice__row--live"><span class="lattice__client"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>web-portal</span><span class="tk-n">00:05:00</span><span class="lattice__note">In force</span></p>
                   </div>
                 </div>
               </div>
@@ -117,27 +122,23 @@
     </figure>
   </section>
 
-  <section class="claims claims--4" aria-label="What it does">
-    <article class="plate claim">
-      <p class="claim__index"><span class="lamp" aria-hidden="true"></span><span class="label">01</span></p>
+  <section class="claims" aria-label="What it does">
+    <article class="claim">
       <h2 class="claim__title">Secure by default.</h2>
       <p class="claim__text">Authorization code with PKCE is the interactive path. The implicit and hybrid flows are off unless an operator widens the setting, and so is anonymous client registration.</p>
       <svg class="icon claim__icon" aria-hidden="true"><use href="#i-shield"/></svg>
     </article>
-    <article class="plate claim">
-      <p class="claim__index"><span class="lamp" aria-hidden="true"></span><span class="label">02</span></p>
+    <article class="claim">
       <h2 class="claim__title">Settings that cannot be loosened.</h2>
       <p class="claim__text">Platform, team, tenant, resource-server and client settings merge by declared rules. A tenant cannot configure its way out of a platform or team security decision.</p>
       <svg class="icon claim__icon" aria-hidden="true"><use href="#i-layers"/></svg>
     </article>
-    <article class="plate claim">
-      <p class="claim__index"><span class="lamp" aria-hidden="true"></span><span class="label">03</span></p>
+    <article class="claim">
       <h2 class="claim__title">Tokens bound to their holder.</h2>
       <p class="claim__text">Access tokens can be sender-constrained with DPoP or mutual TLS. A FAPI 2.0 security profile tightens every setting it governs in one move.</p>
       <svg class="icon claim__icon" aria-hidden="true"><use href="#i-key"/></svg>
     </article>
-    <article class="plate claim">
-      <p class="claim__index"><span class="lamp" aria-hidden="true"></span><span class="label">04</span></p>
+    <article class="claim">
       <h2 class="claim__title">Secrets encrypted at rest.</h2>
       <p class="claim__text">Every stored secret is encrypted under a root key held in AWS KMS, Azure Key Vault or Google Cloud KMS. Each tenant has its own master key, so deleting a tenant crypto-shreds its data.</p>
       <svg class="icon claim__icon" aria-hidden="true"><use href="#i-lock"/></svg>
@@ -145,28 +146,28 @@
   </section>
 
   <ul class="standards" aria-label="Specifications it implements">
-    <li class="label">Implements</li>
-    <li class="tag tag--value">OpenID Connect Core 1.0</li>
-    <li class="tag tag--value">RFC 7591</li>
-    <li class="tag tag--value">RFC 8628</li>
-    <li class="tag tag--value">RFC 8693</li>
-    <li class="tag tag--value">RFC 8705</li>
-    <li class="tag tag--value">RFC 8707</li>
-    <li class="tag tag--value">RFC 9126</li>
-    <li class="tag tag--value">RFC 9449</li>
-    <li class="tag tag--value">RFC 9701</li>
-    <li><span class="chip chip--warning"><svg class="icon" aria-hidden="true"><use href="#i-caution"/></svg>OpenID Foundation certification in progress</span></li>
+    <li class="standards__name">Implements</li>
+    <li class="value">OpenID Connect Core 1.0</li>
+    <li class="value">RFC 7591</li>
+    <li class="value">RFC 8628</li>
+    <li class="value">RFC 8693</li>
+    <li class="value">RFC 8705</li>
+    <li class="value">RFC 8707</li>
+    <li class="value">RFC 9126</li>
+    <li class="value">RFC 9449</li>
+    <li class="value">RFC 9701</li>
+    <li><span class="status status--warning"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-caution"/></svg>OpenID Foundation certification in progress</span></li>
   </ul>
 
   <header class="sectionhead">
     <div>
-      <span class="label">Two ways to run it</span>
+      <p class="sectionhead__name">Two ways to run it</p>
       <h2 id="compare-title">Self-hosted and hosted, side by side.</h2>
     </div>
-    <p>The code a self-hoster could use is public, and so is the infrastructure code of the hosted platform. The managed offering keeps private only its own parts: billing and metering, sign-up, the customer portal, support tooling and private runbooks.</p>
+    <p class="sectionhead__text">The code a self-hoster could use is public, and so is the infrastructure code of the hosted platform. The managed offering keeps private only its own parts: billing and metering, sign-up, the customer portal, support tooling and private runbooks.</p>
   </header>
 
-  <section class="plate compare" aria-labelledby="compare-title">
+  <section class="compare" aria-labelledby="compare-title">
     <table class="compare__table">
       <thead>
         <tr>
@@ -226,7 +227,7 @@
     </table>
   </section>
 
-  <section class="plate plate--raised cta" id="start" aria-labelledby="cta-title">
+  <section class="cta" id="start" aria-labelledby="cta-title">
     <div>
       <h2 id="cta-title">Start with one tenant.</h2>
       <p>A tenant holds its own clients, keys and settings. Create one on the hosted platform when sign-up opens <span class="placeholder">[date]</span>, or run the reference server on your own machine today.</p>
@@ -247,6 +248,7 @@
   </footer>
 
 </main>
+</div>
 
 </body>
 </html>

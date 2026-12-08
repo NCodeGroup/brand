@@ -184,7 +184,7 @@
 
     "size": {
       "$tier": "semantic", "$css": "", "$type": "dimension",
-      "travel": { "value": 2, "unit": "px", "note": "the depth of the shade under a screen's top edge, which the pages not yet redrawn draw; a key has no travel" },
+      "travel": { "value": 2, "unit": "px", "note": "the depth of the shade under a screen's top edge, which no screen draws; a key has no travel" },
       "focus-width": { "value": 2, "unit": "px" },
       "focus-gap": { "value": 2, "unit": "px" },
       "control-sm": { "value": 1.75, "unit": "rem", "note": "28px" },
@@ -319,7 +319,7 @@
         "$note": "A part is flat, and the one soft shadow is under an overlay. The lip, the shade and the glint are drawn by no part of an application: docs/decisions/1027 lists them for retirement.",
         "lip": { "value": { "light": "{stone.400}", "dark": "#000000" }, "note": "the side of a raised part, which no part of an application has" },
         "shade": { "value": { "light": { "alpha": ["{stone.925}", 0.08] }, "dark": { "alpha": ["#000000", 0.55] } }, "note": "the shadow inside a recess, which no part of an application has" },
-        "screen-shade": { "value": { "alpha": ["#000000", 0.3] }, "note": "the shadow inside a screen's top edge on a page not yet redrawn, the same in both themes: a screen in the calm style is flat" },
+        "screen-shade": { "value": { "alpha": ["#000000", 0.3] }, "note": "the shadow inside a screen's top edge, the same in both themes, which no screen draws: a screen is flat" },
         "glint": { "value": { "light": "{stone.0}", "dark": { "alpha": ["#FFFFFF", 0.06] } }, "note": "light on a top edge, which no part of an application has" },
         "shadow": { "value": { "light": { "alpha": ["{stone.925}", 0.2] }, "dark": { "alpha": ["#000000", 0.7] } }, "note": "the only soft shadow, under overlays" },
         "scrim": { "light": { "alpha": ["{stone.925}", 0.5] }, "dark": { "alpha": ["#000000", 0.68] } }

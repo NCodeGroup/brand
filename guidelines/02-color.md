@@ -44,7 +44,7 @@ Components read roles, never ramp steps. Each role is one custom property, `--nc
 | Scope | `scope-tenant`, `scope-team`, `scope-platform` | The ink of a brace, one per kind of boundary |
 | Status | `success`, `warning`, `danger`, `info`, each with `on-`, `-mark`, `-text`, `-subtle`, `-border`; and `danger-hover`, `danger-lip` | `-mark` is a lamp, icon or line (3 to 1). `-text` is running text (4.5 to 1). A danger key's edge is `danger-hover`, and `danger-lip` is read by no part of an application ([the decision](../docs/decisions/1027-the-tokens-only-the-instrument-grammar-used-are-retired.md)) |
 | Hazard | `hazard`, `on-hazard` | Tape, the same in both themes |
-| Depth | `lip`, `shade`, `screen-shade`, `glint`, `shadow`, `scrim` | The one soft shadow, under an overlay, and the scrim behind it; the shadow under a screen's top edge; and the lip, shade and glint, which no part of an application draws ([the decision](../docs/decisions/1027-the-tokens-only-the-instrument-grammar-used-are-retired.md)) |
+| Depth | `lip`, `shade`, `screen-shade`, `glint`, `shadow`, `scrim` | The one soft shadow, under an overlay, and the scrim behind it; the lip, shade and glint, which no part of an application draws; and the shadow under a screen's top edge, which no screen draws ([the decision](../docs/decisions/1027-the-tokens-only-the-instrument-grammar-used-are-retired.md)) |
 | Marks | `logo` | NCode's marks: Blue, or Blue Light on dark |
 
 Reach for the role that names what the part is, not the one whose value looks right: `primary-text` for the brand as

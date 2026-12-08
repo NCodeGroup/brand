@@ -39,9 +39,9 @@ A word beside a line or an icon. Classes `.status` and `.chip`, and `.navkey` fo
 A deep field of the secondary hue with lit type on it. Class `.screen`, and `.readout` for one value.
 
 - *Rule.* A drawing of memory or of a terminal is drawn on a screen, flat
-  ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)). A screen is
-  the same in both themes. The screens of the pages not yet redrawn, `.screen` and `.readout`, keep a shade under
-  their top edge, `--nc-color-screen-shade`, until each page is redrawn.
+  ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)): memory
+  cells, `.cell`, the lattice of boundaries a setting passes through, `.lattice`, and a terminal. A screen is the same
+  in both themes, and neither `.screen` nor `.readout` draws a shade under its top edge.
 - *Do.* Light a line to point at it. Keep amber, `--nc-color-screen-hot`, for literals and for sensitive values.
   Everywhere else, code, a document or a secret goes in a quiet listing, below: keep it to the lines the paragraph
   explains, and set one name as inline code in the sentence.
@@ -121,6 +121,8 @@ in the documentation scene, `.docs__frame`, and [specimens/docs.html](../specime
 - *Rule.* A key is flat on a page that is read: it keeps its face and edge and does not move. A table has no frame,
   and its head is in sentence case.
 - *Don't.* Don't put a lamp, a plate, a screen or an engraved name on a page that is read, except the index's name.
+  A product page keeps the screen of its lattice and the engraved kind of its boundaries
+  ([Landing and Product Pages](05-layout.md#landing-and-product-pages)).
 
 ## The Rest of the Kit
 

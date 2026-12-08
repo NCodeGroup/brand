@@ -89,7 +89,7 @@ Public.
 | `--nc-color-logo` | `#0033CC` | `#809FFF` |  |
 | `--nc-color-lip` | `#BEBEB8` | `#000000` | the side of a raised part, which no part of an application has |
 | `--nc-color-shade` | `rgb(23 23 20 / 0.08)` | `rgb(0 0 0 / 0.55)` | the shadow inside a recess, which no part of an application has |
-| `--nc-color-screen-shade` | `rgb(0 0 0 / 0.3)` | `rgb(0 0 0 / 0.3)` | the shadow inside a screen's top edge on a page not yet redrawn, the same in both themes: a screen in the calm style is flat |
+| `--nc-color-screen-shade` | `rgb(0 0 0 / 0.3)` | `rgb(0 0 0 / 0.3)` | the shadow inside a screen's top edge, the same in both themes, which no screen draws: a screen is flat |
 | `--nc-color-glint` | `#FFFFFF` | `rgb(255 255 255 / 0.06)` | light on a top edge, which no part of an application has |
 | `--nc-color-shadow` | `rgb(23 23 20 / 0.2)` | `rgb(0 0 0 / 0.7)` | the only soft shadow, under overlays |
 | `--nc-color-scrim` | `rgb(23 23 20 / 0.5)` | `rgb(0 0 0 / 0.68)` |  |
@@ -262,7 +262,7 @@ Public.
 
 | Custom property | Value | What it is |
 |---|---|---|
-| `--nc-travel` | `2px` | the depth of the shade under a screen's top edge, which the pages not yet redrawn draw; a key has no travel |
+| `--nc-travel` | `2px` | the depth of the shade under a screen's top edge, which no screen draws; a key has no travel |
 | `--nc-focus-width` | `2px` |  |
 | `--nc-focus-gap` | `2px` |  |
 | `--nc-control-sm` | `1.75rem` | 28px |
