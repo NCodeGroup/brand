@@ -1,5 +1,5 @@
 // mui/instrument.json, against the tokens it is made from (tokens/tokens.mjs) rather than against its own generator:
-// each variant carries its type role, each elevation is one of the depths in order, each length is its token in
+// each variant carries its type role, each elevation is flat or the one soft shadow, each length is its token in
 // pixels, and the secondary color reads as text on the page of either scheme.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
@@ -21,26 +21,14 @@ const px = (css) => {
 const family = (names) => names.map((f) => (/^[a-z-]+$/.test(f) ? f : `"${f}"`)).join(', ');
 
 describe('the shadows', () => {
-  // From the shallowest to the deepest.
-  const DEPTHS = ['recessed', 'flush', 'raised', 'floating', 'overlay'];
-
   for (const scheme of SCHEMES) {
-    test(`${scheme}: 25 elevations, the first none, every other one of the depths, never shallower as the level rises`, () => {
+    test(`${scheme}: 25 elevations, flat up to 7 and the one soft shadow from 8 (docs/decisions/1022)`, () => {
       const shadows = mui.shadows[scheme];
-      const depthOf = (shadow) => Object.keys(tokens.elevation[scheme]).find((name) => tokens.elevation[scheme][name] === shadow);
       assert.equal(shadows.length, 25);
-      assert.equal(shadows[0], 'none');
-      const depths = shadows.slice(1).map(depthOf);
-      assert.deepEqual(depths.filter((d) => d === undefined), [], 'an elevation that is no depth');
-      const order = depths.map((d) => DEPTHS.indexOf(d));
-      assert.deepEqual(order, [...order].sort((a, b) => a - b));
       // Material UI 9.5's components: Paper and Card at 1, AppBar at 4, Menu and Popover at 8, Drawer at 16, Dialog at
-      // 24 (read from its npm package). The guide puts the one soft shadow under menus, dialogs and sheets.
-      assert.equal(depthOf(shadows[1]), 'flush');
-      assert.equal(depthOf(shadows[4]), 'raised');
-      assert.equal(depthOf(shadows[8]), 'floating');
-      assert.equal(depthOf(shadows[16]), 'overlay');
-      assert.equal(depthOf(shadows[24]), 'overlay');
+      // 24 (read from its npm package). The one soft shadow is under a menu, a sheet or a dialog.
+      assert.deepEqual(shadows.slice(0, 8), Array(8).fill('none'));
+      assert.deepEqual(shadows.slice(8), Array(17).fill(tokens.elevation[scheme].overlay));
     });
   }
 });
