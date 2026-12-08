@@ -55,19 +55,21 @@ the entry files the previous release's tag lacks, in the order they reached `mai
   the `var()` of the token, so `tokens/tokens.css` resolves it for the brand in force. One theme serves both page
   themes ([#6](https://github.com/NCodeGroup/brand/issues/6),
   [ADR-1012](docs/decisions/1012-the-syntax-theme-names-the-screens-tokens-rather-than-their-colors.md)).
-- `email/instrument.html`: an HTML email in the light theme with every value written inline but the key's and the
-  screen's colors, in one column 600 pixels wide laid out in tables: the lockup, a heading, a paragraph, a primary key,
-  a code on a screen and a muted footer. It has no `<style>` element, custom property or web font. The sending
-  application's template engine fills each slot in double braces, such as `{{ action_url }}`, and fills the key's and
-  the screen's colors from `deriveBrand()` in `tokens/derive.mjs`, NCode's own colors or a tenant's
-  ([#21](https://github.com/NCodeGroup/brand/issues/21),
-  [ADR-1013](docs/decisions/1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md)).
+- `email/instrument.html`: an HTML email in the light theme with every value written inline but the key's colors, in
+  one column 600 pixels wide laid out in tables: the lockup, a heading, a paragraph, a primary key, a code and a muted
+  footer. It has no `<style>` element, custom property or web font. The sending application's template engine fills
+  each slot in double braces, such as `{{ action_url }}`, and fills the key's colors from `deriveBrand()` in
+  `tokens/derive.mjs`, NCode's own colors or a tenant's
+  ([#21](https://github.com/NCodeGroup/brand/issues/21), [#85](https://github.com/NCodeGroup/brand/issues/85),
+  [ADR-1013](docs/decisions/1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md),
+  [ADR-1030](docs/decisions/1030-the-email-and-the-slides-take-the-calm-style.md)).
 - `slides/instrument.css`: the Marp theme `instrument`, a slide of 1280 by 720 pixels with every value written out, the
   light theme by default and the dark one under the class `invert`, a title slide under the class `lead`, code blocks
-  on a screen, and Instrument Sans and Martian Mono embedded as data. `build.mjs` writes it and the email from
+  as quiet listings, and Instrument Sans and Martian Mono embedded as data. `build.mjs` writes it and the email from
   `src/slides/` and `src/email/` with `lib/templates.mjs`
-  ([#21](https://github.com/NCodeGroup/brand/issues/21),
-  [ADR-1013](docs/decisions/1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md)).
+  ([#21](https://github.com/NCodeGroup/brand/issues/21), [#85](https://github.com/NCodeGroup/brand/issues/85),
+  [ADR-1013](docs/decisions/1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md),
+  [ADR-1030](docs/decisions/1030-the-email-and-the-slides-take-the-calm-style.md)).
 - Instrument Sans, roman and italic, and Martian Mono, variable, in their Latin and Latin Extended subsets, with
   their SIL Open Font License 1.1 texts, pinned by SHA-256 in `src/fonts/fonts.lock.json`. `tools/refresh-fonts.mjs`
   copies each file from the npm tarball the lock pins, once the tarball matches the lock's integrity and the file
