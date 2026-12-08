@@ -164,15 +164,20 @@ stays in the application, under its own type check and tests.</p>
 <ul>
 <li><code>mui/instrument.json</code> holds the palette of each scheme for NCode's own brand, with every color role under
 <code>instrument</code>; the typography variants, each set in the type role that names its use, while one it does not name,
-such as <code>caption</code>, keeps Material UI's size; the radius, the space scale and Material UI's spacing unit of 8; the 25
-elevations as no shadow and four of Instrument's depths: flush, raised, floating and overlay; the durations, the
-easings and the breakpoints.</li>
-<li>The palette's <code>secondary</code> takes the colors a tenant's secondary color drives, chosen for how Material UI paints them:
-<code>main</code> as text on the page and its sheets, in a text or outlined key, a checkbox, a switch and a tab's indicator, and
-<code>contrastText</code> on <code>main</code> and on <code>dark</code>, a contained key at rest and touched. In the light theme <code>main</code> is the screen,
-<code>contrastText</code> is <code>on-screen</code> and <code>dark</code> is <code>screen-raised</code>. In the dark theme the screen is about as dark as the
-page, so <code>main</code> is <code>screen-lit</code>, <code>contrastText</code> is the screen and <code>dark</code> is <code>on-screen-secondary</code>. The contrast gate
-measures each of these pairings in its theme for every brand, and <code>tokens/derive.mjs</code> holds them for any color.</li>
+such as <code>caption</code>, keeps Material UI's size; the radius, the space scale and Material UI's spacing unit of 8; the
+25 elevations; the durations, the easings and the breakpoints.</li>
+<li>The variants take an application's one voice. The headings <code>h1</code> to <code>h5</code> take <code>title</code>, <code>heading</code> and <code>subheading</code>,
+at width 100%. <code>overline</code> takes <code>field</code>, in sentence case. <code>label</code> is the one engraved label, the kind of a boundary
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md">the decision</a>).</li>
+<li>The elevations are flat, as an application's controls are: 0 to 7, where a paper, a card and an app bar sit, have
+no shadow, and 8 to 24, under a menu, a sheet or a dialog, take the one soft shadow, <code>overlay</code>
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md">the decision</a>).</li>
+<li>The palette's <code>secondary</code> is the neutral text, the same in both themes: <code>main</code> is <code>text</code>, <code>dark</code> is
+<code>text-secondary</code> and <code>contrastText</code> is <code>page</code>. Material UI paints <code>main</code> as text on the page and its sheets, in a
+text or outlined key, a checkbox, a switch and a tab's indicator, and <code>contrastText</code> on <code>main</code> and on <code>dark</code>, a
+contained key at rest and touched. No tenant's color drives it, and the contrast gate measures each of these
+pairings in both themes
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md">the decision</a>).</li>
 <li>For a tenant, call <code>deriveBrand(primaryColor, secondaryColor)</code> from <code>tokens/derive.mjs</code> and take its <code>light</code> and
 <code>dark</code> colors for the primary, screen and scope roles. It never throws: a primary it cannot read falls back to NCode
 Blue and a secondary to the primary, and <code>adjusted</code> names any color it moved to reach its contrast floor.</li>
