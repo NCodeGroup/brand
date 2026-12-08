@@ -106,7 +106,7 @@ between two steps is a sign that a part is the wrong size.</p>
 <tr><td>44 px</td><td><code>--nc-control-lg</code></td><td>Every control on a phone, and the primary key of a sign-in card</td></tr>
 </tbody>
 </table></div>
-<p>A key stands <code>--nc-travel</code>, 2 pixels, proud of its plate. A table row is 40 pixels high and its head 36.</p>
+<p>A key is flat and doesn't move. A table row is 40 pixels high and its head 36.</p>
 <h2 id="long-form-pages">Long-Form Pages</h2>
 <p>A documentation page is read for minutes at a time: its text is set large enough to rest on, and space, not lines,
 tells its parts apart (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md">the decision</a>).
@@ -134,9 +134,12 @@ in the first screen: the first screen says what the package is and how to get it
 The keys are the interface's, 36 pixels, and 44 on a phone: a landing page is read at a desk like the documentation it
 leads to. A product page keeps the instrument beside its copy.</p>
 <h2 id="the-console">The Console</h2>
-<p>The console is a faceplate. A sticky bar holds the brand, the way out of the boundary and the display; below it the
-workspace stands between the braces of the boundary the user acts in, with the selector on a plate that runs the
-workspace's height. A table's unused rows keep the row rhythm, ruled but empty.</p>
+<p>The console is an application in the calm style (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md">the decision</a>).
+A sticky bar holds the brand, the way out of the boundary and the display, whose words stand on the bar. Below it the
+workspace stands between the braces of the boundary the user acts in. The selector stands on the page, and the page's
+data is one sheet, <code>--nc-color-sheet</code>, edged by a hairline, with the 14-pixel radius <code>--nc-radius-module</code>
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1024-the-consoles-workspace-is-one-sheet-between-the-boundarys-braces.md">the decision</a>). A table's
+unused rows keep the row rhythm, ruled but empty.</p>
 <h2 id="breakpoints">Breakpoints</h2>
 <p>Media queries cannot read custom properties, so <code>css/base.css</code> repeats these numbers, and <code>tokens/tokens.mjs</code> and
 <code>mui/instrument.json</code> export them for a theme's breakpoints.</p>

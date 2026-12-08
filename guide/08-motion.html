@@ -93,22 +93,22 @@
   <main class="docs__sheet" id="content">
     <article class="prose">
 <h1 id="8-motion">8. Motion</h1>
-<p>Keys travel, readouts tick, and nothing else moves. Motion says that something was pressed or that a value changed. It
+<p>Readouts tick, switches slide, and nothing else moves. Motion says that something was pressed or that a value changed. It
 never decorates, and it never delays.</p>
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">What moves</th><th scope="col">How</th><th scope="col">Tokens</th></tr></thead>
 <tbody>
-<tr><td>A key</td><td>Goes down 2 pixels when pressed and comes back on release, in 70 ms</td><td><code>--nc-travel</code>, <code>--nc-dur-press</code>, <code>--nc-ease-out</code></td></tr>
+<tr><td>A key</td><td>Changes its face when pressed and released, in 120 ms; it does not move</td><td><code>--nc-dur-quick</code>, <code>--nc-ease-out</code></td></tr>
 <tr><td>Hover and focus</td><td>Change color only, in 120 ms</td><td><code>--nc-dur-quick</code></td></tr>
-<tr><td>A switch</td><td>Slides in 200 ms; a latched tab or navigation item stays down</td><td><code>--nc-dur-move</code>, <code>--nc-ease-in-out</code></td></tr>
+<tr><td>A switch</td><td>Slides in 200 ms; a latched key and the current entry of a selector keep their line</td><td><code>--nc-dur-move</code>, <code>--nc-ease-in-out</code></td></tr>
 <tr><td>A dialog or a menu</td><td>Arrives in 280 ms, and leaves faster than it arrives, or at once</td><td><code>--nc-dur-enter</code></td></tr>
 <tr><td>A readout: a count, a status, a memory cell, a lamp</td><td>Changes in one step: it never fades, slides or counts up</td><td><code>--nc-ease-tick</code></td></tr>
 </tbody>
 </table></div>
 <ul>
 <li>Nothing moves on its own except a readout that is live, such as a boot sequence's lamps.</li>
-<li>On a page that is read a key does not travel and a chosen key does not stay down: it changes color only
-(<a class="link" href="04-shape-and-depth.html#a-page-that-is-read">Shape, depth and the brace</a>).</li>
+<li>A key does not travel and a chosen key does not stay down, in an application as on a page that is read: it changes
+color and takes a line (<a class="link" href="04-shape-and-depth.html#shape-and-depth">Shape, depth and the brace</a>).</li>
 <li>Nothing loops in an application; a waiting state is a lamp that steps and a word that says what is awaited.</li>
 <li>No parallax, no scroll-driven animation, no entrance animation on page content, no skeleton shimmer, no ripple.</li>
 <li>Layout never animates: a row that appears is there.</li>
@@ -116,7 +116,7 @@ never decorates, and it never delays.</p>
 <li>Movement uses <code>transform</code>, never the separate <code>translate</code> and <code>rotate</code> properties, so one feature less is needed.</li>
 </ul>
 <p><code>prefers-reduced-motion: reduce</code> removes every animation and transition, as <code>css/base.css</code> does. Each animated part
-rests in a designed still state, and a state is still told by position, by a lamp and by a word, so nothing is lost.</p>
+rests in a designed still state, and a state is still told by position, by a line or an icon, and by a word, so nothing is lost.</p>
     </article>
 
     <nav class="pagenav" aria-label="Previous and next page">

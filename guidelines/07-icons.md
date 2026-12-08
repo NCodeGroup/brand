@@ -35,7 +35,9 @@ to the lock ([the decision](../docs/decisions/1008-the-icon-set-is-ncodes-own-dr
 
 - `.icon` is 16 pixels, for a dense interface; `.icon--sm` 14, `.icon--lg` 20 beside text of 16 pixels and above, and
   `.icon--xl` 24.
-- An icon never carries a state alone: a word sits beside it, as a lamp's does.
+- An icon never carries a state alone: a word sits beside it. In an application a status is its word beside the icon
+  of its kind, `.status`: `success`, `caution`, `error` or `info` in the kind's `-mark` color, and `minus` for a state
+  that is off ([the decision](../docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md)).
 - A key that holds only an icon has an accessible name, `aria-label` or a visually hidden word (`.vh`).
 - No emoji, and no icon font: a font's glyphs change with the font, and a screen reader reads them out.
 

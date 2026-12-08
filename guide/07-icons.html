@@ -124,7 +124,9 @@ to the lock (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main
 <ul>
 <li><code>.icon</code> is 16 pixels, for a dense interface; <code>.icon--sm</code> 14, <code>.icon--lg</code> 20 beside text of 16 pixels and above, and
 <code>.icon--xl</code> 24.</li>
-<li>An icon never carries a state alone: a word sits beside it, as a lamp's does.</li>
+<li>An icon never carries a state alone: a word sits beside it. In an application a status is its word beside the icon
+of its kind, <code>.status</code>: <code>success</code>, <code>caution</code>, <code>error</code> or <code>info</code> in the kind's <code>-mark</code> color, and <code>minus</code> for a state
+that is off (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md">the decision</a>).</li>
 <li>A key that holds only an icon has an accessible name, <code>aria-label</code> or a visually hidden word (<code>.vh</code>).</li>
 <li>No emoji, and no icon font: a font's glyphs change with the font, and a screen reader reads them out.</li>
 </ul>
