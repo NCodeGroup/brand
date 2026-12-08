@@ -164,3 +164,10 @@ describe('the secondary color', () => {
     });
   }
 });
+
+describe('the description', () => {
+  test('says what the file holds: the neutral secondary, the variants and the flat shadows', () => {
+    const phrases = ['"secondary" is the neutral text in both themes', 'overline in sentence case', 'onto flat depth', 'the one soft shadow, overlay'];
+    for (const phrase of phrases) assert.ok(mui.$description.includes(phrase), phrase);
+  });
+});
