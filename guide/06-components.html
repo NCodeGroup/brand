@@ -100,31 +100,37 @@ its own components (<a class="link" href="12-applying.html">Applying it</a>).</p
 <h2 id="keys-and-wells">Keys and Wells</h2>
 <p>A key is anything pressed; a well is anything filled. Classes <code>.key</code> and <code>.well</code>.</p>
 <ul>
-<li><em>Rule.</em> A key stands 2 pixels proud on a hard lip and travels down when pressed. A chosen key stays down with its
-lamp lit: it is latched. A well is cut in, with a shade under its top edge.</li>
+<li><em>Rule.</em> A key and a well are flat: a 1-pixel edge, <code>--nc-color-border-strong</code>, around a face. A key's face steps on
+hover and when pressed, and nothing moves. A chosen key is latched: the brand's wash, <code>--nc-color-primary-subtle</code>,
+its ink in <code>--nc-color-primary-text</code>, and a 2-pixel line along its foot
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md">the decision</a>,
+<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md">the state</a>).</li>
 <li><em>Do.</em> Use one primary key in a view, <code>.key--primary</code>. Use a ghost key, <code>.key--ghost</code>, for an action that repeats in
 every row. Put a field's label above its well, in sentence case.</li>
-<li><em>Don't.</em> Don't add a gradient, a glow or a blurred shadow. Don't float a label inside a well. Don't raise something
-that cannot be pressed.</li>
+<li><em>Don't.</em> Don't add a gradient, a glow, a lip or a shadow. Don't float a label inside a well. Don't move a key when
+it is pressed.</li>
 </ul>
-<p>A set of latching keys is tabs: one is down. A check box, a radio and a slide switch are the same family: a radio is a
-lamp in a ring, and a switch shows an I or an O as well as its position, so its state never rests on color.</p>
-<h2 id="lamps">Lamps</h2>
-<p>A small light beside a word. Classes <code>.lamp</code>, <code>.status</code> and <code>.chip</code>.</p>
+<p>A set of latching keys is tabs: one is chosen. A check box, a radio and a slide switch are the same family: a radio is
+a dot in a ring, and a switch shows an I or an O as well as its position, so its state never rests on color.</p>
+<h2 id="state">State</h2>
+<p>A word beside a line or an icon. Classes <code>.status</code> and <code>.chip</code>, and <code>.navkey</code> for the current entry of a selector.</p>
 <ul>
-<li><em>Rule.</em> State is a lamp and a word together. Lit and filled is on; a hollow ring is off; a triangle warns; an
-octagon stops.</li>
-<li><em>Do.</em> Change the shape with the state, so the state survives without color.</li>
-<li><em>Don't.</em> Don't show a lamp without its word. Don't use a lamp as decoration or as a bullet.</li>
+<li><em>Rule.</em> State is shown by color and weight beside a word, a line or an icon, never by a lamp. A status is its word
+beside the icon of its kind: <code>.status--success</code>, <code>--warning</code>, <code>--danger</code> and <code>--info</code>, and <code>.status--off</code> for a
+state that is off
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md">the decision</a>).</li>
+<li><em>Do.</em> Keep the word: it says the state, so the state survives without color.</li>
+<li><em>Don't.</em> Don't show an icon without its word. Don't draw a lamp, <code>.lamp</code>, in an application.</li>
 </ul>
 <h2 id="screens">Screens</h2>
 <p>A deep field of the secondary hue with lit type on it. Class <code>.screen</code>, and <code>.readout</code> for one value.</p>
 <ul>
-<li><em>Rule.</em> What the system reports is shown on a screen: code, commands, counts, a document, a secret. A screen is the
-same in both themes.</li>
-<li><em>Do.</em> Light a line to point at it. Keep amber, <code>--nc-color-screen-hot</code>, for literals and for sensitive values. On
-a page that is read, code goes in a quiet listing instead, below: keep it to the lines the paragraph explains, and
-set one name as inline code in the sentence.</li>
+<li><em>Rule.</em> A drawing of memory or of a terminal is drawn on a screen, flat
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md">the decision</a>). A screen is
+the same in both themes.</li>
+<li><em>Do.</em> Light a line to point at it. Keep amber, <code>--nc-color-screen-hot</code>, for literals and for sensitive values.
+Everywhere else, code, a document or a secret goes in a quiet listing, below: keep it to the lines the paragraph
+explains, and set one name as inline code in the sentence.</li>
 <li><em>Don't.</em> Don't put running text or a form on a screen. Don't color syntax in more than the one hue and amber.</li>
 </ul>
 <h2 id="engraved-names-displayed-values">Engraved Names, Displayed Values</h2>
@@ -145,9 +151,9 @@ platform is amber with tape at its edge.</li>
 <li><em>Don't.</em> Don't use it as a tag, a badge or a status. Don't change its words. Don't show a kind by color alone.</li>
 </ul>
 <h2 id="the-display">The Display</h2>
-<p>One dark screen in the console's bar. Class <code>.display</code>.</p>
+<p>The console's state, as words on its bar. Class <code>.display</code>.</p>
 <ul>
-<li><em>Rule.</em> The display holds state and never a control: the three boundaries in order with the active one lit, the
+<li><em>Rule.</em> The display holds state and never a control: the three boundaries in order with the active one's plate, the
 page, and who is signed in.</li>
 <li><em>Do.</em> Keep it in view. The bar is sticky, so the boundary is on screen at every scroll position and on a phone.</li>
 <li><em>Don't.</em> Don't put a key, a link or a field on it. Don't add a second display to a page.</li>
@@ -182,11 +188,11 @@ and its head is in sentence case.</li>
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">Part</th><th scope="col">Classes</th><th scope="col">Use it for</th></tr></thead>
 <tbody>
-<tr><td>Plate</td><td><code>.plate</code>, <code>.plate--raised</code></td><td>A flush panel on the case; raised, it stands as proud as a key: a sign-in card</td></tr>
+<tr><td>Plate</td><td><code>.plate</code>, <code>.plate--raised</code></td><td>A panel edged by a hairline; a raised plate is drawn the same</td></tr>
 <tr><td>Alert</td><td><code>.alert</code>, the info alert; <code>.alert--success</code>, <code>--warning</code> and <code>--danger</code></td><td>A message with a signal bar, an icon and a word; a caution wears tape</td></tr>
-<tr><td>Chip and tag</td><td><code>.chip</code>, <code>.tag</code></td><td>A status as a lamp and a word; an engraved name with an edge</td></tr>
+<tr><td>Chip and tag</td><td><code>.chip</code>, <code>.tag</code></td><td>A status on its kind's wash; an engraved name with an edge</td></tr>
 <tr><td>Table</td><td><code>.table</code></td><td>Rows of values: an engraved head on a sunken ground, values in the value voice</td></tr>
-<tr><td>Selector</td><td><code>.navkey</code></td><td>A column of names with one latched, its lamp lit</td></tr>
+<tr><td>Selector</td><td><code>.navkey</code></td><td>A column of names, the current one in the brand as text at weight 600, with a line at its start</td></tr>
 <tr><td>Dialog</td><td><code>.dialog</code></td><td>An overlay that restates its boundary with the plate beside its title; a sheet on a phone</td></tr>
 <tr><td>Tooltip</td><td><code>.tooltip</code></td><td>A small screen: the screen's field and its ink</td></tr>
 </tbody>
@@ -196,7 +202,7 @@ and its head is in sentence case.</li>
       <h2 class="label" id="toc-title">On this page</h2>
       <ol class="toc">
         <li><a class="toc__link" href="#keys-and-wells">Keys and Wells</a></li>
-        <li><a class="toc__link" href="#lamps">Lamps</a></li>
+        <li><a class="toc__link" href="#state">State</a></li>
         <li><a class="toc__link" href="#screens">Screens</a></li>
         <li><a class="toc__link" href="#engraved-names-displayed-values">Engraved Names, Displayed Values</a></li>
         <li><a class="toc__link" href="#the-boundary-plate">The Boundary Plate</a></li>

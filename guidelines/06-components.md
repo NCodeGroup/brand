@@ -9,34 +9,40 @@ its own components ([Applying it](12-applying.md)).
 
 A key is anything pressed; a well is anything filled. Classes `.key` and `.well`.
 
-- *Rule.* A key stands 2 pixels proud on a hard lip and travels down when pressed. A chosen key stays down with its
-  lamp lit: it is latched. A well is cut in, with a shade under its top edge.
+- *Rule.* A key and a well are flat: a 1-pixel edge, `--nc-color-border-strong`, around a face. A key's face steps on
+  hover and when pressed, and nothing moves. A chosen key is latched: the brand's wash, `--nc-color-primary-subtle`,
+  its ink in `--nc-color-primary-text`, and a 2-pixel line along its foot
+  ([the decision](../docs/decisions/1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md),
+  [the state](../docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md)).
 - *Do.* Use one primary key in a view, `.key--primary`. Use a ghost key, `.key--ghost`, for an action that repeats in
   every row. Put a field's label above its well, in sentence case.
-- *Don't.* Don't add a gradient, a glow or a blurred shadow. Don't float a label inside a well. Don't raise something
-  that cannot be pressed.
+- *Don't.* Don't add a gradient, a glow, a lip or a shadow. Don't float a label inside a well. Don't move a key when
+  it is pressed.
 
-A set of latching keys is tabs: one is down. A check box, a radio and a slide switch are the same family: a radio is a
-lamp in a ring, and a switch shows an I or an O as well as its position, so its state never rests on color.
+A set of latching keys is tabs: one is chosen. A check box, a radio and a slide switch are the same family: a radio is
+a dot in a ring, and a switch shows an I or an O as well as its position, so its state never rests on color.
 
-## Lamps
+## State
 
-A small light beside a word. Classes `.lamp`, `.status` and `.chip`.
+A word beside a line or an icon. Classes `.status` and `.chip`, and `.navkey` for the current entry of a selector.
 
-- *Rule.* State is a lamp and a word together. Lit and filled is on; a hollow ring is off; a triangle warns; an
-  octagon stops.
-- *Do.* Change the shape with the state, so the state survives without color.
-- *Don't.* Don't show a lamp without its word. Don't use a lamp as decoration or as a bullet.
+- *Rule.* State is shown by color and weight beside a word, a line or an icon, never by a lamp. A status is its word
+  beside the icon of its kind: `.status--success`, `--warning`, `--danger` and `--info`, and `.status--off` for a
+  state that is off
+  ([the decision](../docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md)).
+- *Do.* Keep the word: it says the state, so the state survives without color.
+- *Don't.* Don't show an icon without its word. Don't draw a lamp, `.lamp`, in an application.
 
 ## Screens
 
 A deep field of the secondary hue with lit type on it. Class `.screen`, and `.readout` for one value.
 
-- *Rule.* What the system reports is shown on a screen: code, commands, counts, a document, a secret. A screen is the
-  same in both themes.
-- *Do.* Light a line to point at it. Keep amber, `--nc-color-screen-hot`, for literals and for sensitive values. On
-  a page that is read, code goes in a quiet listing instead, below: keep it to the lines the paragraph explains, and
-  set one name as inline code in the sentence.
+- *Rule.* A drawing of memory or of a terminal is drawn on a screen, flat
+  ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)). A screen is
+  the same in both themes.
+- *Do.* Light a line to point at it. Keep amber, `--nc-color-screen-hot`, for literals and for sensitive values.
+  Everywhere else, code, a document or a secret goes in a quiet listing, below: keep it to the lines the paragraph
+  explains, and set one name as inline code in the sentence.
 - *Don't.* Don't put running text or a form on a screen. Don't color syntax in more than the one hue and amber.
 
 ## Engraved Names, Displayed Values
@@ -60,9 +66,9 @@ The kind and the name of a security boundary between the mark's own braces, on a
 
 ## The Display
 
-One dark screen in the console's bar. Class `.display`.
+The console's state, as words on its bar. Class `.display`.
 
-- *Rule.* The display holds state and never a control: the three boundaries in order with the active one lit, the
+- *Rule.* The display holds state and never a control: the three boundaries in order with the active one's plate, the
   page, and who is signed in.
 - *Do.* Keep it in view. The bar is sticky, so the boundary is on screen at every scroll position and on a phone.
 - *Don't.* Don't put a key, a link or a field on it. Don't add a second display to a page.
@@ -98,10 +104,10 @@ in the documentation scene, `.docs__frame`, and [specimens/docs.html](../specime
 
 | Part | Classes | Use it for |
 |---|---|---|
-| Plate | `.plate`, `.plate--raised` | A flush panel on the case; raised, it stands as proud as a key: a sign-in card |
+| Plate | `.plate`, `.plate--raised` | A panel edged by a hairline; a raised plate is drawn the same |
 | Alert | `.alert`, the info alert; `.alert--success`, `--warning` and `--danger` | A message with a signal bar, an icon and a word; a caution wears tape |
-| Chip and tag | `.chip`, `.tag` | A status as a lamp and a word; an engraved name with an edge |
+| Chip and tag | `.chip`, `.tag` | A status on its kind's wash; an engraved name with an edge |
 | Table | `.table` | Rows of values: an engraved head on a sunken ground, values in the value voice |
-| Selector | `.navkey` | A column of names with one latched, its lamp lit |
+| Selector | `.navkey` | A column of names, the current one in the brand as text at weight 600, with a line at its start |
 | Dialog | `.dialog` | An overlay that restates its boundary with the plate beside its title; a sheet on a phone |
 | Tooltip | `.tooltip` | A small screen: the screen's field and its ink |
