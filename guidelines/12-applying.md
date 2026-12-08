@@ -88,15 +88,20 @@ stays in the application, under its own type check and tests.
 
 - `mui/instrument.json` holds the palette of each scheme for NCode's own brand, with every color role under
   `instrument`; the typography variants, each set in the type role that names its use, while one it does not name,
-  such as `caption`, keeps Material UI's size; the radius, the space scale and Material UI's spacing unit of 8; the 25
-  elevations as no shadow and four of Instrument's depths: flush, raised, floating and overlay; the durations, the
-  easings and the breakpoints.
-- The palette's `secondary` takes the colors a tenant's secondary color drives, chosen for how Material UI paints them:
-  `main` as text on the page and its sheets, in a text or outlined key, a checkbox, a switch and a tab's indicator, and
-  `contrastText` on `main` and on `dark`, a contained key at rest and touched. In the light theme `main` is the screen,
-  `contrastText` is `on-screen` and `dark` is `screen-raised`. In the dark theme the screen is about as dark as the
-  page, so `main` is `screen-lit`, `contrastText` is the screen and `dark` is `on-screen-secondary`. The contrast gate
-  measures each of these pairings in its theme for every brand, and `tokens/derive.mjs` holds them for any color.
+  such as `caption`, keeps Material UI's size; the radius, the space scale and Material UI's spacing unit of 8; the
+  25 elevations; the durations, the easings and the breakpoints.
+- The variants take an application's one voice. The headings `h1` to `h5` take `title`, `heading` and `subheading`,
+  at width 100%. `overline` takes `field`, in sentence case. `label` is the one engraved label, the kind of a boundary
+  ([the decision](../docs/decisions/1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md)).
+- The elevations are flat, as an application's controls are: 0 to 7, where a paper, a card and an app bar sit, have
+  no shadow, and 8 to 24, under a menu, a sheet or a dialog, take the one soft shadow, `overlay`
+  ([the decision](../docs/decisions/1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md)).
+- The palette's `secondary` is the neutral text, the same in both themes: `main` is `text`, `dark` is
+  `text-secondary` and `contrastText` is `page`. Material UI paints `main` as text on the page and its sheets, in a
+  text or outlined key, a checkbox, a switch and a tab's indicator, and `contrastText` on `main` and on `dark`, a
+  contained key at rest and touched. No tenant's color drives it, and the contrast gate measures each of these
+  pairings in both themes
+  ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)).
 - For a tenant, call `deriveBrand(primaryColor, secondaryColor)` from `tokens/derive.mjs` and take its `light` and
   `dark` colors for the primary, screen and scope roles. It never throws: a primary it cannot read falls back to NCode
   Blue and a secondary to the primary, and `adjusted` names any color it moved to reach its contrast floor.
@@ -215,7 +220,7 @@ Take files from one tagged release, and prove in your own gate that they did not
 
    ```json
    {
-     "version": "0.22.0",
+     "version": "0.23.0",
      "files": {
        "vendor-brand.mjs": { "source": "vendoring/vendor-brand.mjs", "sha256": "" },
        "src/brand/tokens/tokens.css": { "source": "tokens/tokens.css", "sha256": "" },
@@ -232,10 +237,10 @@ Take files from one tagged release, and prove in your own gate that they did not
    }
    ```
 
-3. Run `node vendor-brand.mjs --update 0.22.0`. It needs the [GitHub CLI](https://cli.github.com), `gh`, signed in
-   with `gh auth login`, or with `GH_TOKEN` in CI. It downloads the release's archive, `brand-0.22.0.tar.gz`, from
-   the GitHub release `v0.22.0`, and has `gh attestation verify` prove its build provenance: signed by
-   [publish.yml](../.github/workflows/publish.yml) for the tag `v0.22.0` on a GitHub-hosted runner. It refuses the
+3. Run `node vendor-brand.mjs --update 0.23.0`. It needs the [GitHub CLI](https://cli.github.com), `gh`, signed in
+   with `gh auth login`, or with `GH_TOKEN` in CI. It downloads the release's archive, `brand-0.23.0.tar.gz`, from
+   the GitHub release `v0.23.0`, and has `gh attestation verify` prove its build provenance: signed by
+   [publish.yml](../.github/workflows/publish.yml) for the tag `v0.23.0` on a GitHub-hosted runner. It refuses the
    archive unless the attestation names its SHA-256, its `manifest.json` is that version, and it holds every file
    the manifest lists, at the manifest's size and SHA-256, and nothing else. Only then does it write the files and
    pin each hash in the lock. A release never changes, so once the lock pins a version, it refuses a file of that
@@ -249,4 +254,4 @@ request: a value change shows there, line by line. [Versions and license](14-ver
 kind of version number means.
 
 To check an archive yourself, run
-`gh attestation verify brand-0.22.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml`.
+`gh attestation verify brand-0.23.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml`.

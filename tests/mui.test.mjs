@@ -1,14 +1,13 @@
 // mui/instrument.json, against the tokens it is made from (tokens/tokens.mjs) rather than against its own generator:
-// each variant carries its type role, each elevation is one of the depths in order, each length is its token in
+// each variant carries its type role, each elevation is flat or the one soft shadow, each length is its token in
 // pixels, and the secondary color reads as text on the page of either scheme.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { contrast } from '../lib/color.mjs';
 import { PAIRINGS, TEXT } from '../lib/contrast.mjs';
-import { heldPairings } from '../lib/derive.mjs';
 import { SECONDARY } from '../lib/mui.mjs';
 import * as tokens from '../tokens/tokens.mjs';
-import { readJson } from './helpers.mjs';
+import { model, readJson } from './helpers.mjs';
 
 const mui = readJson('mui/instrument.json');
 const SCHEMES = ['light', 'dark'];
@@ -22,26 +21,14 @@ const px = (css) => {
 const family = (names) => names.map((f) => (/^[a-z-]+$/.test(f) ? f : `"${f}"`)).join(', ');
 
 describe('the shadows', () => {
-  // From the shallowest to the deepest.
-  const DEPTHS = ['recessed', 'flush', 'raised', 'floating', 'overlay'];
-
   for (const scheme of SCHEMES) {
-    test(`${scheme}: 25 elevations, the first none, every other one of the depths, never shallower as the level rises`, () => {
+    test(`${scheme}: 25 elevations, flat up to 7 and the one soft shadow from 8 (docs/decisions/1022)`, () => {
       const shadows = mui.shadows[scheme];
-      const depthOf = (shadow) => Object.keys(tokens.elevation[scheme]).find((name) => tokens.elevation[scheme][name] === shadow);
       assert.equal(shadows.length, 25);
-      assert.equal(shadows[0], 'none');
-      const depths = shadows.slice(1).map(depthOf);
-      assert.deepEqual(depths.filter((d) => d === undefined), [], 'an elevation that is no depth');
-      const order = depths.map((d) => DEPTHS.indexOf(d));
-      assert.deepEqual(order, [...order].sort((a, b) => a - b));
       // Material UI 9.5's components: Paper and Card at 1, AppBar at 4, Menu and Popover at 8, Drawer at 16, Dialog at
-      // 24 (read from its npm package). The guide puts the one soft shadow under menus, dialogs and sheets.
-      assert.equal(depthOf(shadows[1]), 'flush');
-      assert.equal(depthOf(shadows[4]), 'raised');
-      assert.equal(depthOf(shadows[8]), 'floating');
-      assert.equal(depthOf(shadows[16]), 'overlay');
-      assert.equal(depthOf(shadows[24]), 'overlay');
+      // 24 (read from its npm package). The one soft shadow is under a menu, a sheet or a dialog.
+      assert.deepEqual(shadows.slice(0, 8), Array(8).fill('none'));
+      assert.deepEqual(shadows.slice(8), Array(17).fill(tokens.elevation[scheme].overlay));
     });
   }
 });
@@ -50,12 +37,12 @@ describe('the typography', () => {
   const { variants } = mui.typography;
   const FIELDS = ['fontSize', 'fontWeight', 'lineHeight', 'fontStretch', 'letterSpacing'];
 
-  test('each variant carries every value of its type role, and the button differs only as a key label does', () => {
+  test('each variant carries every value of its type role, and the button and overline differ only as their records say', () => {
     for (const [name, variant] of Object.entries(variants)) {
       const role = tokens.type[variant.role];
       assert.ok(role, `${name} names no type role`);
       assert.equal(variant.fontFamily, family(role.fontFamily), name);
-      const own = name === 'button' ? { fontWeight: 600, lineHeight: 1, textTransform: 'none' } : {};
+      const own = { button: { fontWeight: 600, lineHeight: 1, textTransform: 'none' }, overline: { textTransform: 'none' } }[name] ?? {};
       for (const field of FIELDS) assert.equal(variant[field], own[field] ?? role[field], `${name}.${field}`);
       assert.equal(variant.textTransform, own.textTransform ?? role.textTransform, `${name}.textTransform`);
       const mono = role.fontFamily[0] === tokens.font.mono[0];
@@ -71,6 +58,17 @@ describe('the typography', () => {
       { h1: roles.h1, h2: roles.h2, h3: roles.h3, body1: roles.body1, body2: roles.body2, subtitle2: roles.subtitle2 },
       { h1: 'title', h2: 'heading', h3: 'subheading', body1: 'ui', body2: 'ui', subtitle2: 'field' },
     );
+  });
+
+  test('an application speaks in one voice: its headings at width 100%, and only label engraved (docs/decisions/1025, 1029)', () => {
+    const roles = Object.fromEntries(Object.entries(variants).map(([name, v]) => [name, v.role]));
+    assert.deepEqual(
+      { h1: roles.h1, h2: roles.h2, h3: roles.h3, h4: roles.h4, h5: roles.h5, overline: roles.overline, label: roles.label },
+      { h1: 'title', h2: 'heading', h3: 'subheading', h4: 'subheading', h5: 'subheading', overline: 'field', label: 'label' },
+    );
+    for (const h of ['h1', 'h2', 'h3', 'h4', 'h5', 'h6']) assert.equal(variants[h].fontStretch, '100%', h);
+    const engraved = Object.entries(variants).filter(([, v]) => v.textTransform === 'uppercase').map(([name]) => name);
+    assert.deepEqual(engraved, ['label']);
   });
 
   test('the headings run from the page title down, and none is larger than the one above it', () => {
@@ -121,8 +119,7 @@ describe('the palette', () => {
       assert.equal(palette.mode, scheme);
       assert.deepEqual(palette.instrument, c);
       assert.deepEqual(palette.primary, { main: c.primary, dark: c['primary-hover'], contrastText: c['on-primary'] });
-      const secondary = SECONDARY[scheme];
-      assert.deepEqual(palette.secondary, { main: c[secondary.main], dark: c[secondary.dark], contrastText: c[secondary.contrastText] });
+      assert.deepEqual(palette.secondary, { main: c.text, dark: c['text-secondary'], contrastText: c.page });
       assert.deepEqual(palette.error, { main: c.danger, dark: c['danger-hover'], contrastText: c['on-danger'] });
       for (const status of ['warning', 'info', 'success']) assert.deepEqual(palette[status], { main: c[status], contrastText: c[`on-${status}`] });
       assert.deepEqual(palette.background, { default: c.page, paper: c.surface });
@@ -138,6 +135,12 @@ describe('the secondary color', () => {
   // and PaginationItem put contrastText on main, and on dark when touched (read from its npm package).
   const plates = ['page', 'surface', 'surface-raised'];
 
+  test('is the neutral text in both themes, which no tenant color drives (docs/decisions/1026)', () => {
+    assert.deepEqual(SECONDARY, { main: 'text', dark: 'text-secondary', contrastText: 'page' });
+    const colors = model().colors;
+    for (const role of Object.values(SECONDARY)) assert.ok(!colors.find((c) => c.name === role).brand, role);
+  });
+
   for (const scheme of SCHEMES) {
     test(`${scheme}: main reaches 4.5 to 1 on the page and its sheets, and contrastText on main and on dark`, () => {
       const { secondary, background, instrument } = mui.palette[scheme];
@@ -152,17 +155,19 @@ describe('the secondary color', () => {
       }
     });
 
-    test(`${scheme}: the gate measures each of those pairings for every brand, and the derivation holds each for any color`, () => {
-      // So a tenant's palette, made of the same roles from tokens/derive.mjs, reads as well as NCode's own.
-      const roles = SECONDARY[scheme];
-      const pairs = [...plates.map((bg) => [roles.main, bg]), [roles.contrastText, roles.main], [roles.contrastText, roles.dark]];
-      for (const [a, b] of pairs) {
-        const either = (fg, bg) => (fg === a && bg === b) || (fg === b && bg === a);
-        const gate = PAIRINGS.filter((p) => either(p.fg, p.bg) && p.need >= TEXT && p.brand && p.anyColor && p.themes.includes(scheme));
-        assert.ok(gate.length, `the gate measures ${a} on ${b} in the ${scheme} theme for every brand`);
-        const held = heldPairings().filter((h) => h.fg.length === 1 && either(h.fg[0], h.bg) && h.floor >= TEXT && h.themes.includes(scheme));
-        assert.ok(held.length, `the derivation holds ${a} on ${b} in the ${scheme} theme`);
+    test(`${scheme}: the gate measures each of those pairings`, () => {
+      const pairs = [...plates.map((bg) => [SECONDARY.main, bg]), [SECONDARY.contrastText, SECONDARY.main], [SECONDARY.contrastText, SECONDARY.dark]];
+      for (const [fg, bg] of pairs) {
+        const gate = PAIRINGS.filter((p) => p.fg === fg && p.bg === bg && p.need >= TEXT && p.themes.includes(scheme));
+        assert.ok(gate.length, `the gate measures ${fg} on ${bg} in the ${scheme} theme`);
       }
     });
   }
+});
+
+describe('the description', () => {
+  test('says what the file holds: the neutral secondary, the variants and the flat shadows', () => {
+    const phrases = ['"secondary" is the neutral text in both themes', 'overline in sentence case', 'onto flat depth', 'the one soft shadow, overlay'];
+    for (const phrase of phrases) assert.ok(mui.$description.includes(phrase), phrase);
+  });
 });

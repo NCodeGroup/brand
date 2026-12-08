@@ -25,10 +25,9 @@ describe('the contrast gate', () => {
     assert.equal(report.measured, PAIRINGS.reduce((n, p) => n + times(p), 0));
     assert.ok(PAIRINGS.every((p) => p.need === TEXT || p.need === UI));
     assert.ok(PAIRINGS.every((p) => p.themes.length && p.themes.every((t) => t === 'light' || t === 'dark')));
-    // A pairing painted in one theme only is measured there alone: Material UI's secondary is the screen on a light page.
-    const secondary = (theme) => report.rows.filter((r) => r.brand === 'NCode Blue' && r.theme === theme && r.what.startsWith("Material UI's secondary"));
-    assert.deepEqual(secondary('light').map((r) => r.fg), ['screen', 'screen', 'screen']);
-    assert.deepEqual(secondary('dark').map((r) => r.fg), ['screen-lit', 'screen-lit', 'screen-lit']);
+    // Material UI's secondary is the neutral text in both themes: its label on a contained key is the page on it.
+    const secondary = (theme) => report.rows.filter((r) => r.brand === 'NCode Blue' && r.theme === theme && r.what.startsWith("Material UI's secondary")).map((r) => `${r.fg} on ${r.bg}`);
+    for (const theme of ['light', 'dark']) assert.deepEqual(secondary(theme), ['page on text', 'page on text-secondary'], theme);
   });
 
   test('every use is measured in both themes, so each row of the guide\'s table has a light and a dark ratio', () => {
