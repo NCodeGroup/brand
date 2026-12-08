@@ -335,6 +335,15 @@ describe('the product page', () => {
       if (declarations.transform) assert.equal(declarations.transform, 'none', selector);
     }
   });
+
+  test("its markup draws no lamp, plate, readout, tag or chip, one screen, and engraves only a boundary's kind", () => {
+    const classes = [...read('specimens/product.html').matchAll(/class="([^"]*)"/g)].flatMap((match) => match[1].split(/\s+/));
+    for (const name of ['lamp', 'plate', 'plate--raised', 'readout', 'tag', 'chip']) assert.ok(!classes.includes(name), `product.html draws .${name}`);
+    assert.equal(classes.filter((name) => name === 'screen').length, 1, 'one screen, the lattice');
+    const engraved = classes.filter((name) => name === 'label').length;
+    const boundaries = classes.filter((name) => name === 'boundary').length;
+    assert.ok(boundaries > 0 && engraved === boundaries, `${engraved} engraved names for ${boundaries} boundaries`);
+  });
 });
 
 describe('the foundations page', () => {
