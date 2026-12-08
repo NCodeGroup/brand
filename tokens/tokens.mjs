@@ -172,7 +172,7 @@ export const color = {
   }
 };
 
-/** The five depths, as box-shadow values with their colors resolved. */
+/** The one soft shadow, under an overlay, as a box-shadow value with its color resolved. */
 export const elevation = {
   "light": {
     "overlay": "0 28px 64px -16px rgb(23 23 20 / 0.2)"

@@ -237,7 +237,7 @@ export declare const color: {
   };
 };
 
-/** The five depths, as box-shadow values with their colors resolved. */
+/** The one soft shadow, under an overlay, as a box-shadow value with its color resolved. */
 export declare const elevation: {
   readonly light: {
     readonly overlay: string;

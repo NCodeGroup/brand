@@ -250,7 +250,7 @@
   --nc-brand-secondary: var(--nc-brand); /* secondaryColor: what you are shown. Screens and the tenant's scope braces. It follows the primary until a tenant sets it. */
 
   /* ---- elevation */
-  /* A part is flat, and blur appears only under overlays. The recessed, flush, raised and floating shadows are drawn by the pages not yet redrawn, and docs/decisions/1027 lists them for retirement. */
+  /* A part is flat: the one soft shadow is under an overlay, such as a dialog, a sheet or a menu. */
   --nc-elevation-overlay: 0 28px 64px -16px var(--nc-color-shadow);
 }
 
