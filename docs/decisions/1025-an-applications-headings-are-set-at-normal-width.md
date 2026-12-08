@@ -7,10 +7,9 @@
 ## Context
 
 A page that is read sets its headings at normal width: Instrument Sans at width 100%
-([1019](1019-pages-that-are-read-take-the-calm-style.md), fourth principle). The three type roles an application
-uses for its headings, `title`, `heading` and `subheading`, are set in the narrow display width,
-`--nc-width-display`. An application that takes the calm style would then speak with two voices, a narrow heading
-over text at normal width. The design sets all type in "Instrument Sans at 100% for everything"
+([1019](1019-pages-that-are-read-take-the-calm-style.md), fourth principle). A heading set in the narrow display
+width, `--nc-width-display`, over text at normal width gives an application two voices. The design sets all type in
+"Instrument Sans at 100% for everything"
 ([the design](https://github.com/NCodeGroup/docs/blob/153e37673df50da024d7a54fd0e10370d6f10558/sketch/DESIGN.md),
 section 2). Material UI's variants h1 to h5 read their type from these roles (`lib/mui.mjs`), so a change to a role
 reaches an application built on Material UI.

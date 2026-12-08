@@ -60,7 +60,7 @@ This record removes none.
 - The tokens listed under "go" stay in `src/tokens.source.json` and in the generated files until their last reader is
   redrawn. A new style does not read them.
 - Removing a token raises the minor version before 1.0.0, and the changelog entry of that release names it.
-- The tokens that stay are the ones a consumer reads today, so a theme built on them keeps working.
+- The tokens that stay are the ones a consumer reads, so a theme built on them keeps working.
 
 ## References
 

@@ -8,7 +8,7 @@
 
 The console is where a person acts inside one boundary. Its workspace holds the selector, which lists the pages of the
 boundary, and the page's data, which is tables, forms and a save bar. The workspace stands between the braces of the
-boundary the person acts in, `.scope.brace`, and today the selector and the data are each a plate.
+boundary the person acts in, `.scope.brace`.
 
 A page that is read has one framed part: its sheet, on the page, with its navigation standing beside it and no plate
 under it ([1019](1019-pages-that-are-read-take-the-calm-style.md), principle 1;
@@ -41,7 +41,8 @@ sheet.**
 ## Consequences
 
 - `src/css/base.css` draws `.console__main` on `sheet` with a hairline `border` and `radius-module`, and draws
-  `.console__nav` without a plate. The specimens `console.html` and `settings.html` drop `plate` from both elements.
+  `.console__nav` without a plate. In the specimens `console.html` and `settings.html`, neither element carries
+  `plate`.
 - The contrast gate measures the edge of a control and each status mark on `sheet`. `text`, `text-secondary`,
   `text-muted` and `primary-text` on `sheet` are measured already
   ([1006](1006-contrast-is-computed-in-node-and-the-tenant-derivation-guards-it.md)).

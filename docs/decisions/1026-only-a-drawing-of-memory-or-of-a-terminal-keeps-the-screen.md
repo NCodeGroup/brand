@@ -39,8 +39,8 @@ it.**
 - **The screen only for a drawing of memory or of a terminal** (chosen). The design (section 3) keeps the screen
   roles because "a drawing of memory or of a terminal is still a screen", and the screen's lit inks are what draw
   bytes lit and zeroed.
-- **The screen everywhere it is today.** Rejected: a deep blue field in every bar and under every value is the loud
-  field 1019 took off read pages, and it breaks the one accent.
+- **The screen on every surface of an application.** Rejected: a deep blue field in every bar and under every value
+  is the loud field 1019 took off read pages, and it breaks the one accent.
 - **The quiet listing everywhere.** Rejected: a drawing of memory shows bytes lit and zeroed, which the screen's lit
   inks draw and a quiet listing has no ink for.
 
