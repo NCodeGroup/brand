@@ -12,7 +12,7 @@ Tokens format, and `tokens/tokens.mjs` the public ones as an ES module.
   one value where they don't. A type role is `--nc-type-<role>`, with `-stretch` and `-tracking` beside it, and
   `-case` where it sets one. Elevation is `--nc-elevation-<depth>`.
 - A scale is numbered where its steps are a ramp, such as `--nc-space-3`, and named where its parts are few and fixed,
-  such as `--nc-radius-control` and `--nc-dur-press`.
+  such as `--nc-radius-control` and `--nc-dur-quick`.
 
 ## The Two Tiers
 
