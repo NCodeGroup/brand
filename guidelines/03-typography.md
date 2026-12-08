@@ -102,7 +102,8 @@ page". A landing page's headline is `headline`, 52 pixels on a line of 56 at wei
 application sets its type in the interface's roles, `title`, `heading`, `subheading`, `minor`, `ui` and `field`, names
 its parts in sentence case, and engraves only a boundary's kind, in `label`
 ([the decision](../docs/decisions/1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md)).
-The sign-in pages, email and slides keep their engraved names until each is redrawn.
+The sign-in pages and the states name their parts in sentence case too. Email and slides keep their engraved names
+until each is redrawn.
 
 ## In Running Text
 
