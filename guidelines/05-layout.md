@@ -54,15 +54,14 @@ A product page is not a documentation page and keeps a frame of its own: the sit
 `--nc-color-sheet`, edged by a hairline with the 14-pixel radius `--nc-radius-module`, together no wider than 90 rem in
 the middle of the window, under the hazard band while the product is not released. Its headline is 52 pixels, the
 `headline` role, 48 at 1088 pixels and below and 40 on a phone. Its copy is on the left: the protocols it implements
-and its license as words in `--nc-color-text-secondary`, the headline, one line, two
-keys and a note. The drawing is on the right: the lattice of boundaries a setting passes through, on a flat screen,
-since a drawing of memory keeps the screen
-([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)). On it each
-boundary's kind is the one engraved name, and what a boundary does to the setting is a word in sentence case. Below
-them stand the claims, hairline boxes with no fill, then the specifications as values with the certification as a
-status, the comparison as a table without a frame, the call to start and the foot. A fact nobody has decided yet is a
-placeholder in square brackets, `.placeholder`, never a number. At 1088 pixels and below the drawing moves
-under the copy.
+and its license as words in `--nc-color-text-secondary`, the headline, one line, two keys and a note. The drawing is
+on the right: the lattice of boundaries a setting passes through, on a flat screen, since a drawing of memory keeps
+the screen ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)). On
+it each boundary's kind is the one engraved name, and what a boundary does to the setting is a word in sentence case.
+Below them stand the claims, hairline boxes with no fill, then the specifications as values with the certification as
+a status, the comparison as a table without a frame, the call to start and the foot. A fact nobody has decided yet is
+a placeholder in square brackets, `.placeholder`, never a number. At 1088 pixels and below the drawing moves under the
+copy.
 
 ## The Console
 
