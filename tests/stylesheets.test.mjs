@@ -192,8 +192,9 @@ describe('long-form density', () => {
 
   test("on a phone a read page takes the desk's sizes: base.css sets no size for it at 640 pixels and below", () => {
     const phone = rules(read('css/base.css')).filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
-    for (const selector of ['.prose', '.prose > h1', '.docs__head > h1', '.prose > h2', '.listing pre', '.listing--command code', '.landing__section > h2']) {
-      assert.ok(!find(phone, selector).some((r) => r.declarations['font-size']), selector);
+    const readParts = ['.prose', '.listing', '.toc', '.navgroup', '.docs__head', '.landing__section'];
+    for (const r of phone.filter((rule) => readParts.some((part) => rule.selector.includes(part)))) {
+      assert.ok(!r.declarations['font-size'], r.selector);
     }
     assert.ok(find(phone, '.prose > h2').some((r) => r.declarations['margin-top'] === '2.5rem'), 'a section keeps its margin');
   });
