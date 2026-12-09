@@ -138,13 +138,13 @@ describe('long-form density', () => {
   const size = (step) => m.source.base.font.size[step].value * 16;
   const type = m.source.semantic.type;
 
-  test('long-form text is 16 pixels on a line of 1.625, the body size, on a measure of 80 to 100 characters', () => {
+  test('long-form text is 16 pixels on a line of 1.625, the body size, on a measure of about 91 characters', () => {
     assert.equal(size(type.reading.size), 16);
     assert.equal(m.source.base.font.leading[type.reading.leading], 1.625);
     assert.equal(size(type.reading.size), size(type.body.size));
     // Instrument Sans sets about 0.46 em to a character of English text at the reading size.
     const characters = (m.source.base.size.measure.value * 16) / (size(type.reading.size) * 0.46);
-    assert.ok(characters >= 80 && characters <= 100, `the measure holds about ${Math.round(characters)} characters`);
+    assert.equal(Math.round(characters), 91, `the measure holds about ${Math.round(characters)} characters`);
   });
 
   test("a read page's first paragraph is its text's size, and its steps rise from its text to its title, each at width 100%", () => {
