@@ -2,11 +2,11 @@
 // default-src 'self'. It waits for the fonts, and fails when a page logs an error or a warning, a request fails, no
 // web font loads, or a page scrolls sideways. On the documentation and landing specimens it also fails a part drawn
 // with a shadow or moved, capitals other than "On this page", a listing off --nc-color-code-surface and, at 1440
-// pixels, a frame that is not the navigation and then the sheet with the index inside it, or a listing too narrow
-// for a line of 95 characters (docs/decisions/1020). On the foundations, the console, a client's settings, the sign-in
-// and consent pages, the states and the product page it fails a part drawn with a lip, a glint, an inset shade or a key
-// that moves (docs/decisions/1022), so every specimen is held to the calm style. Run it by hand: it needs Playwright
-// (tools/browser.mjs), and nothing else runs it.
+// pixels, a frame whose navigation and index are not rails of 256 pixels at the window's edges with the text column
+// midway between them, or a listing too narrow for a line of 95 characters (docs/decisions/1032). On the foundations,
+// the console, a client's settings, the sign-in and consent pages, the states and the product page it fails a part
+// drawn with a lip, a glint, an inset shade or a key that moves (docs/decisions/1022), so every specimen is held to the
+// calm style. Run it by hand: it needs Playwright (tools/browser.mjs), and nothing else runs it.
 //   node tools/shoot.mjs --out=<folder>                 every shot
 //   node tools/shoot.mjs --out=<folder> console docs    only the shots of those scenes
 // A name is <scene>-<theme>-<width>[-<suffix>]. "-full" is the whole page, taken by making the window as tall as the
@@ -21,7 +21,7 @@ const phone = { width: 390, height: 844 };
 const SCENES = ['foundations', 'docs', 'hero', 'product', 'signin', 'consent', 'console', 'settings', 'states'];
 const onPhone = ['foundations', 'docs', 'signin', 'consent', 'console', 'settings'];
 
-/** The calm style's promises on a documentation or landing specimen (docs/decisions/1020), checked in the page. */
+/** The calm style's promises on a documentation or landing specimen (docs/decisions/1032), checked in the page. */
 function calmProblems(frame) {
   const out = [];
   const name = (el) => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}${[...el.classList].map((c) => `.${c}`).join('')}`;
@@ -43,9 +43,17 @@ function calmProblems(frame) {
     if (!field || getComputedStyle(field).backgroundColor !== surface) out.push(`${name(el)} is not on --nc-color-code-surface`);
   }
   if (frame) {
+    // The rails stand at the window's edges, 256 pixels each, and the text column midway between them.
     const box = (selector) => document.querySelector(selector).getBoundingClientRect();
-    const [nav, sheet, toc] = ['.docs__nav', '.docs__main', '.docs__toc'].map(box);
-    if (!(toc.width > 0 && nav.right <= sheet.left && toc.left >= sheet.left && toc.right <= sheet.right)) out.push('the frame is not the navigation, then the sheet with the index inside it');
+    const [nav, toc] = ['.docs__nav', '.docs__toc'].map(box);
+    const edge = document.documentElement.clientWidth;
+    if (Math.abs(nav.left) + Math.abs(nav.width - 256) + Math.abs(toc.right - edge) + Math.abs(toc.width - 256) > 1) out.push(`the rails run ${nav.left}px to ${nav.right}px and ${toc.left}px to ${toc.right}px, not 256px each at the window's edges`);
+    const prose = document.querySelector('.docs__main > .prose');
+    const column = prose.getBoundingClientRect();
+    const inset = getComputedStyle(prose);
+    const before = column.left + parseFloat(inset.paddingLeft) - nav.right;
+    const after = toc.left - (column.right - parseFloat(inset.paddingRight));
+    if (Math.abs(before - after) > 1) out.push(`the text column is not midway between the rails: ${before}px before it and ${after}px after it`);
     const pre = document.querySelector('.docs__main figure.listing pre');
     const line = document.createElement('span');
     const chars = document.createElement('span');
@@ -151,7 +159,7 @@ for (const job of selected) {
   await page.waitForTimeout(150);
   const { overflow, height } = await page.evaluate(() => ({ overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, height: document.documentElement.scrollHeight }));
   if (overflow > 0) problems.push(`${name}: the page scrolls sideways by ${overflow}px`);
-  if (['docs', 'hero'].includes(job.scene) && !job.query) for (const p of await page.evaluate(calmProblems, job.scene === 'docs' && job.size.width === desktop.width)) problems.push(`${name}: ${p}`);
+  if (['docs', 'hero'].includes(job.scene) && !job.query) for (const p of await page.evaluate(calmProblems, job.size.width === desktop.width)) problems.push(`${name}: ${p}`);
   if (['foundations', 'console', 'settings', 'signin', 'consent', 'states', 'product'].includes(job.scene)) for (const p of await page.evaluate(flatProblems)) problems.push(`${name}: ${p}`);
   if (!job.onlyFull) {
     await page.screenshot({ path: path.join(outDir, `${name}.png`) });
