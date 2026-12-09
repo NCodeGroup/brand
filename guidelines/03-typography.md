@@ -78,8 +78,8 @@ Every heading role is at width 100%, and `label` is the one narrow role.
 
 Sizes in pixels at the default root size: 11, 12, 13, 14, 16, 18, 20, 22, 24, 30, 32, 40, 48, 52, 60. The interface
 is set at 14 and dense interface at 13. A page that is read sets its text at 16 pixels on a line of 1.625, the body's
-size, its first paragraph at 16 too, its third heading level at 18, a section's heading at 22 and its title at 30,
-and a landing page sets its headline at 52: such a page is read for minutes at a time, and the space around its text
+size, its first paragraph at 16 too, its third heading level at 18, a section's heading at 22 and its title at 30, a
+landing page's headline included: such a page is read for minutes at a time, and the space around its text
 tells its parts apart. A listing is 13 pixels. One scale serves every width: a phone takes the same steps
 ([the decision](../docs/decisions/1031-long-form-text-is-16-pixels-on-a-line-of-1-625-and-one-scale-serves-every-width.md)).
 On a phone a field of the console, a dialog, the sign-in pages and the site bar is 16, so the browser does not zoom
@@ -98,9 +98,11 @@ weight 600, in sentence case and never engraved. Its current entry is `nav-curre
 20 at weight 500, in the brand as text
 ([the decision](../docs/decisions/1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md)).
 The index of the page's headings is `index`, 13 pixels on a line of 18, under the page's one engraved label, "On this
-page". A landing page's headline is `headline`, 52 pixels on a line of 56 at weight 700, tracked -0.03 em. An
-application sets its type in the interface's roles, `title`, `heading`, `subheading`, `minor`, `ui` and `field`, names
-its parts in sentence case, and engraves only a boundary's kind, in `label`
+page". A landing page's headline is its title, in `title-long`: no page of a documentation site takes `headline`, 52
+pixels on a line of 56 at weight 700 and tracked -0.03 em, the one headline of a product page
+([the decision](../docs/decisions/1032-a-documentation-page-is-the-window-the-navigation-and-the-index-are-rails-at-its-edges.md)).
+An application sets its type in the interface's roles, `title`, `heading`, `subheading`, `minor`, `ui` and `field`,
+names its parts in sentence case, and engraves only a boundary's kind, in `label`
 ([the decision](../docs/decisions/1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md)).
 The sign-in pages, the states, the email and the slides name their parts in sentence case too: a slide's header,
 footer and table head engrave nothing

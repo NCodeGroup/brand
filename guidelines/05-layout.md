@@ -42,16 +42,19 @@ pixels high.
 
 ## Landing and Product Pages
 
-A package's landing page stands in the frame of a documentation page: the site bar, then one sheet with no navigation
-and no index. The sheet holds the package's ID, the headline, one line under it, two keys and the install command,
-then the page's sections in their order, each under a heading of 22 pixels. No picture stands beside the copy and no
-badge is in the first screen: the first screen says what the package is and how to get it. The headline is 52 pixels,
-the `headline` role, 48 at 1088 pixels and below and 40 on a phone. The line under it is 16 pixels on a measure of 36
-rem. The keys are the interface's, 36 pixels, and 44 on a phone: a landing page is read at a desk like the
-documentation it leads to.
+A package's landing page is the first page of its documentation, in the frame of a documentation page with the
+navigation and the index. Its head is a page's head: the headline as the title, 30 pixels, `title-long`, one line as
+the lead, two keys and the install command, 28 rem wide at most, then the rule. No package ID stands above the
+headline, since the site bar names the product, and no page of a documentation site takes the `headline` role. The
+page's sections follow as a page's sections, each under a heading of 22 pixels. No picture stands beside the copy and
+no badge is in the first screen: the first screen says what the package is and how to get it. The keys are the
+interface's, 36 pixels, and 44 on a phone: a landing page is read at a desk like the documentation it leads to.
 
-A product page stands in the same frame, under the hazard band while the product is not released. Its copy is on the
-left: the protocols it implements and its license as words in `--nc-color-text-secondary`, the headline, one line, two
+A product page is not a documentation page and keeps a frame of its own: the site bar and one sheet,
+`--nc-color-sheet`, edged by a hairline with the 14-pixel radius `--nc-radius-module`, together no wider than 90 rem in
+the middle of the window, under the hazard band while the product is not released. Its headline is 52 pixels, the
+`headline` role, 48 at 1088 pixels and below and 40 on a phone. Its copy is on the left: the protocols it implements
+and its license as words in `--nc-color-text-secondary`, the headline, one line, two
 keys and a note. The drawing is on the right: the lattice of boundaries a setting passes through, on a flat screen,
 since a drawing of memory keeps the screen
 ([the decision](../docs/decisions/1026-only-a-drawing-of-memory-or-of-a-terminal-keeps-the-screen.md)). On it each
