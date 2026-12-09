@@ -21,13 +21,14 @@ glow or a lip
 ## A Page That Is Read
 
 A page that is read is flat ([the decision](../docs/decisions/1019-pages-that-are-read-take-the-calm-style.md)).
-Nothing on it is raised, recessed or moved: no lip, no shade, no glint and no travel. The sheet is
-`--nc-color-sheet`, edged by a 1-pixel hairline, `--nc-color-border`, with the 14-pixel radius `--nc-radius-module`.
-A listing, a card and the links to the previous and next page are edged the same way, with the 10-pixel radius
-`--nc-radius-panel`, a listing by `--nc-color-code-border`. A key keeps its face and its edge, and a chosen key, tab
-or entry of the navigation is told by its ink, `--nc-color-primary-text`, and by a line beside or under it. Space
-separates the parts of the page; a hairline is drawn only where space cannot: under the page's head, under a
-table's head and between its rows.
+Nothing on it is raised, recessed or moved: no lip, no shade, no glint and no travel. The page is one surface,
+`--nc-color-sheet`, and frames no part of itself
+([the decision](../docs/decisions/1032-a-documentation-page-is-the-window-the-navigation-and-the-index-are-rails-at-its-edges.md)):
+a listing, a card and the links to the previous and next page alone are edged, by a 1-pixel hairline,
+`--nc-color-border`, with the 10-pixel radius `--nc-radius-panel`, a listing by `--nc-color-code-border`. A key keeps
+its face and its edge, and a chosen key, tab or entry of the navigation is told by its ink, `--nc-color-primary-text`,
+and by a line beside or under it. Space separates the parts of the page; a hairline is drawn only where space cannot:
+under the site bar, at the navigation's end, under the page's head, under a table's head and between its rows.
 
 ## Hazard Tape
 
