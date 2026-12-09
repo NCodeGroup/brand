@@ -35,20 +35,23 @@ the page's headings a rail at its end, and the text column stands midway between
    with the title. The rail stays on a page with no index, so the text stands in one place on every page.
 4. The text column stands midway between the rails: 50 rem wide at most, padded 2.5 rem at its sides and 3 rem above
    the title, and it narrows before either rail does. Running text keeps the 42 rem measure. The head is the title,
-   the lead and one hairline as wide as the text column. A section starts 3 rem after the text before it and a group
-   2 rem, and blocks stand 1.25 rem apart. A listing and a table start `--nc-bleed` before the text and take the
-   width of the column; a listing is quiet, in `syntax/instrument-code.json`, and a table has no frame.
+   the lead and one hairline as wide as the text column, with no breadcrumb. A section starts 3 rem after the text
+   before it and a group 2 rem, and blocks stand 1.25 rem apart. A listing and a table start `--nc-bleed` before the
+   text and take the width of the column; a listing is quiet, in `syntax/instrument-code.json`, and a table has no
+   frame.
 5. One surface, `--nc-color-sheet`: no part has an edge, a radius or a fill of its own but a listing, a card and the
-   links to the previous and next page. A card is padded 1 rem, and its title is `minor` at the interface's size.
+   links to the previous and next page, and nothing is raised, recessed or moved. A card is padded 1 rem, and its
+   title is `minor` at the interface's size.
 6. Nothing caps the frame: in a wider window the room on each side of the text grows. At 1280 pixels and below the
    index is left out and the text has the room; at 960 pixels and below the navigation is a sheet over the page.
 7. A package's landing page is the first page of its documentation, in this frame. Its head is a page's head: the
    headline as the title, in `title-long`, one line as the lead, two keys, 36 pixels high and 44 on a phone, and the
-   install command, 28 rem wide at most, then the hairline; its sections follow as a page's sections. No package ID
-   stands above the headline, since the site bar names the product, and no page of a documentation site takes the
-   `headline` role.
+   install command, 28 rem wide at most, then the hairline; its sections follow as a page's sections. No picture
+   stands beside the copy and no badge is in the first screen. No package ID stands above the headline, since the site
+   bar names the product, and no page of a documentation site takes the `headline` role.
 8. The product page is not a documentation page and keeps its frame: one sheet in the middle of the window, no wider
-   than 90 rem, under a site bar capped with it, with its `headline`.
+   than 90 rem, under a site bar capped with it, with its `headline`: 52 pixels, 48 at 1088 pixels and below and 40
+   on a phone.
 9. 1031's scale, roles and column stand. The contrast floor, the control heights, the space scale and the breakpoints
    are no part of this decision.
 
@@ -73,7 +76,6 @@ From the design's section 2:
 - The class that holds the text and the index is `.docs__main`, and the product page's frame and sheet are
   `.product__frame` and `.product__sheet`; before 1.0.0 a rename raises the minor version
   ([1004](1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md)).
-
 - `tests/stylesheets.test.mjs` holds the rails, the text column, the one surface and the frame without a cap, and
   `tools/shoot.mjs` fails a documentation or landing specimen whose rails, at 1440 pixels, are not 256 pixels wide at
   the window's edges, or whose text column is not midway between them.
