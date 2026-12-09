@@ -95,8 +95,7 @@ A documentation page or a landing page in the calm style sets its headings and i
 `reading`, 16 pixels on a line of 1.625, and its first paragraph `lead`, 16 on 26, told apart by its place. Its
 navigation is set in `nav`, 14 pixels on a line of 20, under group names in `nav-group`, 13 pixels on a line of 18 at
 weight 600, in sentence case and never engraved. Its current entry is `nav-current`, the same 14 pixels on a line of
-20 at weight 500,
-in the brand as text
+20 at weight 500, in the brand as text
 ([the decision](../docs/decisions/1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md)).
 The index of the page's headings is `index`, 13 pixels on a line of 18, under the page's one engraved label, "On this
 page". A landing page's headline is `headline`, 52 pixels on a line of 56 at weight 700, tracked -0.03 em. An

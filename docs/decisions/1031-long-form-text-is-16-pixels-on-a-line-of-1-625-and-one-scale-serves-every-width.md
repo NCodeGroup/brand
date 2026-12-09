@@ -53,10 +53,10 @@ width.**
   `heading`, -0.012 em, a heading of a page that is read weighs what an application's does.
 - **`lead` a step above the text.** A first paragraph is told apart by its place and its color, and a larger one is
   one more size on the page.
-- **A phone's own steps.** The desk's steps are at or under the sizes a phone had, 16, 32 and 24, so a second set
-  would make a phone's headings larger than a desk's.
-- **Keeping `nav`, `reading` and `subheading-long` as steps.** Each holds the value of a plain step, 14, 16 and 18
-  pixels: two names for one value, where the roles already keep their names.
+- **A phone's own steps.** A second set of text 16, a title 32 and a section's heading 24 would make a phone's
+  headings larger than the desk's 30 and 22.
+- **A step for each role of a page that is read.** Text, a navigation entry and the third heading level each hold the
+  value of a plain step, 16, 14 and 18 pixels: two names for one value, where the roles already keep their names.
 - **A column of 48 rem.** Six listings of the NCode sites that fit a column of 50 rem would scroll sideways
   ([the design](https://github.com/NCodeGroup/docs/blob/f62f08032702e23665a350102b2a174ffdbd6a92/sketch/compact/DESIGN.md),
   section 6).
@@ -65,9 +65,8 @@ width.**
 
 ## Consequences
 
-- A value change is a minor version, and the steps that leave, `nav`, `reading` and `subheading-long` of the type
-  scale, are custom properties, whose removal 1004 counts as a major change: before 1.0.0 both raise the minor
-  number ([1004](1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md)).
+- A value change is a minor version, and before 1.0.0 so is a change that 1004 counts as major, so the next version
+  is the next minor ([1004](1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md)).
 - `mui/instrument.json` changes in its listing alone: `fontSize` 0.8125rem on a `lineHeight` of 1.6154.
 - The slides follow, at 1.75 times each role's size
   ([1013](1013-slides-are-a-marp-theme-and-the-email-and-the-theme-carry-every-value-written-out.md)): a code block
