@@ -10,12 +10,13 @@
 [1020](1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md) frames a page that is
 read as its navigation, standing on the page, and one sheet, edged by a hairline with the radius
 `--nc-radius-module`, that holds the text and the index of its headings; together they are no wider than 90 rem, in
-the middle of the window.
+the middle of the window, and a landing page stands in the same frame, with one sheet and the package's ID above its
+headline.
 [1031](1031-long-form-text-is-16-pixels-on-a-line-of-1-625-and-one-scale-serves-every-width.md) sets its scale, its
-roles and its 50 rem column. In a wide window most of the width is margin, and the framed sheet is a second surface
-that makes the page feel cramped. A landing page stands in the same frame, with the package's ID above a headline of
-52 pixels, and the product page shares the frame's cap and its sheet. The maintainer approved a frame that uses the
-window, as Ghostty's documentation and Claude Code on the web do
+roles and its 50 rem column. In a wide window that frame leaves most of the width as margin, and its sheet is a second
+surface that makes the page feel cramped. A product page is not a page that is read: its copy, under its `headline`,
+stands beside a drawing. The maintainer approved a frame that uses the window, as Ghostty's documentation and Claude
+Code on the web do
 ([the design](https://github.com/NCodeGroup/docs/blob/f62f08032702e23665a350102b2a174ffdbd6a92/sketch/compact/DESIGN.md),
 sections 2, 3 and 4.2).
 
