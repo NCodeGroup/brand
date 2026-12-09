@@ -1161,7 +1161,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .navgroup__link[aria-current="page"] { border-inline-start-color: var(--nc-color-primary-text); font: var(--nc-type-nav-current); font-stretch: var(--nc-type-nav-current-stretch); letter-spacing: var(--nc-type-nav-current-tracking); color: var(--nc-color-primary-text); }
 
 .docs__sheet {
-  display: grid; grid-template-columns: minmax(0, 53rem) 11rem; column-gap: 2.5rem; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 50rem) 11rem; column-gap: 2.5rem; align-items: start;
   min-width: 0; padding: 2.5rem;
   border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-module);
   background: var(--nc-color-sheet);
@@ -1207,7 +1207,7 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .listing pre { padding: var(--nc-space-5) 0; overflow-x: auto; font: var(--nc-type-code); font-stretch: var(--nc-type-code-stretch); letter-spacing: var(--nc-type-code-tracking); font-feature-settings: "zero" 1; tab-size: 4; }
 .listing code { padding: 0; border-radius: 0; background: none; color: inherit; font-size: inherit; }
 .listing pre code { display: block; width: max-content; min-width: 100%; white-space: normal; }
-.listing .line { display: block; min-height: 1.7143em; padding: 0 var(--nc-bleed); white-space: pre; }
+.listing .line { display: block; min-height: 1.6154em; padding: 0 var(--nc-bleed); white-space: pre; }
 .listing .line--lit { background: var(--nc-color-code-mark); }
 .listing .tk-k { color: var(--nc-color-code-keyword); }
 .listing .tk-t { color: var(--nc-color-code-name); }
@@ -1319,13 +1319,10 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .sitebar > .key, .sitebar .keyset > .key { min-height: var(--nc-control-lg); }
   .sitebar .key--icon { width: var(--nc-control-lg); }
   .sitebar .well { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
-  /* A phone is read in worse light than a desk: text is 16 pixels on a line of 28, the title 32 and a section's heading 24. */
-  .prose { font-size: var(--nc-text-base); }
-  .prose > h1, .docs__head > h1 { font-size: var(--nc-text-3xl); }
-  .prose > h2 { margin-top: 2.5rem; font-size: var(--nc-text-2xl); }
-  /* A listing runs from edge to edge of the sheet, at 13 pixels, so the most code shows. */
+  /* A phone takes the desk's type (docs/decisions/1031); a section starts 40 pixels after the text before it. */
+  .prose > h2 { margin-top: 2.5rem; }
+  /* A listing runs from edge to edge of the sheet, so the most code shows. */
   .prose > .listing.wide { margin-inline: calc(var(--nc-bleed) * -1); border-inline: 0; border-radius: 0; }
-  .listing pre, .listing--command code { font-size: var(--nc-text-sm); }
   .screen pre { font-size: var(--nc-text-xs); }
   .command > .label { display: none; }
 
@@ -1372,7 +1369,6 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .docs__sheet--landing { padding: 2rem var(--nc-bleed) 2.5rem; }
   .docs__sheet--landing .key:not(.key--sm, .key--icon) { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
   .landing__section { margin-top: 3rem; }
-  .landing__section > h2 { font-size: var(--nc-text-2xl); }
 }
 
 /* ================================================================== scene: landing and product */

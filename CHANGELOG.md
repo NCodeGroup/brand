@@ -31,20 +31,22 @@ the entry files the previous release's tag lacks, in the order they reached `mai
 - `css/base.css`, the element and component styles: keys, wells, lamps, screens, the brace, the boundary plate, the
   display, alerts, tables, dialogs and the page layouts of the console, the sign-in pages, documentation, landing and
   product pages. `css/fonts.css`, the `@font-face` rules. `css/starlight.css`, Starlight's custom properties from the
-  tokens. A documentation page, in `css/base.css` or Starlight, sets its text in `reading`, 17 pixels on a line of 1.75,
-  on the 42 rem `--nc-measure`, its first paragraph in `lead`, 18 pixels on 29, its title in `title-long`, 36 pixels on
-  43, a section heading in `heading-long`, 28 pixels on 35, both at weight 700, and its listings in `code`, 14 pixels on
-  24; on a phone its text is 16 pixels on 28, its title 32, a section heading 24 and a listing 13. Its navigation stands
-  on the page beside one sheet, `--nc-color-sheet`, that holds the text and the index of its headings, no wider than 90
-  rem together. `css/starlight.css` sets Starlight's content column to 53 rem, its sidebar to 17 rem, its site bar to 4
-  rem, its body size to the `reading` step and `--sl-color-black` to `--nc-color-sheet`. A landing page's `headline` is
-  52 pixels on 56 at weight 700, 48 at 1088 pixels and below and 40 on a phone, and its keys are `--nc-control-md` high,
-  `--nc-control-lg` on a phone. `headline`, `title-long`, `heading-long`, `lead` and `reading` are Instrument Sans at
-  width 100%. The type scale is 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 28, 32, 36, 40, 48, 52 and 60 pixels
+  tokens. A documentation page, in `css/base.css` or Starlight, sets its text in `reading`, 16 pixels on a line of
+  1.625, on the 42 rem `--nc-measure`, its first paragraph in `lead`, 16 pixels on 26, its title in `title-long`, 30
+  pixels on 38, a section heading in `heading-long`, 22 pixels on 28, and its third heading level in
+  `subheading-long`, 18 pixels on 24, the three at weight 600, and its listings in `code`, 13 pixels on 21, the same
+  at every width. Its navigation stands on the page beside one sheet, `--nc-color-sheet`, that holds the text and the
+  index of its headings, no wider than 90 rem together. `css/starlight.css` sets Starlight's content column to 50
+  rem, its sidebar to 16 rem, its site bar to 3.5 rem, its body size to the `base` step, and its page, site bar,
+  sidebar and `--sl-color-black` to `--nc-color-sheet`. A landing page's `headline` is 52 pixels on 56 at weight
+  700, 48 at 1088 pixels and below and 40 on a phone, and its keys are `--nc-control-md` high, `--nc-control-lg` on a
+  phone. `headline`, `title-long`, `heading-long`, `lead` and `reading` are Instrument Sans at width 100%. The type
+  scale is 11, 12, 13, 14, 16, 18, 20, 22, 24, 30, 32, 40, 48, 52 and 60 pixels
   ([#31](https://github.com/NCodeGroup/brand/issues/31), [#70](https://github.com/NCodeGroup/brand/issues/70),
-  [#71](https://github.com/NCodeGroup/brand/issues/71),
+  [#71](https://github.com/NCodeGroup/brand/issues/71), [#95](https://github.com/NCodeGroup/brand/issues/95),
   [ADR-1019](docs/decisions/1019-pages-that-are-read-take-the-calm-style.md),
-  [ADR-1020](docs/decisions/1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md)).
+  [ADR-1020](docs/decisions/1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md),
+  [ADR-1031](docs/decisions/1031-long-form-text-is-16-pixels-on-a-line-of-1-625-and-one-scale-serves-every-width.md)).
   Inline code, in `css/base.css`, Starlight and the slides, is Martian Mono on `--nc-color-code-tint`, the text color
   thinned to a tint, with no edge
   ([#35](https://github.com/NCodeGroup/brand/issues/35),

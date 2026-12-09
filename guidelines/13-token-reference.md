@@ -129,43 +129,43 @@ Public.
 | `--nc-type-title` | `600 2.5rem/1.08 Instrument Sans Variable` | the title of a page |
 | `--nc-type-title-stretch` | `100%` | the width of title |
 | `--nc-type-title-tracking` | `-0.022em` | the letter spacing of title |
-| `--nc-type-title-long` | `700 2.25rem/1.1944 Instrument Sans Variable` | the title of a page that is read |
+| `--nc-type-title-long` | `600 1.875rem/1.2667 Instrument Sans Variable` | the title of a page that is read |
 | `--nc-type-title-long-stretch` | `100%` | the width of title-long |
-| `--nc-type-title-long-tracking` | `-0.02em` | the letter spacing of title-long |
+| `--nc-type-title-long-tracking` | `-0.012em` | the letter spacing of title-long |
 | `--nc-type-heading` | `600 1.5rem/1.18 Instrument Sans Variable` | a section |
 | `--nc-type-heading-stretch` | `100%` | the width of heading |
 | `--nc-type-heading-tracking` | `-0.012em` | the letter spacing of heading |
-| `--nc-type-heading-long` | `700 1.75rem/1.25 Instrument Sans Variable` | a section of a page that is read |
+| `--nc-type-heading-long` | `600 1.375rem/1.2727 Instrument Sans Variable` | a section of a page that is read |
 | `--nc-type-heading-long-stretch` | `100%` | the width of heading-long |
-| `--nc-type-heading-long-tracking` | `-0.02em` | the letter spacing of heading-long |
+| `--nc-type-heading-long-tracking` | `-0.012em` | the letter spacing of heading-long |
 | `--nc-type-subheading` | `600 1.25rem/1.3 Instrument Sans Variable` | a group within a section, the title of a dialog |
 | `--nc-type-subheading-stretch` | `100%` | the width of subheading |
 | `--nc-type-subheading-tracking` | `-0.012em` | the letter spacing of subheading |
-| `--nc-type-subheading-long` | `700 1.375rem/1.3636 Instrument Sans Variable` | the third heading level of a page that is read |
+| `--nc-type-subheading-long` | `600 1.125rem/1.3333 Instrument Sans Variable` | the third heading level of a page that is read |
 | `--nc-type-subheading-long-stretch` | `100%` | the width of subheading-long |
-| `--nc-type-subheading-long-tracking` | `-0.02em` | the letter spacing of subheading-long |
+| `--nc-type-subheading-long-tracking` | `-0.012em` | the letter spacing of subheading-long |
 | `--nc-type-minor` | `600 1rem/1.3 Instrument Sans Variable` | the smallest heading |
 | `--nc-type-minor-stretch` | `100%` | the width of minor |
 | `--nc-type-minor-tracking` | `0` | the letter spacing of minor |
-| `--nc-type-lead` | `400 1.125rem/1.6111 Instrument Sans Variable` | the first paragraph of a page that is read |
+| `--nc-type-lead` | `400 1rem/1.625 Instrument Sans Variable` | the first paragraph of a page that is read |
 | `--nc-type-lead-stretch` | `100%` | the width of lead |
 | `--nc-type-lead-tracking` | `0` | the letter spacing of lead |
 | `--nc-type-body` | `400 1rem/1.5 Instrument Sans Variable` | running text outside long-form pages |
 | `--nc-type-body-stretch` | `100%` | the width of body |
 | `--nc-type-body-tracking` | `0` | the letter spacing of body |
-| `--nc-type-reading` | `400 1.0625rem/1.75 Instrument Sans Variable` | the text of a page that is read, on the measure |
+| `--nc-type-reading` | `400 1rem/1.625 Instrument Sans Variable` | the text of a page that is read, on the measure |
 | `--nc-type-reading-stretch` | `100%` | the width of reading |
 | `--nc-type-reading-tracking` | `0` | the letter spacing of reading |
-| `--nc-type-nav` | `400 0.9375rem/1.3333 Instrument Sans Variable` | an entry of a documentation page's navigation |
+| `--nc-type-nav` | `400 0.875rem/1.4286 Instrument Sans Variable` | an entry of a documentation page's navigation |
 | `--nc-type-nav-stretch` | `100%` | the width of nav |
 | `--nc-type-nav-tracking` | `0` | the letter spacing of nav |
-| `--nc-type-nav-current` | `500 0.9375rem/1.3333 Instrument Sans Variable` | the current entry of a documentation page's navigation |
+| `--nc-type-nav-current` | `500 0.875rem/1.4286 Instrument Sans Variable` | the current entry of a documentation page's navigation |
 | `--nc-type-nav-current-stretch` | `100%` | the width of nav-current |
 | `--nc-type-nav-current-tracking` | `0` | the letter spacing of nav-current |
-| `--nc-type-nav-group` | `600 1rem/1.375 Instrument Sans Variable` | a group of a documentation page's navigation, in sentence case |
+| `--nc-type-nav-group` | `600 0.8125rem/1.3846 Instrument Sans Variable` | a group of a documentation page's navigation, in sentence case |
 | `--nc-type-nav-group-stretch` | `100%` | the width of nav-group |
 | `--nc-type-nav-group-tracking` | `0` | the letter spacing of nav-group |
-| `--nc-type-index` | `400 0.875rem/1.4286 Instrument Sans Variable` | an entry of a page's index of its headings |
+| `--nc-type-index` | `400 0.8125rem/1.3846 Instrument Sans Variable` | an entry of a page's index of its headings |
 | `--nc-type-index-stretch` | `100%` | the width of index |
 | `--nc-type-index-tracking` | `0` | the letter spacing of index |
 | `--nc-type-ui` | `400 0.875rem/1.5 Instrument Sans Variable` | the interface |
@@ -181,7 +181,7 @@ Public.
 | `--nc-type-value` | `500 0.8125rem/1.4 Martian Mono Variable` | displayed: anything read off the system |
 | `--nc-type-value-stretch` | `75%` | the width of value |
 | `--nc-type-value-tracking` | `-0.01em` | the letter spacing of value |
-| `--nc-type-code` | `400 0.875rem/1.7143 Martian Mono Variable` | a listing |
+| `--nc-type-code` | `400 0.8125rem/1.6154 Martian Mono Variable` | a listing |
 | `--nc-type-code-stretch` | `75%` | the width of code |
 | `--nc-type-code-tracking` | `0` | the letter spacing of code |
 | `--nc-type-readout` | `500 0.75rem/1 Martian Mono Variable` | a short value on a screen |
@@ -256,7 +256,7 @@ Public.
 | `--nc-control-sm` | `1.75rem` | 28px |
 | `--nc-control-md` | `2.25rem` | 36px |
 | `--nc-control-lg` | `2.75rem` | 44px: every control on a phone |
-| `--nc-measure` | `42rem` | the reading column of long-form documentation: about 86 characters at the reading size |
+| `--nc-measure` | `42rem` | the reading column of long-form documentation: about 91 characters at the reading size |
 | `--nc-bleed` | `1.25rem` | how far a listing or a table starts before the reading column, so its content lines up with the text |
 
 ### Breakpoint
@@ -370,18 +370,15 @@ Private: read a semantic token instead.
 | `--nc-weight-bold` | `700` |  |
 | `--nc-text-2xs` | `0.6875rem` | 11px: engraved labels |
 | `--nc-text-xs` | `0.75rem` | 12px |
-| `--nc-text-sm` | `0.8125rem` | 13px: dense interface, code, field labels |
-| `--nc-text-md` | `0.875rem` | 14px: interface |
-| `--nc-text-nav` | `0.9375rem` | 15px: an entry of a documentation page's navigation |
-| `--nc-text-base` | `1rem` | 16px |
-| `--nc-text-reading` | `1.0625rem` | 17px: the text of a page that is read |
-| `--nc-text-lg` | `1.125rem` | 18px: lead |
+| `--nc-text-sm` | `0.8125rem` | 13px: dense interface, code, field labels, the index and a group of a documentation page's navigation |
+| `--nc-text-md` | `0.875rem` | 14px: interface, and an entry of a documentation page's navigation |
+| `--nc-text-base` | `1rem` | 16px: text, and the text of a page that is read |
+| `--nc-text-lg` | `1.125rem` | 18px: the third heading level of a page that is read |
 | `--nc-text-xl` | `1.25rem` | 20px |
-| `--nc-text-subheading-long` | `1.375rem` | 22px: the third heading level of a page that is read |
+| `--nc-text-heading-long` | `1.375rem` | 22px: a section of a page that is read |
 | `--nc-text-2xl` | `1.5rem` | 24px |
-| `--nc-text-heading-long` | `1.75rem` | 28px: a section of a page that is read |
+| `--nc-text-title-long` | `1.875rem` | 30px: the title of a page that is read |
 | `--nc-text-3xl` | `2rem` | 32px |
-| `--nc-text-title-long` | `2.25rem` | 36px: the title of a page that is read |
 | `--nc-text-4xl` | `2.5rem` | 40px |
 | `--nc-text-5xl` | `3rem` | 48px |
 | `--nc-text-headline` | `3.25rem` | 52px: the headline of a landing page |
@@ -390,7 +387,7 @@ Private: read a semantic token instead.
 | `--nc-leading-tight` | `1.08` |  |
 | `--nc-leading-snug` | `1.3` |  |
 | `--nc-leading-normal` | `1.5` |  |
-| `--nc-leading-reading` | `1.75` |  |
+| `--nc-leading-reading` | `1.625` |  |
 | `--nc-tracking-label` | `0.08em` |  |
 | `--nc-tracking-display` | `-0.022em` |  |
 | `--nc-tracking-heading` | `-0.012em` |  |

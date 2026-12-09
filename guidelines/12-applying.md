@@ -33,19 +33,21 @@ on the markup of one Starlight version, so they live in the documentation toolch
 written for, and follow the documentation scene of `css/base.css`, `.docs__frame`
 ([the decision](../docs/decisions/1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md)).
 Starlight sets no size on running text, which keeps the browser's 16 pixels: it reads its `--sl-text-body`, which
-`css/starlight.css` sets to the `reading` step, 17 pixels, for a card's text alone. In the toolchain's own rules,
-set running text in the `reading` role, 17 pixels on a line of 1.75, on the 42 rem `--nc-measure`, as `.prose`
-does in `css/base.css`, and 16 pixels on a phone. `css/starlight.css` sets the headings to the steps of a page that
-is read, the title 36 pixels, a section 28, a group 22 and the smallest heading 18, on a line of 1.25, with the title
-at 32 and a section at 24 on a phone, and code to 14 pixels, 13 on a phone. Its `--sl-content-width`, 53 rem,
-bounds the content column, listings and tables included, not the measure of running text: it holds a listing line
-of 95 characters at 14 pixels inside the listing's padding. The column is padded 1.25 rem, and 2.5 rem from 50 rem
-up. Its `--sl-sidebar-width`, 17 rem, is the navigation with the gutter on each side of it, and its
-`--sl-nav-height`, 4 rem, is the site bar, with 1.5 rem at its sides. Starlight paints its page with
-`--sl-color-black`, which is `--nc-color-sheet`. Keep the navigation and the sheet together in the middle of a wide
-window, with the index of the page's headings inside the sheet, as `.docs__frame` does there. Give a hero with no
-image one column: Starlight keeps a second column for the image whether or not the page has one, which leaves a
-headline about 490 pixels beside a sidebar.
+`css/starlight.css` sets to the `base` step, 16 pixels, for a card's text alone. In the toolchain's own rules, set
+running text in the `reading` role, 16 pixels on a line of 1.625, on the 42 rem `--nc-measure`, as `.prose` does in
+`css/base.css`, at every width
+([the decision](../docs/decisions/1031-long-form-text-is-16-pixels-on-a-line-of-1-625-and-one-scale-serves-every-width.md)).
+`css/starlight.css` sets the headings to the steps of a page that is read, the title 30 pixels, a section 22, a
+group 18 and the smallest heading 16, on a line of 1.2727, and code to 13 pixels, at every width. Its
+`--sl-content-width`, 50 rem, bounds the content column, listings and tables included, not the measure of running
+text: it holds a listing line of 95 characters at 13 pixels inside the listing's padding. The column is padded 1.25
+rem, and 2.5 rem from 50 rem up. Its `--sl-sidebar-width`, 16 rem, is the navigation's rail, and the rail of the
+page's index is as wide. Its `--sl-nav-height`, 3.5 rem, is the site bar, with 1.5 rem at its sides. Starlight
+paints its page, its site bar and its sidebar on one surface: `--sl-color-bg`, `--sl-color-bg-nav`,
+`--sl-color-bg-sidebar` and `--sl-color-black` are `--nc-color-sheet`. Keep the navigation and the sheet together in
+the middle of a wide window, with the index of the page's headings inside the sheet, as `.docs__frame` does there.
+Give a hero with no image one column: Starlight keeps a second column for the image whether or not the page has one,
+which leaves a headline about 490 pixels beside a sidebar.
 
 Starlight draws inline code on `--sl-color-bg-inline-code`, which `css/starlight.css` sets to `--nc-color-code-tint`,
 and gives it no border. Keep it so in the toolchain's rules: [inline code](03-typography.md#in-running-text) has a
@@ -230,7 +232,7 @@ Take files from one tagged release, and prove in your own gate that they did not
 
    ```json
    {
-     "version": "0.26.0",
+     "version": "0.27.0",
      "files": {
        "vendor-brand.mjs": { "source": "vendoring/vendor-brand.mjs", "sha256": "" },
        "src/brand/tokens/tokens.css": { "source": "tokens/tokens.css", "sha256": "" },
@@ -247,10 +249,10 @@ Take files from one tagged release, and prove in your own gate that they did not
    }
    ```
 
-3. Run `node vendor-brand.mjs --update 0.26.0`. It needs the [GitHub CLI](https://cli.github.com), `gh`, signed in
-   with `gh auth login`, or with `GH_TOKEN` in CI. It downloads the release's archive, `brand-0.26.0.tar.gz`, from
-   the GitHub release `v0.26.0`, and has `gh attestation verify` prove its build provenance: signed by
-   [publish.yml](../.github/workflows/publish.yml) for the tag `v0.26.0` on a GitHub-hosted runner. It refuses the
+3. Run `node vendor-brand.mjs --update 0.27.0`. It needs the [GitHub CLI](https://cli.github.com), `gh`, signed in
+   with `gh auth login`, or with `GH_TOKEN` in CI. It downloads the release's archive, `brand-0.27.0.tar.gz`, from
+   the GitHub release `v0.27.0`, and has `gh attestation verify` prove its build provenance: signed by
+   [publish.yml](../.github/workflows/publish.yml) for the tag `v0.27.0` on a GitHub-hosted runner. It refuses the
    archive unless the attestation names its SHA-256, its `manifest.json` is that version, and it holds every file
    the manifest lists, at the manifest's size and SHA-256, and nothing else. Only then does it write the files and
    pin each hash in the lock. A release never changes, so once the lock pins a version, it refuses a file of that
@@ -264,4 +266,4 @@ request: a value change shows there, line by line. [Versions and license](14-ver
 kind of version number means.
 
 To check an archive yourself, run
-`gh attestation verify brand-0.26.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml`.
+`gh attestation verify brand-0.27.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml`.

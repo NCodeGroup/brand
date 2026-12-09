@@ -112,7 +112,7 @@ describe('Starlight', () => {
     assert.ok(BRANDS.length > 1);
   });
 
-  test("its headings follow the guide: a read page's steps, and the phone's steps at 640 pixels and below", () => {
+  test("its headings follow the guide: a read page's steps at every width, with no rule for a phone", () => {
     const type = m.source.semantic.type;
     const all = rules(read('css/starlight.css'));
     const at = Object.assign({}, ...all.filter((r) => !r.at.length).map((r) => r.declarations));
@@ -122,8 +122,7 @@ describe('Starlight', () => {
     assert.equal(at['--sl-text-h4'], `var(--nc-text-${type.lead.size})`);
     assert.equal(at['--sl-text-code'], `var(--nc-text-${type.code.size})`);
     assert.equal(at['--sl-line-height-headings'], String(type['heading-long'].leading));
-    const phone = Object.assign({}, ...all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)').map((r) => r.declarations));
-    assert.deepEqual(['--sl-text-h1', '--sl-text-h2', '--sl-text-body', '--sl-text-code'].map((n) => phone[n]), ['var(--nc-text-3xl)', 'var(--nc-text-2xl)', 'var(--nc-text-base)', 'var(--nc-text-sm)']);
+    assert.deepEqual(all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)'), [], 'a rule that sets a size for a phone');
     for (const step of ['xl', '2xl', '3xl', '4xl', '5xl', '6xl']) assert.equal(at[`--sl-text-${step}`], `var(--nc-text-${step})`, step);
   });
 
@@ -139,23 +138,24 @@ describe('long-form density', () => {
   const size = (step) => m.source.base.font.size[step].value * 16;
   const type = m.source.semantic.type;
 
-  test('long-form text is 17 pixels on a line of 1.75, above the body size, on a measure of 80 to 100 characters', () => {
-    assert.equal(size(type.reading.size), 17);
-    assert.equal(m.source.base.font.leading[type.reading.leading], 1.75);
-    assert.ok(size(type.reading.size) > size(type.body.size));
+  test('long-form text is 16 pixels on a line of 1.625, the body size, on a measure of about 91 characters', () => {
+    assert.equal(size(type.reading.size), 16);
+    assert.equal(m.source.base.font.leading[type.reading.leading], 1.625);
+    assert.equal(size(type.reading.size), size(type.body.size));
     // Instrument Sans sets about 0.46 em to a character of English text at the reading size.
     const characters = (m.source.base.size.measure.value * 16) / (size(type.reading.size) * 0.46);
-    assert.ok(characters >= 80 && characters <= 100, `the measure holds about ${Math.round(characters)} characters`);
+    assert.equal(Math.round(characters), 91, `the measure holds about ${Math.round(characters)} characters`);
   });
 
-  test('a read page steps from its text to its title in the order the guide gives, each at width 100%', () => {
-    const roles = ['reading', 'lead', 'subheading-long', 'heading-long', 'title-long'];
+  test("a read page's first paragraph is its text's size, and its steps rise from its text to its title, each at width 100%", () => {
+    assert.equal(size(type.lead.size), size(type.reading.size), "lead is the text's size");
+    const roles = ['reading', 'subheading-long', 'heading-long', 'title-long'];
     const steps = roles.map((role) => size(type[role].size));
     assert.deepEqual(steps, [...steps].sort((a, b) => a - b));
     assert.equal(new Set(steps).size, steps.length);
     assert.ok(size(type['title-long'].size) <= size(type.reading.size) * 2.25, 'the title is at most 2.25 times the text');
     assert.ok(size(type.headline.size) <= size(type.reading.size) * 4, 'the headline is at most 4 times the text');
-    for (const role of [...roles, 'headline']) assert.equal(type[role].width, 'text', role);
+    for (const role of [...roles, 'lead', 'headline']) assert.equal(type[role].width, 'text', role);
   });
 
   test('the documentation frame is capped at the width the guide states and centred: the navigation, then the sheet with the index inside it', () => {
@@ -170,7 +170,7 @@ describe('long-form density', () => {
     const sheet = find(base, '.docs__sheet').filter((r) => !r.at.length && r.declarations.background)[0];
     assert.equal(sheet.declarations.background, 'var(--nc-color-sheet)');
     assert.equal(sheet.declarations['border-radius'], 'var(--nc-radius-module)');
-    assert.equal(sheet.declarations['grid-template-columns'], 'minmax(0, 53rem) 11rem');
+    assert.equal(sheet.declarations['grid-template-columns'], 'minmax(0, 50rem) 11rem');
     for (const [selector, role] of [['.navgroup__link', 'nav'], ['.navgroup__link[aria-current="page"]', 'nav-current'], ['.navgroup__label', 'nav-group'], ['.toc__link', 'index']]) {
       assert.ok(find(base, selector).some((r) => !r.at.length && r.declarations.font === `var(--nc-type-${role})`), selector);
     }
@@ -187,22 +187,22 @@ describe('long-form density', () => {
     assert.equal(listing.declarations.background, 'var(--nc-color-code-surface)');
     assert.equal(listing.declarations.border, 'var(--nc-border-hair) solid var(--nc-color-code-border)');
     assert.ok(find(base, '.listing pre').some((r) => !r.at.length && r.declarations.font === 'var(--nc-type-code)'));
+    assert.ok(find(base, '.listing .line').some((r) => !r.at.length && r.declarations['min-height'] === `${type.code.leading}em`), 'a line is the code role\'s');
   });
 
-  test('on a phone a read page sets its text at 16 pixels, its title at 32, a section at 24 and a listing at 13', () => {
+  test("on a phone a read page takes the desk's sizes: base.css sets no size for it at 640 pixels and below", () => {
     const phone = rules(read('css/base.css')).filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
-    const fontSize = (selector) => find(phone, selector).find((r) => r.declarations['font-size'])?.declarations['font-size'];
-    assert.equal(fontSize('.prose'), 'var(--nc-text-base)');
-    assert.equal(fontSize('.prose > h1'), 'var(--nc-text-3xl)');
-    assert.equal(fontSize('.docs__head > h1'), 'var(--nc-text-3xl)');
-    assert.equal(fontSize('.prose > h2'), 'var(--nc-text-2xl)');
-    assert.equal(fontSize('.listing pre'), 'var(--nc-text-sm)');
+    const readParts = ['.prose', '.listing', '.toc', '.navgroup', '.docs__head', '.landing__section'];
+    for (const r of phone.filter((rule) => readParts.some((part) => rule.selector.includes(part)))) {
+      assert.ok(!r.declarations['font-size'], r.selector);
+    }
+    assert.ok(find(phone, '.prose > h2').some((r) => r.declarations['margin-top'] === '2.5rem'), 'a section keeps its margin');
   });
 
-  test("the guide states the widths css/starlight.css gives Starlight's content panel and sidebar, and the measure", () => {
+  test("the guide states the widths css/starlight.css gives Starlight's content panel, sidebar and site bar, and the measure", () => {
     const at = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations));
     const applying = read('guidelines/12-applying.md').replace(/\s+/g, ' ');
-    for (const [name, width] of [['--sl-content-width', '53'], ['--sl-sidebar-width', '17'], ['--sl-nav-height', '4']]) {
+    for (const [name, width] of [['--sl-content-width', '50'], ['--sl-sidebar-width', '16'], ['--sl-nav-height', '3.5']]) {
       assert.equal(at[name], `${width}rem`, name);
       assert.ok(applying.includes(`\`${name}\`, ${width} rem`), `the guide states ${name} as ${width} rem`);
     }

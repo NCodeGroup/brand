@@ -205,6 +205,14 @@ describe('the public and the private tier', () => {
     assert.ok(list.every((t) => t.tier === 'primitive' || t.tier === 'semantic'));
   });
 
+  test('the type scale is the steps ADR-1031 names, and no two steps hold one value', () => {
+    const steps = Object.entries(m.source.base.font.size)
+      .filter(([k]) => !k.startsWith('$'))
+      .map(([, v]) => v.value * 16);
+    assert.equal(new Set(steps).size, steps.length);
+    assert.deepEqual([...steps].sort((a, b) => a - b), [11, 12, 13, 14, 16, 18, 20, 22, 24, 30, 32, 40, 48, 52, 60]);
+  });
+
   test('every type role is complete in the public tier: a shorthand, a width, a tracking, and a case where it sets one', () => {
     const props = new Map(list.filter((t) => t.tier === 'semantic').map((t) => [t.property, t]));
     for (const [role, spec] of Object.entries(m.source.semantic.type).filter(([k]) => !k.startsWith('$'))) {

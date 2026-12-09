@@ -27,8 +27,8 @@ the web font arrives, with `font-display: swap`.
 
 Instrument Sans is set at 82% for the one engraved name and at 100% for headings and text, in an application as on a page
 that is read ([the decision](../docs/decisions/1025-an-applications-headings-are-set-at-normal-width.md)). Martian
-Mono is set at 75% for values and code, where one character is 0.6 em wide: a listing line of 95 characters at 14
-pixels is 798 pixels of code. On a readout it is set at 100%.
+Mono is set at 75% for values and code, where one character is 0.6 em wide: a listing line of 95 characters at 13
+pixels is 741 pixels of code. On a readout it is set at 100%.
 
 ## Roles
 
@@ -53,51 +53,51 @@ Every heading role is at width 100%, and `label` is the one narrow role.
 |---|---|---|---|---|---|---|
 | `headline` | Instrument Sans | 52 / 56 | 700 | 100% | -0.03em | The one headline of a landing page |
 | `title` | Instrument Sans | 40 / 43 | 600 | 100% | -0.022em | The title of a page |
-| `title-long` | Instrument Sans | 36 / 43 | 700 | 100% | -0.02em | The title of a page that is read |
+| `title-long` | Instrument Sans | 30 / 38 | 600 | 100% | -0.012em | The title of a page that is read |
 | `heading` | Instrument Sans | 24 / 28 | 600 | 100% | -0.012em | A section |
-| `heading-long` | Instrument Sans | 28 / 35 | 700 | 100% | -0.02em | A section of a page that is read |
+| `heading-long` | Instrument Sans | 22 / 28 | 600 | 100% | -0.012em | A section of a page that is read |
 | `subheading` | Instrument Sans | 20 / 26 | 600 | 100% | -0.012em | A group within a section, the title of a dialog |
-| `subheading-long` | Instrument Sans | 22 / 30 | 700 | 100% | -0.02em | The third heading level of a page that is read |
+| `subheading-long` | Instrument Sans | 18 / 24 | 600 | 100% | -0.012em | The third heading level of a page that is read |
 | `minor` | Instrument Sans | 16 / 21 | 600 | 100% | 0 | The smallest heading |
-| `lead` | Instrument Sans | 18 / 29 | 400 | 100% | 0 | The first paragraph of a page that is read |
+| `lead` | Instrument Sans | 16 / 26 | 400 | 100% | 0 | The first paragraph of a page that is read |
 | `body` | Instrument Sans | 16 / 24 | 400 | 100% | 0 | Running text outside long-form pages |
-| `reading` | Instrument Sans | 17 / 30 | 400 | 100% | 0 | The text of a page that is read, on the measure |
-| `nav` | Instrument Sans | 15 / 20 | 400 | 100% | 0 | An entry of a documentation page's navigation |
-| `nav-current` | Instrument Sans | 15 / 20 | 500 | 100% | 0 | The current entry of a documentation page's navigation |
-| `nav-group` | Instrument Sans | 16 / 22 | 600 | 100% | 0 | A group of a documentation page's navigation, in sentence case |
-| `index` | Instrument Sans | 14 / 20 | 400 | 100% | 0 | An entry of a page's index of its headings |
+| `reading` | Instrument Sans | 16 / 26 | 400 | 100% | 0 | The text of a page that is read, on the measure |
+| `nav` | Instrument Sans | 14 / 20 | 400 | 100% | 0 | An entry of a documentation page's navigation |
+| `nav-current` | Instrument Sans | 14 / 20 | 500 | 100% | 0 | The current entry of a documentation page's navigation |
+| `nav-group` | Instrument Sans | 13 / 18 | 600 | 100% | 0 | A group of a documentation page's navigation, in sentence case |
+| `index` | Instrument Sans | 13 / 18 | 400 | 100% | 0 | An entry of a page's index of its headings |
 | `ui` | Instrument Sans | 14 / 21 | 400 | 100% | 0 | The interface |
 | `field` | Instrument Sans | 13 / 17 | 600 | 100% | 0 | The label of a field: sentence case, because a form is read, not scanned |
 | `label` | Instrument Sans | 11 / 13 | 600 | 82% | 0.08em, uppercase | Engraved: the kind of a boundary, and the one capitals label of a page that is read |
 | `value` | Martian Mono | 13 / 18 | 500 | 75% | -0.01em | Displayed: anything read off the system |
-| `code` | Martian Mono | 14 / 24 | 400 | 75% | 0 | A listing |
+| `code` | Martian Mono | 13 / 21 | 400 | 75% | 0 | A listing |
 | `readout` | Martian Mono | 12 / 12 | 500 | 100% | 0 | A short value on a screen |
 <!-- /generated:typeroles -->
 
 ## The Scale
 
-Sizes in pixels at the default root size: 11, 12, 13, 14, 15, 16, 17, 18, 20, 22, 24, 28, 32, 36, 40, 48, 52, 60. The
-interface is set at 14 and dense interface at 13. A page that is read sets its text at 17 pixels on a line of 1.75, its
-first paragraph at 18, its third heading level at 22, a section's heading at 28 and its title at 36, and a landing page
-sets its headline at 52: such a page is read for minutes at a time, and the space around its text tells its parts apart
-([the decision](../docs/decisions/1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md)).
-A listing is 14 pixels. On a phone, text that is read is 16 pixels on a line of 28, a listing 13, a title 32 and a
-section's heading 24. On a phone a field of the console, a dialog, the sign-in pages and the site bar is 16 too, so the
-browser does not zoom into it; a small field of the console or a dialog, `.well--sm`, stays at 13. The scale's steps are
-primitives: a component reads a role, not a step.
+Sizes in pixels at the default root size: 11, 12, 13, 14, 16, 18, 20, 22, 24, 30, 32, 40, 48, 52, 60. The interface
+is set at 14 and dense interface at 13. A page that is read sets its text at 16 pixels on a line of 1.625, the body's
+size, its first paragraph at 16 too, its third heading level at 18, a section's heading at 22 and its title at 30,
+and a landing page sets its headline at 52: such a page is read for minutes at a time, and the space around its text
+tells its parts apart. A listing is 13 pixels. One scale serves every width: a phone takes the same steps
+([the decision](../docs/decisions/1031-long-form-text-is-16-pixels-on-a-line-of-1-625-and-one-scale-serves-every-width.md)).
+On a phone a field of the console, a dialog, the sign-in pages and the site bar is 16, so the browser does not zoom
+into it; a small field of the console or a dialog, `.well--sm`, stays at 13. The scale's steps are primitives: a
+component reads a role, not a step.
 
 ## A Page That Is Read
 
 A documentation page or a landing page in the calm style sets its headings and its text in Instrument Sans at width
 100%, in sentence case ([the decision](../docs/decisions/1019-pages-that-are-read-take-the-calm-style.md)). Its title is
-`title-long`, 36 pixels on a line of 43, and a section's heading `heading-long`, 28 on 35, both at weight 700 and
-tracked -0.02 em; its third heading level is `subheading-long`, 22 pixels on a line of 30 at weight 700, tracked -0.02
-em. Its text is `reading`, 17 pixels on a line of 1.75, and its first paragraph `lead`, 18 on 29. Its navigation is set
-in `nav`, 15 pixels on a line of 20, under group names in `nav-group`, 16 pixels on a line of 22 at weight 600, in
-sentence case and never engraved. Its current entry is `nav-current`, the same 15 pixels on a line of 20 at weight 500,
-in the brand as text
+`title-long`, 30 pixels on a line of 38, a section's heading `heading-long`, 22 on 28, and its third heading level
+`subheading-long`, 18 on 24, the three at weight 600 and tracked -0.012 em, the `heading` tracking. Its text is
+`reading`, 16 pixels on a line of 1.625, and its first paragraph `lead`, 16 on 26, told apart by its place. Its
+navigation is set in `nav`, 14 pixels on a line of 20, under group names in `nav-group`, 13 pixels on a line of 18 at
+weight 600, in sentence case and never engraved. Its current entry is `nav-current`, the same 14 pixels on a line of
+20 at weight 500, in the brand as text
 ([the decision](../docs/decisions/1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md)).
-The index of the page's headings is `index`, 14 pixels on a line of 20, under the page's one engraved label, "On this
+The index of the page's headings is `index`, 13 pixels on a line of 18, under the page's one engraved label, "On this
 page". A landing page's headline is `headline`, 52 pixels on a line of 56 at weight 700, tracked -0.03 em. An
 application sets its type in the interface's roles, `title`, `heading`, `subheading`, `minor`, `ui` and `field`, names
 its parts in sentence case, and engraves only a boundary's kind, in `label`
