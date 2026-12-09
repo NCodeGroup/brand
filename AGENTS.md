@@ -46,7 +46,7 @@ How `/ship-plan` lands a reviewed plan. `integrate`: `pull-request` pushes the p
 - review-bots: ncode-review
 - max-review-rounds: 3
 - board: none
-- planning: none
+- planning: NCodeGroup/planning
 - prelude: ./.template/Use-Node.ps1
 - template-feedback: NCodeGroup/project-template
 
