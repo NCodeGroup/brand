@@ -1352,32 +1352,18 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
 
 /* ================================================================== scene: landing, in the calm style */
 /*
- * A landing page stands in the frame of a documentation page: the site bar, then one sheet with no navigation and no
- * index. The package's ID, the headline, one line, two keys and the install command, then the sections in their order.
+ * A package's landing page is the first page of its documentation, in the frame of a documentation page with the
+ * navigation and the index (docs/decisions/1032). Its head is a page's head: the headline as the title, one line as
+ * the lead, two keys and the install command, then the hairline. Its sections follow as a page's sections.
  */
-.docs__frame--landing { grid-template-columns: minmax(0, 1fr); padding-inline-start: 1.5rem; }
-.docs__main--landing { display: block; padding: 4rem 4rem 4.5rem; }
-.landing__package { font: var(--nc-type-value); font-stretch: var(--nc-type-value-stretch); letter-spacing: var(--nc-type-value-tracking); font-feature-settings: "zero" 1; color: var(--nc-color-text-secondary); }
-.docs__main--landing .headline { max-width: 46rem; margin-top: var(--nc-space-5); }
-.landing__line { max-width: 36rem; margin-top: 1.25rem; font: var(--nc-type-lead); font-stretch: var(--nc-type-lead-stretch); color: var(--nc-color-text-secondary); text-wrap: pretty; }
-.landing__keys { display: flex; flex-wrap: wrap; gap: var(--nc-space-4); margin-top: var(--nc-space-7); }
-.landing__install { max-width: 28rem; margin-top: var(--nc-space-6); }
-.landing__section { margin-top: 4.5rem; }
-.landing__section > h2 { font: var(--nc-type-heading-long); font-stretch: var(--nc-type-heading-long-stretch); letter-spacing: var(--nc-type-heading-long-tracking); }
-.landing__section > * + * { margin-top: var(--nc-space-5); }
-.landing__section > p, .landing__facts { max-width: var(--nc-measure); font: var(--nc-type-reading); font-stretch: var(--nc-type-reading-stretch); }
+.landing__keys { display: flex; flex-wrap: wrap; gap: var(--nc-space-4); margin-top: var(--nc-space-6); }
+.landing__install { max-width: 28rem; margin-top: var(--nc-space-5); }
 .landing__facts { display: grid; gap: var(--nc-space-3); }
 .landing__facts li { display: flex; align-items: center; gap: var(--nc-space-3); }
 .landing__facts .icon { flex: none; color: var(--nc-color-text-secondary); }
 
-@media (max-width: 60rem) {
-  .docs__frame--landing { padding-inline-start: var(--nc-space-3); }
-  .docs__main--landing { padding: 3rem 2rem; }
-}
 @media (max-width: 40rem) {
-  .docs__main--landing { padding: 2rem var(--nc-bleed) 2.5rem; }
-  .docs__main--landing .key:not(.key--sm, .key--icon) { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
-  .landing__section { margin-top: 3rem; }
+  .landing__keys .key { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
 }
 
 /* ================================================================== scene: product */

@@ -187,6 +187,18 @@ describe('long-form density', () => {
     assert.equal(find(scene, '.docs__main').find((r) => !r.at.length).declarations['grid-template-columns'], `minmax(0, 1fr) ${rail}`);
   });
 
+  test("a landing page is the first page of its documentation: a page's head with the keys and the install command, and no package ID or headline", () => {
+    const html = read('specimens/hero.html');
+    for (const part of ['<div class="docs__frame">', '<nav class="docs__nav"', '<main class="docs__main" id="content">', '<aside class="docs__toc"']) assert.ok(html.includes(part), part);
+    const head = html.slice(html.indexOf('<header class="docs__head">'), html.indexOf('</article>'));
+    for (const part of [/<h1>[^<]+<\/h1>/, /<p class="lead">/, /<div class="landing__keys">/, /landing__install">/]) assert.match(head.slice(0, head.indexOf('</header>')), part);
+    assert.doesNotMatch(html, /class="[^"]*\b(headline|landing__package|landing__line|landing__section)\b/);
+    const css = rules(read('css/base.css'));
+    assert.ok(!css.some((r) => /landing__(package|line|section)|--landing/.test(r.selector)));
+    assert.equal(find(css, '.landing__install')[0].declarations['max-width'], '28rem');
+    assert.equal(find(css.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)'), '.landing__keys .key')[0].declarations['min-height'], 'var(--nc-control-lg)');
+  });
+
   test("the current entry of a documentation page's navigation is nav at weight 500, in a role of its own", () => {
     for (const field of ['family', 'size', 'leading', 'width', 'tracking']) assert.equal(type['nav-current'][field], type.nav[field], field);
     assert.equal(m.source.base.font.weight[type['nav-current'].weight], 500);
@@ -203,7 +215,7 @@ describe('long-form density', () => {
 
   test("on a phone a read page takes the desk's sizes: base.css sets no size for it at 640 pixels and below", () => {
     const phone = rules(read('css/base.css')).filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
-    const readParts = ['.prose', '.listing', '.toc', '.navgroup', '.docs__head', '.landing__section'];
+    const readParts = ['.prose', '.listing', '.toc', '.navgroup', '.docs__head', '.docs__main'];
     for (const r of phone.filter((rule) => readParts.some((part) => rule.selector.includes(part)))) {
       assert.ok(!r.declarations['font-size'], r.selector);
     }
@@ -265,7 +277,7 @@ describe('a read page is flat', () => {
     const end = css.lastIndexOf('/*', css.indexOf('scene: product'));
     assert.ok(start > 0 && end > start);
     const scope = rules(css.slice(start, end));
-    assert.ok(scope.length > 60 && scope.some((r) => r.selector === '.docs__main') && scope.some((r) => r.selector === '.landing__section'), `${scope.length} rules`);
+    assert.ok(scope.length > 60 && scope.some((r) => r.selector === '.docs__main') && scope.some((r) => r.selector === '.landing__install'), `${scope.length} rules`);
     for (const { selector, declarations } of scope) {
       const shadow = declarations['box-shadow'];
       if (shadow) assert.ok(shadow === 'none' || (shadow === 'var(--nc-elevation-overlay)' && selector === ':root[data-nav="open"] .docs__nav'), `${selector}: ${shadow}`);
