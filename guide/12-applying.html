@@ -32,7 +32,7 @@
   </a>
 
   <div class="sitebar__tools">
-    <span class="sitebar__version"><span class="vh">Version </span>v0.27.0</span>
+    <span class="sitebar__version"><span class="vh">Version </span>v0.28.0</span>
     <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
@@ -90,7 +90,7 @@
     </section>
   </nav>
 
-  <main class="docs__sheet" id="content">
+  <main class="docs__main" id="content">
     <article class="prose">
 <h1 id="12-applying-it">12. Applying It</h1>
 <p>This repository ships data and stylesheets, never a framework's theme code: a theme belongs to the product that runs
@@ -116,7 +116,7 @@ border are pairings the contrast gate measures for any tenant's color. It holds 
 rules that draw the sidebar as words on a hairline, a code block as a quiet listing and a callout with its bar depend
 on the markup of one Starlight version, so they live in the documentation toolchain, beside the version they were
 written for, and follow the documentation scene of <code>css/base.css</code>, <code>.docs__frame</code>
-(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md">the decision</a>).
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1032-a-documentation-page-is-the-window-the-navigation-and-the-index-are-rails-at-its-edges.md">the decision</a>).
 Starlight sets no size on running text, which keeps the browser's 16 pixels: it reads its <code>--sl-text-body</code>, which
 <code>css/starlight.css</code> sets to the <code>base</code> step, 16 pixels, for a card's text alone. In the toolchain's own rules, set
 running text in the <code>reading</code> role, 16 pixels on a line of 1.625, on the 42 rem <code>--nc-measure</code>, as <code>.prose</code> does in
@@ -129,8 +129,9 @@ text: it holds a listing line of 95 characters at 13 pixels inside the listing's
 rem, and 2.5 rem from 50 rem up. Its <code>--sl-sidebar-width</code>, 16 rem, is the navigation's rail, and the rail of the
 page's index is as wide. Its <code>--sl-nav-height</code>, 3.5 rem, is the site bar, with 1.5 rem at its sides. Starlight
 paints its page, its site bar and its sidebar on one surface: <code>--sl-color-bg</code>, <code>--sl-color-bg-nav</code>,
-<code>--sl-color-bg-sidebar</code> and <code>--sl-color-black</code> are <code>--nc-color-sheet</code>. Keep the navigation and the sheet together in
-the middle of a wide window, with the index of the page's headings inside the sheet, as <code>.docs__frame</code> does there.
+<code>--sl-color-bg-sidebar</code> and <code>--sl-color-black</code> are <code>--nc-color-sheet</code>. Draw the page as the window, as <code>.docs__frame</code>
+does there: the site bar from edge to edge, the navigation a rail at the window's start and the index of the page's
+headings a rail at its end, the text column midway between them, and nothing that caps the frame or frames the text.
 Give a hero with no image one column: Starlight keeps a second column for the image whether or not the page has one,
 which leaves a headline about 490 pixels beside a sidebar.</p>
 <p>Starlight draws inline code on <code>--sl-color-bg-inline-code</code>, which <code>css/starlight.css</code> sets to <code>--nc-color-code-tint</code>,
@@ -282,7 +283,7 @@ release. Name the script itself too, so <code>--update</code> keeps it at the re
 there. Take every file a stylesheet loads, here the six fonts <code>css/fonts.css</code> names, and each font family's
 license with its fonts:</p>
 <div class="listing wide"><pre><code><span class="line">{</span>
-<span class="line">  "version": "0.27.0",</span>
+<span class="line">  "version": "0.28.0",</span>
 <span class="line">  "files": {</span>
 <span class="line">    "vendor-brand.mjs": { "source": "vendoring/vendor-brand.mjs", "sha256": "" },</span>
 <span class="line">    "src/brand/tokens/tokens.css": { "source": "tokens/tokens.css", "sha256": "" },</span>
@@ -297,10 +298,10 @@ license with its fonts:</p>
 <span class="line">    "src/brand/fonts/OFL-Martian-Mono.txt": { "source": "fonts/OFL-Martian-Mono.txt", "sha256": "" }</span>
 <span class="line">  }</span>
 <span class="line">}</span></code></pre></div></li>
-<li>Run <code>node vendor-brand.mjs --update 0.27.0</code>. It needs the <a class="link" href="https://cli.github.com">GitHub CLI</a>, <code>gh</code>, signed in
-with <code>gh auth login</code>, or with <code>GH_TOKEN</code> in CI. It downloads the release's archive, <code>brand-0.27.0.tar.gz</code>, from
-the GitHub release <code>v0.27.0</code>, and has <code>gh attestation verify</code> prove its build provenance: signed by
-<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/.github/workflows/publish.yml">publish.yml</a> for the tag <code>v0.27.0</code> on a GitHub-hosted runner. It refuses the
+<li>Run <code>node vendor-brand.mjs --update 0.28.0</code>. It needs the <a class="link" href="https://cli.github.com">GitHub CLI</a>, <code>gh</code>, signed in
+with <code>gh auth login</code>, or with <code>GH_TOKEN</code> in CI. It downloads the release's archive, <code>brand-0.28.0.tar.gz</code>, from
+the GitHub release <code>v0.28.0</code>, and has <code>gh attestation verify</code> prove its build provenance: signed by
+<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/.github/workflows/publish.yml">publish.yml</a> for the tag <code>v0.28.0</code> on a GitHub-hosted runner. It refuses the
 archive unless the attestation names its SHA-256, its <code>manifest.json</code> is that version, and it holds every file
 the manifest lists, at the manifest's size and SHA-256, and nothing else. Only then does it write the files and
 pin each hash in the lock. A release never changes, so once the lock pins a version, it refuses a file of that
@@ -313,7 +314,7 @@ naming the file, when a vendored file is missing or differs from the lock.</li>
 request: a value change shows there, line by line. <a class="link" href="14-versions-and-license.html">Versions and license</a> says what each
 kind of version number means.</p>
 <p>To check an archive yourself, run
-<code>gh attestation verify brand-0.27.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml</code>.</p>
+<code>gh attestation verify brand-0.28.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml</code>.</p>
     </article>
     <aside class="docs__toc" aria-labelledby="toc-title">
       <h2 class="label" id="toc-title">On this page</h2>

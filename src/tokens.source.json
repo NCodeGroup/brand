@@ -127,7 +127,7 @@
         "3xl": { "value": 2, "note": "32px" },
         "4xl": { "value": 2.5, "note": "40px" },
         "5xl": { "value": 3, "note": "48px" },
-        "headline": { "value": 3.25, "note": "52px: the headline of a landing page" },
+        "headline": { "value": 3.25, "note": "52px: the headline of a product page" },
         "6xl": { "value": 3.75, "note": "60px" }
       },
       "leading": {
@@ -362,7 +362,7 @@
     "type": {
       "$tier": "semantic",
       "$note": "Type roles. Each names a family, a size, a line height, a weight, a width and a tracking from the primitives (or gives a number). tokens.css carries each as a font shorthand, --nc-type-<role>; width and tracking are set beside it.",
-      "headline": { "family": "sans", "size": "headline", "leading": 1.0769, "weight": "bold", "width": "text", "tracking": -0.03, "note": "the one headline of a landing page" },
+      "headline": { "family": "sans", "size": "headline", "leading": 1.0769, "weight": "bold", "width": "text", "tracking": -0.03, "note": "the one headline of a product page" },
       "title": { "family": "sans", "size": "4xl", "leading": "tight", "weight": "semibold", "width": "text", "tracking": "display", "note": "the title of a page" },
       "title-long": { "family": "sans", "size": "title-long", "leading": 1.2667, "weight": "semibold", "width": "text", "tracking": "heading", "note": "the title of a page that is read" },
       "heading": { "family": "sans", "size": "2xl", "leading": 1.18, "weight": "semibold", "width": "text", "tracking": "heading", "note": "a section" },

@@ -87,7 +87,7 @@ records are indexed in [project-template/](project-template/README.md).
 | [1017](1017-long-form-text-is-15-pixels-on-a-42-rem-measure-and-a-documentation-frame-stays-together-in-the-middle-of-the-window.md) | Long-form text is 15 pixels on a 42 rem measure, and a documentation frame stays together in the middle of the window | Superseded by 1020 |
 | [1018](1018-a-copy-under-another-license-is-listed-with-the-versions-that-carried-it.md) | A copy under another license is listed with the versions that carried it (amends 1003) | Accepted |
 | [1019](1019-pages-that-are-read-take-the-calm-style.md) | Pages that are read take the calm style (amends 1017) | Accepted (amended by 1021, 1022) |
-| [1020](1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md) | Long-form text is 17 pixels on a 42 rem measure, in a sheet that holds its index (supersedes 1017, amends 1012) | Accepted (amended by 1021, 1031) |
+| [1020](1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md) | Long-form text is 17 pixels on a 42 rem measure, in a sheet that holds its index (supersedes 1017, amends 1012) | Superseded by 1031, 1032 |
 | [1021](1021-the-current-entry-of-a-navigation-is-a-type-role-of-its-own-at-weight-500.md) | The current entry of a navigation is a type role of its own, at weight 500 (amends 1019, 1020) | Accepted |
 | [1022](1022-an-application-takes-the-calm-style-and-its-controls-are-flat.md) | An application takes the calm style, and its controls are flat (amends 1019) | Accepted |
 | [1023](1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md) | State is shown by color and weight, beside a word, a line or an icon | Accepted |
@@ -99,3 +99,4 @@ records are indexed in [project-template/](project-template/README.md).
 | [1029](1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md) | An application's names are in sentence case, and only a boundary's kind is engraved | Accepted |
 | [1030](1030-the-email-and-the-slides-take-the-calm-style.md) | The email and the slides take the calm style (amends 1013) | Accepted |
 | [1031](1031-long-form-text-is-16-pixels-on-a-line-of-1-625-and-one-scale-serves-every-width.md) | Long-form text is 16 pixels on a line of 1.625, and one scale serves every width (amends 1020) | Accepted |
+| [1032](1032-a-documentation-page-is-the-window-the-navigation-and-the-index-are-rails-at-its-edges.md) | A documentation page is the window: the navigation and the index are rails at its edges (supersedes 1020) | Accepted |

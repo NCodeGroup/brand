@@ -1113,17 +1113,21 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 
 /* ================================================================== scene: documentation, in the calm style */
 /*
- * A page that is read (docs/decisions/1019 and 1020): the site bar and the navigation stand on the page, and one
- * sheet, edged by a hairline, holds the text and the index of its headings. Nothing on it is raised, lit or engraved
- * but the index's name: space separates its parts, and a hairline is drawn only where space cannot. The frame is no
- * wider than 90rem, in the middle of the window. The guide's own pages in guide/ are drawn by these rules too.
+ * A page that is read (docs/decisions/1019 and 1032) is the window: the site bar runs from one edge to the other, the
+ * navigation is a rail at the window's start and the index of the page's headings a rail at its end, as wide, and the
+ * text column stands midway between them. Nothing caps the frame, and the page is one surface, the sheet: nothing on
+ * it is raised, lit or engraved but the index's name, space separates its parts, and a hairline is drawn only where
+ * space cannot. The guide's own pages in guide/ are drawn by these rules too.
  */
 
-.docs .sitebar, .docs__frame { max-width: 90rem; margin-inline: auto; }
-.docs .sitebar { min-height: 4rem; padding: 0 1.5rem; gap: var(--nc-space-6); }
-.docs .sitebar__brand { flex: none; width: 14rem; }
-.docs .sitebar__product { border-inline-start-color: var(--nc-color-border); font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); }
-.docs .sitebar__search { flex: 0 1 22rem; }
+.docs { background: var(--nc-color-sheet); }
+.docs .sitebar { min-height: 3.5rem; padding: 0 1.5rem; gap: var(--nc-space-6); border-bottom: var(--nc-border-hair) solid var(--nc-color-border); }
+.docs .sitebar__brand { flex: none; }
+.docs .sitebar__brand .logo { height: 1.5rem; }
+.docs .sitebar__product { border-inline-start-color: var(--nc-color-border); font: var(--nc-type-minor); font-stretch: var(--nc-type-minor-stretch); letter-spacing: var(--nc-type-minor-tracking); }
+/* The search field stands at the end, before the links and the theme switch, and gives way before the brand does. */
+.docs .sitebar__search { flex: 0 1 16rem; min-width: 0; margin-inline-start: auto; }
+.docs .sitebar__search + .sitebar__tools { margin-inline-start: 0; }
 .docs .sitebar__tools { gap: var(--nc-space-4); }
 .docs .sitebar__links { gap: var(--nc-space-1); margin-inline-start: 0; }
 .docs .sitebar__links > .key[aria-current] { background: none; color: var(--nc-color-primary-text); }
@@ -1145,8 +1149,8 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 :root .docs .key::after { content: none; }
 .docs .well, .docs kbd { box-shadow: none; }
 
-.docs__frame { display: grid; grid-template-columns: 17rem minmax(0, 1fr); align-items: start; padding: 0 1.5rem 1.5rem 0; }
-.docs__nav { position: sticky; top: 0; max-height: 100vh; overflow: auto; padding: 1.5rem 1.5rem 2rem; }
+.docs__frame { display: grid; grid-template-columns: 16rem minmax(0, 1fr); align-items: start; }
+.docs__nav { position: sticky; top: 0; max-height: 100vh; overflow: auto; padding: 1.5rem 1.5rem 3rem; }
 .navgroup + .navgroup { margin-top: var(--nc-space-6); }
 .navgroup__label { margin-bottom: var(--nc-space-3); font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); color: var(--nc-color-text); }
 /* The entries stand on a hairline; the current one is nav-current, the brand as text at weight 500, with its stretch of the line in the same color. */
@@ -1160,16 +1164,18 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .navgroup__link:hover { color: var(--nc-color-text); }
 .navgroup__link[aria-current="page"] { border-inline-start-color: var(--nc-color-primary-text); font: var(--nc-type-nav-current); font-stretch: var(--nc-type-nav-current-stretch); letter-spacing: var(--nc-type-nav-current-tracking); color: var(--nc-color-primary-text); }
 
-.docs__sheet {
-  display: grid; grid-template-columns: minmax(0, 50rem) 11rem; column-gap: 2.5rem; align-items: start;
-  min-width: 0; padding: 2.5rem;
-  border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-module);
-  background: var(--nc-color-sheet);
+/* The room after the navigation: the text column, midway between the rails, and the index's rail, which stays on a
+   page with no index. Its hairline, at the navigation's end, runs the height of the page. */
+.docs__main {
+  display: grid; grid-template-columns: minmax(0, 1fr) 16rem; align-items: start; align-self: stretch;
+  min-width: 0; padding-bottom: 4rem;
+  border-inline-start: var(--nc-border-hair) solid var(--nc-color-border);
 }
-.docs__sheet > .prose { grid-column: 1; grid-row: 1; }
-.docs__sheet > .pagenav { grid-column: 1; grid-row: 2; }
-/* The index of the page's headings, inside the sheet, under the page's one engraved label. */
-.docs__toc { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 1.5rem; }
+.docs__main > .prose, .docs__main > .pagenav { grid-column: 1; width: 100%; max-width: 55rem; margin-inline: auto; padding-inline: 2.5rem; }
+.docs__main > .prose { grid-row: 1; padding-top: 3rem; }
+.docs__main > .pagenav { grid-row: 2; }
+/* The index of the page's headings, in its rail, under the page's one engraved label. */
+.docs__toc { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 0; padding: 3rem 1.5rem 3rem 1rem; }
 .toc { display: grid; gap: var(--nc-space-1); margin-top: var(--nc-space-4); }
 .toc__link { display: block; padding-block: var(--nc-space-2); font: var(--nc-type-index); font-stretch: var(--nc-type-index-stretch); letter-spacing: var(--nc-type-index-tracking); color: var(--nc-color-text-secondary); }
 .toc__link:hover { color: var(--nc-color-text); }
@@ -1185,11 +1191,11 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .prose > * + * { margin-top: 1.25rem; }
 .prose > h1, .docs__head > h1 { font: var(--nc-type-title-long); font-stretch: var(--nc-type-title-long-stretch); letter-spacing: var(--nc-type-title-long-tracking); }
 .prose > h2 {
-  margin-top: 3.5rem;
+  margin-top: 3rem;
   font: var(--nc-type-heading-long); font-stretch: var(--nc-type-heading-long-stretch); letter-spacing: var(--nc-type-heading-long-tracking);
   scroll-margin-top: var(--nc-space-6);
 }
-.prose > h3 { margin-top: 2.5rem; font: var(--nc-type-subheading-long); font-stretch: var(--nc-type-subheading-long-stretch); letter-spacing: var(--nc-type-subheading-long-tracking); }
+.prose > h3 { margin-top: 2rem; font: var(--nc-type-subheading-long); font-stretch: var(--nc-type-subheading-long-stretch); letter-spacing: var(--nc-type-subheading-long-tracking); }
 .prose > .docs__head + * { margin-top: 2.5rem; }
 .prose > h2 + *, .prose > h3 + *, .prose > .tabs + * { margin-top: var(--nc-space-4); }
 .prose > .callout + .callout { margin-top: var(--nc-space-4); }
@@ -1268,9 +1274,9 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 
 /* Cards: a hairline box, a title and a line, with no depth. */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--nc-space-5); }
-.card { display: block; padding: 1.25rem 1.5rem 1.375rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-panel); }
+.card { display: block; padding: 1rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-panel); }
 a.card:hover { border-color: var(--nc-color-border-strong); }
-.card__title { display: block; font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); color: var(--nc-color-text); }
+.card__title { display: block; font: var(--nc-type-minor); font-size: var(--nc-text-md); font-stretch: var(--nc-type-minor-stretch); letter-spacing: var(--nc-type-minor-tracking); color: var(--nc-color-text); }
 .card__text { display: block; margin-top: var(--nc-space-3); font-size: var(--nc-text-md); line-height: 1.55; color: var(--nc-color-text-secondary); }
 
 /* Tabs: words on a hairline, the chosen one underlined in the brand as text. */
@@ -1288,7 +1294,7 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
 .pagenav__title { display: block; margin-top: var(--nc-space-1); font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); color: var(--nc-color-primary-text); }
 
 @media (max-width: 80rem) {
-  .docs__sheet { grid-template-columns: minmax(0, 1fr); }
+  .docs__main { grid-template-columns: minmax(0, 1fr); }
   .docs__toc { display: none; }
 }
 @media (max-width: 60rem) {
@@ -1297,11 +1303,11 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .sitebar__tools { order: 2; }
   .sitebar__github, .sitebar__version, .sitebar__links { display: none; }
   .sitebar__search { order: 4; flex: 1 1 100%; }
-  .docs .sitebar__brand { width: auto; }
+  .docs .sitebar__search { flex: 1 1 100%; margin-inline-start: 0; }
   .docs .sitebar { padding: var(--nc-space-3) var(--nc-space-4); }
-  .docs__frame { grid-template-columns: minmax(0, 1fr); padding: 0 var(--nc-space-3) var(--nc-space-3); }
+  .docs__frame { grid-template-columns: minmax(0, 1fr); }
   .docs__nav { display: none; }
-  .docs__sheet { padding: 2rem; }
+  .docs__main { border-inline-start: 0; }
 
   /* The navigation moves into a sheet over the page, as the console's does. */
   :root[data-nav="open"] .docs__nav {
@@ -1315,13 +1321,15 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .navgroup__link { padding-block: 0.625rem; }
 }
 @media (max-width: 40rem) {
-  .docs__sheet { padding: 1.75rem var(--nc-bleed) 1.5rem; }
+  .docs__main { padding-bottom: 2.5rem; }
+  .docs__main > .prose, .docs__main > .pagenav { padding-inline: var(--nc-bleed); }
+  .docs__main > .prose { padding-top: 1.5rem; }
   .sitebar > .key, .sitebar .keyset > .key { min-height: var(--nc-control-lg); }
   .sitebar .key--icon { width: var(--nc-control-lg); }
   .sitebar .well { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
   /* A phone takes the desk's type (docs/decisions/1031); a section starts 40 pixels after the text before it. */
   .prose > h2 { margin-top: 2.5rem; }
-  /* A listing runs from edge to edge of the sheet, so the most code shows. */
+  /* A listing runs from edge to edge of the window, so the most code shows. */
   .prose > .listing.wide { margin-inline: calc(var(--nc-bleed) * -1); border-inline: 0; border-radius: 0; }
   .screen pre { font-size: var(--nc-text-xs); }
   .command > .label { display: none; }
@@ -1343,45 +1351,44 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
 
 /* ================================================================== scene: landing, in the calm style */
 /*
- * A landing page stands in the frame of a documentation page: the site bar, then one sheet with no navigation and no
- * index. The package's ID, the headline, one line, two keys and the install command, then the sections in their order.
+ * A package's landing page is the first page of its documentation, in the frame of a documentation page with the
+ * navigation and the index (docs/decisions/1032). Its head is a page's head: the headline as the title, one line as
+ * the lead, two keys and the install command, then the hairline. Its sections follow as a page's sections.
  */
-.docs__frame--landing { grid-template-columns: minmax(0, 1fr); padding-inline-start: 1.5rem; }
-.docs__sheet--landing { display: block; padding: 4rem 4rem 4.5rem; }
-.landing__package { font: var(--nc-type-value); font-stretch: var(--nc-type-value-stretch); letter-spacing: var(--nc-type-value-tracking); font-feature-settings: "zero" 1; color: var(--nc-color-text-secondary); }
-.docs__sheet--landing .headline { max-width: 46rem; margin-top: var(--nc-space-5); }
-.landing__line { max-width: 36rem; margin-top: 1.25rem; font: var(--nc-type-lead); font-stretch: var(--nc-type-lead-stretch); color: var(--nc-color-text-secondary); text-wrap: pretty; }
-.landing__keys { display: flex; flex-wrap: wrap; gap: var(--nc-space-4); margin-top: var(--nc-space-7); }
-.landing__install { max-width: 28rem; margin-top: var(--nc-space-6); }
-.landing__section { margin-top: 4.5rem; }
-.landing__section > h2 { font: var(--nc-type-heading-long); font-stretch: var(--nc-type-heading-long-stretch); letter-spacing: var(--nc-type-heading-long-tracking); }
-.landing__section > * + * { margin-top: var(--nc-space-5); }
-.landing__section > p, .landing__facts { max-width: var(--nc-measure); font: var(--nc-type-reading); font-stretch: var(--nc-type-reading-stretch); }
+.landing__keys { display: flex; flex-wrap: wrap; gap: var(--nc-space-4); margin-top: var(--nc-space-6); }
+.landing__install { max-width: 28rem; margin-top: var(--nc-space-5); }
 .landing__facts { display: grid; gap: var(--nc-space-3); }
 .landing__facts li { display: flex; align-items: center; gap: var(--nc-space-3); }
 .landing__facts .icon { flex: none; color: var(--nc-color-text-secondary); }
 
-@media (max-width: 60rem) {
-  .docs__frame--landing { padding-inline-start: var(--nc-space-3); }
-  .docs__sheet--landing { padding: 3rem 2rem; }
-}
 @media (max-width: 40rem) {
-  .docs__sheet--landing { padding: 2rem var(--nc-bleed) 2.5rem; }
-  .docs__sheet--landing .key:not(.key--sm, .key--icon) { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
-  .landing__section { margin-top: 3rem; }
+  .landing__keys .key { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
 }
 
-/* ================================================================== scene: landing and product */
+/* ================================================================== scene: product */
 /*
- * A product page in the calm style (docs/decisions/1019 and 1022): the frame of a landing page, the site bar and one
- * sheet, under the hazard band. The copy stands on the left and the drawing on the right: the lattice of boundaries a
- * setting passes through, on a screen, since a drawing of memory keeps the screen (docs/decisions/1026). Below them
- * the claims, the specifications, the comparison, the call to start and the foot stand on the sheet, apart by space.
+ * A product page in the calm style (docs/decisions/1019 and 1022) keeps a frame of its own (docs/decisions/1032): the
+ * site bar and one sheet in the middle of the window, no wider than 90rem, under the hazard band. The copy stands on
+ * the left and the lattice of boundaries, on a screen (docs/decisions/1026), on the right; the claims, the
+ * specifications, the comparison, the call to start and the foot stand below them, apart by space.
  */
 
 .product .hazard { max-width: none; }
 
-/* The parts below the copy stand as far apart as a landing page's sections, .landing__section. */
+/* The frame, stated for the product page alone: it restates each part the documentation scene draws for .docs. */
+.product { background: var(--nc-color-page); }
+.product .sitebar, .product__frame { max-width: 90rem; margin-inline: auto; }
+.product .sitebar { min-height: 4rem; border-bottom: 0; }
+.product .sitebar__brand { width: 14rem; }
+.product .sitebar__brand .logo { height: 1.75rem; }
+.product .sitebar__product { font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); }
+.product__frame { padding: 0 1.5rem 1.5rem; }
+.product__sheet { padding: 4rem 4rem 4.5rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-module); background: var(--nc-color-sheet); }
+.product__sheet .headline { max-width: 46rem; margin-top: var(--nc-space-5); }
+.pitch__line { max-width: 36rem; margin-top: 1.25rem; font: var(--nc-type-lead); font-stretch: var(--nc-type-lead-stretch); color: var(--nc-color-text-secondary); text-wrap: pretty; }
+.pitch__keys { display: flex; flex-wrap: wrap; gap: var(--nc-space-4); margin-top: var(--nc-space-7); }
+
+/* The parts below the copy stand 4.5rem apart. */
 .claims, .sectionhead, .cta, .sitefoot { margin-top: 4.5rem; }
 
 .pitch { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr); gap: var(--nc-space-8); align-items: center; }
@@ -1474,7 +1481,14 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .sectionhead { grid-template-columns: minmax(0, 1fr); gap: var(--nc-space-4); }
   .cta { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 60rem) {
+  .product .sitebar__brand { width: auto; }
+  .product__frame { padding: 0 var(--nc-space-3) var(--nc-space-3); }
+  .product__sheet { padding: 3rem 2rem; }
+}
 @media (max-width: 40rem) {
+  .product__sheet { padding: 2rem var(--nc-bleed) 2.5rem; }
+  .product__sheet .key:not(.key--sm, .key--icon) { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
   .headline { font-size: var(--nc-text-4xl); }
   .claims { grid-template-columns: minmax(0, 1fr); }
   .cell { height: 2rem; font-size: var(--nc-text-xs); font-stretch: var(--nc-width-code); }

@@ -19,7 +19,9 @@
   <symbol id="i-arrow-right" viewBox="0 0 16 16"><path d="M2.5 8H13M9 3.5 13.5 8 9 12.5" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-arrow-up-right" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.75" y="5.75" width="7.5" height="7.5" rx="1" vector-effect="non-scaling-stroke"/><path d="M10.25 5.75v-2a1 1 0 0 0-1-1h-5.5a1 1 0 0 0-1 1v5.5a1 1 0 0 0 1 1h2" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.25h11M2.5 8h11M2.5 11.75h11" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.75A5.75 5.75 0 1 1 6.25 2.5a4.75 4.75 0 0 0 7.25 7.25Z" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" vector-effect="non-scaling-stroke"/><path d="M10.5 10.5 14 14" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.75" vector-effect="non-scaling-stroke"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4" vector-effect="non-scaling-stroke"/></symbol>
@@ -35,6 +37,10 @@
     <span class="sitebar__product">Buffers</span>
   </a>
 
+  <a class="key key--icon key--ghost sitebar__menu" href="hero.html?nav=1" aria-label="Menu">
+    <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+  </a>
+
   <label class="well-wrap well-wrap--start well-wrap--hint sitebar__search">
     <span class="vh">Search the documentation</span>
     <svg class="icon well-wrap__start" aria-hidden="true"><use href="#i-search"/></svg>
@@ -44,7 +50,7 @@
 
   <div class="sitebar__tools">
     <nav class="sitebar__links" aria-label="Site">
-      <a class="key key--ghost" href="docs.html">Docs</a>
+      <a class="key key--ghost" href="hero.html" aria-current="page">Docs</a>
       <a class="key key--ghost" href="docs.html#api">API</a>
       <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/Buffers">
         GitHub
@@ -58,50 +64,94 @@
   </div>
 </header>
 
-<div class="docs__frame docs__frame--landing">
-  <main class="docs__sheet docs__sheet--landing" id="content">
+<div class="docs__frame">
 
-    <section class="landing__head" aria-labelledby="pitch-title">
-      <p class="landing__package">NCode.Buffers</p>
-      <h1 class="headline" id="pitch-title">Secrets that clean up after themselves.</h1>
-      <p class="landing__line">Pinned, pooled .NET buffers that zero their memory on dispose.</p>
-      <div class="landing__keys">
-        <a class="key key--primary" href="docs.html">
-          Get started
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-        </a>
-        <a class="key" href="https://github.com/NCodeGroup/Buffers">
-          View on GitHub
-          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-        </a>
-      </div>
-      <div class="listing listing--command landing__install">
-        <code><span class="command__prompt" aria-hidden="true">$ </span>dotnet add package NCode.Buffers</code>
-        <button class="key key--sm key--icon key--ghost" type="button" aria-label="Copy the install command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
-      </div>
-    </section>
+  <nav class="docs__nav" aria-label="Documentation">
+    <div class="sheet__head only-sheet">
+      <span class="sitebar__brand">
+        <svg class="logo logo--ncode" viewBox="0 0 212 64" role="img" aria-label="NCode"><use href="#logo-ncode"/></svg>
+        <span class="sitebar__product">Buffers</span>
+      </span>
+      <a class="key key--icon key--ghost" href="hero.html" aria-label="Close the menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></a>
+    </div>
+      <section class="navgroup">
+        <h2 class="navgroup__label">Start here</h2>
+        <ul class="navgroup__list">
+          <li><a class="navgroup__link" href="hero.html" aria-current="page">Overview</a></li>
+          <li><a class="navgroup__link" href="docs.html#why">Why NCode.Buffers</a></li>
+          <li><a class="navgroup__link" href="docs.html">Quick start</a></li>
+          <li><a class="navgroup__link" href="docs.html#choosing">Choosing a buffer</a></li>
+        </ul>
+      </section>
+      <section class="navgroup">
+        <h2 class="navgroup__label">Guides</h2>
+        <ul class="navgroup__list">
+          <li><a class="navgroup__link" href="docs.html#derive">Derive a key from a password</a></li>
+          <li><a class="navgroup__link" href="docs.html#mac">Verify a MAC in constant time</a></li>
+          <li><a class="navgroup__link" href="docs.html#byte-array">Hand a secret to an API that wants <code>byte[]</code></a></li>
+          <li><a class="navgroup__link" href="docs.html#unknown-length">Build a secret of unknown length</a></li>
+          <li><a class="navgroup__link" href="docs.html#text">Read secrets from text</a></li>
+        </ul>
+      </section>
+      <section class="navgroup">
+        <h2 class="navgroup__label">Concepts</h2>
+        <ul class="navgroup__list">
+          <li><a class="navgroup__link" href="docs.html#leaks">How secrets leak from managed memory</a></li>
+          <li><a class="navgroup__link" href="docs.html#pinning">Pinning and the Pinned Object Heap</a></li>
+          <li><a class="navgroup__link" href="docs.html#zeroing">Zeroing that sticks</a></li>
+          <li><a class="navgroup__link" href="docs.html#threat-model">Threat model and limits</a></li>
+        </ul>
+      </section>
+      <section class="navgroup">
+        <h2 class="navgroup__label">Reference</h2>
+        <ul class="navgroup__list">
+          <li><a class="navgroup__link" href="docs.html#api">API at a glance</a></li>
+          <li><a class="navgroup__link" href="docs.html#changelog">Changelog</a></li>
+        </ul>
+      </section>
+  </nav>
 
-    <section class="landing__section" aria-labelledby="guarantees">
+  <main class="docs__main" id="content">
+    <article class="prose">
+      <header class="docs__head">
+        <h1>Secrets that clean up after themselves.</h1>
+        <p class="lead">Pinned, pooled .NET buffers that zero their memory on dispose.</p>
+        <div class="landing__keys">
+          <a class="key key--primary" href="docs.html">
+            Get started
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a class="key" href="https://github.com/NCodeGroup/Buffers">
+            View on GitHub
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+        </div>
+        <div class="listing listing--command landing__install">
+          <code><span class="command__prompt" aria-hidden="true">$ </span>dotnet add package NCode.Buffers</code>
+          <button class="key key--sm key--icon key--ghost" type="button" aria-label="Copy the install command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        </div>
+      </header>
+
       <h2 id="guarantees">What it guarantees</h2>
+
       <div class="cards">
         <article class="card"><h3 class="card__title">Pinned</h3><p class="card__text">The garbage collector never moves a sensitive buffer, so it never leaves a stale copy of a key behind.</p></article>
         <article class="card"><h3 class="card__title">Zeroed</h3><p class="card__text">Disposing a buffer overwrites all of it, in a way the JIT cannot optimize away.</p></article>
         <article class="card"><h3 class="card__title">Pooled</h3><p class="card__text">Buffers are reused, and each one is zeroed before another caller can rent it.</p></article>
       </div>
-    </section>
 
-    <section class="landing__section" aria-labelledby="first-look">
       <h2 id="first-look">A first look</h2>
+
       <p>Rent a buffer for a key and fill it: every byte of the key is zero once <code>keyOwner</code> is disposed, at the end of its scope.</p>
-      <figure class="listing">
+
+      <figure class="listing wide">
         <pre><code><span class="line"><span class="tk-c">// A pinned, pooled 32-byte key, zeroed when keyOwner is disposed.</span></span>
 <span class="line"><span class="tk-k">using var</span> keyOwner = <span class="tk-t">BufferFactory</span>.Rent(<span class="tk-n">32</span>, isSensitive: <span class="tk-n">true</span>, <span class="tk-k">out</span> <span class="tk-t">Span</span>&lt;<span class="tk-k">byte</span>&gt; key);</span>
 <span class="line"><span class="tk-t">RandomNumberGenerator</span>.Fill(key);</span></code></pre>
       </figure>
-    </section>
 
-    <section class="landing__section" aria-labelledby="built">
       <h2 id="built">How it's built</h2>
+
       <ul class="landing__facts">
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>98% test coverage</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Property-tested</li>
@@ -109,10 +159,25 @@
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No unsafe code</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One dependency</li>
       </ul>
-    </section>
+    </article>
 
+    <aside class="docs__toc" aria-labelledby="toc-title">
+      <h2 class="label" id="toc-title">On this page</h2>
+      <ol class="toc">
+        <li><a class="toc__link" href="#guarantees" aria-current="location">What it guarantees</a></li>
+        <li><a class="toc__link" href="#first-look">A first look</a></li>
+        <li><a class="toc__link" href="#built">How it's built</a></li>
+      </ol>
+    </aside>
+
+    <nav class="pagenav" aria-label="Previous and next page">
+      <a class="pagenav__link pagenav__link--next" href="docs.html#why"><span class="pagenav__dir">Next</span><span class="pagenav__title">Why NCode.Buffers</span></a>
+    </nav>
   </main>
+
 </div>
+
+<a class="navscrim" href="hero.html" aria-label="Close the menu"></a>
 
 </body>
 </html>

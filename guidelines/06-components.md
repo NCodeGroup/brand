@@ -110,13 +110,13 @@ in the documentation scene, `.docs__frame`, and [specimens/docs.html](../specime
 | Part | Classes | Use it for |
 |---|---|---|
 | Navigation | `.navgroup`, `.navgroup__label`, `.navgroup__list`, `.navgroup__link` | The pages of a site: group names in sentence case, entries on a hairline, the current one in the brand as text, at weight 500 |
-| Sheet | `.docs__sheet`, `.docs__head` | The page and the index of its headings; the head is the title, the first paragraph and one rule |
+| Page | `.docs__main`, `.docs__head` | The text column and the rail of the index of its headings; the head is the title, the first paragraph and one rule |
 | Index | `.docs__toc`, `.toc__link` | The page's headings under "On this page", the page's one engraved label |
 | Listing | `.listing`, `.listing--command`, `.listing__head`, `.listing__foot` | Code on `--nc-color-code-surface`, in the text's own inks, with keywords in the brand as text and literals in amber |
 | Callout | `.callout`, `.callout--caution` | A note: a bar at its start, an icon and a word in sentence case; a caution's bar is hazard tape |
 | Card | `.cards`, `.card` | A link to a page, or a claim, with a title and a line |
 | Tabs | `.tabs`, `.tabs__tab` | Versions of the same content: words on a hairline, the chosen one underlined in the brand as text |
-| Previous and next | `.pagenav`, `.pagenav__link` | The pages before and after this one, at the foot of the sheet |
+| Previous and next | `.pagenav`, `.pagenav__link` | The pages before and after this one, at the foot of the text column |
 
 - *Rule.* A key is flat on a page that is read: it keeps its face and edge and does not move. A table has no frame,
   and its head is in sentence case.

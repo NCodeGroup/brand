@@ -158,22 +158,45 @@ describe('long-form density', () => {
     for (const role of [...roles, 'lead', 'headline']) assert.equal(type[role].width, 'text', role);
   });
 
-  test('the documentation frame is capped at the width the guide states and centred: the navigation, then the sheet with the index inside it', () => {
-    const base = rules(read('css/base.css'));
-    const frame = find(base, '.docs__frame').filter((r) => !r.at.length && r.declarations['margin-inline'] === 'auto');
-    assert.equal(frame.length, 1);
-    const cap = /^(\d+)rem$/.exec(frame[0].declarations['max-width'])?.[1];
-    assert.equal(cap, '90');
-    assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes(`no wider than ${cap} rem`), `the guide states ${cap} rem`);
-    const columns = find(base, '.docs__frame').filter((r) => !r.at.length && r.declarations['grid-template-columns']);
-    assert.equal(columns[0].declarations['grid-template-columns'], '17rem minmax(0, 1fr)');
-    const sheet = find(base, '.docs__sheet').filter((r) => !r.at.length && r.declarations.background)[0];
-    assert.equal(sheet.declarations.background, 'var(--nc-color-sheet)');
-    assert.equal(sheet.declarations['border-radius'], 'var(--nc-radius-module)');
-    assert.equal(sheet.declarations['grid-template-columns'], 'minmax(0, 50rem) 11rem');
+  test("the documentation frame is the window: the navigation's rail, the text column and the index's rail, on one surface", () => {
+    const top = rules(read('css/base.css')).filter((r) => !r.at.length);
+    const at = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations));
+    const main = find(top, '.docs__main')[0].declarations;
+    assert.equal(main['border-inline-start'], 'var(--nc-border-hair) solid var(--nc-color-border)');
+    for (const property of ['background', 'border', 'border-radius']) assert.ok(!(property in main), `.docs__main { ${property} }`);
+    assert.ok(find(top, '.docs').some((r) => r.declarations.background === 'var(--nc-color-sheet)'), 'a documentation page is the sheet');
+    const column = find(top, '.docs__main > .prose')[0].declarations;
+    assert.equal(column['margin-inline'], 'auto');
+    assert.equal(parseFloat(column['max-width']) - 2 * parseFloat(column['padding-inline']), parseFloat(at['--sl-content-width']));
+    assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes(`a rail of ${parseFloat(at['--sl-sidebar-width'])} rem at the window's start`));
     for (const [selector, role] of [['.navgroup__link', 'nav'], ['.navgroup__link[aria-current="page"]', 'nav-current'], ['.navgroup__label', 'nav-group'], ['.toc__link', 'index']]) {
-      assert.ok(find(base, selector).some((r) => !r.at.length && r.declarations.font === `var(--nc-type-${role})`), selector);
+      assert.ok(find(top, selector).some((r) => r.declarations.font === `var(--nc-type-${role})`), selector);
     }
+  });
+
+  test("no rule of the documentation scene caps the frame or the site bar, and the two rails are as wide as Starlight's sidebar", () => {
+    const css = read('css/base.css');
+    const scene = rules(css.slice(css.lastIndexOf('/*', css.indexOf('scene: documentation, in the calm style')), css.lastIndexOf('/*', css.indexOf('scene: product'))));
+    assert.ok(scene.length > 60, `${scene.length} rules`);
+    for (const { selector, declarations } of scene) {
+      if (/(^|, )(\.docs__frame|\.docs \.sitebar)(,|$)/.test(selector)) assert.ok(!('max-width' in declarations), selector);
+      for (const value of Object.values(declarations)) assert.ok(!value.includes('90rem'), `${selector}: ${value}`);
+    }
+    const rail = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations))['--sl-sidebar-width'];
+    assert.equal(find(scene, '.docs__frame').find((r) => !r.at.length).declarations['grid-template-columns'], `${rail} minmax(0, 1fr)`);
+    assert.equal(find(scene, '.docs__main').find((r) => !r.at.length).declarations['grid-template-columns'], `minmax(0, 1fr) ${rail}`);
+  });
+
+  test("a landing page is the first page of its documentation: a page's head with the keys and the install command, and no package ID or headline", () => {
+    const html = read('specimens/hero.html');
+    for (const part of ['<div class="docs__frame">', '<nav class="docs__nav"', '<main class="docs__main" id="content">', '<aside class="docs__toc"']) assert.ok(html.includes(part), part);
+    const head = html.slice(html.indexOf('<header class="docs__head">'), html.indexOf('</article>'));
+    for (const part of [/<h1>[^<]+<\/h1>/, /<p class="lead">/, /<div class="landing__keys">/, /landing__install">/]) assert.match(head.slice(0, head.indexOf('</header>')), part);
+    assert.doesNotMatch(html, /class="[^"]*\b(headline|landing__package|landing__line|landing__section)\b/);
+    const css = rules(read('css/base.css'));
+    assert.ok(!css.some((r) => /landing__(package|line|section)|--landing/.test(r.selector)));
+    assert.equal(find(css, '.landing__install')[0].declarations['max-width'], '28rem');
+    assert.equal(find(css.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)'), '.landing__keys .key')[0].declarations['min-height'], 'var(--nc-control-lg)');
   });
 
   test("the current entry of a documentation page's navigation is nav at weight 500, in a role of its own", () => {
@@ -192,7 +215,7 @@ describe('long-form density', () => {
 
   test("on a phone a read page takes the desk's sizes: base.css sets no size for it at 640 pixels and below", () => {
     const phone = rules(read('css/base.css')).filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
-    const readParts = ['.prose', '.listing', '.toc', '.navgroup', '.docs__head', '.landing__section'];
+    const readParts = ['.prose', '.listing', '.toc', '.navgroup', '.docs__head', '.docs__main'];
     for (const r of phone.filter((rule) => readParts.some((part) => rule.selector.includes(part)))) {
       assert.ok(!r.declarations['font-size'], r.selector);
     }
@@ -216,8 +239,8 @@ describe('long-form density', () => {
     const line = 95 * size(type.code.size) * 0.6; // Martian Mono at 75% sets a character in 0.6 em
     const padding = 2 * m.source.base.size.bleed.value * 16;
     assert.ok(line + padding <= parseFloat(at['--sl-content-width']) * 16, `${line + padding} pixels of line and padding`);
-    const sheet = find(rules(read('css/base.css')), '.docs__sheet').filter((r) => !r.at.length && r.declarations['grid-template-columns'])[0];
-    assert.ok(sheet.declarations['grid-template-columns'].startsWith(`minmax(0, ${at['--sl-content-width']})`));
+    const column = find(rules(read('css/base.css')), '.docs__main > .prose').filter((r) => !r.at.length)[0].declarations;
+    assert.equal(parseFloat(column['max-width']) - 2 * parseFloat(column['padding-inline']), parseFloat(at['--sl-content-width']));
   });
 });
 
@@ -226,15 +249,16 @@ describe('a read page at narrow widths', () => {
   const within = (query, selector) => find(base.filter((r) => r.at.join(' ') === query), selector);
   const hides = (query, selector) => within(query, selector).some((r) => r.declarations.display === 'none');
 
-  test('at 1280 pixels and below the index is left out and the sheet is one column, as the layout guide says', () => {
+  test('at 1280 pixels and below the index is left out and the text has the room, as the layout guide says', () => {
     assert.ok(hides('@media (max-width: 80rem)', '.docs__toc'));
-    assert.equal(within('@media (max-width: 80rem)', '.docs__sheet')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
-    assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes('At 1280 pixels and below the index is left out.'));
+    assert.equal(within('@media (max-width: 80rem)', '.docs__main')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
+    assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes('At 1280 pixels and below the index is left out and the text has the room.'));
   });
 
-  test('at 960 pixels and below the navigation is a sheet over the page, and the site bar leaves out the version, the links and GitHub', () => {
+  test('at 960 pixels and below the navigation is a sheet over the page, the text has the window, and the site bar leaves out the version, the links and GitHub', () => {
     assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes('At 960 pixels and below the navigation is a sheet over the page'));
     assert.equal(within('@media (max-width: 60rem)', '.docs__frame')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
+    assert.equal(within('@media (max-width: 60rem)', '.docs__main')[0].declarations['border-inline-start'], '0');
     assert.ok(hides('@media (max-width: 60rem)', '.docs__nav'));
     const open = within('@media (max-width: 60rem)', ':root[data-nav="open"] .docs__nav')[0].declarations;
     assert.equal(open.display, 'block');
@@ -250,10 +274,10 @@ describe('a read page is flat', () => {
   test('its scenes in base.css draw no shadow but the overlay of the navigation sheet, move nothing and set nothing in capitals', () => {
     const css = read('css/base.css');
     const start = css.lastIndexOf('/*', css.indexOf('scene: documentation, in the calm style'));
-    const end = css.lastIndexOf('/*', css.indexOf('scene: landing and product'));
+    const end = css.lastIndexOf('/*', css.indexOf('scene: product'));
     assert.ok(start > 0 && end > start);
     const scope = rules(css.slice(start, end));
-    assert.ok(scope.length > 60 && scope.some((r) => r.selector === '.docs__sheet') && scope.some((r) => r.selector === '.landing__section'), `${scope.length} rules`);
+    assert.ok(scope.length > 60 && scope.some((r) => r.selector === '.docs__main') && scope.some((r) => r.selector === '.landing__install'), `${scope.length} rules`);
     for (const { selector, declarations } of scope) {
       const shadow = declarations['box-shadow'];
       if (shadow) assert.ok(shadow === 'none' || (shadow === 'var(--nc-elevation-overlay)' && selector === ':root[data-nav="open"] .docs__nav'), `${selector}: ${shadow}`);
@@ -362,9 +386,9 @@ describe('the product page', () => {
   });
 
   test('its scene draws no lip, glint, shade or travel, no shadow and nothing that moves', () => {
-    const start = css.lastIndexOf('/*', css.indexOf('scene: landing and product'));
+    const start = css.lastIndexOf('/*', css.indexOf('scene: product'));
     const end = css.lastIndexOf('/*', css.indexOf('scene: states'));
-    assert.ok(start > 0 && end > start, 'the scene: landing and product, before the scene: states');
+    assert.ok(start > 0 && end > start, 'the scene: product, before the scene: states');
     const scope = rules(css.slice(start, end));
     assert.ok(scope.length > 40, `${scope.length} rules`);
     for (const { selector, declarations } of scope) {
@@ -373,12 +397,23 @@ describe('the product page', () => {
     }
   });
 
-  test("the parts below the copy stand one gap apart, set in one rule, as far apart as a landing page's sections", () => {
+  test('it keeps a frame of its own: one sheet, edged by a hairline, no wider than 90 rem in the middle of the window, under a site bar capped with it', () => {
+    const top = rules(css).filter((rule) => !rule.at.length);
+    const cap = top.filter((rule) => find([rule], '.product .sitebar').length && find([rule], '.product__frame').length);
+    assert.deepEqual(cap.map((r) => [r.declarations['max-width'], r.declarations['margin-inline']]), [['90rem', 'auto']]);
+    const sheet = find(top, '.product__sheet')[0].declarations;
+    assert.deepEqual([sheet.background, sheet.border, sheet['border-radius']], ['var(--nc-color-sheet)', 'var(--nc-border-hair) solid var(--nc-color-border)', 'var(--nc-radius-module)']);
+    const html = read('specimens/product.html');
+    assert.ok(html.includes('<div class="product__frame">') && html.includes('<main class="product__sheet" id="content">'));
+    assert.doesNotMatch(html, /docs__(frame|sheet|main)|landing__/);
+  });
+
+  test('the parts below the copy stand one gap apart, 4.5 rem, set in one rule', () => {
     const top = rules(css).filter((rule) => !rule.at.length);
     const parts = ['.claims', '.sectionhead', '.cta', '.sitefoot'];
     const shared = top.filter((rule) => parts.every((selector) => find([rule], selector).length));
     assert.equal(shared.length, 1, 'one rule sets the gap of the four');
-    assert.equal(shared[0].declarations['margin-top'], find(top, '.landing__section')[0].declarations['margin-top']);
+    assert.equal(shared[0].declarations['margin-top'], '4.5rem');
     for (const selector of parts) {
       for (const rule of find(top, selector).filter((r) => r !== shared[0])) {
         assert.ok(!('margin-top' in rule.declarations || 'margin' in rule.declarations), `${selector} { margin }`);
