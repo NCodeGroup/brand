@@ -167,7 +167,7 @@ describe('long-form density', () => {
     assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes(`no wider than ${cap} rem`), `the guide states ${cap} rem`);
     const columns = find(base, '.docs__frame').filter((r) => !r.at.length && r.declarations['grid-template-columns']);
     assert.equal(columns[0].declarations['grid-template-columns'], '17rem minmax(0, 1fr)');
-    const sheet = find(base, '.docs__sheet').filter((r) => !r.at.length && r.declarations.background)[0];
+    const sheet = find(base, '.docs__main').filter((r) => !r.at.length && r.declarations.background)[0];
     assert.equal(sheet.declarations.background, 'var(--nc-color-sheet)');
     assert.equal(sheet.declarations['border-radius'], 'var(--nc-radius-module)');
     assert.equal(sheet.declarations['grid-template-columns'], 'minmax(0, 50rem) 11rem');
@@ -216,7 +216,7 @@ describe('long-form density', () => {
     const line = 95 * size(type.code.size) * 0.6; // Martian Mono at 75% sets a character in 0.6 em
     const padding = 2 * m.source.base.size.bleed.value * 16;
     assert.ok(line + padding <= parseFloat(at['--sl-content-width']) * 16, `${line + padding} pixels of line and padding`);
-    const sheet = find(rules(read('css/base.css')), '.docs__sheet').filter((r) => !r.at.length && r.declarations['grid-template-columns'])[0];
+    const sheet = find(rules(read('css/base.css')), '.docs__main').filter((r) => !r.at.length && r.declarations['grid-template-columns'])[0];
     assert.ok(sheet.declarations['grid-template-columns'].startsWith(`minmax(0, ${at['--sl-content-width']})`));
   });
 });
@@ -228,7 +228,7 @@ describe('a read page at narrow widths', () => {
 
   test('at 1280 pixels and below the index is left out and the sheet is one column, as the layout guide says', () => {
     assert.ok(hides('@media (max-width: 80rem)', '.docs__toc'));
-    assert.equal(within('@media (max-width: 80rem)', '.docs__sheet')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
+    assert.equal(within('@media (max-width: 80rem)', '.docs__main')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
     assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes('At 1280 pixels and below the index is left out.'));
   });
 
@@ -253,7 +253,7 @@ describe('a read page is flat', () => {
     const end = css.lastIndexOf('/*', css.indexOf('scene: product'));
     assert.ok(start > 0 && end > start);
     const scope = rules(css.slice(start, end));
-    assert.ok(scope.length > 60 && scope.some((r) => r.selector === '.docs__sheet') && scope.some((r) => r.selector === '.landing__section'), `${scope.length} rules`);
+    assert.ok(scope.length > 60 && scope.some((r) => r.selector === '.docs__main') && scope.some((r) => r.selector === '.landing__section'), `${scope.length} rules`);
     for (const { selector, declarations } of scope) {
       const shadow = declarations['box-shadow'];
       if (shadow) assert.ok(shadow === 'none' || (shadow === 'var(--nc-elevation-overlay)' && selector === ':root[data-nav="open"] .docs__nav'), `${selector}: ${shadow}`);

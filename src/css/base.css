@@ -1160,14 +1160,14 @@ textarea.well[wrap="off"] { white-space: pre; overflow-x: auto; }
 .navgroup__link:hover { color: var(--nc-color-text); }
 .navgroup__link[aria-current="page"] { border-inline-start-color: var(--nc-color-primary-text); font: var(--nc-type-nav-current); font-stretch: var(--nc-type-nav-current-stretch); letter-spacing: var(--nc-type-nav-current-tracking); color: var(--nc-color-primary-text); }
 
-.docs__sheet {
+.docs__main {
   display: grid; grid-template-columns: minmax(0, 50rem) 11rem; column-gap: 2.5rem; align-items: start;
   min-width: 0; padding: 2.5rem;
   border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-module);
   background: var(--nc-color-sheet);
 }
-.docs__sheet > .prose { grid-column: 1; grid-row: 1; }
-.docs__sheet > .pagenav { grid-column: 1; grid-row: 2; }
+.docs__main > .prose { grid-column: 1; grid-row: 1; }
+.docs__main > .pagenav { grid-column: 1; grid-row: 2; }
 /* The index of the page's headings, inside the sheet, under the page's one engraved label. */
 .docs__toc { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 1.5rem; }
 .toc { display: grid; gap: var(--nc-space-1); margin-top: var(--nc-space-4); }
@@ -1288,7 +1288,7 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
 .pagenav__title { display: block; margin-top: var(--nc-space-1); font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); color: var(--nc-color-primary-text); }
 
 @media (max-width: 80rem) {
-  .docs__sheet { grid-template-columns: minmax(0, 1fr); }
+  .docs__main { grid-template-columns: minmax(0, 1fr); }
   .docs__toc { display: none; }
 }
 @media (max-width: 60rem) {
@@ -1301,7 +1301,7 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .docs .sitebar { padding: var(--nc-space-3) var(--nc-space-4); }
   .docs__frame { grid-template-columns: minmax(0, 1fr); padding: 0 var(--nc-space-3) var(--nc-space-3); }
   .docs__nav { display: none; }
-  .docs__sheet { padding: 2rem; }
+  .docs__main { padding: 2rem; }
 
   /* The navigation moves into a sheet over the page, as the console's does. */
   :root[data-nav="open"] .docs__nav {
@@ -1315,7 +1315,7 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .navgroup__link { padding-block: 0.625rem; }
 }
 @media (max-width: 40rem) {
-  .docs__sheet { padding: 1.75rem var(--nc-bleed) 1.5rem; }
+  .docs__main { padding: 1.75rem var(--nc-bleed) 1.5rem; }
   .sitebar > .key, .sitebar .keyset > .key { min-height: var(--nc-control-lg); }
   .sitebar .key--icon { width: var(--nc-control-lg); }
   .sitebar .well { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
@@ -1347,9 +1347,9 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
  * index. The package's ID, the headline, one line, two keys and the install command, then the sections in their order.
  */
 .docs__frame--landing { grid-template-columns: minmax(0, 1fr); padding-inline-start: 1.5rem; }
-.docs__sheet--landing { display: block; padding: 4rem 4rem 4.5rem; }
+.docs__main--landing { display: block; padding: 4rem 4rem 4.5rem; }
 .landing__package { font: var(--nc-type-value); font-stretch: var(--nc-type-value-stretch); letter-spacing: var(--nc-type-value-tracking); font-feature-settings: "zero" 1; color: var(--nc-color-text-secondary); }
-.docs__sheet--landing .headline { max-width: 46rem; margin-top: var(--nc-space-5); }
+.docs__main--landing .headline { max-width: 46rem; margin-top: var(--nc-space-5); }
 .landing__line { max-width: 36rem; margin-top: 1.25rem; font: var(--nc-type-lead); font-stretch: var(--nc-type-lead-stretch); color: var(--nc-color-text-secondary); text-wrap: pretty; }
 .landing__keys { display: flex; flex-wrap: wrap; gap: var(--nc-space-4); margin-top: var(--nc-space-7); }
 .landing__install { max-width: 28rem; margin-top: var(--nc-space-6); }
@@ -1363,11 +1363,11 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
 
 @media (max-width: 60rem) {
   .docs__frame--landing { padding-inline-start: var(--nc-space-3); }
-  .docs__sheet--landing { padding: 3rem 2rem; }
+  .docs__main--landing { padding: 3rem 2rem; }
 }
 @media (max-width: 40rem) {
-  .docs__sheet--landing { padding: 2rem var(--nc-bleed) 2.5rem; }
-  .docs__sheet--landing .key:not(.key--sm, .key--icon) { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
+  .docs__main--landing { padding: 2rem var(--nc-bleed) 2.5rem; }
+  .docs__main--landing .key:not(.key--sm, .key--icon) { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
   .landing__section { margin-top: 3rem; }
 }
 

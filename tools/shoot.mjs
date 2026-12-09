@@ -44,9 +44,9 @@ function calmProblems(frame) {
   }
   if (frame) {
     const box = (selector) => document.querySelector(selector).getBoundingClientRect();
-    const [nav, sheet, toc] = ['.docs__nav', '.docs__sheet', '.docs__toc'].map(box);
+    const [nav, sheet, toc] = ['.docs__nav', '.docs__main', '.docs__toc'].map(box);
     if (!(toc.width > 0 && nav.right <= sheet.left && toc.left >= sheet.left && toc.right <= sheet.right)) out.push('the frame is not the navigation, then the sheet with the index inside it');
-    const pre = document.querySelector('.docs__sheet figure.listing pre');
+    const pre = document.querySelector('.docs__main figure.listing pre');
     const line = document.createElement('span');
     const chars = document.createElement('span');
     line.className = 'line';
