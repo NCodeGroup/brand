@@ -19,24 +19,26 @@ A key is flat and doesn't move. A table row is 40 pixels high and its head 36.
 ## Long-Form Pages
 
 A documentation page is read for minutes at a time: its text is set large enough to rest on, and space, not lines,
-tells its parts apart ([the decision](../docs/decisions/1020-long-form-text-is-17-pixels-on-a-42-rem-measure-in-a-sheet-that-holds-its-index.md)).
-Text runs on a 42 rem measure, `--nc-measure`, at 16 pixels on a line of 1.625, the `reading` role: about 91
-characters to a line. The first paragraph is 16 pixels too, `lead`, the title 30, `title-long`, a section's heading
-22, `heading-long`, and its third level 18, `subheading-long`. A phone takes the same sizes
+tells its parts apart. Text runs on a 42 rem measure, `--nc-measure`, at 16 pixels on a line of 1.625, the `reading`
+role: about 91 characters to a line. The first paragraph is 16 pixels too, `lead`, the title 30, `title-long`, a
+section's heading 22, `heading-long`, and its third level 18, `subheading-long`. A phone takes the same sizes
 ([the decision](../docs/decisions/1031-long-form-text-is-16-pixels-on-a-line-of-1-625-and-one-scale-serves-every-width.md)).
 
-The head of a page is its title, its first paragraph and one rule under them; it has no breadcrumb. A section starts
-56 pixels after the text before it, with no rule, and blocks of text stand 20 pixels apart. Listings and tables start
-`--nc-bleed`, 20 pixels, before the text and take the width of the column, so what is in them lines up with the
-text: a column of 50 rem holds a listing line of 95 characters at 13 pixels inside the listing's padding. On a phone
-a listing runs from edge to edge of the sheet.
+The head of a page is its title, its first paragraph and one rule under them, as wide as the text column; it has no
+breadcrumb. A section starts 48 pixels after the text before it, with no rule, a group 32, and blocks of text stand
+20 pixels apart. Listings and tables start `--nc-bleed`, 20 pixels, before the text and take the width of the column,
+so what is in them lines up with the text: a column of 50 rem holds a listing line of 95 characters at 13 pixels
+inside the listing's padding. On a phone a listing runs from edge to edge of the window.
 
-The site bar is 4 rem high, with 1.5 rem at its sides. Below it the navigation, 17 rem wide, stands on the page, and
-one sheet beside it holds the text and the index of the page's headings: the column of up to 50 rem, then, 2.5 rem
-away, the index, 11 rem wide. The sheet is `--nc-color-sheet`, edged by a hairline, with the 14-pixel radius
-`--nc-radius-module`, and padded 2.5 rem. The navigation and the sheet stand together in the middle of the window and
-are no wider than 90 rem together, so the index stays beside the text it indexes. At 1280 pixels and below the index
-is left out. At 960 pixels and below the navigation is a sheet over the page, and an entry in it is 40 pixels high.
+The page is the window, on one surface, `--nc-color-sheet`, and no part of it is framed
+([the decision](../docs/decisions/1032-a-documentation-page-is-the-window-the-navigation-and-the-index-are-rails-at-its-edges.md)).
+The site bar runs from one edge of the window to the other, 3.5 rem high, with 1.5 rem at its sides and a hairline
+under it. The navigation is a rail of 16 rem at the window's start, with a hairline at its end, and the index of the
+page's headings a rail of 16 rem at its end, its name level with the title. The text column stands midway between
+the rails, 50 rem wide at most, padded 2.5 rem at its sides, and narrows before either rail does. Nothing caps the
+frame: in a wider window the room on each side of the text grows. At 1280 pixels and below the index is left out and
+the text has the room. At 960 pixels and below the navigation is a sheet over the page, and an entry in it is 40
+pixels high.
 
 ## Landing and Product Pages
 

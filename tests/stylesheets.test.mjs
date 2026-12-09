@@ -158,22 +158,33 @@ describe('long-form density', () => {
     for (const role of [...roles, 'lead', 'headline']) assert.equal(type[role].width, 'text', role);
   });
 
-  test('the documentation frame is capped at the width the guide states and centred: the navigation, then the sheet with the index inside it', () => {
-    const base = rules(read('css/base.css'));
-    const frame = find(base, '.docs__frame').filter((r) => !r.at.length && r.declarations['margin-inline'] === 'auto');
-    assert.equal(frame.length, 1);
-    const cap = /^(\d+)rem$/.exec(frame[0].declarations['max-width'])?.[1];
-    assert.equal(cap, '90');
-    assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes(`no wider than ${cap} rem`), `the guide states ${cap} rem`);
-    const columns = find(base, '.docs__frame').filter((r) => !r.at.length && r.declarations['grid-template-columns']);
-    assert.equal(columns[0].declarations['grid-template-columns'], '17rem minmax(0, 1fr)');
-    const sheet = find(base, '.docs__main').filter((r) => !r.at.length && r.declarations.background)[0];
-    assert.equal(sheet.declarations.background, 'var(--nc-color-sheet)');
-    assert.equal(sheet.declarations['border-radius'], 'var(--nc-radius-module)');
-    assert.equal(sheet.declarations['grid-template-columns'], 'minmax(0, 50rem) 11rem');
+  test("the documentation frame is the window: the navigation's rail, the text column and the index's rail, on one surface", () => {
+    const top = rules(read('css/base.css')).filter((r) => !r.at.length);
+    const at = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations));
+    const main = find(top, '.docs__main')[0].declarations;
+    assert.equal(main['border-inline-start'], 'var(--nc-border-hair) solid var(--nc-color-border)');
+    for (const property of ['background', 'border', 'border-radius']) assert.ok(!(property in main), `.docs__main { ${property} }`);
+    assert.ok(find(top, '.docs').some((r) => r.declarations.background === 'var(--nc-color-sheet)'), 'a documentation page is the sheet');
+    const column = find(top, '.docs__main > .prose')[0].declarations;
+    assert.equal(column['margin-inline'], 'auto');
+    assert.equal(parseFloat(column['max-width']) - 2 * parseFloat(column['padding-inline']), parseFloat(at['--sl-content-width']));
+    assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes(`a rail of ${parseFloat(at['--sl-sidebar-width'])} rem at the window's start`));
     for (const [selector, role] of [['.navgroup__link', 'nav'], ['.navgroup__link[aria-current="page"]', 'nav-current'], ['.navgroup__label', 'nav-group'], ['.toc__link', 'index']]) {
-      assert.ok(find(base, selector).some((r) => !r.at.length && r.declarations.font === `var(--nc-type-${role})`), selector);
+      assert.ok(find(top, selector).some((r) => r.declarations.font === `var(--nc-type-${role})`), selector);
     }
+  });
+
+  test("no rule of the documentation scene caps the frame or the site bar, and the two rails are as wide as Starlight's sidebar", () => {
+    const css = read('css/base.css');
+    const scene = rules(css.slice(css.lastIndexOf('/*', css.indexOf('scene: documentation, in the calm style')), css.lastIndexOf('/*', css.indexOf('scene: product'))));
+    assert.ok(scene.length > 60, `${scene.length} rules`);
+    for (const { selector, declarations } of scene) {
+      if (/(^|, )(\.docs__frame|\.docs \.sitebar)(,|$)/.test(selector)) assert.ok(!('max-width' in declarations), selector);
+      for (const value of Object.values(declarations)) assert.ok(!value.includes('90rem'), `${selector}: ${value}`);
+    }
+    const rail = Object.assign({}, ...rules(read('css/starlight.css')).filter((r) => !r.at.length).map((r) => r.declarations))['--sl-sidebar-width'];
+    assert.equal(find(scene, '.docs__frame').find((r) => !r.at.length).declarations['grid-template-columns'], `${rail} minmax(0, 1fr)`);
+    assert.equal(find(scene, '.docs__main').find((r) => !r.at.length).declarations['grid-template-columns'], `minmax(0, 1fr) ${rail}`);
   });
 
   test("the current entry of a documentation page's navigation is nav at weight 500, in a role of its own", () => {
@@ -216,8 +227,8 @@ describe('long-form density', () => {
     const line = 95 * size(type.code.size) * 0.6; // Martian Mono at 75% sets a character in 0.6 em
     const padding = 2 * m.source.base.size.bleed.value * 16;
     assert.ok(line + padding <= parseFloat(at['--sl-content-width']) * 16, `${line + padding} pixels of line and padding`);
-    const sheet = find(rules(read('css/base.css')), '.docs__main').filter((r) => !r.at.length && r.declarations['grid-template-columns'])[0];
-    assert.ok(sheet.declarations['grid-template-columns'].startsWith(`minmax(0, ${at['--sl-content-width']})`));
+    const column = find(rules(read('css/base.css')), '.docs__main > .prose').filter((r) => !r.at.length)[0].declarations;
+    assert.equal(parseFloat(column['max-width']) - 2 * parseFloat(column['padding-inline']), parseFloat(at['--sl-content-width']));
   });
 });
 
@@ -226,15 +237,16 @@ describe('a read page at narrow widths', () => {
   const within = (query, selector) => find(base.filter((r) => r.at.join(' ') === query), selector);
   const hides = (query, selector) => within(query, selector).some((r) => r.declarations.display === 'none');
 
-  test('at 1280 pixels and below the index is left out and the sheet is one column, as the layout guide says', () => {
+  test('at 1280 pixels and below the index is left out and the text has the room, as the layout guide says', () => {
     assert.ok(hides('@media (max-width: 80rem)', '.docs__toc'));
     assert.equal(within('@media (max-width: 80rem)', '.docs__main')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
-    assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes('At 1280 pixels and below the index is left out.'));
+    assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes('At 1280 pixels and below the index is left out and the text has the room.'));
   });
 
-  test('at 960 pixels and below the navigation is a sheet over the page, and the site bar leaves out the version, the links and GitHub', () => {
+  test('at 960 pixels and below the navigation is a sheet over the page, the text has the window, and the site bar leaves out the version, the links and GitHub', () => {
     assert.ok(read('guidelines/05-layout.md').replace(/\s+/g, ' ').includes('At 960 pixels and below the navigation is a sheet over the page'));
     assert.equal(within('@media (max-width: 60rem)', '.docs__frame')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
+    assert.equal(within('@media (max-width: 60rem)', '.docs__main')[0].declarations['border-inline-start'], '0');
     assert.ok(hides('@media (max-width: 60rem)', '.docs__nav'));
     const open = within('@media (max-width: 60rem)', ':root[data-nav="open"] .docs__nav')[0].declarations;
     assert.equal(open.display, 'block');
