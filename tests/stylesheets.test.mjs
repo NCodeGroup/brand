@@ -250,7 +250,7 @@ describe('a read page is flat', () => {
   test('its scenes in base.css draw no shadow but the overlay of the navigation sheet, move nothing and set nothing in capitals', () => {
     const css = read('css/base.css');
     const start = css.lastIndexOf('/*', css.indexOf('scene: documentation, in the calm style'));
-    const end = css.lastIndexOf('/*', css.indexOf('scene: landing and product'));
+    const end = css.lastIndexOf('/*', css.indexOf('scene: product'));
     assert.ok(start > 0 && end > start);
     const scope = rules(css.slice(start, end));
     assert.ok(scope.length > 60 && scope.some((r) => r.selector === '.docs__sheet') && scope.some((r) => r.selector === '.landing__section'), `${scope.length} rules`);
@@ -362,9 +362,9 @@ describe('the product page', () => {
   });
 
   test('its scene draws no lip, glint, shade or travel, no shadow and nothing that moves', () => {
-    const start = css.lastIndexOf('/*', css.indexOf('scene: landing and product'));
+    const start = css.lastIndexOf('/*', css.indexOf('scene: product'));
     const end = css.lastIndexOf('/*', css.indexOf('scene: states'));
-    assert.ok(start > 0 && end > start, 'the scene: landing and product, before the scene: states');
+    assert.ok(start > 0 && end > start, 'the scene: product, before the scene: states');
     const scope = rules(css.slice(start, end));
     assert.ok(scope.length > 40, `${scope.length} rules`);
     for (const { selector, declarations } of scope) {
@@ -373,12 +373,23 @@ describe('the product page', () => {
     }
   });
 
-  test("the parts below the copy stand one gap apart, set in one rule, as far apart as a landing page's sections", () => {
+  test('it keeps a frame of its own: one sheet, edged by a hairline, no wider than 90 rem in the middle of the window, under a site bar capped with it', () => {
+    const top = rules(css).filter((rule) => !rule.at.length);
+    const cap = top.filter((rule) => find([rule], '.product .sitebar').length && find([rule], '.product__frame').length);
+    assert.deepEqual(cap.map((r) => [r.declarations['max-width'], r.declarations['margin-inline']]), [['90rem', 'auto']]);
+    const sheet = find(top, '.product__sheet')[0].declarations;
+    assert.deepEqual([sheet.background, sheet.border, sheet['border-radius']], ['var(--nc-color-sheet)', 'var(--nc-border-hair) solid var(--nc-color-border)', 'var(--nc-radius-module)']);
+    const html = read('specimens/product.html');
+    assert.ok(html.includes('<div class="product__frame">') && html.includes('<main class="product__sheet" id="content">'));
+    assert.doesNotMatch(html, /docs__(frame|sheet|main)|landing__/);
+  });
+
+  test('the parts below the copy stand one gap apart, 4.5 rem, set in one rule', () => {
     const top = rules(css).filter((rule) => !rule.at.length);
     const parts = ['.claims', '.sectionhead', '.cta', '.sitefoot'];
     const shared = top.filter((rule) => parts.every((selector) => find([rule], selector).length));
     assert.equal(shared.length, 1, 'one rule sets the gap of the four');
-    assert.equal(shared[0].declarations['margin-top'], find(top, '.landing__section')[0].declarations['margin-top']);
+    assert.equal(shared[0].declarations['margin-top'], '4.5rem');
     for (const selector of parts) {
       for (const rule of find(top, selector).filter((r) => r !== shared[0])) {
         assert.ok(!('margin-top' in rule.declarations || 'margin' in rule.declarations), `${selector} { margin }`);

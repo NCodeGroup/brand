@@ -1372,17 +1372,30 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .landing__section { margin-top: 3rem; }
 }
 
-/* ================================================================== scene: landing and product */
+/* ================================================================== scene: product */
 /*
- * A product page in the calm style (docs/decisions/1019 and 1022): the frame of a landing page, the site bar and one
- * sheet, under the hazard band. The copy stands on the left and the drawing on the right: the lattice of boundaries a
- * setting passes through, on a screen, since a drawing of memory keeps the screen (docs/decisions/1026). Below them
- * the claims, the specifications, the comparison, the call to start and the foot stand on the sheet, apart by space.
+ * A product page in the calm style (docs/decisions/1019 and 1022) keeps a frame of its own (docs/decisions/1032): the
+ * site bar and one sheet in the middle of the window, no wider than 90rem, under the hazard band. The copy stands on
+ * the left and the lattice of boundaries, on a screen (docs/decisions/1026), on the right; the claims, the
+ * specifications, the comparison, the call to start and the foot stand below them, apart by space.
  */
 
 .product .hazard { max-width: none; }
 
-/* The parts below the copy stand as far apart as a landing page's sections, .landing__section. */
+/* The frame, stated for the product page alone: it restates each part the documentation scene draws for .docs. */
+.product { background: var(--nc-color-page); }
+.product .sitebar, .product__frame { max-width: 90rem; margin-inline: auto; }
+.product .sitebar { min-height: 4rem; border-bottom: 0; }
+.product .sitebar__brand { width: 14rem; }
+.product .sitebar__brand .logo { height: 1.75rem; }
+.product .sitebar__product { font: var(--nc-type-nav-group); font-stretch: var(--nc-type-nav-group-stretch); letter-spacing: var(--nc-type-nav-group-tracking); }
+.product__frame { padding: 0 1.5rem 1.5rem; }
+.product__sheet { padding: 4rem 4rem 4.5rem; border: var(--nc-border-hair) solid var(--nc-color-border); border-radius: var(--nc-radius-module); background: var(--nc-color-sheet); }
+.product__sheet .headline { max-width: 46rem; margin-top: var(--nc-space-5); }
+.pitch__line { max-width: 36rem; margin-top: 1.25rem; font: var(--nc-type-lead); font-stretch: var(--nc-type-lead-stretch); color: var(--nc-color-text-secondary); text-wrap: pretty; }
+.pitch__keys { display: flex; flex-wrap: wrap; gap: var(--nc-space-4); margin-top: var(--nc-space-7); }
+
+/* The parts below the copy stand 4.5rem apart. */
 .claims, .sectionhead, .cta, .sitefoot { margin-top: 4.5rem; }
 
 .pitch { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr); gap: var(--nc-space-8); align-items: center; }
@@ -1475,7 +1488,14 @@ a.card:hover { border-color: var(--nc-color-border-strong); }
   .sectionhead { grid-template-columns: minmax(0, 1fr); gap: var(--nc-space-4); }
   .cta { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 60rem) {
+  .product .sitebar__brand { width: auto; }
+  .product__frame { padding: 0 var(--nc-space-3) var(--nc-space-3); }
+  .product__sheet { padding: 3rem 2rem; }
+}
 @media (max-width: 40rem) {
+  .product__sheet { padding: 2rem var(--nc-bleed) 2.5rem; }
+  .product__sheet .key:not(.key--sm, .key--icon) { min-height: var(--nc-control-lg); font-size: var(--nc-text-base); }
   .headline { font-size: var(--nc-text-4xl); }
   .claims { grid-template-columns: minmax(0, 1fr); }
   .cell { height: 2rem; font-size: var(--nc-text-xs); font-stretch: var(--nc-width-code); }
