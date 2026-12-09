@@ -823,7 +823,7 @@
                   "value": 3.25,
                   "unit": "rem"
                 },
-                "$description": "52px: the headline of a landing page"
+                "$description": "52px: the headline of a product page"
               },
               "6xl": {
                 "$value": {
@@ -1268,7 +1268,7 @@
                   }
                 }
               },
-              "$description": "the one headline of a landing page"
+              "$description": "the one headline of a product page"
             },
             "title": {
               "$value": {

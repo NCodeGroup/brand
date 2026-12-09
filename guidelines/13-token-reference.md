@@ -123,7 +123,7 @@ Public.
 
 | Custom property | Value | What it is |
 |---|---|---|
-| `--nc-type-headline` | `700 3.25rem/1.0769 Instrument Sans Variable` | the one headline of a landing page |
+| `--nc-type-headline` | `700 3.25rem/1.0769 Instrument Sans Variable` | the one headline of a product page |
 | `--nc-type-headline-stretch` | `100%` | the width of headline |
 | `--nc-type-headline-tracking` | `-0.03em` | the letter spacing of headline |
 | `--nc-type-title` | `600 2.5rem/1.08 Instrument Sans Variable` | the title of a page |
@@ -381,7 +381,7 @@ Private: read a semantic token instead.
 | `--nc-text-3xl` | `2rem` | 32px |
 | `--nc-text-4xl` | `2.5rem` | 40px |
 | `--nc-text-5xl` | `3rem` | 48px |
-| `--nc-text-headline` | `3.25rem` | 52px: the headline of a landing page |
+| `--nc-text-headline` | `3.25rem` | 52px: the headline of a product page |
 | `--nc-text-6xl` | `3.75rem` | 60px |
 | `--nc-leading-flat` | `1` |  |
 | `--nc-leading-tight` | `1.08` |  |

@@ -51,7 +51,7 @@ Every heading role is at width 100%, and `label` is the one narrow role.
 <!-- generated:typeroles -->
 | Role | Family | Size / line | Weight | Width | Tracking | Use |
 |---|---|---|---|---|---|---|
-| `headline` | Instrument Sans | 52 / 56 | 700 | 100% | -0.03em | The one headline of a landing page |
+| `headline` | Instrument Sans | 52 / 56 | 700 | 100% | -0.03em | The one headline of a product page |
 | `title` | Instrument Sans | 40 / 43 | 600 | 100% | -0.022em | The title of a page |
 | `title-long` | Instrument Sans | 30 / 38 | 600 | 100% | -0.012em | The title of a page that is read |
 | `heading` | Instrument Sans | 24 / 28 | 600 | 100% | -0.012em | A section |

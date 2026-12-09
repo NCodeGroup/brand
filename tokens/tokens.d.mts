@@ -265,7 +265,7 @@ export declare const font: {
 
 /** The type roles, every value resolved: the fields of a CSS style object. */
 export declare const type: {
-  /** the one headline of a landing page */
+  /** the one headline of a product page */
   readonly headline: {
     readonly fontFamily: readonly string[];
     readonly fontSize: string;
