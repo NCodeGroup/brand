@@ -126,9 +126,10 @@ access acting against the repository, and a vulnerability in Node.js, the GitHub
   ([ADR-0005](decisions/project-template/0005-the-default-branch-accepts-changes-only-through-pull-requests.md),
   [ADR-0014](decisions/project-template/0014-every-pull-request-discussion-is-remediated-and-replied-to-before-it-merges.md)).
   NCode Review reviews each pull request and approves a clean one, and a maintainer merges it once CI passes: as of
-  2026-11-29 the `Protect main` ruleset requires CI's `build-and-test` check, reported by GitHub Actions, to pass on
-  a branch that is up to date with `main`, as
-  [ADR-0005](decisions/project-template/0005-the-default-branch-accepts-changes-only-through-pull-requests.md) says.
+  2026-12-10 the `Protect main` ruleset has a merge queue that merges one pull request at a time, and its required
+  checks, reported by GitHub Actions, run on each pull request in the queue, as
+  [ADR-0904](decisions/project-template/0904-a-public-repository-merges-through-a-merge-queue-and-a-high-churn-file-takes-the-paved-path.md)
+  says.
 - **Dependencies:** pinned, and moved by reviewed updates
   ([ADR-0008](decisions/project-template/0008-external-inputs-are-pinned-and-kept-current.md)) that wait three days for
   a new version ([ADR-0009](decisions/project-template/0009-new-dependency-versions-wait-a-cooldown.md)). Dependabot
