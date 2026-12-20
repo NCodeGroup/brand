@@ -44,5 +44,5 @@ path, and its `Content-Security-Policy` names `'self'` alone, which is whatever 
 
 ## References
 
-- [ADR-1010](1010-the-guide-and-the-specimens-are-published-on-github-pages-from-committed-files.md)
+- [ADR-1010](1010-the-guide-and-the-specimens-are-published-on-github-pages-from-committed-files.md): The guide and the specimens are published on GitHub Pages from committed files
 - `.github/workflows/pages.yml`
