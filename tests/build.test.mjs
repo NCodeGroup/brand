@@ -226,7 +226,7 @@ describe('build.mjs', () => {
   test('every url() in the stylesheets names a file the release carries beside them', () => {
     const manifest = JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8'));
     const named = [];
-    for (const sheet of ['css/base.css', 'css/fonts.css', 'css/starlight.css']) {
+    for (const sheet of ['css/base.css', 'css/fonts.css', 'css/reference.css', 'css/starlight.css']) {
       const css = readFileSync(join(ROOT, sheet), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
       for (const m of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) named.push(join(dirname(sheet), m[1]).split('\\').join('/'));
     }

@@ -28,7 +28,7 @@ describe('custom properties', () => {
     assert.deepEqual([...declared(read('tokens/tokens.static.css'))].sort(), [...tokenProps].sort());
   });
 
-  const sheets = ['css/base.css', 'css/starlight.css', 'specimens/foundations.css'];
+  const sheets = ['css/base.css', 'css/reference.css', 'css/starlight.css', 'specimens/foundations.css'];
   for (const sheet of sheets) {
     test(`${sheet}: every var() names a token or a property the same stylesheet declares, and every own property is --nc-`, () => {
       const css = read(sheet);
@@ -50,7 +50,7 @@ describe('custom properties', () => {
     // A name that ends in a hyphen is a family, such as --nc-color- in "--nc-color-*" or "--nc-type-<role>".
     const known = new Set([...tokenProps, ...declared(read('css/base.css'))]);
     const texts = [];
-    for (const file of ['tokens/tokens.css', 'tokens/tokens.static.css', 'css/base.css', 'css/fonts.css', 'css/starlight.css']) {
+    for (const file of ['tokens/tokens.css', 'tokens/tokens.static.css', 'css/base.css', 'css/fonts.css', 'css/reference.css', 'css/starlight.css']) {
       texts.push(...(read(file).match(/\/\*[\s\S]*?\*\//g) ?? []).map((comment) => [file, comment]));
     }
     for (const file of ['tokens/tokens.mjs', 'tokens/tokens.d.mts', 'tokens/derive.mjs', 'tokens/derive.d.mts']) {

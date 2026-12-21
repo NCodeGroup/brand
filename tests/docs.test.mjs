@@ -1,5 +1,6 @@
 // The guide and the specimens: every relative link and image resolves, every custom property and class the guide names
 // exists, and each specimen's icons, styles and scripts resolve inside the repository, with no request to another origin.
+// A reference specimen writes only the classes of the stylesheets it loads.
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -34,7 +35,7 @@ describe('links', () => {
 });
 
 describe('names in the guide', () => {
-  const base = read('css/base.css');
+  const base = `${read('css/base.css')}${read('css/reference.css')}`;
   const declared = new Set([...`${read('tokens/tokens.css')}${base}`.matchAll(/(--nc-[\w-]+):/g)].map((m) => m[1]));
   // A decision record keeps the names of its day: it may name a token that 1027 lists as going, which no file declares.
   const record = read('docs/decisions/1027-the-tokens-only-the-instrument-grammar-used-are-retired.md');
@@ -59,7 +60,7 @@ describe('names in the guide', () => {
     assert.deepEqual([...named].filter((name) => !declared.has(name)), []);
   });
 
-  test('every class the guide names is a class of css/base.css, a modifier written short included', () => {
+  test('every class the guide names is a class of css/base.css or css/reference.css, a modifier written short included', () => {
     const named = new Set();
     for (const file of markdown.filter((f) => f.startsWith('guidelines/'))) {
       for (const line of read(file).split('\n')) {
@@ -78,6 +79,26 @@ describe('names in the guide', () => {
     assert.deepEqual([...named].filter((name) => !new RegExp(`\\.${name}(?![\\w-])`).test(base)), []);
   });
 
+  test('the components guide names every class of css/reference.css, in its section on an API reference page', () => {
+    const guide = read('guidelines/06-components.md');
+    const section = guide.slice(guide.indexOf('## An API Reference Page'), guide.indexOf('## The Rest of the Kit'));
+    assert.ok(section.length > 1000);
+    const classes = new Set([...read('css/reference.css').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.(ref[\w-]*)/g)].map((m) => m[1]));
+    assert.ok(classes.size >= 15, `${classes.size} classes`);
+    // As in the test above, a modifier written short, `--obsolete`, takes the block of the class before it.
+    const named = new Set();
+    for (const line of section.split('\n')) {
+      let block = null;
+      for (const [, name] of line.matchAll(/`(\.[a-z][\w-]*|--(?!nc-)[a-z][\w-]*)`/g)) {
+        if (name.startsWith('.')) {
+          named.add(name.slice(1));
+          block = name.slice(1).split('--')[0];
+        } else if (block) named.add(`${block}${name}`);
+      }
+    }
+    assert.deepEqual([...classes].filter((name) => !named.has(name)), []);
+  });
+
   test('no npm package or scope is named @ncode', () => {
     for (const file of [...markdown, 'package.json']) assert.doesNotMatch(read(file), /@ncode\//, file);
     assert.equal(readJson('package.json').name, '@ncodegroup/brand');
@@ -92,8 +113,8 @@ describe('names in the guide', () => {
 describe('specimens', () => {
   const pages = readdirSync(join(ROOT, 'specimens')).filter((n) => n.endsWith('.html'));
 
-  test('there are nine scenes', () => {
-    assert.deepEqual(pages.sort(), ['consent', 'console', 'docs', 'foundations', 'hero', 'product', 'settings', 'signin', 'states'].map((n) => `${n}.html`));
+  test('there are twelve scenes', () => {
+    assert.deepEqual(pages.sort(), ['consent', 'console', 'docs', 'foundations', 'hero', 'product', 'reference-extensions', 'reference-namespace', 'reference', 'settings', 'signin', 'states'].map((n) => `${n}.html`));
   });
 
   for (const page of pages) {
@@ -108,6 +129,22 @@ describe('specimens', () => {
       assert.deepEqual(loads.filter((t) => !existsSync(join(ROOT, 'specimens', t.split('?')[0]))), []);
       assert.doesNotMatch(html, /\sstyle="/, 'an inline style, which the Content-Security-Policy refuses');
       assert.ok(html.includes(`<meta http-equiv="Content-Security-Policy" content="${META_CSP}">`), 'the policy, stated for a host that sends no header');
+    });
+  }
+
+  // The previous page's link needs no rule of its own: it takes the first column of .pagenav, as in docs.html.
+  const unstyled = new Set(['pagenav__link--prev']);
+  for (const page of ['reference-namespace.html', 'reference.html', 'reference-extensions.html']) {
+    test(`${page}: every class it writes is a class of a stylesheet it loads`, () => {
+      const html = read(`specimens/${page}`);
+      const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
+      assert.ok(sheets.includes('../css/reference.css'), `${page} loads no css/reference.css`);
+      const css = sheets.map((href) => read(join('specimens', href))).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+      const classes = new Set([...html.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean));
+      assert.ok(classes.size > 50, `${page}: ${classes.size} classes`);
+      const defined = (name) => new RegExp(`\\.${name.replace(/[^\w-]/g, '\\$&')}(?![\\w-])`).test(css);
+      const missing = [...classes].filter((name) => !unstyled.has(name) && !defined(name));
+      assert.deepEqual(missing, [], `${page} writes classes no stylesheet it loads defines`);
     });
   }
 

@@ -1,6 +1,6 @@
 # 1004. A rename is a major version, and a value change is never a patch
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 1033: a class of css/reference.css is versioned as a class of css/base.css)
 - **Date:** 2026-11-16
 - **Deciders:** NCode Group
 

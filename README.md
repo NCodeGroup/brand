@@ -24,7 +24,7 @@ release's archive, once the GitHub CLI has verified its build provenance, and ch
 | Folder | What it is |
 |---|---|
 | [tokens/](tokens/) | `tokens.css`, `tokens.static.css`, `tokens.json` (Design Tokens 2025.10) with `tokens.resolver.json`, its themes as a resolver modifier, `tokens.mjs` and the tenant derivation, `derive.mjs` |
-| [css/](css/) | `base.css`, the element and component styles; `fonts.css`; `starlight.css`, for a Starlight site |
+| [css/](css/) | `base.css`, the element and component styles; `fonts.css`; `reference.css`, the parts of an API reference page; `starlight.css`, for a Starlight site |
 | [fonts/](fonts/) | Instrument Sans and Martian Mono, with their licenses |
 | [brace/](brace/) | The brace as SVG masks and as path data |
 | [icons/](icons/) | NCode's icons and a restyled Lucide subset: one SVG each, a sprite, path data and Lucide's license |
@@ -36,7 +36,7 @@ release's archive, once the GitHub CLI has verified its build provenance, and ch
 | [vendoring/](vendoring/vendor-brand.mjs) | The script a consumer copies to verify, vendor and check a release's files |
 | [guidelines/](guidelines/README.md) | The guide |
 | [guide/](guide/index.html) | The guide as web pages, which build.mjs renders from guidelines/ for the site |
-| [specimens/](specimens/) | Nine pages built on the generated files alone |
+| [specimens/](specimens/) | Twelve pages built on the generated files alone |
 | [src/](src/) | The sources: the tokens, the stylesheets, the fonts and the Lucide icons with their locks, NCode's icons, the marks' geometry |
 
 Every file in `tokens/`, `css/`, `fonts/`, `brace/`, `icons/`, `logo/`, `mui/`, `syntax/`, `email/`, `slides/` and `guide/`, and `manifest.json`

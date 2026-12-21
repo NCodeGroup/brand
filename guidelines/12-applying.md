@@ -21,6 +21,13 @@ origin, and nothing needs an inline style. The [specimens](../specimens/) are bu
 `data-theme="light"` or `"dark"` on the root to pin a theme, and `--nc-brand` with `data-brand="tenant"` for a tenant's
 color.
 
+A page of an API's reference also takes `css/reference.css`, loaded after `css/base.css`, and writes the markup of the
+[API reference page](06-components.md#an-api-reference-page) on the documentation scene:
+
+```html
+<link rel="stylesheet" href="brand/css/reference.css">
+```
+
 ## A Documentation Site on Starlight
 
 Take `tokens/tokens.css`, `css/fonts.css` with `fonts/`, and `css/starlight.css`, and name them in Starlight's
@@ -49,6 +56,11 @@ does there: the site bar from edge to edge, the navigation a rail at the window'
 headings a rail at its end, the text column midway between them, and nothing that caps the frame or frames the text.
 Give a hero with no image one column: Starlight keeps a second column for the image whether or not the page has one,
 which leaves a headline about 490 pixels beside a sidebar.
+
+A page of an API's reference on Starlight also names `css/reference.css` in `customCss`, after `css/starlight.css`,
+and its renderer writes the markup of the [API reference page](06-components.md#an-api-reference-page). Starlight has
+no `.wide`: in the toolchain's own rules, start a list, a table and a declaration one bleed before the text, as its
+listings do.
 
 Starlight draws inline code on `--sl-color-bg-inline-code`, which `css/starlight.css` sets to `--nc-color-code-tint`,
 and gives it no border. Keep it so in the toolchain's rules: [inline code](03-typography.md#in-running-text) has a
@@ -233,7 +245,7 @@ Take files from one tagged release, and prove in your own gate that they did not
 
    ```json
    {
-     "version": "0.28.0",
+     "version": "0.29.0",
      "files": {
        "vendor-brand.mjs": { "source": "vendoring/vendor-brand.mjs", "sha256": "" },
        "src/brand/tokens/tokens.css": { "source": "tokens/tokens.css", "sha256": "" },
@@ -250,10 +262,10 @@ Take files from one tagged release, and prove in your own gate that they did not
    }
    ```
 
-3. Run `node vendor-brand.mjs --update 0.28.0`. It needs the [GitHub CLI](https://cli.github.com), `gh`, signed in
-   with `gh auth login`, or with `GH_TOKEN` in CI. It downloads the release's archive, `brand-0.28.0.tar.gz`, from
-   the GitHub release `v0.28.0`, and has `gh attestation verify` prove its build provenance: signed by
-   [publish.yml](../.github/workflows/publish.yml) for the tag `v0.28.0` on a GitHub-hosted runner. It refuses the
+3. Run `node vendor-brand.mjs --update 0.29.0`. It needs the [GitHub CLI](https://cli.github.com), `gh`, signed in
+   with `gh auth login`, or with `GH_TOKEN` in CI. It downloads the release's archive, `brand-0.29.0.tar.gz`, from
+   the GitHub release `v0.29.0`, and has `gh attestation verify` prove its build provenance: signed by
+   [publish.yml](../.github/workflows/publish.yml) for the tag `v0.29.0` on a GitHub-hosted runner. It refuses the
    archive unless the attestation names its SHA-256, its `manifest.json` is that version, and it holds every file
    the manifest lists, at the manifest's size and SHA-256, and nothing else. Only then does it write the files and
    pin each hash in the lock. A release never changes, so once the lock pins a version, it refuses a file of that
@@ -267,4 +279,4 @@ request: a value change shows there, line by line. [Versions and license](14-ver
 kind of version number means.
 
 To check an archive yourself, run
-`gh attestation verify brand-0.28.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml`.
+`gh attestation verify brand-0.29.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml`.

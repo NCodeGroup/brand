@@ -32,7 +32,7 @@
   </a>
 
   <div class="sitebar__tools">
-    <span class="sitebar__version"><span class="vh">Version </span>v0.28.0</span>
+    <span class="sitebar__version"><span class="vh">Version </span>v0.29.0</span>
     <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
@@ -79,6 +79,7 @@
       <ul class="navgroup__list">
         <li><a class="navgroup__link" href="../specimens/foundations.html">Foundations</a></li>
         <li><a class="navgroup__link" href="../specimens/docs.html">Documentation</a></li>
+        <li><a class="navgroup__link" href="../specimens/reference.html">API reference</a></li>
         <li><a class="navgroup__link" href="../specimens/hero.html">Landing</a></li>
         <li><a class="navgroup__link" href="../specimens/product.html">Product</a></li>
         <li><a class="navgroup__link" href="../specimens/signin.html">Sign-in</a></li>
@@ -93,10 +94,11 @@
   <main class="docs__main" id="content">
     <article class="prose">
 <h1 id="6-components">6. Components</h1>
-<p>Each part has one rule. The rule decides; the examples only illustrate it. Every class here is in <code>css/base.css</code>, and
-<a class="link" href="../specimens/foundations.html">specimens/foundations.html</a> shows each one in its states. This is the look of a part
-and when to use it, not an API: a product that builds on a framework, such as Material UI, draws the same parts with
-its own components (<a class="link" href="12-applying.html">Applying it</a>).</p>
+<p>Each part has one rule. The rule decides; the examples only illustrate it. Every class here is in <code>css/base.css</code>,
+except those of <a class="link" href="#an-api-reference-page">an API reference page</a>, which are in <code>css/reference.css</code>, and
+<a class="link" href="../specimens/foundations.html">specimens/foundations.html</a> shows each of the others in its states. This is the look of
+a part and when to use it, not an API: a product that builds on a framework, such as Material UI, draws the same parts
+with its own components (<a class="link" href="12-applying.html">Applying it</a>).</p>
 <h2 id="keys-and-wells">Keys and Wells</h2>
 <p>A key is anything pressed; a well is anything filled. Classes <code>.key</code> and <code>.well</code>.</p>
 <ul>
@@ -207,6 +209,68 @@ and its head is in sentence case.</li>
 A product page keeps the screen of its lattice and the engraved kind of its boundaries
 (<a class="link" href="05-layout.html#landing-and-product-pages">Landing and Product Pages</a>).</li>
 </ul>
+<h2 id="an-api-reference-page">An API Reference Page</h2>
+<p>A page of a .NET API's reference is a documentation page: the documentation scene's frame, head, text and listings,
+with the parts below for what only a reference holds. They are in <code>css/reference.css</code>, which reads
+<code>tokens/tokens.css</code> alone and loads after the surface's own stylesheet, such as <code>css/base.css</code>, so a renderer writes
+markup for its classes and sets no style of its own
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1033-the-brand-ships-api-reference-pages-as-a-stylesheet-and-a-class-contract.md">the decision</a>).
+<a class="link" href="../specimens/reference-namespace.html">specimens/reference-namespace.html</a> shows a namespace page,
+<a class="link" href="../specimens/reference.html">specimens/reference.html</a> a type page and
+<a class="link" href="../specimens/reference-extensions.html">specimens/reference-extensions.html</a> a static class of extension blocks.</p>
+<div class="tableframe wide"><table class="table">
+<thead><tr><th scope="col">Part</th><th scope="col">Classes</th><th scope="col">Use it for</th></tr></thead>
+<tbody>
+<tr><td>Kind</td><td><code>.refkind</code></td><td>The kind after a name, in the text's secondary ink: "class", "static property"</td></tr>
+<tr><td>Marker</td><td><code>.refmark</code>, <code>--obsolete</code>, <code>--experimental</code></td><td>An obsolete or experimental type or member: its word at weight 600, in the warning or the info text ink</td></tr>
+<tr><td>Facts</td><td><code>.refmeta</code>, <code>.refmeta__item</code></td><td>A term and its value on one line, under the title: namespace, package, base type, source and guide</td></tr>
+<tr><td>Declaration</td><td><code>.refdecl</code>, <code>.line</code>, <code>.tk-k</code>, <code>.tk-t</code>, <code>.tk-c</code>, <code>.tk-n</code>, <code>.tk-p</code></td><td>The declaration as C# writes it, a quiet listing in the <code>code-*</code> roles that wraps instead of scrolling: a <code>.line</code> for each line, and in it a listing's code classes, <code>.tk-k</code> for a keyword, <code>.tk-t</code> for a type or a member, <code>.tk-c</code> for a comment, <code>.tk-n</code> for a literal and <code>.tk-p</code> for the rest</td></tr>
+<tr><td>List</td><td><code>.reflist</code>, <code>.reflist__entry</code>, <code>.reflist__name</code>, <code>.reflist__from</code>, <code>.reflist__summary</code></td><td>Names, each with its summary, on hairlines: the types of a namespace, and the extensions for a type</td></tr>
+<tr><td>Table</td><td><code>.reftable</code></td><td>Names with their type and description, without a frame: type parameters, parameters, a receiver, exceptions</td></tr>
+<tr><td>Member</td><td><code>.refmember</code>, <code>.refmember__source</code></td><td>A member's heading, with the link to its source lines at the end of the line</td></tr>
+<tr><td>Part of a member</td><td><code>.refpart</code></td><td>A small heading in sentence case: "Parameters", "Returns", "Exceptions", "Example"</td></tr>
+</tbody>
+</table></div>
+<p>A namespace page has its name and <code>.refkind</code> "namespace" as its title, its summary as the first paragraph, and its
+package in <code>.refmeta</code>. Then one section for each kind that it holds, in this order: classes, structs, interfaces,
+enums, delegates. Each section is a <code>.reflist</code> of its types in alphabetical order, each name a link to its page with
+its summary beside it, and a <code>.refmark</code> after the name of a type that is obsolete or experimental.</p>
+<p>A type page, for a class, a struct, an interface, a record, an enum or a delegate, has these parts in this order:</p>
+<ol>
+<li><em>The title.</em> The name with its type parameters, <code>SecureBuffer&lt;T&gt;</code>, then its <code>.refkind</code>, then a <code>.refmark</code> when it
+is obsolete or experimental. The summary is the first paragraph, and <code>.refmeta</code> holds the namespace, the package,
+the type it derives from, its source file and the guide page that explains it. A .NET type it names links to its
+page on learn.microsoft.com.</li>
+<li><em>The declaration.</em> In a <code>.refdecl</code>: the attributes on lines of their own, the modifiers, the name, the base type
+and the interfaces, then each constraint on a line of its own, indented four spaces. Each type in it links to its
+page. The text under it says what an obsolete or experimental marker means: what to use, or which warning the
+compiler gives.</li>
+<li><em>The type parameters,</em> in a <code>.reftable</code>, then the remarks, then an example in a <code>.listing</code>.</li>
+<li><em>The members, one section for each kind,</em> in this order: constructors, fields, properties, indexers, methods,
+events, operators. An enum lists its values in a <code>.reftable</code> instead; a delegate has its parameters and return
+value as a method does.</li>
+<li><em>The extensions.</em> A <code>.reflist</code> of the members that other types declare for this one, each linked to where it is
+declared, the declaring type in <code>.reflist__from</code> under its name.</li>
+</ol>
+<p>Each member has a <code>.refmember</code> heading, its name and parameter types as C# calls it, <code>Slice(int, int)</code>, with its
+<code>.refmark</code> and <code>.refmember__source</code>, the link to the lines that declare it. Its summary follows, then its <code>.refdecl</code>,
+then its parts, each under a <code>.refpart</code>, in this order: "Parameters" in a <code>.reftable</code> of name, type and description,
+"Property value" or "Returns" as a sentence that starts with the type, "Exceptions" in a <code>.reftable</code> of exception and
+the condition that throws it, and "Example" in a <code>.listing</code>. Each overload is a member of its own, in the order of its
+parameter count. A part a member doesn't have is left out, never written as "None".</p>
+<p>A static class that holds C# 14 extension blocks has one section for each block, titled "Extensions for" and the
+receiver's type. The section starts with a sentence that says what the members are called on, then the block's
+<code>.refdecl</code> as declared, <code>extension&lt;T&gt;(SecureBuffer&lt;T&gt; buffer) where T : unmanaged</code>, then its receiver in a <code>.reftable</code>
+with the receiver's own summary. Its members follow as a type's do, a method, a property, a static member or an
+operator alike, with the kind in a <code>.refkind</code> after each name, since one block holds several kinds.</p>
+<ul>
+<li><em>Rule.</em> A list, a table and a declaration start one bleed before the text, as a listing does: on the documentation
+scene, give each <code>.wide</code>, a table inside a <code>.tableframe</code>. On a phone a declaration with <code>.wide</code> runs from edge to
+edge, as a listing does. A link in the facts, a list or a table is the brand as text, underlined; a type in a
+declaration keeps the declaration's ink and is underlined.</li>
+<li><em>Don't.</em> Don't draw a member as a card, a badge or a pill, and don't set a kind or a marker in capitals or on a
+tint: the word says the state, so its color never works alone.</li>
+</ul>
 <h2 id="the-rest-of-the-kit">The Rest of the Kit</h2>
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">Part</th><th scope="col">Classes</th><th scope="col">Use it for</th></tr></thead>
@@ -233,6 +297,7 @@ A product page keeps the screen of its lattice and the engraved kind of its boun
         <li><a class="toc__link" href="#a-clients-settings">A Client's Settings</a></li>
         <li><a class="toc__link" href="#hazard-tape">Hazard Tape</a></li>
         <li><a class="toc__link" href="#on-a-page-that-is-read">On a Page That Is Read</a></li>
+        <li><a class="toc__link" href="#an-api-reference-page">An API Reference Page</a></li>
         <li><a class="toc__link" href="#the-rest-of-the-kit">The Rest of the Kit</a></li>
       </ol>
     </aside>

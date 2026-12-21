@@ -50,6 +50,7 @@ Every path is from the root of a release. Keep the release's folders side by sid
 |---|---|
 | A page in plain HTML and CSS | `tokens/tokens.css`, `css/fonts.css` with `fonts/`, `css/base.css` with `brace/` |
 | A documentation site on Starlight | `tokens/tokens.css`, `css/fonts.css` with `fonts/`, `css/starlight.css` |
+| The pages of an API's reference | `css/reference.css` too, after the page's own stylesheet, as [Components](06-components.md#an-api-reference-page) says |
 | Code blocks highlighted by Expressive Code | `syntax/instrument-screen.json`, on a page that loads `tokens/tokens.css` |
 | A quiet listing highlighted by Expressive Code, on a page that is read | `syntax/instrument-code.json`, on a page that loads `tokens/tokens.css` |
 | A Material UI application | `mui/instrument.json`, `tokens/tokens.mjs`, `tokens/derive.mjs`, `css/fonts.css` with `fonts/` |

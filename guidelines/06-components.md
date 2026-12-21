@@ -1,9 +1,10 @@
 # 6. Components
 
-Each part has one rule. The rule decides; the examples only illustrate it. Every class here is in `css/base.css`, and
-[specimens/foundations.html](../specimens/foundations.html) shows each one in its states. This is the look of a part
-and when to use it, not an API: a product that builds on a framework, such as Material UI, draws the same parts with
-its own components ([Applying it](12-applying.md)).
+Each part has one rule. The rule decides; the examples only illustrate it. Every class here is in `css/base.css`,
+except those of [an API reference page](#an-api-reference-page), which are in `css/reference.css`, and
+[specimens/foundations.html](../specimens/foundations.html) shows each of the others in its states. This is the look of
+a part and when to use it, not an API: a product that builds on a framework, such as Material UI, draws the same parts
+with its own components ([Applying it](12-applying.md)).
 
 ## Keys and Wells
 
@@ -123,6 +124,70 @@ in the documentation scene, `.docs__frame`, and [specimens/docs.html](../specime
 - *Don't.* Don't put a lamp, a plate, a screen or an engraved name on a page that is read, except the index's name.
   A product page keeps the screen of its lattice and the engraved kind of its boundaries
   ([Landing and Product Pages](05-layout.md#landing-and-product-pages)).
+
+## An API Reference Page
+
+A page of a .NET API's reference is a documentation page: the documentation scene's frame, head, text and listings,
+with the parts below for what only a reference holds. They are in `css/reference.css`, which reads
+`tokens/tokens.css` alone and loads after the surface's own stylesheet, such as `css/base.css`, so a renderer writes
+markup for its classes and sets no style of its own
+([the decision](../docs/decisions/1033-the-brand-ships-api-reference-pages-as-a-stylesheet-and-a-class-contract.md)).
+[specimens/reference-namespace.html](../specimens/reference-namespace.html) shows a namespace page,
+[specimens/reference.html](../specimens/reference.html) a type page and
+[specimens/reference-extensions.html](../specimens/reference-extensions.html) a static class of extension blocks.
+
+| Part | Classes | Use it for |
+|---|---|---|
+| Kind | `.refkind` | The kind after a name, in the text's secondary ink: "class", "static property" |
+| Marker | `.refmark`, `--obsolete`, `--experimental` | An obsolete or experimental type or member: its word at weight 600, in the warning or the info text ink |
+| Facts | `.refmeta`, `.refmeta__item` | A term and its value on one line, under the title: namespace, package, base type, source and guide |
+| Declaration | `.refdecl`, `.line`, `.tk-k`, `.tk-t`, `.tk-c`, `.tk-n`, `.tk-p` | The declaration as C# writes it, a quiet listing in the `code-*` roles that wraps instead of scrolling: a `.line` for each line, and in it a listing's code classes, `.tk-k` for a keyword, `.tk-t` for a type or a member, `.tk-c` for a comment, `.tk-n` for a literal and `.tk-p` for the rest |
+| List | `.reflist`, `.reflist__entry`, `.reflist__name`, `.reflist__from`, `.reflist__summary` | Names, each with its summary, on hairlines: the types of a namespace, and the extensions for a type |
+| Table | `.reftable` | Names with their type and description, without a frame: type parameters, parameters, a receiver, exceptions |
+| Member | `.refmember`, `.refmember__source` | A member's heading, with the link to its source lines at the end of the line |
+| Part of a member | `.refpart` | A small heading in sentence case: "Parameters", "Returns", "Exceptions", "Example" |
+
+A namespace page has its name and `.refkind` "namespace" as its title, its summary as the first paragraph, and its
+package in `.refmeta`. Then one section for each kind that it holds, in this order: classes, structs, interfaces,
+enums, delegates. Each section is a `.reflist` of its types in alphabetical order, each name a link to its page with
+its summary beside it, and a `.refmark` after the name of a type that is obsolete or experimental.
+
+A type page, for a class, a struct, an interface, a record, an enum or a delegate, has these parts in this order:
+
+1. *The title.* The name with its type parameters, `SecureBuffer<T>`, then its `.refkind`, then a `.refmark` when it
+   is obsolete or experimental. The summary is the first paragraph, and `.refmeta` holds the namespace, the package,
+   the type it derives from, its source file and the guide page that explains it. A .NET type it names links to its
+   page on learn.microsoft.com.
+2. *The declaration.* In a `.refdecl`: the attributes on lines of their own, the modifiers, the name, the base type
+   and the interfaces, then each constraint on a line of its own, indented four spaces. Each type in it links to its
+   page. The text under it says what an obsolete or experimental marker means: what to use, or which warning the
+   compiler gives.
+3. *The type parameters,* in a `.reftable`, then the remarks, then an example in a `.listing`.
+4. *The members, one section for each kind,* in this order: constructors, fields, properties, indexers, methods,
+   events, operators. An enum lists its values in a `.reftable` instead; a delegate has its parameters and return
+   value as a method does.
+5. *The extensions.* A `.reflist` of the members that other types declare for this one, each linked to where it is
+   declared, the declaring type in `.reflist__from` under its name.
+
+Each member has a `.refmember` heading, its name and parameter types as C# calls it, `Slice(int, int)`, with its
+`.refmark` and `.refmember__source`, the link to the lines that declare it. Its summary follows, then its `.refdecl`,
+then its parts, each under a `.refpart`, in this order: "Parameters" in a `.reftable` of name, type and description,
+"Property value" or "Returns" as a sentence that starts with the type, "Exceptions" in a `.reftable` of exception and
+the condition that throws it, and "Example" in a `.listing`. Each overload is a member of its own, in the order of its
+parameter count. A part a member doesn't have is left out, never written as "None".
+
+A static class that holds C# 14 extension blocks has one section for each block, titled "Extensions for" and the
+receiver's type. The section starts with a sentence that says what the members are called on, then the block's
+`.refdecl` as declared, `extension<T>(SecureBuffer<T> buffer) where T : unmanaged`, then its receiver in a `.reftable`
+with the receiver's own summary. Its members follow as a type's do, a method, a property, a static member or an
+operator alike, with the kind in a `.refkind` after each name, since one block holds several kinds.
+
+- *Rule.* A list, a table and a declaration start one bleed before the text, as a listing does: on the documentation
+  scene, give each `.wide`, a table inside a `.tableframe`. On a phone a declaration with `.wide` runs from edge to
+  edge, as a listing does. A link in the facts, a list or a table is the brand as text, underlined; a type in a
+  declaration keeps the declaration's ink and is underlined.
+- *Don't.* Don't draw a member as a card, a badge or a pill, and don't set a kind or a marker in capitals or on a
+  tint: the word says the state, so its color never works alone.
 
 ## The Rest of the Kit
 

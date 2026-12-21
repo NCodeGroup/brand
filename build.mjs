@@ -118,7 +118,7 @@ function generate(model, version, icons) {
   text('tokens/derive.d.mts', deriveTypes(model, version));
   text('tokens/derive.vectors.json', json(vectors(model, version)));
 
-  for (const name of ['base.css', 'fonts.css', 'starlight.css']) text(`css/${name}`, cssHeader(name, version) + read(`src/css/${name}`));
+  for (const name of ['base.css', 'fonts.css', 'reference.css', 'starlight.css']) text(`css/${name}`, cssHeader(name, version) + read(`src/css/${name}`));
 
   const lock = JSON.parse(read('src/fonts/fonts.lock.json'));
   const locked = new Set(['fonts.lock.json']);

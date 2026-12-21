@@ -489,3 +489,88 @@ describe('inline code', () => {
     }
   });
 });
+
+describe('the reference stylesheet', () => {
+  const all = rules(read('css/reference.css'));
+  const top = all.filter((r) => !r.at.length);
+  const color = (value) => /^var\(--nc-color-([\w-]+)\)$/.exec(value ?? '')?.[1];
+  /** Whether a color role follows a tenant's color: its rule reads the brand, or a role that does. */
+  const tenant = (name) => {
+    const rule = JSON.stringify(m.colorByName.get(name).rule);
+    return /\{(brand|secondary)\}/.test(rule) || [...rule.matchAll(/\{color\.([\w-]+)\}/g)].some(([, ref]) => tenant(ref));
+  };
+
+  test('styles only its own classes: every selector starts with a class named .ref', () => {
+    const selectors = all.flatMap((r) => r.selector.split(',').map((s) => s.trim()));
+    assert.ok(selectors.length > 30, `${selectors.length} selectors`);
+    assert.deepEqual(selectors.filter((s) => !/^\.ref[a-z]*(?:__[a-z]+)?(?:--[a-z]+)?$/.test(s.split(/[\s:>+~]/)[0])), []);
+  });
+
+  test('every ink it sets is a pairing the gate measures for every brand, in both themes, on the ground it stands on', () => {
+    const decl = find(top, '.refdecl')[0].declarations;
+    assert.equal(decl.background, 'var(--nc-color-code-surface)');
+    assert.equal(decl.border, 'var(--nc-border-hair) solid var(--nc-color-code-border)');
+    let inks = 0;
+    for (const { selector, declarations } of all) {
+      const fg = color(declarations.color);
+      if (!fg) continue;
+      // A declaration and what it holds stand on code-surface; every other part stands on the sheet of a read page.
+      const bg = selector.startsWith('.refdecl') ? 'code-surface' : 'sheet';
+      const measured = PAIRINGS.find((p) => p.fg === fg && p.bg === bg && p.need >= TEXT && p.anyColor && p.themes.includes('light') && p.themes.includes('dark'));
+      assert.ok(measured, `${selector}: ${fg} on ${bg} is no pairing the gate measures at ${TEXT} to 1`);
+      assert.ok(measured.brand || !tenant(fg), `${fg} on ${bg} is measured for NCode Blue alone`);
+      inks += 1;
+    }
+    assert.ok(inks >= 10, `${inks} inks`);
+  });
+
+  test("a declaration is a quiet listing in the code role that wraps, in the colors of a read page's listing", () => {
+    assert.equal(find(top, '.refdecl')[0].declarations.font, 'var(--nc-type-code)');
+    assert.equal(find(top, '.refdecl .line')[0].declarations['white-space'], 'pre-wrap');
+    const base = rules(read('css/base.css')).filter((r) => !r.at.length);
+    for (const token of ['k', 't', 'c', 'n', 'p']) {
+      assert.equal(find(top, `.refdecl .tk-${token}`)[0].declarations.color, find(base, `.listing .tk-${token}`)[0].declarations.color, `.tk-${token}`);
+    }
+  });
+
+  test('is flat and calm: no shadow, nothing moved, nothing in capitals, and no size of its own on a phone', () => {
+    for (const { selector, declarations } of all) {
+      assert.ok(!declarations['box-shadow'] && !declarations.transform, selector);
+      assert.notEqual(declarations['text-transform'], 'uppercase', selector);
+    }
+    const phone = all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
+    assert.ok(phone.length > 3);
+    for (const r of phone) assert.ok(!r.declarations['font-size'] && !r.declarations.font, r.selector);
+  });
+
+  test('on a phone a declaration that starts one bleed before the text runs to the window edge, as a listing does', () => {
+    const phone = all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
+    const declarations = find(phone, '.refdecl:is(.wide)')[0].declarations;
+    assert.equal(declarations['margin-inline-end'], 'calc(var(--nc-bleed) * -1)');
+    assert.equal(declarations['border-inline'], '0');
+    assert.equal(declarations['border-radius'], '0');
+  });
+
+  test('on a phone each row of a table of names is a short list, under a head hidden from sight but still read', () => {
+    const phone = all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
+    // What a selector takes on a phone: its rules in the block, merged in order, as the cascade merges them.
+    const on = (selector) => Object.assign({}, ...find(phone, selector).map((r) => r.declarations));
+    for (const selector of ['.reftable', '.reftable tbody', '.reftable tr', '.reftable th', '.reftable td']) {
+      assert.equal(on(selector).display, 'block', selector);
+    }
+    assert.deepEqual(on('.reftable thead'), { position: 'absolute', width: '1px', height: '1px', margin: '-1px', overflow: 'hidden', 'clip-path': 'inset(50%)' });
+    assert.equal(on('.reftable tr').padding, '0.75rem var(--nc-bleed)');
+    assert.equal(on('.reftable tr')['border-bottom'], 'var(--nc-border-hair) solid var(--nc-color-border)');
+    assert.equal(on('.reftable tbody tr:last-child')['border-bottom'], '0');
+    for (const selector of ['.reftable th', '.reftable td']) {
+      assert.equal(on(selector).padding, '0', selector);
+      assert.equal(on(selector).border, '0', selector);
+    }
+    assert.equal(on('.reftable td')['margin-top'], 'var(--nc-space-1)');
+  });
+
+  test('on a phone a list entry is one column, its summary under its name', () => {
+    const phone = all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
+    assert.equal(find(phone, '.reflist__entry')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
+  });
+});
