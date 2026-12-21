@@ -141,7 +141,7 @@ markup for its classes and sets no style of its own
 | Kind | `.refkind` | The kind after a name, in the text's secondary ink: "class", "static property" |
 | Marker | `.refmark`, `--obsolete`, `--experimental` | An obsolete or experimental type or member: its word at weight 600, in the warning or the info text ink |
 | Facts | `.refmeta`, `.refmeta__item` | A term and its value on one line, under the title: namespace, package, base type, source and guide |
-| Declaration | `.refdecl` | The declaration as C# writes it, a quiet listing in the `code-*` roles that wraps instead of scrolling |
+| Declaration | `.refdecl`, `.line`, `.tk-k`, `.tk-t`, `.tk-c`, `.tk-n`, `.tk-p` | The declaration as C# writes it, a quiet listing in the `code-*` roles that wraps instead of scrolling: a `.line` for each line, and in it a listing's code classes, `.tk-k` for a keyword, `.tk-t` for a type or a member, `.tk-c` for a comment, `.tk-n` for a literal and `.tk-p` for the rest |
 | List | `.reflist`, `.reflist__entry`, `.reflist__name`, `.reflist__from`, `.reflist__summary` | Names, each with its summary, on hairlines: the types of a namespace, and the extensions for a type |
 | Table | `.reftable` | Names with their type and description, without a frame: type parameters, parameters, a receiver, exceptions |
 | Member | `.refmember`, `.refmember__source` | A member's heading, with the link to its source lines at the end of the line |
