@@ -92,8 +92,8 @@ describe('names in the guide', () => {
 describe('specimens', () => {
   const pages = readdirSync(join(ROOT, 'specimens')).filter((n) => n.endsWith('.html'));
 
-  test('there are nine scenes', () => {
-    assert.deepEqual(pages.sort(), ['consent', 'console', 'docs', 'foundations', 'hero', 'product', 'settings', 'signin', 'states'].map((n) => `${n}.html`));
+  test('there are twelve scenes', () => {
+    assert.deepEqual(pages.sort(), ['consent', 'console', 'docs', 'foundations', 'hero', 'product', 'reference-extensions', 'reference-namespace', 'reference', 'settings', 'signin', 'states'].map((n) => `${n}.html`));
   });
 
   for (const page of pages) {
