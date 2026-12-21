@@ -182,8 +182,9 @@ with the receiver's own summary. Its members follow as a type's do, a method, a 
 operator alike, with the kind in a `.refkind` after each name, since one block holds several kinds.
 
 - *Rule.* A list, a table and a declaration start one bleed before the text, as a listing does: on the documentation
-  scene, give each `.wide`, a table inside a `.tableframe`. A link in the facts, a list or a table is the brand as
-  text, underlined; a type in a declaration keeps the declaration's ink and is underlined.
+  scene, give each `.wide`, a table inside a `.tableframe`. On a phone a declaration with `.wide` runs from edge to
+  edge, as a listing does. A link in the facts, a list or a table is the brand as text, underlined; a type in a
+  declaration keeps the declaration's ink and is underlined.
 - *Don't.* Don't draw a member as a card, a badge or a pill, and don't set a kind or a marker in capitals or on a
   tint: the word says the state, so its color never works alone.
 

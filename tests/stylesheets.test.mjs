@@ -542,4 +542,12 @@ describe('the reference stylesheet', () => {
     assert.ok(phone.length > 3);
     for (const r of phone) assert.ok(!r.declarations['font-size'] && !r.declarations.font, r.selector);
   });
+
+  test('on a phone a declaration that starts one bleed before the text runs to the window edge, as a listing does', () => {
+    const phone = all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
+    const declarations = find(phone, '.refdecl:is(.wide)')[0].declarations;
+    assert.equal(declarations['margin-inline-end'], 'calc(var(--nc-bleed) * -1)');
+    assert.equal(declarations['border-inline'], '0');
+    assert.equal(declarations['border-radius'], '0');
+  });
 });
