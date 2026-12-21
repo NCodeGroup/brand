@@ -489,3 +489,57 @@ describe('inline code', () => {
     }
   });
 });
+
+describe('the reference stylesheet', () => {
+  const all = rules(read('css/reference.css'));
+  const top = all.filter((r) => !r.at.length);
+  const color = (value) => /^var\(--nc-color-([\w-]+)\)$/.exec(value ?? '')?.[1];
+  /** Whether a color role follows a tenant's color: its rule reads the brand, or a role that does. */
+  const tenant = (name) => {
+    const rule = JSON.stringify(m.colorByName.get(name).rule);
+    return /\{(brand|secondary)\}/.test(rule) || [...rule.matchAll(/\{color\.([\w-]+)\}/g)].some(([, ref]) => tenant(ref));
+  };
+
+  test('styles only its own classes: every selector starts with a class named .ref', () => {
+    const selectors = all.flatMap((r) => r.selector.split(',').map((s) => s.trim()));
+    assert.ok(selectors.length > 30, `${selectors.length} selectors`);
+    assert.deepEqual(selectors.filter((s) => !/^\.ref[a-z]*(?:__[a-z]+)?(?:--[a-z]+)?$/.test(s.split(/[\s:>+~]/)[0])), []);
+  });
+
+  test('every ink it sets is a pairing the gate measures for every brand, in both themes, on the ground it stands on', () => {
+    const decl = find(top, '.refdecl')[0].declarations;
+    assert.equal(decl.background, 'var(--nc-color-code-surface)');
+    assert.equal(decl.border, 'var(--nc-border-hair) solid var(--nc-color-code-border)');
+    let inks = 0;
+    for (const { selector, declarations } of all) {
+      const fg = color(declarations.color);
+      if (!fg) continue;
+      // A declaration and what it holds stand on code-surface; every other part stands on the sheet of a read page.
+      const bg = selector.startsWith('.refdecl') ? 'code-surface' : 'sheet';
+      const measured = PAIRINGS.find((p) => p.fg === fg && p.bg === bg && p.need >= TEXT && p.anyColor && p.themes.includes('light') && p.themes.includes('dark'));
+      assert.ok(measured, `${selector}: ${fg} on ${bg} is no pairing the gate measures at ${TEXT} to 1`);
+      assert.ok(measured.brand || !tenant(fg), `${fg} on ${bg} is measured for NCode Blue alone`);
+      inks += 1;
+    }
+    assert.ok(inks >= 10, `${inks} inks`);
+  });
+
+  test("a declaration is a quiet listing in the code role that wraps, in the colors of a read page's listing", () => {
+    assert.equal(find(top, '.refdecl')[0].declarations.font, 'var(--nc-type-code)');
+    assert.equal(find(top, '.refdecl .line')[0].declarations['white-space'], 'pre-wrap');
+    const base = rules(read('css/base.css')).filter((r) => !r.at.length);
+    for (const token of ['k', 't', 'c', 'n', 'p']) {
+      assert.equal(find(top, `.refdecl .tk-${token}`)[0].declarations.color, find(base, `.listing .tk-${token}`)[0].declarations.color, `.tk-${token}`);
+    }
+  });
+
+  test('is flat and calm: no shadow, nothing moved, nothing in capitals, and no size of its own on a phone', () => {
+    for (const { selector, declarations } of all) {
+      assert.ok(!declarations['box-shadow'] && !declarations.transform, selector);
+      assert.notEqual(declarations['text-transform'], 'uppercase', selector);
+    }
+    const phone = all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
+    assert.ok(phone.length > 3);
+    for (const r of phone) assert.ok(!r.declarations['font-size'] && !r.declarations.font, r.selector);
+  });
+});
