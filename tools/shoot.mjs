@@ -3,8 +3,8 @@
 // web font loads, or a page scrolls sideways. On the documentation, API reference and landing specimens it also fails a
 // part drawn with a shadow or moved, capitals other than "On this page", a listing or a declaration off
 // --nc-color-code-surface and, at 1440 pixels, a frame whose navigation and index are not rails of 256 pixels at the
-// window's edges with the text column midway between them, or a listing too narrow for a line of 95 characters
-// (docs/decisions/1032, docs/decisions/1033). On the foundations,
+// window's edges with the text column midway between them, or no listing to measure, on every page but the namespace
+// page, or one too narrow for a line of 95 characters (docs/decisions/1032, docs/decisions/1033). On the foundations,
 // the console, a client's settings, the sign-in and consent pages, the states and the product page it fails a part
 // drawn with a lip, a glint, an inset shade or a key that moves (docs/decisions/1022), so every specimen is held to the
 // calm style. Run it by hand: it needs Playwright (tools/browser.mjs), and nothing else runs it.
@@ -25,7 +25,7 @@ const onPhone = ['foundations', 'docs', 'reference-namespace', 'reference', 'ref
 const CALM = ['docs', 'reference-namespace', 'reference', 'reference-extensions', 'hero'];
 
 /** The calm style's promises on a documentation, API reference or landing specimen (docs/decisions/1032), checked in the page. */
-function calmProblems(frame) {
+function calmProblems({ frame, scene }) {
   const out = [];
   const name = (el) => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}${[...el.classList].map((c) => `.${c}`).join('')}`;
   const probe = document.createElement('div');
@@ -58,8 +58,9 @@ function calmProblems(frame) {
     const before = column.left + parseFloat(inset.paddingLeft) - nav.right;
     const after = toc.left - (column.right - parseFloat(inset.paddingRight));
     if (Math.abs(before - after) > 1) out.push(`the text column is not midway between the rails: ${before}px before it and ${after}px after it`);
-    // A page without a figure listing, such as a namespace page, has no listing to measure.
+    // Every page held to the frame shows a figure listing to measure, except the namespace page, which has none.
     const pre = document.querySelector('.docs__main figure.listing pre');
+    if (!pre && scene !== 'reference-namespace') out.push('there is no figure listing in .docs__main to measure a line of 95 characters against');
     if (pre) {
       const line = document.createElement('span');
       const chars = document.createElement('span');
@@ -166,7 +167,7 @@ for (const job of selected) {
   await page.waitForTimeout(150);
   const { overflow, height } = await page.evaluate(() => ({ overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, height: document.documentElement.scrollHeight }));
   if (overflow > 0) problems.push(`${name}: the page scrolls sideways by ${overflow}px`);
-  if (CALM.includes(job.scene) && !job.query) for (const p of await page.evaluate(calmProblems, job.size.width === desktop.width)) problems.push(`${name}: ${p}`);
+  if (CALM.includes(job.scene) && !job.query) for (const p of await page.evaluate(calmProblems, { frame: job.size.width === desktop.width, scene: job.scene })) problems.push(`${name}: ${p}`);
   if (['foundations', 'console', 'settings', 'signin', 'consent', 'states', 'product'].includes(job.scene)) for (const p of await page.evaluate(flatProblems)) problems.push(`${name}: ${p}`);
   if (!job.onlyFull) {
     await page.screenshot({ path: path.join(outDir, `${name}.png`) });
