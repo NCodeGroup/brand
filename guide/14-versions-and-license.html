@@ -97,13 +97,16 @@
 <p>A release is a Git tag, <code>v&lt;major&gt;.&lt;minor&gt;.&lt;patch&gt;</code>, with a <code>manifest.json</code> that holds the SHA-256 of every file it
 carries, and a GitHub release that carries those files in one archive, <code>brand-&lt;version&gt;.tar.gz</code>, with a signed
 build provenance attestation. Its public surface is the names, meanings and files a consumer depends on: the semantic
-tokens and their custom properties, the classes of <code>css/base.css</code>, the exports of <code>tokens/tokens.mjs</code> and
-<code>tokens/derive.mjs</code>, the files' paths, the typefaces and the marks. The version number says how that surface changed
-(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md">the decision</a>).</p>
+tokens and their custom properties, the classes of <code>css/base.css</code> and <code>css/reference.css</code>, the exports of
+<code>tokens/tokens.mjs</code> and <code>tokens/derive.mjs</code>, the files' paths, the typefaces and the marks. The version number says
+how that surface changed
+(<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md">the decision</a>, which
+<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1033-the-brand-ships-api-reference-pages-as-a-stylesheet-and-a-class-contract.md">1033</a> amends
+for the classes of <code>css/reference.css</code>).</p>
 <div class="tableframe wide"><table class="table">
 <thead><tr><th scope="col">Change</th><th scope="col">Version</th></tr></thead>
 <tbody>
-<tr><td>Rename or remove a semantic token, a custom property, a class of <code>base.css</code> or an export of a module</td><td>Major</td></tr>
+<tr><td>Rename or remove a semantic token, a custom property, a class of <code>base.css</code> or <code>reference.css</code>, or an export of a module</td><td>Major</td></tr>
 <tr><td>Move, rename or remove a released file, such as a logo's path</td><td>Major</td></tr>
 <tr><td>Change what a token is for, or a derivation guard so a color that passed fails</td><td>Major</td></tr>
 <tr><td>Replace a typeface, or drop a font file</td><td>Major</td></tr>

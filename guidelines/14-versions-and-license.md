@@ -5,13 +5,16 @@
 A release is a Git tag, `v<major>.<minor>.<patch>`, with a `manifest.json` that holds the SHA-256 of every file it
 carries, and a GitHub release that carries those files in one archive, `brand-<version>.tar.gz`, with a signed
 build provenance attestation. Its public surface is the names, meanings and files a consumer depends on: the semantic
-tokens and their custom properties, the classes of `css/base.css`, the exports of `tokens/tokens.mjs` and
-`tokens/derive.mjs`, the files' paths, the typefaces and the marks. The version number says how that surface changed
-([the decision](../docs/decisions/1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md)).
+tokens and their custom properties, the classes of `css/base.css` and `css/reference.css`, the exports of
+`tokens/tokens.mjs` and `tokens/derive.mjs`, the files' paths, the typefaces and the marks. The version number says
+how that surface changed
+([the decision](../docs/decisions/1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md), which
+[1033](../docs/decisions/1033-the-brand-ships-api-reference-pages-as-a-stylesheet-and-a-class-contract.md) amends
+for the classes of `css/reference.css`).
 
 | Change | Version |
 |---|---|
-| Rename or remove a semantic token, a custom property, a class of `base.css` or an export of a module | Major |
+| Rename or remove a semantic token, a custom property, a class of `base.css` or `reference.css`, or an export of a module | Major |
 | Move, rename or remove a released file, such as a logo's path | Major |
 | Change what a token is for, or a derivation guard so a color that passed fails | Major |
 | Replace a typeface, or drop a font file | Major |

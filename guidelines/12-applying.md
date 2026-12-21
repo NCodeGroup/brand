@@ -21,6 +21,13 @@ origin, and nothing needs an inline style. The [specimens](../specimens/) are bu
 `data-theme="light"` or `"dark"` on the root to pin a theme, and `--nc-brand` with `data-brand="tenant"` for a tenant's
 color.
 
+A page of an API's reference also takes `css/reference.css`, loaded after `css/base.css`, and writes the markup of the
+[API reference page](06-components.md#an-api-reference-page) on the documentation scene:
+
+```html
+<link rel="stylesheet" href="brand/css/reference.css">
+```
+
 ## A Documentation Site on Starlight
 
 Take `tokens/tokens.css`, `css/fonts.css` with `fonts/`, and `css/starlight.css`, and name them in Starlight's
@@ -49,6 +56,11 @@ does there: the site bar from edge to edge, the navigation a rail at the window'
 headings a rail at its end, the text column midway between them, and nothing that caps the frame or frames the text.
 Give a hero with no image one column: Starlight keeps a second column for the image whether or not the page has one,
 which leaves a headline about 490 pixels beside a sidebar.
+
+A page of an API's reference on Starlight also names `css/reference.css` in `customCss`, after `css/starlight.css`,
+and its renderer writes the markup of the [API reference page](06-components.md#an-api-reference-page). Starlight has
+no `.wide`: in the toolchain's own rules, start a list, a table and a declaration one bleed before the text, as its
+listings do.
 
 Starlight draws inline code on `--sl-color-bg-inline-code`, which `css/starlight.css` sets to `--nc-color-code-tint`,
 and gives it no border. Keep it so in the toolchain's rules: [inline code](03-typography.md#in-running-text) has a
