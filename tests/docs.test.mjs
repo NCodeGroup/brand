@@ -1,5 +1,6 @@
 // The guide and the specimens: every relative link and image resolves, every custom property and class the guide names
 // exists, and each specimen's icons, styles and scripts resolve inside the repository, with no request to another origin.
+// A reference specimen writes only the classes of the stylesheets it loads.
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -128,6 +129,22 @@ describe('specimens', () => {
       assert.deepEqual(loads.filter((t) => !existsSync(join(ROOT, 'specimens', t.split('?')[0]))), []);
       assert.doesNotMatch(html, /\sstyle="/, 'an inline style, which the Content-Security-Policy refuses');
       assert.ok(html.includes(`<meta http-equiv="Content-Security-Policy" content="${META_CSP}">`), 'the policy, stated for a host that sends no header');
+    });
+  }
+
+  // The previous page's link needs no rule of its own: it takes the first column of .pagenav, as in docs.html.
+  const unstyled = new Set(['pagenav__link--prev']);
+  for (const page of ['reference-namespace.html', 'reference.html', 'reference-extensions.html']) {
+    test(`${page}: every class it writes is a class of a stylesheet it loads`, () => {
+      const html = read(`specimens/${page}`);
+      const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
+      assert.ok(sheets.includes('../css/reference.css'), `${page} loads no css/reference.css`);
+      const css = sheets.map((href) => read(join('specimens', href))).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+      const classes = new Set([...html.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean));
+      assert.ok(classes.size > 50, `${page}: ${classes.size} classes`);
+      const defined = (name) => new RegExp(`\\.${name.replace(/[^\w-]/g, '\\$&')}(?![\\w-])`).test(css);
+      const missing = [...classes].filter((name) => !unstyled.has(name) && !defined(name));
+      assert.deepEqual(missing, [], `${page} writes classes no stylesheet it loads defines`);
     });
   }
 
