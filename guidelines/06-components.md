@@ -1,9 +1,10 @@
 # 6. Components
 
-Each part has one rule. The rule decides; the examples only illustrate it. Every class here is in `css/base.css`, and
-[specimens/foundations.html](../specimens/foundations.html) shows each one in its states. This is the look of a part
-and when to use it, not an API: a product that builds on a framework, such as Material UI, draws the same parts with
-its own components ([Applying it](12-applying.md)).
+Each part has one rule. The rule decides; the examples only illustrate it. Every class here is in `css/base.css`,
+except those of [an API reference page](#an-api-reference-page), which are in `css/reference.css`, and
+[specimens/foundations.html](../specimens/foundations.html) shows each of the others in its states. This is the look of
+a part and when to use it, not an API: a product that builds on a framework, such as Material UI, draws the same parts
+with its own components ([Applying it](12-applying.md)).
 
 ## Keys and Wells
 
