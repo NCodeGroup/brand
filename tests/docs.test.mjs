@@ -34,7 +34,7 @@ describe('links', () => {
 });
 
 describe('names in the guide', () => {
-  const base = read('css/base.css');
+  const base = `${read('css/base.css')}${read('css/reference.css')}`;
   const declared = new Set([...`${read('tokens/tokens.css')}${base}`.matchAll(/(--nc-[\w-]+):/g)].map((m) => m[1]));
   // A decision record keeps the names of its day: it may name a token that 1027 lists as going, which no file declares.
   const record = read('docs/decisions/1027-the-tokens-only-the-instrument-grammar-used-are-retired.md');
@@ -59,7 +59,7 @@ describe('names in the guide', () => {
     assert.deepEqual([...named].filter((name) => !declared.has(name)), []);
   });
 
-  test('every class the guide names is a class of css/base.css, a modifier written short included', () => {
+  test('every class the guide names is a class of css/base.css or css/reference.css, a modifier written short included', () => {
     const named = new Set();
     for (const file of markdown.filter((f) => f.startsWith('guidelines/'))) {
       for (const line of read(file).split('\n')) {
@@ -76,6 +76,26 @@ describe('names in the guide', () => {
     for (const name of named) if (existsSync(join(ROOT, `.${name}`))) named.delete(name); // a dotfile, such as .node-version
     assert.ok(named.size > 15);
     assert.deepEqual([...named].filter((name) => !new RegExp(`\\.${name}(?![\\w-])`).test(base)), []);
+  });
+
+  test('the components guide names every class of css/reference.css, in its section on an API reference page', () => {
+    const guide = read('guidelines/06-components.md');
+    const section = guide.slice(guide.indexOf('## An API Reference Page'), guide.indexOf('## The Rest of the Kit'));
+    assert.ok(section.length > 1000);
+    const classes = new Set([...read('css/reference.css').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.(ref[\w-]*)/g)].map((m) => m[1]));
+    assert.ok(classes.size >= 15, `${classes.size} classes`);
+    // As in the test above, a modifier written short, `--obsolete`, takes the block of the class before it.
+    const named = new Set();
+    for (const line of section.split('\n')) {
+      let block = null;
+      for (const [, name] of line.matchAll(/`(\.[a-z][\w-]*|--(?!nc-)[a-z][\w-]*)`/g)) {
+        if (name.startsWith('.')) {
+          named.add(name.slice(1));
+          block = name.slice(1).split('--')[0];
+        } else if (block) named.add(`${block}${name}`);
+      }
+    }
+    assert.deepEqual([...classes].filter((name) => !named.has(name)), []);
   });
 
   test('no npm package or scope is named @ncode', () => {

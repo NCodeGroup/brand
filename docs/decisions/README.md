@@ -75,7 +75,7 @@ records are indexed in [project-template/](project-template/README.md).
 | [1001](1001-consumers-vendor-files-from-a-tagged-release-and-check-their-hashes.md) | Consumers vendor files from a tagged release and check their hashes | Accepted (amended by 1009) |
 | [1002](1002-custom-properties-take-the-nc-prefix-and-only-semantic-tokens-are-public.md) | Custom properties take the --nc- prefix, and only semantic tokens are public | Accepted |
 | [1003](1003-code-and-tokens-are-apache-2-0-and-the-names-and-marks-are-reserved.md) | Code and tokens are Apache-2.0, and the names and marks are reserved | Accepted (amended by 1008, 1018) |
-| [1004](1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md) | A rename is a major version, and a value change is never a patch | Accepted |
+| [1004](1004-a-rename-is-a-major-version-and-a-value-change-is-never-a-patch.md) | A rename is a major version, and a value change is never a patch | Accepted (amended by 1033) |
 | [1005](1005-this-repository-ships-data-and-stylesheets-never-a-frameworks-theme-code.md) | This repository ships data and stylesheets, never a framework's theme code | Accepted |
 | [1006](1006-contrast-is-computed-in-node-and-the-tenant-derivation-guards-it.md) | Contrast is computed in Node, and the tenant derivation guards it | Accepted |
 | [1007](1007-every-ncode-marks-kit-is-drawn-here-by-one-kit-writer.md) | Every NCode mark's kit is drawn here, by one kit writer | Accepted |
@@ -104,3 +104,4 @@ records are indexed in [project-template/](project-template/README.md).
 | [1030](1030-the-email-and-the-slides-take-the-calm-style.md) | The email and the slides take the calm style (amends 1013) | Accepted |
 | [1031](1031-long-form-text-is-16-pixels-on-a-line-of-1-625-and-one-scale-serves-every-width.md) | Long-form text is 16 pixels on a line of 1.625, and one scale serves every width (amends 1020) | Accepted |
 | [1032](1032-a-documentation-page-is-the-window-the-navigation-and-the-index-are-rails-at-its-edges.md) | A documentation page is the window: the navigation and the index are rails at its edges (supersedes 1020) | Accepted |
+| [1033](1033-the-brand-ships-api-reference-pages-as-a-stylesheet-and-a-class-contract.md) | The brand ships API reference pages as a stylesheet and a class contract (amends 1004) | Accepted |
