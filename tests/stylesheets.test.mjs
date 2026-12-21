@@ -550,4 +550,27 @@ describe('the reference stylesheet', () => {
     assert.equal(declarations['border-inline'], '0');
     assert.equal(declarations['border-radius'], '0');
   });
+
+  test('on a phone each row of a table of names is a short list, under a head hidden from sight but still read', () => {
+    const phone = all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
+    // What a selector takes on a phone: its rules in the block, merged in order, as the cascade merges them.
+    const on = (selector) => Object.assign({}, ...find(phone, selector).map((r) => r.declarations));
+    for (const selector of ['.reftable', '.reftable tbody', '.reftable tr', '.reftable th', '.reftable td']) {
+      assert.equal(on(selector).display, 'block', selector);
+    }
+    assert.deepEqual(on('.reftable thead'), { position: 'absolute', width: '1px', height: '1px', margin: '-1px', overflow: 'hidden', 'clip-path': 'inset(50%)' });
+    assert.equal(on('.reftable tr').padding, '0.75rem var(--nc-bleed)');
+    assert.equal(on('.reftable tr')['border-bottom'], 'var(--nc-border-hair) solid var(--nc-color-border)');
+    assert.equal(on('.reftable tbody tr:last-child')['border-bottom'], '0');
+    for (const selector of ['.reftable th', '.reftable td']) {
+      assert.equal(on(selector).padding, '0', selector);
+      assert.equal(on(selector).border, '0', selector);
+    }
+    assert.equal(on('.reftable td')['margin-top'], 'var(--nc-space-1)');
+  });
+
+  test('on a phone a list entry is one column, its summary under its name', () => {
+    const phone = all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
+    assert.equal(find(phone, '.reflist__entry')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
+  });
 });
