@@ -83,7 +83,7 @@ the entry files the previous release's tag lacks, in the order they reached `mai
   ([#6](https://github.com/NCodeGroup/brand/issues/6), [#35](https://github.com/NCodeGroup/brand/issues/35)).
 - The brace, drawn from the mark's construction: `brace/brace-mark.svg`, the stretching `brace-sm.svg`, `brace-md.svg`
   and `brace-lg.svg`, and `brace/brace.json`, the same pieces as path data.
-- The icon set in `icons/`: NCode's own 48 drawings and 24 icons of Lucide 1.81.0, restyled onto the same 16-unit
+- The icon set in `icons/`: NCode's own 48 drawings and 24 icons of Lucide 1.94.0, restyled onto the same 16-unit
   grid with a stroke of 1.5, square caps and miter joins. Each icon is `icons/<name>.svg`, a symbol `i-<name>` in
   `icons/sprite.svg` and its shapes in `icons/icons.json`, with a line that stays 1.5 pixels at every size.
   `build.mjs` draws them from `src/icons/`, where `src/icons/lucide.lock.json` pins each Lucide file by SHA-256, and
