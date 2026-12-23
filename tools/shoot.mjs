@@ -19,10 +19,10 @@ import { ROOT, serve } from './serve.mjs';
 
 const desktop = { width: 1440, height: 900 };
 const phone = { width: 390, height: 844 };
-const SCENES = ['foundations', 'docs', 'reference-namespace', 'reference', 'reference-extensions', 'hero', 'product', 'signin', 'consent', 'console', 'settings', 'states'];
-const onPhone = ['foundations', 'docs', 'reference-namespace', 'reference', 'reference-extensions', 'signin', 'consent', 'console', 'settings'];
+const SCENES = ['foundations', 'docs', 'reference-namespace', 'reference', 'reference-extensions', 'reference-navigation', 'hero', 'product', 'signin', 'consent', 'console', 'settings', 'states'];
+const onPhone = ['foundations', 'docs', 'reference-namespace', 'reference', 'reference-extensions', 'reference-navigation', 'signin', 'consent', 'console', 'settings'];
 // The pages that are read: the documentation, the API reference and the landing page, held to the calm style.
-const CALM = ['docs', 'reference-namespace', 'reference', 'reference-extensions', 'hero'];
+const CALM = ['docs', 'reference-namespace', 'reference', 'reference-extensions', 'reference-navigation', 'hero'];
 
 /** The calm style's promises on a documentation, API reference or landing specimen (docs/decisions/1032), checked in the page. */
 function calmProblems({ frame, scene }) {
@@ -114,7 +114,7 @@ for (const scene of SCENES) {
 jobs.push({ scene: 'console', theme: 'light', size: phone, query: 'nav=1', suffix: 'nav' });
 jobs.push({ scene: 'console', theme: 'light', size: phone, query: 'dialog=1', suffix: 'dialog' });
 jobs.push({ scene: 'settings', theme: 'light', size: phone, query: 'dialog=1', suffix: 'dialog' });
-jobs.push({ scene: 'docs', theme: 'light', size: phone, query: 'nav=1', suffix: 'nav' });
+for (const scene of ['docs', 'reference-navigation']) jobs.push({ scene, theme: 'light', size: phone, query: 'nav=1', suffix: 'nav' });
 // The white-label proof: a tenant's primary color alone, then with a secondary color.
 for (const scene of ['signin', 'consent', 'console']) {
   for (const primary of ['0F766E', 'C2410C']) jobs.push({ scene, theme: 'light', size: desktop, query: `primary=${primary}`, suffix: primary });
