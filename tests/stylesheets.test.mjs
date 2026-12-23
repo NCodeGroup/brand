@@ -638,4 +638,9 @@ describe('the reference stylesheet', () => {
     const field = find(sheet, '.reffilter__field')[0].declarations;
     assert.deepEqual([field['min-height'], field['font-size']], ['var(--nc-control-lg)', 'var(--nc-text-base)']);
   });
+
+  test('under forced colors a row of the tree paints its edge in the ground, so only the page being read shows its stretch of the line', () => {
+    const forced = all.filter((r) => r.at.join(' ') === '@media (forced-colors: active)');
+    for (const row of ROWS) assert.equal(find(forced, row)[0]?.declarations['border-inline-start-color'], 'Canvas', row);
+  });
 });
