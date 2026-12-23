@@ -79,7 +79,7 @@ describe('names in the guide', () => {
     assert.deepEqual([...named].filter((name) => !new RegExp(`\\.${name}(?![\\w-])`).test(base)), []);
   });
 
-  test('the components guide names every class of css/reference.css, in its section on an API reference page', () => {
+  test('the components guide names every class of css/reference.css, in its sections on an API reference page and its navigation', () => {
     const guide = read('guidelines/06-components.md');
     const section = guide.slice(guide.indexOf('## An API Reference Page'), guide.indexOf('## The Rest of the Kit'));
     assert.ok(section.length > 1000);

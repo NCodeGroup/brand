@@ -115,10 +115,12 @@ role: about 91 characters to a line. The first paragraph is 16 pixels too, <code
 section's heading 22, <code>heading-long</code>, and its third level 18, <code>subheading-long</code>. A phone takes the same sizes
 (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1031-long-form-text-is-16-pixels-on-a-line-of-1-625-and-one-scale-serves-every-width.md">the decision</a>).</p>
 <p>The head of a page is its title, its first paragraph and one rule under them, as wide as the text column; it has no
-breadcrumb. A section starts 48 pixels after the text before it, with no rule, a group 32, and blocks of text stand
-20 pixels apart. Listings and tables start <code>--nc-bleed</code>, 20 pixels, before the text and take the width of the column,
-so what is in them lines up with the text: a column of 50 rem holds a listing line of 95 characters at 13 pixels
-inside the listing's padding. On a phone a listing runs from edge to edge of the window.</p>
+breadcrumb, except on a page of an API's reference, whose head opens with one (<a class="link" href="06-components.html#an-api-references-navigation">An API Reference's
+Navigation</a>). A section starts 48 pixels after the text before it, with
+no rule, a group 32, and blocks of text stand 20 pixels apart. Listings and tables start <code>--nc-bleed</code>, 20 pixels,
+before the text and take the width of the column, so what is in them lines up with the text: a column of 50 rem holds
+a listing line of 95 characters at 13 pixels inside the listing's padding. On a phone a listing runs from edge to edge
+of the window.</p>
 <p>The page is the window, on one surface, <code>--nc-color-sheet</code>, and no part of it is framed
 (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1032-a-documentation-page-is-the-window-the-navigation-and-the-index-are-rails-at-its-edges.md">the decision</a>).
 The site bar runs from one edge of the window to the other, 3.5 rem high, with 1.5 rem at its sides and a hairline

@@ -1,7 +1,8 @@
 # 6. Components
 
 Each part has one rule. The rule decides; the examples only illustrate it. Every class here is in `css/base.css`,
-except those of [an API reference page](#an-api-reference-page), which are in `css/reference.css`, and
+except those of [an API reference page](#an-api-reference-page) and of
+[its navigation](#an-api-references-navigation), which are in `css/reference.css`, and
 [specimens/foundations.html](../specimens/foundations.html) shows each of the others in its states. This is the look of
 a part and when to use it, not an API: a product that builds on a framework, such as Material UI, draws the same parts
 with its own components ([Applying it](12-applying.md)).
@@ -134,7 +135,8 @@ markup for its classes and sets no style of its own
 ([the decision](../docs/decisions/1033-the-brand-ships-api-reference-pages-as-a-stylesheet-and-a-class-contract.md)).
 [specimens/reference-namespace.html](../specimens/reference-namespace.html) shows a namespace page,
 [specimens/reference.html](../specimens/reference.html) a type page and
-[specimens/reference-extensions.html](../specimens/reference-extensions.html) a static class of extension blocks.
+[specimens/reference-extensions.html](../specimens/reference-extensions.html) a static class of extension blocks. The
+rail beside each page, and the breadcrumb above its title, are [the reference's navigation](#an-api-references-navigation).
 
 | Part | Classes | Use it for |
 |---|---|---|
@@ -146,6 +148,8 @@ markup for its classes and sets no style of its own
 | Table | `.reftable` | Names with their type and description, without a frame: type parameters, parameters, a receiver, exceptions |
 | Member | `.refmember`, `.refmember__source` | A member's heading, with the link to its source lines at the end of the line |
 | Part of a member | `.refpart` | A small heading in sentence case: "Parameters", "Returns", "Exceptions", "Example" |
+
+Every page opens with its breadcrumb, `.refpath`, above the title.
 
 A namespace page has its name and `.refkind` "namespace" as its title, its summary as the first paragraph, and its
 package in `.refmeta`. Then one section for each kind that it holds, in this order: classes, structs, interfaces,
@@ -188,6 +192,111 @@ operator alike, with the kind in a `.refkind` after each name, since one block h
   declaration keeps the declaration's ink and is underlined.
 - *Don't.* Don't draw a member as a card, a badge or a pill, and don't set a kind or a marker in capitals or on a
   tint: the word says the state, so its color never works alone.
+
+## An API Reference's Navigation
+
+The rail of a reference holds, from the top, its scope, a filter and a tree of its namespaces and types, and each page
+opens with a breadcrumb. The classes are in `css/reference.css` with those of the page, and stand in the rail and the
+head of the documentation scene
+([the decision](../docs/decisions/1034-the-api-reference-is-browsed-by-a-tree-of-disclosures-and-a-breadcrumb.md)).
+[specimens/reference-navigation.html](../specimens/reference-navigation.html) shows each part in its states, and its
+source is the markup a renderer writes.
+
+| Part | Classes | Use it for |
+|---|---|---|
+| Scope | `.refscope`, `.refscope__back`, `.refscope__title` | The link back to the guides and concepts, over the reference's name, which names the rail |
+| Filter | `.reffilter`, `.reffilter__box`, `.reffilter__field`, `.reffilter__key`, `.reffilter__clear`, `.reffilter__note` | A field that narrows the tree: in its box the field, the hint of its key and the key that clears it, and under it the count of what matches |
+| Tree | `.reftree`, `--cut`, `.reftree__list`, `.reftree__branch` | The reference's namespaces and types, a list in a list; `.reftree--cut` holds every name to its one line |
+| Row | `.reftree__row`, `--trail`, `.reftree__twist`, `.reftree__shut`, `.reftree__open`, `.reftree__link` | A namespace, with the chevron of its state, `.reftree__row--trail` when it holds the page being read, and a link to a page |
+| Label | `.reftree__label`, `.reftree__match` | The name in a row, and the part of it that matches the filter |
+| Kind marker | `.refglyph` | The icon of a type's kind, before its name |
+| Breadcrumb | `.refpath`, `.refpath__list`, `.refpath__item`, `.refpath__link` | The path to the page, above its title |
+
+### The Tree
+
+The tree is a list, `.reftree`, whose namespaces are plain disclosures and whose types are links, so it opens, closes
+and leads with no script, and a keyboard and a screen reader work it as they work any list.
+
+- A namespace is `<details class="reftree__branch">`. Its `<summary class="reftree__row">` holds the chevron and the
+  name, and a `.reftree__list` after it holds what the namespace does: a link named "Overview" to its own page, then
+  its namespaces, then its types, each group in alphabetical order.
+- A namespace at the top has its full name. One under another has the rest of its name after its parent's:
+  `NCode.Buffers.Pooling` under `NCode.Buffers` is "Pooling". Its parent is the nearest namespace that the reference
+  has a page for, so with no page for `NCode.Buffers.Pooling`, its `NCode.Buffers.Pooling.Internal` is
+  "Pooling.Internal". A type nested in another is a row of its own, "Outer.Inner".
+- A type is a `.reftree__link` with its kind marker and its name with its type parameters, `SecureBuffer<T>`. The
+  overview has no marker, and its name lines up with the types'.
+- The page being read has `aria-current="page"`: `nav-current`, the brand as text, with its stretch of the hairline in
+  the same color. The namespaces that hold it are open and take `.reftree__row--trail`, the text's ink at weight 600,
+  which stays when a reader closes one. Every other namespace is closed.
+- A hovered row and a focused one stand on `--nc-color-surface-sunken`, and a focused one has the focus ring.
+- One `.reftree__twist` holds both chevrons, `chevron-right` as `.reftree__shut` and `chevron-down` as
+  `.reftree__open`, and the branch shows the one of its state. Nothing turns.
+
+### The Kind Marker
+
+A marker, `.refglyph`, is one of seven icons, so a class and an interface of like names are told apart at a glance:
+
+| Icon | Word | The type |
+|---|---|---|
+| `kind-class` | class | A class, abstract, sealed or static, that declares no extension block |
+| `kind-struct` | struct | A struct, a readonly or a ref struct included |
+| `kind-interface` | interface | An interface |
+| `kind-record` | record | A record, a record class or a record struct |
+| `kind-enum` | enum | An enum |
+| `kind-delegate` | delegate | A delegate |
+| `kind-extensions` | extensions | A static class that declares extension blocks |
+
+- *Rule.* A marker always has its word. In the tree it is the icon's name, which a screen reader reads before the
+  type's: `<svg class="refglyph" role="img"><title>class</title><use href="#i-kind-class"/></svg>`. Where the word
+  stands beside it, the icon is `aria-hidden`.
+- *Don't.* Don't give a kind a color, a tint or a letter in a tile. The marker takes the ink of its row.
+
+### The Label
+
+Each name is one line, `.reftree__label`, cut with an ellipsis where the rail ends, so the tree keeps its rhythm.
+A row that is hovered or focused lets the whole name out in place, over the rows under it, and no row moves. The
+markup holds the whole name, so a screen reader and a search of the page find it; don't cut it in the renderer, and
+don't add a `title` attribute, which a keyboard never shows. A renderer with a script puts `.reftree--cut` on the tree
+when the reader presses Escape, and takes it off when the pointer or the focus leaves the row.
+
+### The Filter
+
+The filter needs a script, so a renderer writes `.reffilter` with the `hidden` attribute and its script takes that
+off: a reader with no script sees the tree alone. What it searches is the renderer's to decide.
+
+- *Empty.* The field is `type="search"` with the placeholder "Filter" and the accessible name "Filter the reference".
+  `.reffilter__key` shows the key that focuses it, `/`, and the note is empty. The key does nothing while the focus is
+  in a field, and a reader can turn it off: then the renderer leaves out the hint and `aria-keyshortcuts`.
+- *With a match.* `.reffilter__clear`, a button named "Clear the filter", takes the hint's place. Each row that
+  doesn't match, and each namespace with no match in it, has `hidden` on its list item. The namespaces that hold a
+  match are open, and the part of a name that matches is a `<mark class="reftree__match">`.
+- *With none.* The tree is `hidden`, and the note says what to do: "No type matches “zeroize”. Clear the filter to see
+  every type."
+- `.reffilter__note` has `role="status"`, so a screen reader hears the count, "2 types match “segment”.", as it
+  changes. Clearing the filter shows the whole tree again, each namespace as it was, and keeps the focus in the field.
+
+### The Scope of the Rail
+
+The reference's rail is its own: the guides' entries are not in it. `.refscope` stands first and holds one link,
+`.refscope__back`, "Guides and concepts" with the `arrow-left` icon, to the first page of the guides, then the
+reference's name, `.refscope__title`, "API reference". The rail is a `nav` named by that heading with
+`aria-labelledby`. On a phone the rail is the navigation sheet, where a row is 40 pixels high and the filter's field
+44, with no hint of a key.
+
+### The Breadcrumb
+
+The breadcrumb, `.refpath`, is a `nav` named "Breadcrumb" and the first thing in the page's head, above the title. It
+is an ordered list, `.refpath__list`: the package, a link to its page with "package" after it in a `.refkind`, then the
+namespace by its full name, then the type. The last item is the page itself, in a `<span aria-current="page">` and no
+link, so a namespace page's breadcrumb ends at the namespace. A slash that the stylesheet draws stands between two
+items. It wraps between its names on a phone and is never cut.
+
+- *Rule.* The rail and the breadcrumb take the navigation's roles, `nav` and `nav-current`, on the sheet, with no
+  lamp, plate, shadow or capitals.
+- *Don't.* Don't add a breadcrumb to a guide page, whose place the rail shows. Don't write the tree with
+  `role="tree"`: a disclosure and a link already say what they do, and a tree widget takes the arrow keys and needs a
+  script.
 
 ## The Rest of the Kit
 
