@@ -1,6 +1,6 @@
 # 1032. A documentation page is the window: the navigation and the index are rails at its edges
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 1034: a page of an API's reference opens its head with a breadcrumb)
 - **Date:** 2026-12-08
 - **Deciders:** NCode Group
 - **Supersedes:** 1020
