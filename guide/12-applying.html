@@ -111,6 +111,9 @@ color.</p>
 <p>A page of an API's reference also takes <code>css/reference.css</code>, loaded after <code>css/base.css</code>, and writes the markup of the
 <a class="link" href="06-components.html#an-api-reference-page">API reference page</a> on the documentation scene:</p>
 <div class="listing wide"><pre><code><span class="line">&lt;link rel="stylesheet" href="brand/css/reference.css"&gt;</span></code></pre></div>
+<p>Its rail and its breadcrumb are <a class="link" href="06-components.html#an-api-references-navigation">the reference's navigation</a>. The kind
+markers and the chevrons are symbols of <code>icons/sprite.svg</code>: put the ones the page uses in a sprite at its top, as the
+specimens do.</p>
 <h2 id="a-documentation-site-on-starlight">A Documentation Site on Starlight</h2>
 <p>Take <code>tokens/tokens.css</code>, <code>css/fonts.css</code> with <code>fonts/</code>, and <code>css/starlight.css</code>, and name them in Starlight's
 <code>customCss</code>, in that order. <code>css/starlight.css</code> sets Starlight's own custom properties (<code>--sl-*</code>) from the tokens:
@@ -139,9 +142,10 @@ headings a rail at its end, the text column midway between them, and nothing tha
 Give a hero with no image one column: Starlight keeps a second column for the image whether or not the page has one,
 which leaves a headline about 490 pixels beside a sidebar.</p>
 <p>A page of an API's reference on Starlight also names <code>css/reference.css</code> in <code>customCss</code>, after <code>css/starlight.css</code>,
-and its renderer writes the markup of the <a class="link" href="06-components.html#an-api-reference-page">API reference page</a>. Starlight has
-no <code>.wide</code>: in the toolchain's own rules, start a list, a table and a declaration one bleed before the text, as its
-listings do.</p>
+and its renderer writes the markup of the <a class="link" href="06-components.html#an-api-reference-page">API reference page</a> and of
+<a class="link" href="06-components.html#an-api-references-navigation">its navigation</a>, whose rail takes the place of Starlight's sidebar on
+those pages. Starlight has no <code>.wide</code>: in the toolchain's own rules, start a list, a table and a declaration one bleed
+before the text, as its listings do.</p>
 <p>Starlight draws inline code on <code>--sl-color-bg-inline-code</code>, which <code>css/starlight.css</code> sets to <code>--nc-color-code-tint</code>,
 and gives it no border. Keep it so in the toolchain's rules: <a class="link" href="03-typography.html#in-running-text">inline code</a> has a
 tint and no edge.</p>

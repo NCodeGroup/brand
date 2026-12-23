@@ -28,6 +28,10 @@ A page of an API's reference also takes `css/reference.css`, loaded after `css/b
 <link rel="stylesheet" href="brand/css/reference.css">
 ```
 
+Its rail and its breadcrumb are [the reference's navigation](06-components.md#an-api-references-navigation). The kind
+markers and the chevrons are symbols of `icons/sprite.svg`: put the ones the page uses in a sprite at its top, as the
+specimens do.
+
 ## A Documentation Site on Starlight
 
 Take `tokens/tokens.css`, `css/fonts.css` with `fonts/`, and `css/starlight.css`, and name them in Starlight's
@@ -58,9 +62,10 @@ Give a hero with no image one column: Starlight keeps a second column for the im
 which leaves a headline about 490 pixels beside a sidebar.
 
 A page of an API's reference on Starlight also names `css/reference.css` in `customCss`, after `css/starlight.css`,
-and its renderer writes the markup of the [API reference page](06-components.md#an-api-reference-page). Starlight has
-no `.wide`: in the toolchain's own rules, start a list, a table and a declaration one bleed before the text, as its
-listings do.
+and its renderer writes the markup of the [API reference page](06-components.md#an-api-reference-page) and of
+[its navigation](06-components.md#an-api-references-navigation), whose rail takes the place of Starlight's sidebar on
+those pages. Starlight has no `.wide`: in the toolchain's own rules, start a list, a table and a declaration one bleed
+before the text, as its listings do.
 
 Starlight draws inline code on `--sl-color-bg-inline-code`, which `css/starlight.css` sets to `--nc-color-code-tint`,
 and gives it no border. Keep it so in the toolchain's rules: [inline code](03-typography.md#in-running-text) has a

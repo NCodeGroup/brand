@@ -24,7 +24,7 @@ release's archive, once the GitHub CLI has verified its build provenance, and ch
 | Folder | What it is |
 |---|---|
 | [tokens/](tokens/) | `tokens.css`, `tokens.static.css`, `tokens.json` (Design Tokens 2025.10) with `tokens.resolver.json`, its themes as a resolver modifier, `tokens.mjs` and the tenant derivation, `derive.mjs` |
-| [css/](css/) | `base.css`, the element and component styles; `fonts.css`; `reference.css`, the parts of an API reference page; `starlight.css`, for a Starlight site |
+| [css/](css/) | `base.css`, the element and component styles; `fonts.css`; `reference.css`, the parts of an API reference's pages and navigation; `starlight.css`, for a Starlight site |
 | [fonts/](fonts/) | Instrument Sans and Martian Mono, with their licenses |
 | [brace/](brace/) | The brace as SVG masks and as path data |
 | [icons/](icons/) | NCode's icons and a restyled Lucide subset: one SVG each, a sprite, path data and Lucide's license |
