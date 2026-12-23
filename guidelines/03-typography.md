@@ -14,7 +14,7 @@ is sentence case.
 | Martian Mono Variable, weight 100 to 800, width 75 to 112.5 | Values, code, readouts | SIL OFL 1.1, `fonts/OFL-Martian-Mono.txt` | 2 woff2, 63 kB |
 | Inter Display Medium | The wordmark only | SIL OFL 1.1 | None: it is outlines in the logo files |
 
-The files are `@fontsource-variable/instrument-sans` and `@fontsource-variable/martian-mono` 5.3.0, byte for byte, and
+The files are `@fontsource-variable/instrument-sans` and `@fontsource-variable/martian-mono` 5.3.1, byte for byte, and
 [src/fonts/fonts.lock.json](../src/fonts/fonts.lock.json) pins each file's SHA-256: build.mjs refuses a font file that
 differs. `css/fonts.css` holds only the `@font-face` rules, so the loading can be swapped in one place. Each family has
 its Latin and Latin Extended subsets, which cover English, German, French and Spanish; a page in another script falls
