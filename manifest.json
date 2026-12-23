@@ -224,8 +224,8 @@
       "sha256": "1285635b84e487e6582732f55f949402564731ebd2da6851cd7533ddf0149010"
     },
     "icons/icons.json": {
-      "bytes": 24704,
-      "sha256": "c1027f800fd5a421e8058a042adc658f9ec1fff80a7c34784b52739feea6acd6"
+      "bytes": 26304,
+      "sha256": "8db0353b7c1a58e14e816392895683f7b42cfc6e5502c5e476ded4b3dc8aed1c"
     },
     "icons/info.svg": {
       "bytes": 379,
@@ -234,6 +234,34 @@
     "icons/key.svg": {
       "bytes": 340,
       "sha256": "8795586fbf992fbf9b687245863fd3825f1a8fb2c682c9ede86c85e486275442"
+    },
+    "icons/kind-class.svg": {
+      "bytes": 282,
+      "sha256": "bc3a1d01c23d20b484b33739d8bdc3ff2e00c183dfdff14ffd692e765fe263e0"
+    },
+    "icons/kind-delegate.svg": {
+      "bytes": 279,
+      "sha256": "84e658153cb67e3eb0790a2c637d0aea5c8dd5237876df339cc08fad13e38d66"
+    },
+    "icons/kind-enum.svg": {
+      "bytes": 304,
+      "sha256": "2daead6e00fc117cb31c95f790da5b2348b66c5f5152aee451a0b0ecf75a4096"
+    },
+    "icons/kind-extensions.svg": {
+      "bytes": 279,
+      "sha256": "9965438d87a1c066e7226c82636182eed3ee197878bc592c43ffe7e13fb115a4"
+    },
+    "icons/kind-interface.svg": {
+      "bytes": 315,
+      "sha256": "39786f255689dd679098720c77a642fb1780de722e7b6e46b8249dd8e9d2807f"
+    },
+    "icons/kind-record.svg": {
+      "bytes": 288,
+      "sha256": "5648e1fa2b19648e14d1277557b36d9b4e0a35b4ff734a190bc96f145be156a0"
+    },
+    "icons/kind-struct.svg": {
+      "bytes": 271,
+      "sha256": "9f4701384f99b474fa40e6349277b5aeb5f20166d67d188a31936a54848cbc57"
     },
     "icons/layers.svg": {
       "bytes": 325,
@@ -328,8 +356,8 @@
       "sha256": "a80a03b17cb5f91485e3c1006c7a3431d9f3db770873710d266335b36a334301"
     },
     "icons/sprite.svg": {
-      "bytes": 17649,
-      "sha256": "aca286a6ca6cc37a582af57090336e783ce72f78b6fa2175297cb7c451cc1733"
+      "bytes": 18763,
+      "sha256": "6c201795524b9ea738a7ec7604da0067ccda598f8bab8e07afb6b05be4d55e6f"
     },
     "icons/success.svg": {
       "bytes": 328,

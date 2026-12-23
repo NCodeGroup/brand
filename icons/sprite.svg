@@ -35,6 +35,13 @@
   <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" vector-effect="non-scaling-stroke"/><path d="M1.75 8h12.5" vector-effect="non-scaling-stroke"/><ellipse cx="8" cy="8" rx="2.75" ry="6.25" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25" vector-effect="non-scaling-stroke"/><path d="M8 7.25v4" vector-effect="non-scaling-stroke"/><circle cx="8" cy="4.85" r=".9" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-key" viewBox="0 0 16 16"><circle cx="5.25" cy="10.75" r="2.75" vector-effect="non-scaling-stroke"/><path d="M7.2 8.8 13.5 2.5M10.5 5.5l2 2" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-class" viewBox="0 0 16 16"><path d="M2.25 2.75h11.5v10.5H2.25V2.75ZM2.25 6.25h11.5" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-delegate" viewBox="0 0 16 16"><path d="M4 2.75h1.75L12.25 13.25M7.65 6.5 3.5 13.25" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-enum" viewBox="0 0 16 16"><path d="M1.75 3.75h2M6 3.75h8.25M1.75 8h2M6 8h8.25M1.75 12.25h2M6 12.25h8.25" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-extensions" viewBox="0 0 16 16"><path d="M8 3.25H2.25v10.5h10.5V8M12.25 1v6M9.25 4h6" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-interface" viewBox="0 0 16 16"><circle cx="10.75" cy="8" r="3.5" vector-effect="non-scaling-stroke"/><path d="M1.25 8h6" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-record" viewBox="0 0 16 16"><path d="M2.25 2.75h11.5v4H2.25v-4ZM2.25 9.25h11.5v4H2.25v-4Z" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-struct" viewBox="0 0 16 16"><path d="M1.75 5h12.5v6H1.75V5ZM6 5v6M10 5v6" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2.25 14 5.25 8 8.25 2 5.25 8 2.25ZM2.25 8.25 8 11.1l5.75-2.85M2.25 11 8 13.85 13.75 11" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-link" viewBox="0 0 16 16" stroke-linecap="square"><path d="M6.667 8.667a3.333 3.333 0 0 0 5.027 0.36l2 -2a3.333 3.333 0 0 0 -4.713 -4.713l-1.147 1.14" vector-effect="non-scaling-stroke"/><path d="M9.333 7.333a3.333 3.333 0 0 0 -5.027 -0.36l-2 2a3.333 3.333 0 0 0 4.713 4.713l1.14 -1.14" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7.25" width="10" height="6.5" rx="1" vector-effect="non-scaling-stroke"/><path d="M5.25 7.25V5a2.75 2.75 0 0 1 5.5 0v2.25M8 9.75v1.5" vector-effect="non-scaling-stroke"/></symbol>

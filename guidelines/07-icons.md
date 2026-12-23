@@ -23,7 +23,7 @@ from Lucide's 24-unit grid to 16, and draws it to the rules above.
 <!-- generated:icon-list -->
 | Drawn by | Line ends | Icons |
 |---|---|---|
-| NCode, in `src/icons/ncode.svg` | Butt caps | `arrow-left`, `arrow-right`, `arrow-up-right`, `building`, `caution`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chip`, `clients`, `close`, `cloud`, `copy`, `device`, `edit`, `error`, `eye`, `file`, `globe`, `info`, `key`, `layers`, `lock`, `menu`, `moon`, `people`, `pin`, `plus`, `recycle`, `scope`, `search`, `server`, `shield`, `sign-out`, `sliders`, `success`, `sun`, `trash`, `user`, `zero` |
+| NCode, in `src/icons/ncode.svg` | Butt caps | `arrow-left`, `arrow-right`, `arrow-up-right`, `building`, `caution`, `check`, `chevron-down`, `chevron-left`, `chevron-right`, `chip`, `clients`, `close`, `cloud`, `copy`, `device`, `edit`, `error`, `eye`, `file`, `globe`, `info`, `key`, `kind-class`, `kind-delegate`, `kind-enum`, `kind-extensions`, `kind-interface`, `kind-record`, `kind-struct`, `layers`, `lock`, `menu`, `moon`, `people`, `pin`, `plus`, `recycle`, `scope`, `search`, `server`, `shield`, `sign-out`, `sliders`, `success`, `sun`, `trash`, `user`, `zero` |
 | Lucide 1.81.0, restyled | Square caps | `activity`, `bell`, `calendar`, `circle-question-mark`, `clock`, `code`, `database`, `download`, `ellipsis`, `ellipsis-vertical`, `fingerprint-pattern`, `funnel`, `git-branch`, `link`, `log-in`, `mail`, `minus`, `package`, `qr-code`, `refresh-cw`, `rotate-ccw-clock`, `settings`, `terminal`, `upload` |
 <!-- /generated:icon-list -->
 
@@ -38,6 +38,9 @@ to the lock ([the decision](../docs/decisions/1008-the-icon-set-is-ncodes-own-dr
 - An icon never carries a state alone: a word sits beside it. In an application a status is its word beside the icon
   of its kind, `.status`: `success`, `caution`, `error` or `info` in the kind's `-mark` color, and `minus` for a state
   that is off ([the decision](../docs/decisions/1023-state-is-shown-by-color-and-weight-beside-a-word-a-line-or-an-icon.md)).
+- The `kind-` icons, `kind-class`, `kind-struct`, `kind-interface`, `kind-record`, `kind-enum`, `kind-delegate` and
+  `kind-extensions`, stand for the kind of a .NET type and nothing else. Each has a shape of its own, so none is told
+  apart by color, and each is drawn with its word: beside it, or as its accessible name.
 - A key that holds only an icon has an accessible name, `aria-label` or a visually hidden word (`.vh`).
 - No emoji, and no icon font: a font's glyphs change with the font, and a screen reader reads them out.
 

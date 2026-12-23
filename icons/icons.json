@@ -585,6 +585,82 @@
         }
       ]
     },
+    "kind-class": {
+      "source": "ncode",
+      "linecap": "butt",
+      "elements": [
+        {
+          "tag": "path",
+          "d": "M2.25 2.75h11.5v10.5H2.25V2.75ZM2.25 6.25h11.5"
+        }
+      ]
+    },
+    "kind-delegate": {
+      "source": "ncode",
+      "linecap": "butt",
+      "elements": [
+        {
+          "tag": "path",
+          "d": "M4 2.75h1.75L12.25 13.25M7.65 6.5 3.5 13.25"
+        }
+      ]
+    },
+    "kind-enum": {
+      "source": "ncode",
+      "linecap": "butt",
+      "elements": [
+        {
+          "tag": "path",
+          "d": "M1.75 3.75h2M6 3.75h8.25M1.75 8h2M6 8h8.25M1.75 12.25h2M6 12.25h8.25"
+        }
+      ]
+    },
+    "kind-extensions": {
+      "source": "ncode",
+      "linecap": "butt",
+      "elements": [
+        {
+          "tag": "path",
+          "d": "M8 3.25H2.25v10.5h10.5V8M12.25 1v6M9.25 4h6"
+        }
+      ]
+    },
+    "kind-interface": {
+      "source": "ncode",
+      "linecap": "butt",
+      "elements": [
+        {
+          "tag": "circle",
+          "cx": "10.75",
+          "cy": "8",
+          "r": "3.5"
+        },
+        {
+          "tag": "path",
+          "d": "M1.25 8h6"
+        }
+      ]
+    },
+    "kind-record": {
+      "source": "ncode",
+      "linecap": "butt",
+      "elements": [
+        {
+          "tag": "path",
+          "d": "M2.25 2.75h11.5v4H2.25v-4ZM2.25 9.25h11.5v4H2.25v-4Z"
+        }
+      ]
+    },
+    "kind-struct": {
+      "source": "ncode",
+      "linecap": "butt",
+      "elements": [
+        {
+          "tag": "path",
+          "d": "M1.75 5h12.5v6H1.75V5ZM6 5v6M10 5v6"
+        }
+      ]
+    },
     "layers": {
       "source": "ncode",
       "linecap": "butt",
