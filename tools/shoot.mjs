@@ -146,7 +146,11 @@ const only = args.filter((a) => !a.startsWith('--'));
 const selected = jobs.filter((job) => !only.length || only.includes(job.scene));
 
 const { url, close } = await serve();
-const browser = await chromium().launch();
+// Playwright hides the caret as it takes a screenshot, which repaints every field. With partial raster Chromium redraws
+// only the repainted rectangle over the last pixels, and a field's rounded corner drawn that way can be one color level
+// off the same corner drawn whole, so a page with a field can come out in two renderings. Without it an unchanged
+// page gives the same pixels each time.
+const browser = await chromium().launch({ args: ['--disable-partial-raster'] });
 const problems = [];
 const taken = [];
 mkdirSync(outDir, { recursive: true });

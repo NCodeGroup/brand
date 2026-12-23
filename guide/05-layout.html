@@ -121,6 +121,9 @@ no rule, a group 32, and blocks of text stand 20 pixels apart. Listings and tabl
 before the text and take the width of the column, so what is in them lines up with the text: a column of 50 rem holds
 a listing line of 95 characters at 13 pixels inside the listing's padding. On a phone a listing runs from edge to edge
 of the window.</p>
+<p><code>.wide</code>, in <code>css/base.css</code>, starts a part one bleed before the text. It is for listings, tables, declarations and
+reference lists. A block of boxes with an edge, such as <code>.cards</code>, stays in the text column, since <code>.wide</code> pulls its
+edge to the window's left edge on a phone and leaves 20 pixels at its right, so the boxes sit off center.</p>
 <p>The page is the window, on one surface, <code>--nc-color-sheet</code>, and no part of it is framed
 (<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/docs/decisions/1032-a-documentation-page-is-the-window-the-navigation-and-the-index-are-rails-at-its-edges.md">the decision</a>).
 The site bar runs from one edge of the window to the other, 3.5 rem high, with 1.5 rem at its sides and a hairline

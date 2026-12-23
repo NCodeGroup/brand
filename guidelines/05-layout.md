@@ -32,6 +32,10 @@ before the text and take the width of the column, so what is in them lines up wi
 a listing line of 95 characters at 13 pixels inside the listing's padding. On a phone a listing runs from edge to edge
 of the window.
 
+`.wide`, in `css/base.css`, starts a part one bleed before the text. It is for listings, tables, declarations and
+reference lists. A block of boxes with an edge, such as `.cards`, stays in the text column, since `.wide` pulls its
+edge to the window's left edge on a phone and leaves 20 pixels at its right, so the boxes sit off center.
+
 The page is the window, on one surface, `--nc-color-sheet`, and no part of it is framed
 ([the decision](../docs/decisions/1032-a-documentation-page-is-the-window-the-navigation-and-the-index-are-rails-at-its-edges.md)).
 The site bar runs from one edge of the window to the other, 3.5 rem high, with 1.5 rem at its sides and a hairline
