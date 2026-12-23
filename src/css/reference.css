@@ -207,7 +207,8 @@
 .refpath { margin: 0 0 var(--nc-space-4); font: var(--nc-type-nav); font-stretch: var(--nc-type-nav-stretch); letter-spacing: var(--nc-type-nav-tracking); color: var(--nc-color-text-secondary); }
 .refpath__list { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
 .refpath__item { min-width: 0; padding-block: 0.125rem; overflow-wrap: anywhere; }
-/* The slash is drawn, not read: a browser that knows no text for generated content reads it. */
+/* The slash is drawn, not read: the second content gives it an empty text for a screen reader. The first is the
+   fallback: a browser that doesn't know that form drops the second and draws the first, whose slash it reads. */
 .refpath__item + .refpath__item::before { content: "/"; content: "/" / ""; margin-inline: var(--nc-space-3); color: var(--nc-color-text-muted); }
 .refpath__link { color: var(--nc-color-text-secondary); text-decoration: none; }
 .refpath__link:hover { color: var(--nc-color-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
