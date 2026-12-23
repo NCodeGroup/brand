@@ -500,10 +500,23 @@ describe('the reference stylesheet', () => {
     return /\{(brand|secondary)\}/.test(rule) || [...rule.matchAll(/\{color\.([\w-]+)\}/g)].some(([, ref]) => tenant(ref));
   };
 
+  /** What a part stands on: a declaration on code-surface, the filter's field on a well, a row of the tree on the sheet or, hovered, on its own ground, and every other part on the sheet of a read page. */
+  const grounds = (selector) => {
+    if (selector.startsWith('.refdecl')) return ['code-surface'];
+    if (/^\.reffilter__(box|field|key|clear)/.test(selector)) return ['well'];
+    return /^\.reftree__(row|link)/.test(selector) ? ['sheet', 'surface-sunken'] : ['sheet'];
+  };
+  /** Fails unless the gate measures the pair for every brand that can change it, in both themes. */
+  const measured = (what, fg, bg, need) => {
+    const pairing = PAIRINGS.find((p) => p.fg === fg && p.bg === bg && p.need >= need && p.anyColor && p.themes.includes('light') && p.themes.includes('dark'));
+    assert.ok(pairing, `${what}: ${fg} on ${bg} is no pairing the gate measures at ${need} to 1`);
+    assert.ok(pairing.brand || ![fg, bg].some(tenant), `${what}: ${fg} on ${bg} is measured for NCode Blue alone`);
+  };
+
   test('styles only its own classes: every selector starts with a class named .ref', () => {
     const selectors = all.flatMap((r) => r.selector.split(',').map((s) => s.trim()));
     assert.ok(selectors.length > 30, `${selectors.length} selectors`);
-    assert.deepEqual(selectors.filter((s) => !/^\.ref[a-z]*(?:__[a-z]+)?(?:--[a-z]+)?$/.test(s.split(/[\s:>+~]/)[0])), []);
+    assert.deepEqual(selectors.filter((s) => !/^\.ref[a-z]*(?:__[a-z]+)?(?:--[a-z]+)?$/.test(s.split(/[\s:>+~[]/)[0])), []);
   });
 
   test('every ink it sets is a pairing the gate measures for every brand, in both themes, on the ground it stands on', () => {
@@ -514,14 +527,10 @@ describe('the reference stylesheet', () => {
     for (const { selector, declarations } of all) {
       const fg = color(declarations.color);
       if (!fg) continue;
-      // A declaration and what it holds stand on code-surface; every other part stands on the sheet of a read page.
-      const bg = selector.startsWith('.refdecl') ? 'code-surface' : 'sheet';
-      const measured = PAIRINGS.find((p) => p.fg === fg && p.bg === bg && p.need >= TEXT && p.anyColor && p.themes.includes('light') && p.themes.includes('dark'));
-      assert.ok(measured, `${selector}: ${fg} on ${bg} is no pairing the gate measures at ${TEXT} to 1`);
-      assert.ok(measured.brand || !tenant(fg), `${fg} on ${bg} is measured for NCode Blue alone`);
+      for (const bg of grounds(selector)) measured(selector, fg, bg, TEXT);
       inks += 1;
     }
-    assert.ok(inks >= 10, `${inks} inks`);
+    assert.ok(inks >= 25, `${inks} inks`);
   });
 
   test("a declaration is a quiet listing in the code role that wraps, in the colors of a read page's listing", () => {
@@ -572,5 +581,66 @@ describe('the reference stylesheet', () => {
   test('on a phone a list entry is one column, its summary under its name', () => {
     const phone = all.filter((r) => r.at.join(' ') === '@media (max-width: 40rem)');
     assert.equal(find(phone, '.reflist__entry')[0].declarations['grid-template-columns'], 'minmax(0, 1fr)');
+  });
+
+  const ROWS = ['.reftree__row', '.reftree__link'];
+  const touched = ['hover', 'focus-visible'].flatMap((state) => ROWS.map((row) => `${row}:${state}`));
+
+  test('a label of the tree is one line cut with an ellipsis, and a hovered or focused row lets it out over the rows under it', () => {
+    const label = find(top, '.reftree__label')[0].declarations;
+    assert.deepEqual([label['white-space'], label.overflow, label['text-overflow']], ['nowrap', 'hidden', 'ellipsis']);
+    for (const row of touched) {
+      const out = find(top, `.reftree:not(.reftree--cut) ${row} > .reftree__label`)[0]?.declarations;
+      assert.ok(out, row);
+      // Out of the flow, so no row moves, and as wide as its row, so the rail never scrolls sideways.
+      assert.deepEqual([out.position, out['inset-inline'], out['white-space'], out['overflow-wrap']], ['absolute', '0', 'normal', 'anywhere'], row);
+      assert.equal(out.background, 'var(--nc-color-surface-sunken)', row);
+      assert.equal(find(top, row).find((r) => r.declarations.background).declarations.background, out.background, row);
+    }
+  });
+
+  test('the page being read is nav-current in the brand as text with its stretch of the hairline, and the namespaces above it are at weight 600', () => {
+    const current = find(top, '.reftree__link[aria-current="page"]')[0].declarations;
+    assert.equal(current.font, 'var(--nc-type-nav-current)');
+    assert.equal(current.color, 'var(--nc-color-primary-text)');
+    assert.equal(current['border-inline-start-color'], 'var(--nc-color-primary-text)');
+    const trail = find(top, '.reftree__row--trail')[0].declarations;
+    assert.deepEqual([trail['font-weight'], trail.color], ['var(--nc-weight-semibold)', 'var(--nc-color-text)']);
+    for (const row of ROWS) assert.equal(find(top, row)[0].declarations.font, 'var(--nc-type-nav)', row);
+  });
+
+  test("a branch shows the chevron of its own state, from its details element's open attribute alone", () => {
+    assert.equal(find(top, '.reftree__branch[open] > .reftree__row .reftree__shut')[0].declarations.display, 'none');
+    assert.equal(find(top, '.reftree__branch:not([open]) > .reftree__row .reftree__open')[0].declarations.display, 'none');
+  });
+
+  test('the filter shows its key while it is empty and its clear control while it is not, and a hidden one stays hidden', () => {
+    assert.equal(find(top, '.reffilter__field:placeholder-shown ~ .reffilter__clear')[0].declarations.display, 'none');
+    assert.equal(find(top, '.reffilter__field:not(:placeholder-shown) ~ .reffilter__key')[0].declarations.display, 'none');
+    assert.equal(find(top, '.reffilter[hidden]')[0].declarations.display, 'none');
+  });
+
+  test("the gate measures the filter's edge, the focus ring and each ink on the wash of a match", () => {
+    const field = find(top, '.reffilter__field')[0].declarations;
+    assert.equal(field.background, 'var(--nc-color-well)');
+    assert.equal(field.border, 'var(--nc-border-hair) solid var(--nc-color-border-strong)');
+    for (const bg of ['well', 'sheet']) measured('.reffilter__field', 'border-strong', bg, UI);
+    assert.equal(m.colorByName.get('focus').rule, '{color.primary-text}');
+    for (const bg of ['sheet', 'surface-sunken']) measured('the focus ring', 'primary-text', bg, UI);
+    assert.equal(find(top, '.reftree__match')[0].declarations.background, 'var(--nc-color-primary-subtle)');
+    for (const fg of ['text', 'text-secondary', 'primary-text']) measured('.reftree__match', fg, 'primary-subtle', TEXT);
+  });
+
+  test("in the navigation's sheet a row is 40 pixels high and the filter's field 44, at 16 pixels", () => {
+    const sheet = all.filter((r) => r.at.join(' ') === '@media (max-width: 60rem)');
+    for (const row of [...ROWS, '.refscope__back']) assert.equal(find(sheet, row)[0].declarations['min-height'], '2.5rem', row);
+    for (const row of touched) assert.equal(find(sheet, `.reftree:not(.reftree--cut) ${row} > .reftree__label`)[0].declarations['line-height'], '2.5rem', row);
+    const field = find(sheet, '.reffilter__field')[0].declarations;
+    assert.deepEqual([field['min-height'], field['font-size']], ['var(--nc-control-lg)', 'var(--nc-text-base)']);
+  });
+
+  test('under forced colors a row of the tree paints its edge in the ground, so only the page being read shows its stretch of the line', () => {
+    const forced = all.filter((r) => r.at.join(' ') === '@media (forced-colors: active)');
+    for (const row of ROWS) assert.equal(find(forced, row)[0]?.declarations['border-inline-start-color'], 'Canvas', row);
   });
 });

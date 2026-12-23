@@ -83,7 +83,7 @@ the entry files the previous release's tag lacks, in the order they reached `mai
   ([#6](https://github.com/NCodeGroup/brand/issues/6), [#35](https://github.com/NCodeGroup/brand/issues/35)).
 - The brace, drawn from the mark's construction: `brace/brace-mark.svg`, the stretching `brace-sm.svg`, `brace-md.svg`
   and `brace-lg.svg`, and `brace/brace.json`, the same pieces as path data.
-- The icon set in `icons/`: NCode's own 41 drawings and 24 icons of Lucide 1.81.0, restyled onto the same 16-unit
+- The icon set in `icons/`: NCode's own 48 drawings and 24 icons of Lucide 1.81.0, restyled onto the same 16-unit
   grid with a stroke of 1.5, square caps and miter joins. Each icon is `icons/<name>.svg`, a symbol `i-<name>` in
   `icons/sprite.svg` and its shapes in `icons/icons.json`, with a line that stays 1.5 pixels at every size.
   `build.mjs` draws them from `src/icons/`, where `src/icons/lucide.lock.json` pins each Lucide file by SHA-256, and
@@ -125,9 +125,9 @@ the entry files the previous release's tag lacks, in the order they reached `mai
   in a sentence as inline code and a run-in label in italic, never bold
   ([#35](https://github.com/NCodeGroup/brand/issues/35),
   [ADR-1016](docs/decisions/1016-inline-code-is-a-tint-without-an-edge-and-a-run-in-label-is-italic.md)).
-- Nine specimen pages in `specimens/`, built on the generated files alone: the foundations, documentation, a landing
-  page, a product page, sign-in, consent, the console, settings, and the states between screens. Each lays out for a
-  phone 390 pixels wide without scrolling sideways, `foundations.html` included
+- Thirteen specimen pages in `specimens/`, built on the generated files alone: the foundations, documentation, the four
+  pages of an API's reference, a landing page, a product page, sign-in, consent, the console, settings, and the states
+  between screens. Each lays out for a phone 390 pixels wide without scrolling sideways, `foundations.html` included
   ([#4](https://github.com/NCodeGroup/brand/issues/4)).
 - The guide and the specimens as a website at <https://brand.ncode.io/>: `build.mjs` renders each page of `guidelines/`
   into `guide/<name>.html`, and `README.md` into `guide/index.html`, in the documentation scene of `css/base.css` with

@@ -32,7 +32,7 @@
   </a>
 
   <div class="sitebar__tools">
-    <span class="sitebar__version"><span class="vh">Version </span>v0.29.0</span>
+    <span class="sitebar__version"><span class="vh">Version </span>v0.30.0</span>
     <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
@@ -111,6 +111,9 @@ color.</p>
 <p>A page of an API's reference also takes <code>css/reference.css</code>, loaded after <code>css/base.css</code>, and writes the markup of the
 <a class="link" href="06-components.html#an-api-reference-page">API reference page</a> on the documentation scene:</p>
 <div class="listing wide"><pre><code><span class="line">&lt;link rel="stylesheet" href="brand/css/reference.css"&gt;</span></code></pre></div>
+<p>Its rail and its breadcrumb are <a class="link" href="06-components.html#an-api-references-navigation">the reference's navigation</a>. The kind
+markers and the chevrons are symbols of <code>icons/sprite.svg</code>: put the ones the page uses in a sprite at its top, as the
+specimens do.</p>
 <h2 id="a-documentation-site-on-starlight">A Documentation Site on Starlight</h2>
 <p>Take <code>tokens/tokens.css</code>, <code>css/fonts.css</code> with <code>fonts/</code>, and <code>css/starlight.css</code>, and name them in Starlight's
 <code>customCss</code>, in that order. <code>css/starlight.css</code> sets Starlight's own custom properties (<code>--sl-*</code>) from the tokens:
@@ -139,9 +142,10 @@ headings a rail at its end, the text column midway between them, and nothing tha
 Give a hero with no image one column: Starlight keeps a second column for the image whether or not the page has one,
 which leaves a headline about 490 pixels beside a sidebar.</p>
 <p>A page of an API's reference on Starlight also names <code>css/reference.css</code> in <code>customCss</code>, after <code>css/starlight.css</code>,
-and its renderer writes the markup of the <a class="link" href="06-components.html#an-api-reference-page">API reference page</a>. Starlight has
-no <code>.wide</code>: in the toolchain's own rules, start a list, a table and a declaration one bleed before the text, as its
-listings do.</p>
+and its renderer writes the markup of the <a class="link" href="06-components.html#an-api-reference-page">API reference page</a> and of
+<a class="link" href="06-components.html#an-api-references-navigation">its navigation</a>, whose rail takes the place of Starlight's sidebar on
+those pages. Starlight has no <code>.wide</code>: in the toolchain's own rules, start a list, a table and a declaration one bleed
+before the text, as its listings do.</p>
 <p>Starlight draws inline code on <code>--sl-color-bg-inline-code</code>, which <code>css/starlight.css</code> sets to <code>--nc-color-code-tint</code>,
 and gives it no border. Keep it so in the toolchain's rules: <a class="link" href="03-typography.html#in-running-text">inline code</a> has a
 tint and no edge.</p>
@@ -291,7 +295,7 @@ release. Name the script itself too, so <code>--update</code> keeps it at the re
 there. Take every file a stylesheet loads, here the six fonts <code>css/fonts.css</code> names, and each font family's
 license with its fonts:</p>
 <div class="listing wide"><pre><code><span class="line">{</span>
-<span class="line">  "version": "0.29.0",</span>
+<span class="line">  "version": "0.30.0",</span>
 <span class="line">  "files": {</span>
 <span class="line">    "vendor-brand.mjs": { "source": "vendoring/vendor-brand.mjs", "sha256": "" },</span>
 <span class="line">    "src/brand/tokens/tokens.css": { "source": "tokens/tokens.css", "sha256": "" },</span>
@@ -306,10 +310,10 @@ license with its fonts:</p>
 <span class="line">    "src/brand/fonts/OFL-Martian-Mono.txt": { "source": "fonts/OFL-Martian-Mono.txt", "sha256": "" }</span>
 <span class="line">  }</span>
 <span class="line">}</span></code></pre></div></li>
-<li>Run <code>node vendor-brand.mjs --update 0.29.0</code>. It needs the <a class="link" href="https://cli.github.com">GitHub CLI</a>, <code>gh</code>, signed in
-with <code>gh auth login</code>, or with <code>GH_TOKEN</code> in CI. It downloads the release's archive, <code>brand-0.29.0.tar.gz</code>, from
-the GitHub release <code>v0.29.0</code>, and has <code>gh attestation verify</code> prove its build provenance: signed by
-<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/.github/workflows/publish.yml">publish.yml</a> for the tag <code>v0.29.0</code> on a GitHub-hosted runner. It refuses the
+<li>Run <code>node vendor-brand.mjs --update 0.30.0</code>. It needs the <a class="link" href="https://cli.github.com">GitHub CLI</a>, <code>gh</code>, signed in
+with <code>gh auth login</code>, or with <code>GH_TOKEN</code> in CI. It downloads the release's archive, <code>brand-0.30.0.tar.gz</code>, from
+the GitHub release <code>v0.30.0</code>, and has <code>gh attestation verify</code> prove its build provenance: signed by
+<a class="link" href="https://github.com/NCodeGroup/brand/blob/main/.github/workflows/publish.yml">publish.yml</a> for the tag <code>v0.30.0</code> on a GitHub-hosted runner. It refuses the
 archive unless the attestation names its SHA-256, its <code>manifest.json</code> is that version, and it holds every file
 the manifest lists, at the manifest's size and SHA-256, and nothing else. Only then does it write the files and
 pin each hash in the lock. A release never changes, so once the lock pins a version, it refuses a file of that
@@ -322,7 +326,7 @@ naming the file, when a vendored file is missing or differs from the lock.</li>
 request: a value change shows there, line by line. <a class="link" href="14-versions-and-license.html">Versions and license</a> says what each
 kind of version number means.</p>
 <p>To check an archive yourself, run
-<code>gh attestation verify brand-0.29.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml</code>.</p>
+<code>gh attestation verify brand-0.30.0.tar.gz --repo NCodeGroup/brand --signer-workflow NCodeGroup/brand/.github/workflows/publish.yml</code>.</p>
     </article>
     <aside class="docs__toc" aria-labelledby="toc-title">
       <h2 class="label" id="toc-title">On this page</h2>

@@ -25,10 +25,12 @@ section's heading 22, `heading-long`, and its third level 18, `subheading-long`.
 ([the decision](../docs/decisions/1031-long-form-text-is-16-pixels-on-a-line-of-1-625-and-one-scale-serves-every-width.md)).
 
 The head of a page is its title, its first paragraph and one rule under them, as wide as the text column; it has no
-breadcrumb. A section starts 48 pixels after the text before it, with no rule, a group 32, and blocks of text stand
-20 pixels apart. Listings and tables start `--nc-bleed`, 20 pixels, before the text and take the width of the column,
-so what is in them lines up with the text: a column of 50 rem holds a listing line of 95 characters at 13 pixels
-inside the listing's padding. On a phone a listing runs from edge to edge of the window.
+breadcrumb, except on a page of an API's reference, whose head opens with one ([An API Reference's
+Navigation](06-components.md#an-api-references-navigation)). A section starts 48 pixels after the text before it, with
+no rule, a group 32, and blocks of text stand 20 pixels apart. Listings and tables start `--nc-bleed`, 20 pixels,
+before the text and take the width of the column, so what is in them lines up with the text: a column of 50 rem holds
+a listing line of 95 characters at 13 pixels inside the listing's padding. On a phone a listing runs from edge to edge
+of the window.
 
 The page is the window, on one surface, `--nc-color-sheet`, and no part of it is framed
 ([the decision](../docs/decisions/1032-a-documentation-page-is-the-window-the-navigation-and-the-index-are-rails-at-its-edges.md)).

@@ -103,5 +103,6 @@ records are indexed in [project-template/](project-template/README.md).
 | [1029](1029-an-applications-names-are-in-sentence-case-and-only-a-boundarys-kind-is-engraved.md) | An application's names are in sentence case, and only a boundary's kind is engraved | Accepted |
 | [1030](1030-the-email-and-the-slides-take-the-calm-style.md) | The email and the slides take the calm style (amends 1013) | Accepted |
 | [1031](1031-long-form-text-is-16-pixels-on-a-line-of-1-625-and-one-scale-serves-every-width.md) | Long-form text is 16 pixels on a line of 1.625, and one scale serves every width (amends 1020) | Accepted |
-| [1032](1032-a-documentation-page-is-the-window-the-navigation-and-the-index-are-rails-at-its-edges.md) | A documentation page is the window: the navigation and the index are rails at its edges (supersedes 1020) | Accepted |
-| [1033](1033-the-brand-ships-api-reference-pages-as-a-stylesheet-and-a-class-contract.md) | The brand ships API reference pages as a stylesheet and a class contract (amends 1004) | Accepted |
+| [1032](1032-a-documentation-page-is-the-window-the-navigation-and-the-index-are-rails-at-its-edges.md) | A documentation page is the window: the navigation and the index are rails at its edges (supersedes 1020) | Accepted (amended by 1034) |
+| [1033](1033-the-brand-ships-api-reference-pages-as-a-stylesheet-and-a-class-contract.md) | The brand ships API reference pages as a stylesheet and a class contract (amends 1004) | Accepted (amended by 1034) |
+| [1034](1034-the-api-reference-is-browsed-by-a-tree-of-disclosures-and-a-breadcrumb.md) | The API reference is browsed by a tree of disclosures and a breadcrumb (amends 1032, 1033) | Accepted |

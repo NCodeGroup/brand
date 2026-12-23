@@ -1,6 +1,6 @@
 # 1033. The brand ships API reference pages as a stylesheet and a class contract
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 1034: the contract holds the classes of the reference's navigation)
 - **Date:** 2026-12-21
 - **Deciders:** NCode Group
 - **Amends:** 1004
