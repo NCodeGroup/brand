@@ -16,8 +16,18 @@
 <body class="docs">
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
 <!-- generated:icons -->
+  <symbol id="i-arrow-left" viewBox="0 0 16 16"><path d="M13.5 8H3M7 3.5 2.5 8 7 12.5" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-arrow-up-right" viewBox="0 0 16 16"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 16 16"><path d="M3.5 6 8 10.5 12.5 6" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-close" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-class" viewBox="0 0 16 16"><path d="M2.25 2.75h11.5v10.5H2.25V2.75ZM2.25 6.25h11.5" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-delegate" viewBox="0 0 16 16"><path d="M4 2.75h1.75L12.25 13.25M7.65 6.5 3.5 13.25" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-enum" viewBox="0 0 16 16"><path d="M1.75 3.75h2M6 3.75h8.25M1.75 8h2M6 8h8.25M1.75 12.25h2M6 12.25h8.25" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-extensions" viewBox="0 0 16 16"><path d="M8 3.25H2.25v10.5h10.5V8M12.25 1v6M9.25 4h6" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-interface" viewBox="0 0 16 16"><circle cx="10.75" cy="8" r="3.5" vector-effect="non-scaling-stroke"/><path d="M1.25 8h6" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-record" viewBox="0 0 16 16"><path d="M2.25 2.75h11.5v4H2.25v-4ZM2.25 9.25h11.5v4H2.25v-4Z" vector-effect="non-scaling-stroke"/></symbol>
+  <symbol id="i-kind-struct" viewBox="0 0 16 16"><path d="M1.75 5h12.5v6H1.75V5ZM6 5v6M10 5v6" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.25h11M2.5 8h11M2.5 11.75h11" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.75A5.75 5.75 0 1 1 6.25 2.5a4.75 4.75 0 0 0 7.25 7.25Z" vector-effect="non-scaling-stroke"/></symbol>
   <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" vector-effect="non-scaling-stroke"/><path d="M10.5 10.5 14 14" vector-effect="non-scaling-stroke"/></symbol>
@@ -63,7 +73,7 @@
 
 <div class="docs__frame">
 
-  <nav class="docs__nav" aria-label="API reference">
+  <nav class="docs__nav" aria-labelledby="rail-title">
     <div class="sheet__head only-sheet">
       <span class="sitebar__brand">
         <svg class="logo logo--ncode" viewBox="0 0 212 64" role="img" aria-label="NCode"><use href="#logo-ncode"/></svg>
@@ -71,32 +81,69 @@
       </span>
       <a class="key key--icon key--ghost" href="reference-namespace.html" aria-label="Close the menu"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></a>
     </div>
-      <section class="navgroup">
-        <h2 class="navgroup__label">NCode.Buffers</h2>
-        <ul class="navgroup__list">
-          <li><a class="navgroup__link" href="reference-namespace.html" aria-current="page">Overview</a></li>
-          <li><a class="navgroup__link" href="#bufferfactory">BufferFactory</a></li>
-          <li><a class="navgroup__link" href="#pooledbufferwriter">PooledBufferWriter&lt;T&gt;</a></li>
-          <li><a class="navgroup__link" href="reference.html">SecureBuffer&lt;T&gt;</a></li>
-          <li><a class="navgroup__link" href="reference-extensions.html">SecureBufferExtensions</a></li>
-          <li><a class="navgroup__link" href="#securelifetime">SecureLifetime&lt;T&gt;</a></li>
-          <li><a class="navgroup__link" href="#isecurememoryowner">ISecureMemoryOwner&lt;T&gt;</a></li>
-          <li><a class="navgroup__link" href="#zeroingmode">ZeroingMode</a></li>
-          <li><a class="navgroup__link" href="#secretwriter">SecretWriter&lt;TState&gt;</a></li>
-        </ul>
-      </section>
-      <section class="navgroup">
-        <h2 class="navgroup__label">Guides</h2>
-        <ul class="navgroup__list">
-          <li><a class="navgroup__link" href="docs.html">Quick start</a></li>
-          <li><a class="navgroup__link" href="docs.html#choosing">Choosing a buffer</a></li>
-        </ul>
-      </section>
+    <div class="refscope">
+      <a class="refscope__back" href="docs.html"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg>Guides and concepts</a>
+      <h2 class="refscope__title" id="rail-title">API reference</h2>
+    </div>
+    <ul class="reftree">
+      <li>
+        <details class="reftree__branch">
+          <summary class="reftree__row"><svg class="reftree__twist" aria-hidden="true"><use href="#i-chevron-right" class="reftree__shut"/><use href="#i-chevron-down" class="reftree__open"/></svg><span class="reftree__label">Microsoft.Extensions.DependencyInjection</span></summary>
+          <ul class="reftree__list">
+            <li><a class="reftree__link" href="#dependencyinjection"><span class="reftree__label">Overview</span></a></li>
+            <li><a class="reftree__link" href="#bufferservicecollectionextensions"><svg class="refglyph" role="img"><title>extensions</title><use href="#i-kind-extensions"/></svg><span class="reftree__label">BufferServiceCollectionExtensions</span></a></li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details class="reftree__branch" open>
+          <summary class="reftree__row reftree__row--trail"><svg class="reftree__twist" aria-hidden="true"><use href="#i-chevron-right" class="reftree__shut"/><use href="#i-chevron-down" class="reftree__open"/></svg><span class="reftree__label">NCode.Buffers</span></summary>
+          <ul class="reftree__list">
+            <li><a class="reftree__link" href="reference-namespace.html" aria-current="page"><span class="reftree__label">Overview</span></a></li>
+            <li>
+              <details class="reftree__branch">
+                <summary class="reftree__row"><svg class="reftree__twist" aria-hidden="true"><use href="#i-chevron-right" class="reftree__shut"/><use href="#i-chevron-down" class="reftree__open"/></svg><span class="reftree__label">Diagnostics</span></summary>
+                <ul class="reftree__list">
+                  <li><a class="reftree__link" href="#diagnostics"><span class="reftree__label">Overview</span></a></li>
+                  <li><a class="reftree__link" href="#buffereventsource"><svg class="refglyph" role="img"><title>class</title><use href="#i-kind-class"/></svg><span class="reftree__label">BufferEventSource</span></a></li>
+                </ul>
+              </details>
+            </li>
+            <li>
+              <details class="reftree__branch">
+                <summary class="reftree__row"><svg class="reftree__twist" aria-hidden="true"><use href="#i-chevron-right" class="reftree__shut"/><use href="#i-chevron-down" class="reftree__open"/></svg><span class="reftree__label">Pooling</span></summary>
+                <ul class="reftree__list">
+                  <li><a class="reftree__link" href="#pooling"><span class="reftree__label">Overview</span></a></li>
+                  <li><a class="reftree__link" href="#pooledsegmentoptions"><svg class="refglyph" role="img"><title>record</title><use href="#i-kind-record"/></svg><span class="reftree__label">PooledSegmentOptions</span></a></li>
+                  <li><a class="reftree__link" href="reference-navigation.html"><svg class="refglyph" role="img"><title>class</title><use href="#i-kind-class"/></svg><span class="reftree__label">SecretPool&lt;T&gt;</span></a></li>
+                  <li><a class="reftree__link" href="#zeroingpooledsequencesegmentfactory"><svg class="refglyph" role="img"><title>class</title><use href="#i-kind-class"/></svg><span class="reftree__label">ZeroingPooledSequenceSegmentFactory&lt;T&gt;</span></a></li>
+                </ul>
+              </details>
+            </li>
+            <li><a class="reftree__link" href="reference-namespace.html#bufferfactory"><svg class="refglyph" role="img"><title>class</title><use href="#i-kind-class"/></svg><span class="reftree__label">BufferFactory</span></a></li>
+            <li><a class="reftree__link" href="reference-namespace.html#isecurememoryowner"><svg class="refglyph" role="img"><title>interface</title><use href="#i-kind-interface"/></svg><span class="reftree__label">ISecureMemoryOwner&lt;T&gt;</span></a></li>
+            <li><a class="reftree__link" href="reference-namespace.html#pooledbufferwriter"><svg class="refglyph" role="img"><title>class</title><use href="#i-kind-class"/></svg><span class="reftree__label">PooledBufferWriter&lt;T&gt;</span></a></li>
+            <li><a class="reftree__link" href="reference-namespace.html#secretwriter"><svg class="refglyph" role="img"><title>delegate</title><use href="#i-kind-delegate"/></svg><span class="reftree__label">SecretWriter&lt;TState&gt;</span></a></li>
+            <li><a class="reftree__link" href="reference-namespace.html#securearray"><svg class="refglyph" role="img"><title>class</title><use href="#i-kind-class"/></svg><span class="reftree__label">SecureArray&lt;T&gt;</span></a></li>
+            <li><a class="reftree__link" href="reference.html"><svg class="refglyph" role="img"><title>class</title><use href="#i-kind-class"/></svg><span class="reftree__label">SecureBuffer&lt;T&gt;</span></a></li>
+            <li><a class="reftree__link" href="reference-extensions.html"><svg class="refglyph" role="img"><title>extensions</title><use href="#i-kind-extensions"/></svg><span class="reftree__label">SecureBufferExtensions</span></a></li>
+            <li><a class="reftree__link" href="reference-namespace.html#securelifetime"><svg class="refglyph" role="img"><title>struct</title><use href="#i-kind-struct"/></svg><span class="reftree__label">SecureLifetime&lt;T&gt;</span></a></li>
+            <li><a class="reftree__link" href="reference-namespace.html#zeroingmode"><svg class="refglyph" role="img"><title>enum</title><use href="#i-kind-enum"/></svg><span class="reftree__label">ZeroingMode</span></a></li>
+          </ul>
+        </details>
+      </li>
+    </ul>
   </nav>
 
   <main class="docs__main" id="content">
     <article class="prose">
       <header class="docs__head">
+        <nav class="refpath" aria-label="Breadcrumb">
+          <ol class="refpath__list">
+            <li class="refpath__item"><a class="refpath__link" href="reference-namespace.html">NCode.Buffers</a> <span class="refkind">package</span></li>
+            <li class="refpath__item"><span aria-current="page">NCode.Buffers</span></li>
+          </ol>
+        </nav>
         <h1>NCode.Buffers <span class="refkind">namespace</span></h1>
         <p class="lead">Buffers for keys, passwords and other secrets: pinned, so no copy is left behind, and zeroed when they are disposed.</p>
         <dl class="refmeta">
