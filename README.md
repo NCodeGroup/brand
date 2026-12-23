@@ -36,7 +36,7 @@ release's archive, once the GitHub CLI has verified its build provenance, and ch
 | [vendoring/](vendoring/vendor-brand.mjs) | The script a consumer copies to verify, vendor and check a release's files |
 | [guidelines/](guidelines/README.md) | The guide |
 | [guide/](guide/index.html) | The guide as web pages, which build.mjs renders from guidelines/ for the site |
-| [specimens/](specimens/) | Twelve pages built on the generated files alone |
+| [specimens/](specimens/) | Thirteen pages built on the generated files alone |
 | [src/](src/) | The sources: the tokens, the stylesheets, the fonts and the Lucide icons with their locks, NCode's icons, the marks' geometry |
 
 Every file in `tokens/`, `css/`, `fonts/`, `brace/`, `icons/`, `logo/`, `mui/`, `syntax/`, `email/`, `slides/` and `guide/`, and `manifest.json`

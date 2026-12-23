@@ -113,8 +113,8 @@ describe('names in the guide', () => {
 describe('specimens', () => {
   const pages = readdirSync(join(ROOT, 'specimens')).filter((n) => n.endsWith('.html'));
 
-  test('there are twelve scenes', () => {
-    assert.deepEqual(pages.sort(), ['consent', 'console', 'docs', 'foundations', 'hero', 'product', 'reference-extensions', 'reference-namespace', 'reference', 'settings', 'signin', 'states'].map((n) => `${n}.html`));
+  test('there are thirteen scenes', () => {
+    assert.deepEqual(pages.sort(), ['consent', 'console', 'docs', 'foundations', 'hero', 'product', 'reference-extensions', 'reference-namespace', 'reference-navigation', 'reference', 'settings', 'signin', 'states'].map((n) => `${n}.html`));
   });
 
   for (const page of pages) {
@@ -134,7 +134,7 @@ describe('specimens', () => {
 
   // The previous page's link needs no rule of its own: it takes the first column of .pagenav, as in docs.html.
   const unstyled = new Set(['pagenav__link--prev']);
-  for (const page of ['reference-namespace.html', 'reference.html', 'reference-extensions.html']) {
+  for (const page of ['reference-namespace.html', 'reference.html', 'reference-extensions.html', 'reference-navigation.html']) {
     test(`${page}: every class it writes is a class of a stylesheet it loads`, () => {
       const html = read(`specimens/${page}`);
       const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
@@ -147,6 +147,37 @@ describe('specimens', () => {
       assert.deepEqual(missing, [], `${page} writes classes no stylesheet it loads defines`);
     });
   }
+
+  test("the navigation specimen shows the tree, every kind, a name too long for the rail, the filter's three states, the scope and the breadcrumb", () => {
+    const html = read('specimens/reference-navigation.html');
+    const rail = html.slice(html.indexOf('<nav class="docs__nav"'), html.indexOf('<main'));
+    const main = html.slice(html.indexOf('<main'));
+    // The rail: the way back, the heading that names it, an empty filter, and a tree with one page being read.
+    assert.match(rail, /<nav class="docs__nav" aria-labelledby="rail-title">/);
+    assert.match(rail, /<a class="refscope__back" href="docs\.html">.*Guides and concepts<\/a>\s*<h2 class="refscope__title" id="rail-title">API reference<\/h2>/);
+    assert.match(rail, /<details class="reftree__branch">/);
+    assert.match(rail, /<details class="reftree__branch" open>/);
+    assert.equal(rail.match(/aria-current="page"/g).length, 1);
+    assert.match(rail, /<a class="reftree__link" href="reference-navigation\.html" aria-current="page">/);
+    assert.ok(Math.max(...[...rail.matchAll(/class="reftree__label">([^<]+)</g)].map((m) => m[1].length)) >= 38);
+    // Each kind has a drawing of its own, named by its word where no word stands beside it.
+    const kinds = ['class', 'delegate', 'enum', 'extensions', 'interface', 'record', 'struct'];
+    const glyphs = [...rail.matchAll(/<svg class="refglyph" role="img"><title>([a-z]+)<\/title><use href="#i-kind-([a-z]+)"\/><\/svg>/g)];
+    assert.equal(glyphs.length, rail.match(/refglyph/g).length);
+    for (const [, title, icon] of glyphs) assert.equal(title, icon);
+    assert.deepEqual([...new Set(glyphs.map((m) => m[1]))].sort(), kinds);
+    assert.deepEqual([...main.matchAll(/aria-hidden="true"><use href="#i-kind-([a-z]+)"\/><\/svg> \1<\/dt>/g)].map((m) => m[1]).sort(), kinds);
+    // The filter: empty in the rail and in its card, with a match, and with none.
+    const fields = [...html.matchAll(/<input class="reffilter__field"[^>]*>/g)].map((m) => /value="([^"]*)"/.exec(m[0])?.[1] ?? '');
+    assert.deepEqual(fields, ['', '', 'segment', 'zeroize']);
+    assert.equal(main.match(/<mark class="reftree__match">Segment<\/mark>/g).length, 2);
+    assert.match(main, /role="status">2 types match “segment”\.<\/p>/);
+    assert.match(main, /role="status">No type matches “zeroize”\. Clear the filter to see every type\.<\/p>/);
+    // The breadcrumb opens the head: the package, the namespace, then the page itself, which is no link.
+    assert.match(main, /<header class="docs__head">\s*<nav class="refpath" aria-label="Breadcrumb">/);
+    assert.equal(main.match(/class="refpath__item"/g).length, 3);
+    assert.match(main, /<li class="refpath__item"><span aria-current="page">SecretPool&lt;T&gt;<\/span><\/li>\s*<\/ol>\s*<\/nav>\s*<h1>/);
+  });
 
   test("the {N} mark in a specimen's sprite is the kit's own drawing", () => {
     const outlines = readJson('logo/ncode/outlines.json');
