@@ -54,8 +54,9 @@ tile, the folder also holds the other [variants](#variants).
 | `mark-auto`, `lockup-auto` (SVG only) | Transparent | NCode Blue, or NCode Blue Light in a dark color scheme | A page that follows the reader's system setting |
 
 A tile's file has rounded corners with transparent pixels outside them where the picture is shown as it is (NuGet,
-favicons, `tile/`), and fills the whole square where the platform cuts its own shape (`github/`, `gitlab/`, `myapps/`, `entra/`,
-`profile/`, `apple-touch-icon.png`, the maskable icon, and the `-square` files in `tile/`).
+favicons, `tile/`), and fills the whole square where the platform cuts its own shape (`github/`, `gitlab/`, `myapps/`,
+`profile/`, the square tiles in `entra/`, `apple-touch-icon.png`, the maskable icon, and the `-square` files in
+`tile/`).
 
 The mark sits at one of three sizes in its square: across seven eighths of it where the picture is shown small (NuGet,
 favicons, badges), a little smaller on tiles and avatars, and inside the center circle of 80% of the width where a

@@ -64,7 +64,8 @@ describe('the logo kit', () => {
         return [png.readUInt32BE(16), png.readUInt32BE(20)];
       };
       const [width, height] = size('banner-blue');
-      assert.ok(width <= 245 && height <= 36, `${kit} banner is ${width} by ${height}`);
+      assert.ok(width <= 245, `${kit} banner is ${width} wide`);
+      assert.equal(height, 32, kit);
       for (const tile of ['blue', 'white', 'dark']) assert.deepEqual(size(`square-tile-${tile}`), [240, 240], `${kit} ${tile}`);
       assert.deepEqual(size('favicon'), [32, 32], kit);
     }
