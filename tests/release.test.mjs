@@ -49,11 +49,25 @@ describe('manifest.json', () => {
 
 describe('the logo kit', () => {
   test('every file keeps within the limit of the platform it is for', () => {
-    const limit = { nuget: LIMITS.nuget, github: LIMITS.github, gitlab: LIMITS.gitlab, myapps: LIMITS.myapps };
+    const limit = { nuget: LIMITS.nuget, github: LIMITS.github, gitlab: LIMITS.gitlab, myapps: LIMITS.myapps, entra: LIMITS.entra };
     for (const kit of ['ncode', 'identity']) {
       for (const [folder, max] of Object.entries(limit)) {
         for (const path of filesUnder(`logo/${kit}/${folder}`)) assert.ok(statSync(join(ROOT, path)).size <= max, `${path} is over ${max} bytes`);
       }
+    }
+  });
+
+  test('the Microsoft Entra files have the sizes its sign-in page takes', () => {
+    for (const [kit, prefix] of [['ncode', 'ncode'], ['identity', 'ncode-identity']]) {
+      const size = (name) => {
+        const png = readFileSync(join(ROOT, `logo/${kit}/entra/${prefix}-entra-${name}.png`));
+        return [png.readUInt32BE(16), png.readUInt32BE(20)];
+      };
+      const [width, height] = size('banner-blue');
+      assert.ok(width <= 245, `${kit} banner is ${width} wide`);
+      assert.equal(height, 32, kit);
+      for (const tile of ['blue', 'white', 'dark']) assert.deepEqual(size(`square-tile-${tile}`), [240, 240], `${kit} ${tile}`);
+      assert.deepEqual(size('favicon'), [32, 32], kit);
     }
   });
 
