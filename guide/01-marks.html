@@ -32,7 +32,7 @@
   </a>
 
   <div class="sitebar__tools">
-    <span class="sitebar__version"><span class="vh">Version </span>v0.31.0</span>
+    <span class="sitebar__version"><span class="vh">Version </span>v0.32.0</span>
     <a class="key key--ghost sitebar__github" href="https://github.com/NCodeGroup/brand">
       GitHub
       <svg class="icon" aria-hidden="true"><use href="../icons/sprite.svg#i-arrow-up-right"/></svg>
@@ -123,6 +123,7 @@ tile, the folder also holds the other <a class="link" href="#variants">variants<
 <tr><td>GitLab group or project avatar</td><td><code>gitlab/ncode-gitlab-avatar-tile-blue.png</code></td><td>192 by 192, GitLab's ideal size, far below its 200 KiB limit</td></tr>
 <tr><td>GitLab project avatar, from the repository</td><td><code>gitlab/logo.png</code>, copied to the repository's root</td><td>GitLab shows a <code>logo.png</code> at the root as the project's avatar until one is uploaded</td></tr>
 <tr><td>My Apps and the Microsoft 365 app launcher</td><td><code>myapps/ncode-myapps-tile-blue.png</code></td><td>Exactly 215 by 215, PNG, with a solid background, as Microsoft Entra asks. No transparent variant, for that reason</td></tr>
+<tr><td>Microsoft Entra sign-in page</td><td><code>entra/ncode-entra-banner-blue.png</code>, <code>-square-tile-blue.png</code> and <code>-favicon.png</code></td><td>The banner logo, the square logo and the favicon of a tenant's company branding: the lockup within 245 by 36, a tile of 240 by 240 and one of 32 by 32, the largest Microsoft Entra takes. The banner is for a light sign-in box</td></tr>
 <tr><td>Profile picture cut to a circle</td><td><code>profile/ncode-profile-tile-blue.png</code></td><td>1024 by 1024, with the mark inside the circle: GitHub and GitLab users, Gravatar, X, LinkedIn</td></tr>
 <tr><td>Badge logo</td><td><code>badge/shields-logo-white.txt</code>, as under <a class="link" href="#badges">Badges</a></td><td>The mark cropped to its edges, as the value of Shields.io's <code>logo</code> parameter</td></tr>
 <tr><td>Link preview</td><td><code>social/ncode-og-light.png</code>, <code>-dark.png</code> or <code>-blue.png</code></td><td>1200 by 630, the Open Graph size</td></tr>
@@ -146,7 +147,7 @@ tile, the folder also holds the other <a class="link" href="#variants">variants<
 </tbody>
 </table></div>
 <p>A tile's file has rounded corners with transparent pixels outside them where the picture is shown as it is (NuGet,
-favicons, <code>tile/</code>), and fills the whole square where the platform cuts its own shape (<code>github/</code>, <code>gitlab/</code>, <code>myapps/</code>,
+favicons, <code>tile/</code>), and fills the whole square where the platform cuts its own shape (<code>github/</code>, <code>gitlab/</code>, <code>myapps/</code>, <code>entra/</code>,
 <code>profile/</code>, <code>apple-touch-icon.png</code>, the maskable icon, and the <code>-square</code> files in <code>tile/</code>).</p>
 <p>The mark sits at one of three sizes in its square: across seven eighths of it where the picture is shown small (NuGet,
 favicons, badges), a little smaller on tiles and avatars, and inside the center circle of 80% of the width where a

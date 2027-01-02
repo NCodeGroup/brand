@@ -32,6 +32,7 @@ tile, the folder also holds the other [variants](#variants).
 | GitLab group or project avatar | `gitlab/ncode-gitlab-avatar-tile-blue.png` | 192 by 192, GitLab's ideal size, far below its 200 KiB limit |
 | GitLab project avatar, from the repository | `gitlab/logo.png`, copied to the repository's root | GitLab shows a `logo.png` at the root as the project's avatar until one is uploaded |
 | My Apps and the Microsoft 365 app launcher | `myapps/ncode-myapps-tile-blue.png` | Exactly 215 by 215, PNG, with a solid background, as Microsoft Entra asks. No transparent variant, for that reason |
+| Microsoft Entra sign-in page | `entra/ncode-entra-banner-blue.png`, `-square-tile-blue.png` and `-favicon.png` | The banner logo, the square logo and the favicon of a tenant's company branding: the lockup within 245 by 36, a tile of 240 by 240 and one of 32 by 32, the largest Microsoft Entra takes. The banner is for a light sign-in box |
 | Profile picture cut to a circle | `profile/ncode-profile-tile-blue.png` | 1024 by 1024, with the mark inside the circle: GitHub and GitLab users, Gravatar, X, LinkedIn |
 | Badge logo | `badge/shields-logo-white.txt`, as under [Badges](#badges) | The mark cropped to its edges, as the value of Shields.io's `logo` parameter |
 | Link preview | `social/ncode-og-light.png`, `-dark.png` or `-blue.png` | 1200 by 630, the Open Graph size |
@@ -53,7 +54,7 @@ tile, the folder also holds the other [variants](#variants).
 | `mark-auto`, `lockup-auto` (SVG only) | Transparent | NCode Blue, or NCode Blue Light in a dark color scheme | A page that follows the reader's system setting |
 
 A tile's file has rounded corners with transparent pixels outside them where the picture is shown as it is (NuGet,
-favicons, `tile/`), and fills the whole square where the platform cuts its own shape (`github/`, `gitlab/`, `myapps/`,
+favicons, `tile/`), and fills the whole square where the platform cuts its own shape (`github/`, `gitlab/`, `myapps/`, `entra/`,
 `profile/`, `apple-touch-icon.png`, the maskable icon, and the `-square` files in `tile/`).
 
 The mark sits at one of three sizes in its square: across seven eighths of it where the picture is shown small (NuGet,
